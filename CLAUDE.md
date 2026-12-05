@@ -11,7 +11,9 @@ editorial: recomendar el producto adecuado a cada jugador, familia o entrenador,
 productos.
 
 - Público: fútbol base masculino y femenino y sus familias, jugadores amateur y semiprofesionales.
-- Alcance (decisión del 05-12-2026): todo el fútbol, sin cerrarse a botas. Botas, ropa (tops de
+- Alcance (decisión del 05-12-2026): todo el fútbol, sin cerrarse a botas; el proyecto puede
+  evolucionar (lo de botas era solo un ejemplo), así que el modelo y la navegación deben admitir
+  nuevos tipos de producto y categorías sin reestructurar. Botas, ropa (tops de
   mujer, medias, camisetas), balones, material de entrenamiento (conos, pizarras de entrenador),
   arbitraje (silbatos), regalos… Priorizar nichos y productos que más se venden.
 - Landings y categorías por nicho e intención de búsqueda: p. ej. "regalos de fútbol para niños
@@ -32,7 +34,9 @@ productos.
   y proponer opciones antes de decidir.
 - Prioridad: marca y confianza antes que volumen.
 - Automatización máxima desde el inicio; revisión humana solo para excepciones.
-- Marca (decisión del 05-12-2026): "Cortita y al pie" (sustituye a ALPIE). Dominio principal
+- Marca (decisión del 05-12-2026): "Cortita y al pie" (sustituye a ALPIE), no del todo
+  definitiva: el nombre, el dominio y el logo deben poder cambiarse desde una única
+  configuración, sin tocar el código ni los textos uno a uno. Dominio principal
   previsto: cortitayalpie.com, provisional y casi seguro; aún no comprado. Pendiente comprobar
   marcas registradas "Cortita y al pie" en OEPM y EUIPO (clases 25, 28 y 35): el autocompletar
   de Google muestra otros usos (radio, libro, podcast, fútbol 5, una tienda de camisetas).
