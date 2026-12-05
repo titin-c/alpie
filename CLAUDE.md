@@ -1,11 +1,11 @@
-# ALPIE — contexto del proyecto
+# Cortita y al pie — contexto del proyecto
 
 Fuente: documento de traspaso del proyecto (29-11-2026). Antes de cambiar una decisión de este
 archivo, confirmarlo con el equipo.
 
 ## Qué es
 
-ALPIE ("Cortita y al pie") es una web de comparación y recomendación de productos de fútbol
+Cortita y al pie (nombre de trabajo anterior: ALPIE) es una web de comparación y recomendación de productos de fútbol
 financiada con enlaces de afiliación, escalable a tienda. El valor diferencial es el criterio
 editorial: recomendar el producto adecuado a cada jugador, familia o entrenador, no listar
 productos.
@@ -52,10 +52,13 @@ productos.
 
 ## Funcionalidades
 
-- Portada con acceso "Para mi hijo o hija / Para mí".
-- Asistente "Encuentra tu bota": 4 preguntas con puntuación.
-- Catálogo con filtros y ficha de cada bota con tabla de ofertas por tienda.
-- Comparador de hasta 3 botas.
+(Detalle aprobado en docs/pipeline/02-ux.md; prevalece sobre esta lista.)
+
+- Portada con tres accesos: "Para mi hijo o hija", "Para regalar", "Para mí", y bloque estacional.
+- Buscador con sinónimos reales, "Más vendidos" (con fuente) y colecciones de nicho.
+- Asistente "Encuentra tu bota": 4 preguntas; la talla va después del resultado.
+- Catálogo con filtros y ficha de cada producto con tabla de ofertas por tienda.
+- Comparador de hasta 3 productos del mismo tipo.
 - Guías (primeras botas, talla, superficies, cuidado) y bloque "Criterio de vestuario".
 - Páginas legales y banner de cookies.
 - Panel interno para revisar y publicar borradores, multiusuario (varias personas del equipo
@@ -66,7 +69,7 @@ productos.
 
 | Tabla | Quién la rellena | Contenido |
 | --- | --- | --- |
-| botas | Equipo con ayuda de agentes; borrador desde feeds | marca, modelo, EAN/GTIN, ASIN, superficie, gama, perfil de jugador, horma, tallas, valoración |
+| productos (antes "botas"; ampliado a todo el material, con categorías y colecciones múltiples) | Equipo con ayuda de agentes; borrador desde feeds | tipo, marca, modelo, EAN/GTIN, ASIN, atributos por tipo (superficie, gama, horma, talla…), valoración |
 | ofertas | Importador automático | tienda, precio, enlace de afiliado, disponibilidad, fecha y hora de actualización |
 
 ### Importador de feeds
