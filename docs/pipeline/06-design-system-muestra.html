@@ -42,6 +42,7 @@
   --color-destacado-1:var(--brand-accent-1);
   --color-destacado-1-texto:var(--brand-accent-1-ink);
   --color-destacado-1-suave:var(--brand-accent-1-tint);
+  --color-campo-foco-verde:#F3FBF6;--color-campo-foco-naranja:#FFF7F2;
   --color-destacado-2:var(--brand-accent-2);
   --color-destacado-2-texto:var(--brand-accent-2-ink);
   --color-destacado-2-suave:var(--brand-accent-2-tint);
@@ -166,12 +167,12 @@ p{margin:0 0 var(--esp-3)}
 .buscador{display:flex;align-items:center;gap:var(--esp-2);border:var(--borde-grueso) solid var(--color-texto);border-radius:var(--radio-boton);height:var(--control-alto);padding:0 var(--esp-5);transition:background-color var(--dur-rapida) var(--curva-salida);margin:0 var(--esp-4) var(--esp-3)}
 .buscador input{border:0;flex:1;font:inherit;font-size:var(--texto-md);background:transparent;min-width:0;height:100%}
 .buscador input:focus-visible{outline:none;box-shadow:none}
-.buscador:focus-within{outline:none;box-shadow:0 0 0 2px var(--color-foco);background:var(--color-destacado-1-suave)}
+.buscador:focus-within{outline:none;box-shadow:0 0 0 2px var(--color-foco);background:var(--color-campo-foco-verde)}
 .campo{display:flex;flex-direction:column;gap:var(--esp-2);font-weight:700;font-size:var(--texto-sm);flex:1 1 260px}
 .campo input{min-height:var(--control-alto);border:var(--borde-grueso) solid var(--color-texto);border-radius:var(--radio-boton);padding:0 var(--esp-5);font:inherit;font-weight:400;font-size:var(--texto-md);background:var(--color-fondo);transition:background-color var(--dur-rapida) var(--curva-salida)}
 .campo input:focus{outline:none;box-shadow:0 0 0 2px var(--color-foco)}
-.campo--verde input:focus{background:var(--color-destacado-1-suave)}
-.campo--naranja input:focus{background:var(--color-destacado-2-suave)}
+.campo--verde input:focus{background:var(--color-campo-foco-verde)}
+.campo--naranja input:focus{background:var(--color-campo-foco-naranja)}
 .iconos-tri{display:flex;flex-wrap:wrap;gap:var(--esp-4) var(--esp-6);list-style:none;margin:0;padding:0}
 .iconos-tri li{display:flex;flex-direction:column;align-items:center;gap:var(--esp-1);font-size:var(--texto-xs);width:72px;text-align:center}
 .fila-demo{display:flex;flex-wrap:wrap;gap:var(--esp-3);align-items:center}

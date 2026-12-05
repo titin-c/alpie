@@ -152,7 +152,7 @@ el campo queda vacío).
 - Botones con icono a la derecha según el contexto (flecha, carrito,
   rueda dentada…), visible al pasar el ratón o enfocar y siempre en móvil.
 - Campos (buscador, formularios) en píldora como los botones; al enfocarlos el fondo se tiñe de
-  verde suave o naranja suave según el contexto.
+  muy claro: verde #F3FBF6 (buscar y filtrar) o naranja #FFF7F2 (formularios).
 - Foco: en botones y campos, el borde se engrosa (una sola línea, sin doble raya ni hueco).
 - Icono de botón: el texto se desliza y el icono entra por la derecha (con movimiento), dentro de
   un hueco siempre reservado: el botón nunca cambia de tamaño ni empuja nada.
