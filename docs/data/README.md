@@ -12,6 +12,8 @@ búsquedas al mes), sin desglose mensual. Exportados por el equipo el 05-12-2026
 | keyword-planner-2026-12-05-120522.tsv | Ropa y complementos |
 | keyword-planner-2026-12-05-120603.tsv | Precio y comparativas |
 | keyword-planner-2026-12-05-120635.tsv | Jugadores y Mundial |
+| keyword-planner-2026-12-05-121019.tsv | Mujer y variantes (chándal, top, ropa, equipación) |
+| keyword-planner-2026-12-05-121453.tsv | URL Fútbol Emotion: balones por tamaño |
 | keyword-planner-2026-12-05-121248.tsv | URL Fútbol Emotion: botas de niño (mezcla términos del sitio) |
 | keyword-planner-2026-12-05-121318.tsv | URL Fútbol Emotion: botas de niño (variante) |
 | keyword-planner-2026-12-05-121344.tsv | URL Fútbol Emotion: botas de niño (variante) |
@@ -34,6 +36,13 @@ búsquedas al mes), sin desglose mensual. Exportados por el equipo el 05-12-2026
 - "botas de futbol para ninos" (sin tilde) 500; "futbol para ninos" 500.
 - "espinilleras pequeñas" 5.000 (proxy de espinilleras infantiles).
 - "botas de futbol para niñas" 50.
+
+## Mujer y balones por talla
+
+- Camisetas de mujer/femenino: "camiseta futbol mujer", "camisetas futbol femenino", camisetas de
+  club femeninas (Barça, Real Madrid, Atlético, Betis, selección española) 500 cada una. "ropa
+  futbol mujer", "equipacion futbol mujer", "pantalon futbol mujer" 50.
+- Balones por talla: "balon talla 3/4/5", "balon futbol talla 3/4/5" 500 cada una.
 
 ## Lo más relevante (rango)
 
