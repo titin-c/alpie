@@ -84,6 +84,11 @@ el campo queda vacío).
   frase de afiliado visible.
 - Los programas exigen web publicada con contenido antes de aprobar el alta.
 
+## Herramientas de palabras clave (gratuitas)
+
+Sugerencias de Google (autocompletar), Google Trends, Google Keyword Planner (CSV exportado por el
+equipo) y Google Search Console cuando la web esté publicada.
+
 ## Reglas para todo texto público
 
 - No revelar cuántas personas forman el equipo ni quién hace qué; hablar del equipo en conjunto.
@@ -91,8 +96,9 @@ el campo queda vacío).
   sigue vinculado al fútbol. Frase aprobada: "Entre nosotros también hay padres de jugadores de
   fútbol base".
 - Tono: consejo claro y directo, en línea con "Cortita y al pie".
-- Fotos: no copiar las de tiendas ni marcas. Hasta que lleguen los feeds, ilustración genérica o
-  fotos propias.
+- Imágenes (decisión del 05-12-2026): las de los feeds de afiliación (cedidas por el anunciante)
+  y las servidas por Amazon (SiteStripe/API). No descargar ni copiar fotos de tiendas ni marcas.
+  Mientras no haya feeds, ilustración genérica o iconos por categoría.
 - Nunca inventar datos técnicos ni precios.
 
 ## Próximo hito de desarrollo
