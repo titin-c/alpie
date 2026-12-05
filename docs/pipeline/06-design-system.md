@@ -1,7 +1,11 @@
 # Cortita y al pie: design system (paso 6 del pipeline)
 
-Fecha: **05-12-2026**. Autor: design-system-agent. Versión: **v1.1**. Estado: **aprobado por el usuario el
+Fecha: **05-12-2026**. Autor: design-system-agent. Versión: **v1.2**. Estado: **aprobado por el usuario el
 05-12-2026** (respuestas en "Validación del usuario", al final; prevalecen sobre el cuerpo).
+v1.2: el cuerpo recoge los cambios posteriores aprobados (foco de una sola línea en color según
+contexto, campos y botones en píldora, icono del botón a la derecha, Phosphor en tritono, logo grande y
+pequeño, "nada se desplaza") y las correcciones de accesibilidad del paso 7
+(`docs/pipeline/07-accessibility-system.md`: B1-B4, M1-M5, m1-m9 y respuestas Q1-Q3).
 Marca de trabajo: "Cortita y al pie" (no definitiva). En este documento **{marca}** es "el nombre que
 esté configurado", nunca un texto fijo.
 Boceto visual obligatorio para revisar: `docs/pipeline/06-design-system-muestra.html` (abrir en el
@@ -55,7 +59,8 @@ Respuestas del usuario al PRE de este paso (resumen):
    tipográficos. Un contenedor solo cuando es una capa (diálogo, panel, capa inferior) o un bloque con
    función única y nombrada (sección 6.3).
 4. **Ilustración con carácter, interfaz sobria.** El gesto torpe y desenfadado está en los dibujos y en
-   los títulos redondeados; los controles son rectos, quietos y previsibles.
+   los títulos redondeados; los controles son píldoras sobrias, quietas y previsibles: **nada se
+   desplaza** (ningún estado cambia el tamaño de un elemento ni mueve a sus vecinos; 6.1).
 5. **Honestidad visible.** Cada precio con su comprobación; cada estado (sin cifra, antiguo, agotado,
    talla) con texto explícito, nunca solo con color.
 6. **Pensado para quien tiene menos soltura.** Texto base de 16 px, letra de alta legibilidad, controles
@@ -145,7 +150,7 @@ un valor fuera de tokens.
 | `color-fondo-sutil` | #F3F3F3 | Hueco de imagen, hover de filas, fondo del panel de filtros |
 | `color-texto` | brand-ink | Texto principal |
 | `color-texto-secundario` | #595959 | Fechas de comprobación, descripciones, migas |
-| `color-borde-control` | #767676 | Borde de campos y casillas (solo bordes, nunca texto) |
+| `color-borde-control` | #767676 | Borde de casillas y de botón desactivado (solo bordes, nunca texto). Los campos llevan borde negro de 2 px (5.0b) |
 | `color-separador` | #D6D6D6 | Regla de 1 px entre filas (decorativa) |
 | `color-separador-fuerte` | brand-ink | Regla de inicio de sección, de grupo y de accesos |
 | `color-accion` / `color-accion-hover` | brand-ink / #1F1F1F | Botón primario |
@@ -154,9 +159,14 @@ un valor fuera de tokens.
 | `color-destacado-2` / `-texto` / `-suave` | accent-2 / accent-2-ink / accent-2-tint | Ver tabla de uso |
 | `color-aviso-texto` | brand-accent-2-ink | "Comprobado hace X días · puede haber cambiado" |
 | `color-error` / `color-error-suave` | #B42318 / #FDECEA | Solo errores de formulario y de carga (E1) |
-| `color-foco` / `color-foco-halo` | brand-ink / brand-paper | Anillo de foco de doble capa |
+| `color-foco-verde` | #198443 | Foco en botones, buscador, filtros, enlaces y opciones (verde de marca oscurecido hasta ≥ 3:1 sobre blanco y sobre negro) |
+| `color-foco-naranja` | #C84A00 | Foco en campos de formulario (newsletter, "¿El precio no coincide?") (naranja de marca oscurecido, mismo criterio) |
+| `color-foco` | alias: `color-foco-verde` | El que usan los componentes; el contexto de formulario lo cambia a `color-foco-naranja` (5.0b, Foco) |
+| `color-campo-foco-verde` | #F3FBF6 | Fondo del buscador y de los campos de filtro al enfocarlos (tinte verde al 50 % con blanco, opaco) |
+| `color-campo-foco-naranja` | #FFF7F2 | Fondo de los campos de formulario al enfocarlos (tinte naranja al 50 % con blanco, opaco) |
+| Texto de ejemplo (placeholder) | `color-texto-secundario` | Siempre este token, con opacidad 1 (B4); nunca el gris por defecto del navegador |
 
-No hay token de "éxito" verde: la confirmación se comunica en negro con icono y texto (base
+No hay token de halo: el foco es una sola línea (sin doble raya). No hay token de "éxito" verde: la confirmación se comunica en negro con icono y texto (base
 monocroma). Tampoco hay "info" azul: no hay ningún uso nombrado en los flujos.
 
 #### Ratios de contraste (calculados con la fórmula WCAG; script en el anexo A)
@@ -193,13 +203,26 @@ monocroma). Tampoco hay "info" azul: no hay ningún uso nombrado en los flujos.
 | #B42318 / #FDECEA | 5,75 | ✅ | ✅ | Error en bloque E1 |
 | #22B35B / #E6F6EC | 2,45 | ❌ | ❌ | Solo decorativo (regla de "Respuesta corta" es decorativa: el título "Respuesta corta" lleva la información) |
 | #22B35B / #FF6A13 | 1,05 | ❌ | ❌ | **Nunca** distinguen significados; siempre separados por contorno negro |
-| Foco: #000000 3 px + halo #FFFFFF 2 px, sobre blanco, #F3F3F3, tintes y verde/naranja vivos | ≥ 7,32 | — | ✅ | Anillo único para todo el sitio |
+| #000000 / #F3FBF6 | 19,94 | ✅ | ✅ | Texto escrito en buscador o filtro enfocado |
+| #000000 / #FFF7F2 | 19,84 | ✅ | ✅ | Texto escrito en campo de formulario enfocado |
+| #595959 / #F3FBF6 | 6,65 | ✅ | ✅ | Texto de ejemplo (placeholder) en buscador enfocado (B4) |
+| #595959 / #FFF7F2 | 6,62 | ✅ | ✅ | Texto de ejemplo en formulario enfocado (B4) |
+| #757575 / #F3FBF6 y #FFF7F2 | 4,38 / 4,35 | ❌ | ✅ | Gris por defecto de Chrome para el placeholder: **prohibido** (por eso el token, B4) |
+| #B42318 / #FFF7F2 | 6,21 | ✅ | ✅ | Error junto a un campo de formulario enfocado |
+| Foco verde #198443 / #FFFFFF · #000000 | 4,75 · 4,42 | — | ✅ | Línea de foco sobre la página y junto al relleno del botón primario |
+| Foco verde #198443 / #F3FBF6 · #F3F3F3 · #E6F6EC · #FFEFE5 | 4,51 · 4,28 · 4,24 · 4,23 | — | ✅ | Buscador enfocado, fondo sutil, banda de temporada, tinte naranja |
+| Foco naranja #C84A00 / #FFFFFF · #000000 | 4,73 · 4,44 | — | ✅ | Campos de formulario |
+| Foco naranja #C84A00 / #FFF7F2 · #F3F3F3 · #E6F6EC · #FFEFE5 | 4,47 · 4,27 · 4,23 · 4,22 | — | ✅ | Formulario enfocado o dentro de una capa o banda |
+| Foco verde / foco naranja | 1,00 | — | — | Nunca distinguen nada entre sí: solo señalan dónde está el teclado |
 
 Reglas que salen de la tabla:
 - Verde y naranja vivos: **nunca** texto, nunca fondo de texto blanco. Con texto negro encima, sí.
 - Verde y naranja tienen la misma luminosidad (1,05:1) y se confunden con daltonismo rojo-verde
   (deuteranopía): nunca codifican dos estados distintos; cada estado lleva texto e icono.
-- Gris #767676 no se usa para texto (solo bordes); el gris de texto es #595959.
+- Gris #767676 no se usa para texto (solo bordes); el gris de texto es #595959, también para el
+  texto de ejemplo de los campos.
+- Foco: los píxeles de la línea pasan de blanco (o del fondo) a #198443 o #C84A00, ≥ 3:1 en todos los
+  fondos permitidos (WCAG 1.4.11 y 2.4.7; también las cifras de 2.4.13, AAA, informativo).
 - Modo oscuro: no se diseña al lanzar (sección 13).
 
 ### 3.2 Tipografía
@@ -268,8 +291,8 @@ todo en rem para respetar el tamaño de letra del sistema.
 | `esp-2` | 8 px | Icono y texto en botón; dentro de grupos de etiquetas (6 px se redondea a 8 en código) |
 | `esp-3` | 12 px | Entre líneas de una oferta; padding vertical de filas compactas |
 | `esp-4` | 16 px | Margen lateral móvil; separación imagen-texto en fila; padding de fila |
-| `esp-5` | 20 px | Padding horizontal de botón |
-| `esp-6` | 24 px | Separación entre grupos de ofertas; gutter de rejilla ≥ 640 px |
+| `esp-5` | 20 px | Padding horizontal de campo (buscador, formularios) |
+| `esp-6` | 24 px | Padding horizontal de botón (a cada lado; el hueco del icono va aparte, 5.0b); separación entre grupos de ofertas; gutter de rejilla ≥ 640 px |
 | `esp-8` | 32 px | Margen lateral escritorio; separación entre bloques de una sección |
 | `esp-12` | 48 px | Entre secciones en móvil |
 | `esp-16` | 64 px | Entre secciones en escritorio; padding del héroe |
@@ -296,13 +319,14 @@ que tienen, no según la pantalla (lo que el boceto ya hace).
 | Token | Valor | Uso |
 | --- | --- | --- |
 | `borde-fino` | 1 px | Separadores |
-| `borde-grueso` | 2 px | Botón secundario, campo de búsqueda, inicio de sección, borde superior de capa |
+| `borde-grueso` | 2 px | Botones, campos (buscador y formularios), inicio de sección, borde superior de capa |
+| Línea de foco | `borde-grueso` + sombra de 2 px del mismo color | El borde de 2 px cambia a `color-foco` y se ve de 4 px; sin separación ni halo (una sola línea; 5.0b) |
 | `regla-acento` | 6 px | Única regla gruesa: borde izquierdo de "Respuesta corta" |
-| `radio-0` | 0 | Campos, imágenes, paneles, capas |
-| `radio-boton` | 999 px | Botones primario y secundario (decisión del usuario, 05-12-2026) |
+| `radio-0` | 0 | Imágenes, paneles, capas, filas |
+| `radio-boton` | 999 px | Píldora: botones primario y secundario, campos (buscador y formularios), tramos de precio (decisión del usuario, 05-12-2026) |
 | `radio-pastilla` | 999 px | Etiquetas de dato (talla, motivo, atributo) y chips de filtro: **sin borde**, solo color de relleno, para distinguirlas de los botones |
 | `trazo-ilustracion` | 6 px a 120 px de lienzo (5 % del lado) | Contorno de ilustración; nunca menos de 3 px renderizados |
-| `trazo-icono` | 2,25 px a 24 px | Iconos funcionales de línea |
+| `trazo-icono` | Phosphor peso *bold* | Iconos funcionales de línea (4.2) |
 | Sombra | ninguna | La separación se hace con reglas y con el fondo sutil |
 | `z-capa-inferior` | 20 | Capa inferior única (cookies, bandeja, invitación) |
 | `z-desplegable` | 30 | Sugerencias del buscador, ayuda de siglas |
@@ -324,18 +348,20 @@ el sistema va más allá a petición del PRE y por la persona X1.
 | --- | --- | --- |
 | `dur-instante` | 80 ms | Botón al pulsar (baja 1 px) |
 | `dur-rapida` | 120 ms | Cambio de color de botón, chip, opción elegida, fila al pasar el ratón |
-| `dur-base` | 200 ms | Flecha de acceso que avanza 4 px; aparición (opacidad) del resultado de la ruleta |
+| `dur-base` | 200 ms | Icono del botón que entra y texto que se desliza (solo `transform` y `opacity`); flecha de acceso que avanza 4 px; aparición (opacidad) del resultado de la ruleta |
 | `dur-lenta` | 320 ms | Capa inferior y panel de filtros que entran desde abajo; menú móvil |
 | `dur-ruleta` | 900 ms | Giro de la ruleta (≤ 1 s, CLAUDE.md) |
 | `curva-salida` | cubic-bezier(.2,.8,.2,1) | Todo lo que entra o responde |
 | `curva-entrada-salida` | cubic-bezier(.45,0,.2,1) | Lo que se va (cierre de capas) |
 
 Reglas:
-- Con `prefers-reduced-motion: reduce` todas las duraciones pasan a 0 (las capas aparecen, la ruleta
-  cambia la idea sin girar). Ningún contenido depende de ver la animación.
+- Con `prefers-reduced-motion: reduce` todas las duraciones pasan a 0, también `dur-instante` (m8): las
+  capas aparecen, la ruleta cambia la idea sin girar, el icono del botón aparece sin deslizarse.
+  Ningún contenido depende de ver la animación.
 - Nada se mueve solo: sin carruseles automáticos (A-13), sin entradas al hacer scroll, sin parallax,
   sin ilustraciones animadas en bucle. Nada parpadea (WCAG 2.3.1).
-- Solo se animan `transform` y `opacity` (y colores en 120 ms): no mueven la maquetación.
+- Solo se animan `transform` y `opacity` (y colores en 120 ms): no mueven la maquetación. El icono del
+  botón también: nunca se animan `width`, `margin` ni `padding` (m8).
 - El avance del asistente espera 250 ms tras el toque para que se vea la opción marcada (U16); con
   reducir movimiento, también (es tiempo de lectura, no animación).
 
@@ -380,12 +406,26 @@ negro lo garantiza; el color nunca es la única pista.
 
 ### 4.2 Iconos funcionales (interfaz)
 
-Línea de 2,25 px en rejilla de 24 px, extremos redondeados, `currentColor`, nunca de color.
-Conjunto propuesto: **Lucide** (licencia ISC, permite uso y modificación) ajustado al grosor del
-sistema, o dibujo propio con las mismas reglas. Lista cerrada: buscar, menú, cerrar, volver (chevron),
-flecha de acceso, salida a otra pestaña, reloj (comprobado), aviso (triángulo), corazón (guardar),
-compartir, comparar, filtro, check, regla (talla), información, recargar. Icono suelto (sin texto)
-solo en buscar, menú, cerrar y guardar, siempre con nombre accesible.
+Conjunto: **Phosphor** (licencia MIT), peso *bold*, `currentColor` (decisión del usuario,
+05-12-2026; comparativa en `06-iconos-comparativa.html`). Lista cerrada: buscar, menú, cerrar, volver
+(chevron), flecha, salida a otra pestaña, carrito, rueda dentada (ajustes), regalo, reloj (comprobado),
+aviso (triángulo), corazón (guardar), compartir, comparar, filtro, check, regla (talla), información,
+recargar. Icono suelto (sin texto) solo en buscar, menú, cerrar y guardar, siempre con nombre
+accesible; el resto acompaña a un texto y lleva `aria-hidden="true"`.
+
+**Dos formas de pintarlo**
+- **Solo línea negra**: en botones (icono de 20 px), en tamaños pequeños y en cualquier icono de
+  interfaz que acompañe a un texto. Nunca de color.
+- **Tritono por piezas** (iconos grandes fuera de botones: categorías, estados, guías): cada pieza
+  cerrada del dibujo es un relleno.
+  - La pieza mayor, o la única, siempre en **blanco**.
+  - Solo las piezas pequeñas llevan **naranja o verde**, como máximo tres; cada color siempre
+    encerrado por línea negra (nunca verde tocando naranja: 1,05:1 entre sí).
+  - Nunca diagonales; mejor poco color que todo coloreado: varios iconos se quedan solo en línea, a
+    propósito.
+  - El reparto de color se calcula automáticamente (algoritmo del boceto) y en los iconos importantes
+    (por ejemplo el regalo) se revisa a mano en la fase de ilustraciones (PENDIENTES 11).
+  - El color nunca es la única pista: el icono va con texto o es decorativo.
 
 ---
 
@@ -432,23 +472,87 @@ asistente, sinónimos e ideas de la ruleta son también datos (configuración ed
 
 ### 5.0b Primitivas
 
+**Regla "nada se desplaza"** (usuario, 05-12-2026; excepción del paso 7, Q2)
+- Ningún cambio de estado (pasar el ratón, foco, pulsado, cargando, icono que aparece, mensaje,
+  imagen que carga, idea nueva de la ruleta) cambia el tamaño de un elemento ni mueve lo que tiene al
+  lado. Los huecos se reservan desde el principio.
+- Las reservas se hacen con **altura mínima** (`min-height` en `rem` o `em`), nunca con `height` fija
+  en un elemento con texto, ni con `overflow:hidden`, `white-space:nowrap` o puntos suspensivos (M3).
+- **Única excepción** (Q2 = A): cuando la persona agranda la letra o hace zoom, o la pantalla es muy
+  estrecha, un texto puede crecer y empujar lo de debajo para no quedar cortado (WCAG 1.4.4, 1.4.10,
+  1.4.12). Con la letra normal no se mueve nada.
+
+**Foco** (decisión del usuario, Q1 del paso 7 = C, según contexto)
+- **Una sola línea**, sin separación ni doble raya. En botones y campos: el borde de 2 px pasa a
+  `color-foco` y una sombra de 2 px del mismo color lo engrosa a 4 px (`box-shadow`, no mueve nada).
+- **Color según contexto**: verde `color-foco-verde` (#198443) en botones, buscador y filtros (y, por
+  defecto, en enlaces, opciones del asistente y botones de icono); naranja `color-foco-naranja`
+  (#C84A00) en los campos de formularios. Los componentes usan `color-foco`; el contexto de formulario
+  lo cambia al naranja.
+- **Enlaces, opciones del asistente, botones de icono y elementos con `tabindex="-1"`** (nombre de la
+  idea de la ruleta, H1 de la pregunta): contorno de 3 px de `color-foco` separado 2 px, sin halo
+  (sigue siendo una sola línea).
+- **Contraste alto forzado (M1)**: nunca `outline:none`; en su lugar `outline:2px solid transparent`
+  (no se ve en modo normal y el sistema lo pinta en el modo de contraste alto de Windows). Los estados
+  que eran sombra (opción elegida) se hacen con borde.
+- **Contenedores con desplazamiento (M2)**: todo contenedor con `overflow` distinto de `visible`
+  (panel de filtros, capa inferior, menú y buscador a pantalla completa, tablas desplazables) deja al
+  menos 4 px libres alrededor de botones y campos, para que la línea de foco no se recorte (o
+  `overflow-clip-margin:4px` donde baste).
+- Solo con teclado: `:focus-visible`. Ratón y dedo no muestran la línea.
+
 **Botón**
 - Variantes: **primario** (fondo negro, texto blanco, borde 2 px negro), **secundario** (fondo blanco,
   borde 2 px negro, texto negro), **enlace** (texto 600 subrayado, sin caja, 44 px de alto). Sin
   variante "peligro" en la web pública.
-- Tamaño único: 48 px de alto, padding horizontal `esp-5`, texto `texto-md` 600, `radio-boton` (redondeado); ancho
-  completo en móvil cuando es la acción del bloque.
-- Estados: normal · hover (primario #1F1F1F; secundario fondo #F3F3F3) · pulsado (baja 1 px, 80 ms) ·
-  foco (anillo del sistema) · desactivado (solo mientras procesa: `aria-disabled`, texto que dice qué
-  pasa, p. ej. "Enviando…"; nunca desactivado sin explicación) · cargando.
-- Icono opcional a la izquierda (o a la derecha solo el de "se abre en otra pestaña"), 20 px.
-- Texto: verbo + objeto, igual en todo el flujo ("Ver en [tienda]", "Ver precios y tallas").
+- Forma: **píldora** (`radio-boton`), 48 px de alto mínimo (`control-alto`), texto `texto-md` 600,
+  padding `esp-2` arriba y abajo (si el texto parte línea no toca el borde) y `esp-6` a los lados.
+  Ancho completo en móvil cuando es la acción del bloque.
+- **Icono a la derecha** según el contexto (flecha, salida a otra pestaña, carrito, rueda dentada,
+  regalo…), Phosphor en línea negra de 20 px. Hueco **siempre reservado** de 28 px (`esp-2` + 20 px) a
+  la derecha del texto: el ancho del botón no cambia nunca.
+  - En reposo (con ratón): el icono no se ve (opacidad 0, desplazado 8 px a la izquierda) y el texto
+    está desplazado 14 px a la derecha, centrado en el botón.
+  - Al pasar el ratón o enfocar con el teclado: el texto se desliza a su sitio y el icono entra por la
+    derecha (`dur-base`, solo `transform` y `opacity`, m8).
+  - Sin ratón (`hover: none`, móvil y tableta): el icono se ve siempre y el texto ya está en su sitio.
+  - Botón sin icono: mismo padding, sin hueco; tampoco cambia de tamaño.
+- Estados: normal · hover (primario #1F1F1F; secundario fondo #F3F3F3; icono que entra) · pulsado
+  (baja 1 px, `dur-instante`) · foco (línea verde de 4 px, ver Foco) · desactivado (solo mientras
+  procesa: `aria-disabled="true"`, texto que dice qué pasa, p. ej. "Enviando…", "Abriendo la tienda…";
+  nunca desactivado sin explicación; con tokens, no con opacidad: fondo `color-fondo`, texto
+  `color-texto-secundario` 7:1, borde `color-borde-control`, m5) · cargando (como desactivado, con el
+  texto del proceso). Si un estado cambia el texto, el botón conserva su ancho (ancho completo o ancho
+  reservado para el texto más largo).
+- Nombre accesible: el texto visible; el icono con `aria-hidden="true"`. Texto: verbo + objeto, igual
+  en todo el flujo ("Ver en [tienda]", "Ver precios y tallas"); nunca "→" añadido al texto.
 
-**Etiqueta (pastilla de dato)**: `radio-pastilla`, **sin borde, solo relleno** (lo que la distingue del botón, que lleva borde o fondo negro), `texto-sm` 500, padding 4 × 10
-px; variantes en Etiqueta de talla, motivo y chip. No es interactiva salvo los chips de filtro activo
-(botones de 44 px de alto).
+**Campo** (buscador, filtros con texto, formularios)
+- Forma: **píldora** como los botones (`radio-boton`), borde de 2 px `color-texto`, 48 px de alto
+  mínimo (`min-height`, nunca `height` fija), padding horizontal `esp-5`, texto `texto-md` (nunca menos
+  de 16 px: evita el zoom de iOS).
+- Al enfocar: fondo `color-campo-foco-verde` (#F3FBF6) en buscar y filtrar, `color-campo-foco-naranja`
+  (#FFF7F2) en formularios; borde y línea de foco del mismo contexto (verde o naranja), una sola línea.
+- Etiqueta visible encima (texto 700 `texto-sm`), asociada con `for`/`id` o envolviendo el campo. En el
+  buscador de cabecera la etiqueta es solo para lectores ("Buscar en {marca}", B3), pero siempre
+  asociada. El texto de ejemplo (placeholder) es corto, en `color-texto-secundario` con opacidad 1 (B4)
+  y **nunca** sustituye a la etiqueta.
+- Error: borde `color-error`, icono y texto debajo en `color-error` (`aria-invalid="true"` y
+  `aria-describedby` al texto). Al enfocar un campo con error, la línea es la de foco del contexto (una
+  sola línea, m2); el error lo siguen diciendo el icono y el texto. El hueco del mensaje se reserva
+  (`min-height:1.5em`).
+
+**Etiqueta (pastilla de dato)**: `radio-pastilla`, **sin borde, solo relleno** (lo que la distingue del
+botón, que lleva borde o fondo negro), `texto-sm` 500, padding 4 × 10 px; **puede partir línea** si el
+texto crece o la columna es estrecha (`white-space:normal`, B1). Variantes en Etiqueta de talla, motivo y
+chip. No es interactiva salvo los chips de filtro activo (botones de 44 px de alto).
 
 **Enlace**: subrayado de 1 px con separación 0,2 em, 2 px al pasar el ratón; mismo color que el texto.
+Enlace suelto (fuera de una frase, p. ej. "Cómo elegimos" en la cabecera de sección) con
+`min-height` de `tactil-min` (m3).
+
+**Región de estado**: `role="status"` (educada), presente y vacía en el HTML desde el principio, donde
+se escribe el texto cuando algo cambia sin mover el foco (M4). Los usos se indican en cada componente.
 
 ### 5.1 Estructura y navegación
 
@@ -465,11 +569,16 @@ px; variantes en Etiqueta de talla, motivo y chip. No es interactiva salvo los c
 - Reglas: zona de respeto = 0,5 × alto del símbolo; el nombre parte en dos líneas si no cabe (probado
   con "CyP" y con un nombre de 45 caracteres en el boceto: botón "Probar otro nombre de marca"); el
   símbolo es un hueco configurable. A 16 px (favicon) comprobar en implementación que se lee.
-- Accesibilidad: enlace a la portada con nombre accesible "{marca}, inicio".
+- Accesibilidad (B2): enlace a la portada **sin** `aria-label`; el nombre sale del texto visible más
+  un texto oculto: `<a href="/"><svg aria-hidden="true">…</svg><span>{marca}</span><span class="sr">,
+  inicio</span></a>`. Nombre accesible "{marca}, inicio": empieza por lo que se ve (control por voz,
+  WCAG 2.5.3) y cambia solo al cambiar la marca en la configuración (comprobado en el boceto con el
+  botón "Probar otro nombre de marca").
 
 **Cabecera**
-- Anatomía: logo · buscador (móvil: debajo, ancho completo; escritorio: en la misma fila) · botón
-  Menú (móvil) · menú horizontal (≥ 1024 px). Regla inferior de 1 px negra.
+- Anatomía: logo (versión pequeña: solo el balón con sus patitas, 37 × 44 px, + nombre) · buscador
+  (móvil: debajo, ancho completo; escritorio: en la misma fila) · botón Menú (móvil) · menú horizontal
+  (≥ 1024 px). Regla inferior de 1 px negra.
 - Estados: normal; buscador abierto a pantalla completa en móvil (diálogo).
 - No es fija al desplazar (3.5). Sin selector de idioma hasta abrir otro idioma (D19).
 
@@ -559,10 +668,15 @@ secundario, con `<time>`.
   ("Sin cordones"). Atributo: "etiqueta (sigla)".
 
 **Fila de producto** (forma principal de listar) [datos]
-- Anatomía (móvil): imagen 88 px · nombre (texto 700, enlace que cubre la fila) · motivo en una línea ·
+- Anatomía (móvil): imagen 88 px · nombre (texto 700, enlace que cubre la fila) · motivo ·
   etiquetas (talla, atributos con `enFila`) · precio + comprobación · Guardar (corazón, 44 px) ·
   Comparar (solo tipos `comparable`, no en regalos, U25). Escritorio: imagen 120 px, precio en columna
   derecha alineado a la derecha.
+- Rejilla (B1): Guardar tiene **su propia columna** de `tactil-min` (44 px) a la derecha, siempre
+  reservada: nunca se superpone al nombre ni a las etiquetas. Móvil: `88px minmax(0,1fr) 44px`
+  (precio debajo, en las columnas 2 y 3); escritorio: `120px minmax(0,1fr) 240px 44px`. Hijos con
+  `min-width:0`; nombre y motivo con `overflow-wrap:break-word` y `hyphens:auto` (palabras largas a
+  320 px); etiquetas que parten línea.
 - Variantes: **normal**; **numerada** (solo listas con orden editorial real, "Las N mejores…": número
   en display 700 `titulo-lg` a la izquierda); **compacta** (sugerencias del buscador, bandeja: imagen
   48 px, nombre y "desde").
@@ -570,7 +684,8 @@ secundario, con `<time>`.
   Amazon") · agotado en todas (no aparece en listas: sale de colecciones, E6b) · sin imagen · guardado
   · en comparación · esqueleto.
 - Accesibilidad: un único enlace por fila (el nombre) con el área extendida; Guardar y Comparar son
-  botones independientes encima (`aria-pressed`), con nombre que incluye el producto. Lista con
+  botones independientes por encima del área del enlace (`aria-pressed`), con nombre que empieza por
+  su texto o acción e incluye el producto ("Guardar en mi lista: {producto}", "Comparar: {producto}"). Lista con
   `ul`/`ol`.
 
 **Tesela de rejilla editorial** (alternativa a la fila)
@@ -587,9 +702,9 @@ secundario, con `<time>`.
 - Botones en rejilla (`role="radiogroup"` con radios estilizados, 48 px) con las tallas que trae el
   feed; "No sé su talla" **siempre visible** al lado (U15), abre la guía de talla en panel lateral
   (Radix Dialog no modal en escritorio, a pantalla completa en móvil). Tras elegir: "Mostrando ofertas
-  en talla 43 · Cambiar". Sin talla por oferta en el feed: aviso "Comprueba la talla en la tienda".
-  Talla sin stock (E5): mensaje + tallas cercanas disponibles + "Ver todas las ofertas sin filtrar por
-  talla".
+  en talla 43 · Cambiar" (el texto "Mostrando…" es una región de estado, M4). Sin talla por oferta en el feed: aviso "Comprueba la talla en la tienda".
+  Talla sin stock (E5): mensaje (en la región de estado) + tallas cercanas disponibles + "Ver todas
+  las ofertas sin filtrar por talla".
 
 **Precio y comprobación** (una sola regla de precio válido)
 | Estado | Cómo se ve | Texto |
@@ -628,7 +743,8 @@ secundario, con `<time>`.
 - Estados: comprobada · antigua · sin cifra (botón "Ver precio y disponibilidad en Amazon") · agotada
   (texto secundario #595959, que cumple 7:1; sin botón; "Agotado (comprobado hoy a las 7:15)";
   nunca opacidad que baje el contraste, A-8) · abriendo (botón desactivado 2 s con "Abriendo la
-  tienda…", el clic cuenta una vez, U8).
+  tienda…", el clic cuenta una vez, U8; el texto se anuncia en una región de estado del bloque de
+  ofertas, M4; el botón de ancho completo no cambia de tamaño).
 - Accesibilidad: enlace con `rel="sponsored nofollow"`, `target="_blank"` y texto oculto "(se abre en
   otra pestaña)" + icono de salida.
 
@@ -642,7 +758,7 @@ alternativas en rejilla editorial (orden de U24).
 **Tramos de precio de regalo** (F2, U27)
 - Grupo de botones de alternancia (Radix Toggle Group, uno activo o ninguno) con rótulos "Hasta 10 €
   · Entre 10 y 20 € · Entre 20 y 40 € · Entre 40 y 70 € · Más de 70 €". Primer control de la landing.
-  Rectángulos de 48 px con borde de 2 px; activo = fondo negro, texto blanco.
+  Píldoras de 48 px (`radio-boton`) con borde de 2 px; activo = fondo negro, texto blanco; foco verde.
 
 **Grupo de filtro** [datos]
 - Una sección por atributo con `filtra: true`, en el orden del tipo. Presentación: casillas (lista),
@@ -653,12 +769,15 @@ alternativas en rejilla editorial (orden de U24).
 
 **Panel de filtros (móvil)** (U8)
 - Botón "Filtrar (2)" → diálogo a pantalla completa (Radix Dialog): grupos, pie fijo con "Quitar
-  todos" y botón primario "Ver 12 resultados" (el número se actualiza y se anuncia). En escritorio,
+  todos" y botón primario "Ver 12 resultados" (el número se actualiza y se anuncia). El pie va **fuera**
+  de la zona que se desplaza (diálogo en columna: cuerpo con `overflow:auto; flex:1`, pie con
+  `flex:none`), así nunca tapa el elemento con foco (M5, WCAG 2.4.11); el cuerpo deja 4 px libres
+  alrededor de los controles (M2). En escritorio,
   columna lateral con aplicación inmediata.
 
 **Chips de filtros activos**
-- Pastillas negras con texto blanco y "×", nombre accesible "Quitar filtro: Césped artificial", más
-  "Quitar todos". Encima de la lista.
+- Pastillas negras con texto blanco y "×" (son botones de 44 px de alto; foco verde), nombre accesible
+  "Quitar filtro: Césped artificial", más "Quitar todos". Encima de la lista.
 
 **Contador de resultados**: "12 botas" en `texto-sm` 700, región `role="status"` (A-3).
 
@@ -670,6 +789,12 @@ producto nuevo.
 
 ### 5.6 Buscador (F6, A-4, U22)
 
+- Forma: campo en píldora (5.0b, Campo) con icono de buscar a la izquierda (decorativo); al enfocarlo,
+  fondo `color-campo-foco-verde` y línea de foco verde. Alto mínimo 48 px, nunca fijo (M3).
+- Etiqueta asociada en todas sus instancias (B3): `<label for="buscar-cab" class="sr">Buscar en
+  {marca}</label><input id="buscar-cab" type="search">`, un `id` distinto por instancia; en el combobox
+  de Ariakit, con su componente de etiqueta (comprobar en el paso 10). Texto de ejemplo corto que cabe
+  a 320 px con el icono: "Busca botas, balones…".
 - Patrón combobox con lista agrupada (Páginas · Productos · Guías), término resaltado en 700, fila
   compacta con "desde" en productos. Desde 2 caracteres y 300 ms. Navegable con flechas, Enter, Escape.
 - Móvil: al enfocar se abre a pantalla completa (diálogo) con búsquedas populares [datos].
@@ -687,18 +812,21 @@ producto nuevo.
   estado.
 - **Opción**: botón (`aria-pressed`) a todo el ancho, ≥ 72 px, regla de 1 px entre opciones, icono
   ilustrado de 48 px opcional, título `texto-lg` 700 y ayuda `texto-sm`. Elegida: fondo
-  `destacado-1-suave` + barra negra de 4 px a la izquierda + estado accesible. Activar = elegir y
+  `destacado-1-suave` + barra negra de 4 px a la izquierda + estado accesible. La barra es un **borde**
+  izquierdo de 4 px, transparente en las no elegidas (se ve en contraste alto y no mueve nada, M1). Activar = elegir y
   avanzar a los 250 ms (A-2: son botones, no radios que cambian de pantalla al seleccionarlos).
 - **Salidas** ("Juega en varios", "No lo sé", "No lo sé / me da igual"): misma altura y área, peso
   500, sin icono; nunca escondidas.
-- Al cambiar de pregunta, el foco va al H1 de la nueva pregunta.
+- Al cambiar de pregunta, el foco va al H1 de la nueva pregunta (`tabindex="-1"` y
+  `aria-describedby` al texto "Pregunta 2 de 4", para que el progreso se oiga al llegar, m7). El aviso
+  "Has elegido…" va en la región de estado del asistente.
 - **Retomar** (02 §6.5): aviso en línea "¿Seguir donde lo dejaste?" con "Seguir" (primario) y
   "Empezar de nuevo".
 
 **Resultado del asistente**
 - Resumen editable de respuestas (lista de 4 filas "Quién juega: Un niño o una niña · Cambiar").
 - 3 filas de producto con motivo ligado a las respuestas y botón primario "Ver precios y tallas".
-- **Relajación**: aviso general arriba ("Hasta 30 € solo hay 1; te mostramos 2 más hasta 50 €") **y**
+- **Relajación**: aviso general arriba, en región de estado (M4) ("Hasta 30 € solo hay 1; te mostramos 2 más hasta 50 €") **y**
   aviso en la fila afectada en `color-aviso-texto` con icono ("Tiene cordones: no hemos encontrado
   sin cordones hasta 50 €") (U15).
 - "Compartir" y "Guardar".
@@ -717,12 +845,14 @@ producto nuevo.
 
 ### 5.8 Comparador (F4, U25)
 
-**Botón Comparar**: secundario pequeño en filas de tipos `comparable` (nunca en regalos).
+**Botón Comparar**: secundario en filas de tipos `comparable` (nunca en regalos), con `min-height` de
+`tactil-min` (44 px) y nombre accesible que empieza por el texto visible ("Comparar: {producto}", m3).
 
 **Bandeja de comparación** (capa inferior)
 - "Comparar (2 de 3)" + miniaturas compactas con "Quitar" + botón primario "Comparar" (activo desde
   2) + mensajes en la propia bandeja (máximo 3; otro tipo: "Solo se comparan productos del mismo
   tipo. ¿Empezar una comparación de balones?" con "Sustituir"). Se vacía tras 7 días sin uso con aviso.
+  Los mensajes van en una región de estado de la propia bandeja, con su hueco reservado (M4).
 
 **Tabla de comparación** [datos]
 - Escritorio: `table` con `th scope="col"` (productos) y `th scope="row"` (atributos `compara: true`),
@@ -746,11 +876,22 @@ producto nuevo.
   ("Te damos una idea al azar entre las que el equipo ha elegido para 11 y 12 años, entre 20 y 40 €") ·
   botón primario "Ruleta de regalos" · resultado (fila con imagen, nombre, motivo, etiqueta de talla,
   precio válido o "Precio: consúltalo en Amazon") · "Otra idea", "Guardar", "Compartir".
-- Comportamiento: nunca repite la idea anterior; giro de 900 ms con `curva-salida`; el resultado
-  aparece al terminar (opacidad 200 ms). Con reducir movimiento: sin giro, la idea cambia al momento.
-- Accesibilidad: resultado anunciado en `role="status"` ("Idea: …. No necesita talla."); el foco va al
-  nombre de la idea (`tabindex="-1"`); nada parpadea; todo operable con teclado. Evento de analítica
-  "ruleta".
+- **Hueco reservado** desde el principio (Q3 = A, m1): el bloque del resultado está siempre, con un
+  texto de espera ("Pulsa «Ruleta de regalos» y aquí te damos una idea."), la imagen vacía sobre
+  `color-fondo-sutil` y el sitio de precio y acciones reservado (`visibility:hidden`: no se ven ni se
+  pueden enfocar hasta que hay idea). Reservas con `min-height` en `rem`: nombre 3 líneas
+  (3 × 1,3 × `texto-lg`), motivo 2 líneas, etiqueta 1. En contenedores de menos de 360 px la imagen
+  va encima del texto para que el nombre quepa en su hueco. Así ni la primera idea ni las siguientes
+  mueven lo de debajo (salvo con letra ampliada, Q2).
+- Comportamiento: nunca repite la idea anterior; giro de 900 ms con `curva-salida`; mientras gira, el
+  contenido de la idea (imagen, nombre, motivo, etiqueta) baja a opacidad 0 y vuelve al terminar
+  (`dur-base`); las acciones no se ocultan, porque pueden tener el foco. Con reducir movimiento: sin
+  giro, la idea cambia al momento.
+- **Foco y anuncio** (Q3 = A): la **primera** idea lleva el foco a su nombre (`tabindex="-1"`) y no se
+  escribe en la región de estado (se oiría dos veces). Con **"Otra idea"** (y si se vuelve a pulsar
+  "Ruleta de regalos"), el foco se queda en el botón pulsado y la idea nueva solo se anuncia en
+  `role="status"` ("Idea: …. No necesita talla."). Nada parpadea; todo operable con teclado. Evento de
+  analítica "ruleta".
 
 **Aviso de plazos** (U30): línea con reloj junto al botón de salida en temporada; "Los productos
 personalizados suelen tardar más: compruébalo en la tienda" en productos personalizables.
@@ -764,10 +905,10 @@ personalizados suelen tardar más: compruébalo en la tienda" en productos perso
   regalos y resultado del asistente.
 
 **Guardar** (lista local)
-- Corazón de 24 px en botón de 44 px (`aria-pressed`, "Guardar en mi lista: {producto}"). Guardado:
-  relleno naranja **con** contorno negro (el contorno da el contraste; el estado también lo dice el
-  mensaje).
-- Mensaje en línea, junto al botón (no flotante): "Guardado en tu lista. Se guarda en este móvil. Para
+- Corazón de 24 px en botón de 44 px (`aria-pressed`, "Guardar en mi lista: {producto}"), en su propia
+  columna de la fila (B1). Guardado: relleno naranja **con** contorno negro (el contorno da el
+  contraste; el estado también lo dice el mensaje).
+- Mensaje en línea, junto al botón (no flotante, en región de estado y con su hueco reservado): "Guardado en tu lista. Se guarda en este móvil. Para
   tenerla en otro sitio, compártela. Deshacer". No desaparece solo (A-6); en navegador integrado,
   texto de U12.
 
@@ -784,7 +925,15 @@ personalizados suelen tardar más: compruébalo en la tienda" en productos perso
 - Fondo blanco, regla superior negra de 2 px, entra desde abajo en 320 ms.
 - Al mostrarse, fija `--alto-capa-inferior` y la página aplica `scroll-padding-bottom` y un espacio
   final igual: así el elemento con foco nunca queda debajo (WCAG 2.4.11). Nunca tapa la tabla de
-  ofertas ni el botón "Ver en [tienda]".
+  ofertas ni el botón "Ver en [tienda]". Comprobar en Firefox y Safari (paso 10) que el foco con
+  tabulador respeta el `scroll-padding`.
+- Dentro de la capa, 4 px libres alrededor de botones y campos (M2). Su alto no es fijo: crece con el
+  texto si la persona agranda la letra (excepción Q2).
+
+**Diálogos con pie fijo** (panel de filtros, menú y buscador a pantalla completa): el pie va fuera de la
+zona que se desplaza (`display:flex; flex-direction:column`; cuerpo `overflow:auto; flex:1`; pie
+`flex:none`). Si se maqueta superpuesto, el cuerpo lleva `scroll-padding-bottom` igual al alto del pie
+(M5).
 
 **Banner de cookies** (A-12, U31)
 - Capa inferior, no modal, no atrapa el foco; texto de una línea + enlace "Más información";
@@ -802,18 +951,22 @@ personalizados suelen tardar más: compruébalo en la tienda" en productos perso
 - Campo de correo con etiqueta visible, casilla no premarcada, texto "Para apuntarte tienes que tener
   14 años o más" (pendiente de revisión legal), 1 interés opcional (Familia / Regalos / Ofertas,
   botones de alternancia).
-- Estados: normal · error al salir del campo (texto en `color-error` con icono, `aria-describedby`,
-  borde de 2 px en error) · enviando ("Enviando…", desactivado) · pendiente de confirmar ("Te hemos
-  enviado un correo para confirmar. Si no lo ves, mira en Spam o Promociones") · error de servidor
-  con "Reintentar".
+- Campos en contexto de formulario: foco y fondo naranjas (5.0b, Campo).
+- Estados: normal · error al salir del campo (texto en `color-error` con icono, `aria-invalid`,
+  `aria-describedby`, borde de 2 px en error) · enviando ("Enviando…", desactivado, anunciado en la
+  región de estado del formulario) · pendiente de confirmar ("Te hemos enviado un correo para
+  confirmar. Si no lo ves, mira en Spam o Promociones", en la región de estado) · error de servidor
+  con "Reintentar" (único caso con `role="alert"`).
+- Al enviar con errores: el foco va al primer campo con error, sin región adicional (M4).
 
-**Campo de texto (genérico)**: etiqueta encima (texto 700 `texto-sm`), campo de 48 px, borde de 1 px
-`color-borde-control` (2 px al enfocar + anillo), ayuda debajo, error debajo. Sin placeholder como
-etiqueta.
+**Campo de texto (genérico)**: ver 5.0b, Campo: etiqueta encima (texto 700 `texto-sm`), píldora de
+48 px mínimo con borde negro de 2 px, fondo tintado y línea de foco del contexto al enfocar, ayuda
+debajo, error debajo con hueco reservado. Sin placeholder como etiqueta.
 
 **Mensaje de estado en sección (E1)**
 - Región dentro del bloque que falla: regla izquierda de 4 px `color-error`, icono, texto ("No hemos
   podido cargar los precios. Inténtalo de nuevo.") y botón "Reintentar". El resto de la página sigue.
+  El texto se escribe en una región `role="status"` del bloque, presente y vacía desde el principio (M4).
 
 ### 5.12 Estados vacíos, error y carga
 
@@ -866,6 +1019,15 @@ entregue la especificación corta del panel (PENDIENTES sección 10).
     largo, R-MARCA 4).
 14. **"Comparar" solo en tipos comparables y fuera de regalos**; **"Compartir" siempre con ese
     texto**.
+15. **Nada se desplaza** (5.0b): huecos reservados con `min-height` en `rem`/`em`; nunca `height` fija
+    en texto, `overflow:hidden`, `white-space:nowrap` ni puntos suspensivos en texto (M3). Única
+    excepción: letra ampliada, zoom o pantalla muy estrecha (Q2).
+16. **Foco de una sola línea en color según contexto**: verde en botones, buscador y filtros; naranja
+    en formularios. Nunca `outline:none` sin `outline` transparente (M1).
+17. **4 px libres** alrededor de botones y campos dentro de todo contenedor con `overflow` (M2).
+18. **Pie de diálogo fuera de la zona que se desplaza** (M5).
+19. **Todo mensaje que aparece sin mover el foco va en una región `role="status"`** ya presente en el
+    HTML (M4).
 
 ### 6.2 Patrones de lista (en vez de tarjetas)
 
@@ -896,13 +1058,17 @@ Cualquier otro contenedor nuevo necesita justificación escrita en este document
 - Contenido troceado en tarjetas iguales con borde, radio y sombra; sombras de cualquier tipo;
   degradados.
 - Botones verdes o naranjas; texto en verde o naranja vivos; texto blanco sobre verde o naranja.
-- Radios en campos, imágenes o paneles (solo botones y pastillas de dato); etiquetas con borde (se confundirían con botones).
+- Radios en imágenes, paneles o capas (solo botones, campos y tramos en píldora, y pastillas de dato); etiquetas con borde (se confundirían con botones).
 - Etiquetas en MAYÚSCULAS con espaciado, "antetítulos" decorativos sobre cada encabezado (la única
   excepción es el H1 de SEO como antetítulo del título comercial, 3.2), cadenas "A · B · C"
   decorativas (el punto medio solo separa datos reales en metadatos), "→" añadido al texto de los
   botones, tipografía monoespaciada para datos.
 - Carruseles automáticos; animaciones de entrada al hacer scroll; ilustraciones animadas en bucle.
-- **Cualquier desplazamiento**: un estado (hover, foco, cargando, icono, aviso, imagen) que cambie el tamaño de un elemento o mueva a sus vecinos. Los huecos se reservan desde el principio (regla del usuario, 05-12-2026).
+- **Cualquier desplazamiento**: un estado (hover, foco, cargando, icono, aviso, imagen, idea nueva de la ruleta) que cambie el tamaño de un elemento o mueva a sus vecinos. Los huecos se reservan desde el principio (regla del usuario, 05-12-2026). Única excepción: letra ampliada, zoom o pantalla muy estrecha (Q2 del paso 7).
+- Reservas con `height` fija, `overflow:hidden`, `white-space:nowrap` o `text-overflow:ellipsis` en texto (cortan el texto al ampliar la letra, M3).
+- `outline:none` sin contorno transparente; foco con doble raya o halo; estado hecho solo con sombra o fondo (desaparece en contraste alto, M1).
+- Animar `width`, `margin` o `padding` (el icono del botón se anima con `transform` y `opacity`, m8).
+- Desactivados con opacidad (m5); placeholder sin su token o como única etiqueta (B3, B4); enlace o botón con `aria-label` que no contenga el texto visible (B2).
 - Ventanas modales al entrar; información solo al pasar el ratón; botones desactivados sin decir
   por qué.
 - Texto dentro de ilustraciones; personas o menores reconocibles; escudos o logos de terceros en
@@ -972,7 +1138,11 @@ Cualquier otro contenedor nuevo necesita justificación escrita en este document
   --color-aviso-texto: var(--brand-accent-2-ink);
   --color-error: #B42318;
   --color-error-suave: #FDECEA;
-  --color-foco: var(--brand-ink);
+  --color-foco-verde: #198443;
+  --color-foco-naranja: #C84A00;
+  --color-foco: var(--color-foco-verde);        /* alias según contexto */
+  --color-campo-foco-verde: #F3FBF6;
+  --color-campo-foco-naranja: #FFF7F2;
 
   --font-display: var(--brand-font-display);
   --font-texto: var(--brand-font-text);
@@ -1005,10 +1175,42 @@ Cualquier otro contenedor nuevo necesita justificación escrita en este document
   --alto-capa-inferior: 0px;
 }
 @media (prefers-reduced-motion: reduce) {
-  :root { --dur-rapida: 0ms; --dur-base: 0ms; --dur-lenta: 0ms; --dur-ruleta: 0ms; }
+  :root { --dur-instante: 0ms; --dur-rapida: 0ms; --dur-base: 0ms; --dur-lenta: 0ms; --dur-ruleta: 0ms; }
 }
 html { scroll-padding-bottom: var(--alto-capa-inferior); }
-:focus-visible { outline: 3px solid var(--color-foco); outline-offset: 2px; box-shadow: 0 0 0 2px var(--brand-paper); }
+::placeholder { color: var(--color-texto-secundario); opacity: 1; }            /* B4 */
+.display, h1, h2 { overflow-wrap: break-word; hyphens: auto; }                /* m6 */
+
+/* Foco: una sola línea. Enlaces, opciones, botones de icono, tabindex="-1" */
+:focus-visible { outline: 3px solid var(--color-foco); outline-offset: 2px; }
+.contexto-formulario { --color-foco: var(--color-foco-naranja); }              /* Q1 = C */
+
+/* Botón: píldora; hueco de icono de 28 px siempre reservado; solo transform y opacity */
+.btn { display: inline-flex; align-items: center; justify-content: center;
+  min-height: var(--spacing-control); padding: var(--spacing-2) var(--spacing-6);
+  border: var(--borde-grueso) solid var(--color-accion); border-radius: var(--radius-boton); }
+.btn:focus-visible { outline: 2px solid transparent; outline-offset: 0;        /* M1 */
+  border-color: var(--color-foco); box-shadow: 0 0 0 2px var(--color-foco); }
+.btn-t { transform: translateX(14px); transition: transform var(--dur-base) var(--ease-salida); }
+.btn:not(:has(.btn-ico)) .btn-t { transform: none; }                         /* sin icono, sin hueco */
+.btn-ico { width: 20px; height: 20px; margin-left: var(--spacing-2); opacity: 0; transform: translateX(-8px);
+  transition: opacity var(--dur-base) var(--ease-salida), transform var(--dur-base) var(--ease-salida); }
+.btn:hover .btn-t, .btn:focus-visible .btn-t, .btn:hover .btn-ico, .btn:focus-visible .btn-ico { opacity: 1; transform: none; }
+@media (hover: none) { .btn .btn-t, .btn .btn-ico { opacity: 1; transform: none; } }
+.btn[aria-disabled="true"] { background: var(--color-fondo); color: var(--color-texto-secundario);
+  border-color: var(--color-borde-control); }                                  /* m5 */
+
+/* Campo: píldora, fondo tintado y línea de foco del contexto */
+.campo { min-height: var(--spacing-control); border: var(--borde-grueso) solid var(--color-texto);
+  border-radius: var(--radius-boton); padding-inline: var(--spacing-5); }
+.campo:focus-visible, .buscador:focus-within { outline: 2px solid transparent; outline-offset: 0;
+  border-color: var(--color-foco); box-shadow: 0 0 0 2px var(--color-foco); }
+.buscador:focus-within, .campo--filtro:focus { background: var(--color-campo-foco-verde); }
+.contexto-formulario .campo:focus { background: var(--color-campo-foco-naranja); }
+.campo[aria-invalid="true"]:not(:focus) { border-color: var(--color-error); }  /* m2 */
+
+/* M2: 4 px libres en todo contenedor con overflow */
+.capa, .dialogo-cuerpo, .pie-fijo, .tabla-desplazable { padding-inline: max(var(--spacing-1), 4px); }
 ```
 
 ### 7.3 TypeScript
@@ -1021,7 +1223,10 @@ export const tokens = {
     texto: 'var(--color-texto)', textoSecundario: 'var(--color-texto-secundario)',
     accion: 'var(--color-accion)', avisoTexto: 'var(--color-aviso-texto)', error: 'var(--color-error)',
     destacado1: 'var(--color-destacado-1)', destacado2: 'var(--color-destacado-2)',
+    foco: 'var(--color-foco)', focoVerde: 'var(--color-foco-verde)', focoNaranja: 'var(--color-foco-naranja)',
+    campoFocoVerde: 'var(--color-campo-foco-verde)', campoFocoNaranja: 'var(--color-campo-foco-naranja)',
   },
+  radio: { boton: 'var(--radius-boton)', pastilla: 'var(--radius-pastilla)' },
   movimiento: { instante: 80, rapida: 120, base: 200, lenta: 320, ruleta: 900, esperaAsistente: 250 },
   tactil: { min: 44, control: 48 },
 } as const;
@@ -1029,6 +1234,7 @@ export const tokens = {
 export type EstadoPrecio = 'comprobado' | 'puede_haber_cambiado' | 'no_cuenta' | 'sin_cifra';
 export type EstadoOferta = EstadoPrecio | 'agotada';
 export type VarianteBoton = 'primario' | 'secundario' | 'enlace';   // no hay 'danger' en la web pública
+export type ContextoFoco = 'verde' | 'naranja';                    // verde: botones, buscador, filtros; naranja: formularios
 export type IdIlustracion = `tipo.${string}` | `cabecera.${string}` | `estado.${string}`;
 
 export interface ConfigMarca {                    // R-MARCA: lo lee la UI, nunca texto fijo
@@ -1087,6 +1293,23 @@ Nombres idénticos en diseño (este documento), CSS (`--color-aviso-texto`), Tai
 - El boceto usa `texto-xs` (13 px) solo para la marca "Ejemplo" de la propia muestra: no es token de
   la web (mínimo público 14 px). `esp-10` del boceto queda fuera de la escala por falta de uso.
 
+**Ajustes de la v1.2 (correcciones del paso 7, sin cambiar decisiones del usuario)**
+- B1: columna propia de 44 px para Guardar en la fila; etiquetas que parten línea; nombre y motivo
+  con `overflow-wrap`. B2: logo sin `aria-label`, nombre "{marca}, inicio". B3: etiqueta asociada al
+  buscador ("Buscar en {marca}"). B4: placeholder #595959 con opacidad 1 y texto de ejemplo corto.
+- M1: contorno transparente en lugar de `outline:none` en botones, campos y buscador; opción elegida
+  del asistente con borde. M2: 4 px libres en contenedores con `overflow`. M3: reservas con
+  `min-height`, buscador sin altura fija. M4: regiones de estado. M5: pie de diálogos fuera de la zona
+  que se desplaza.
+- m1/Q3: ruleta con hueco reservado y foco según A. m2: campo con error y foco en una sola línea. m3:
+  enlaces sueltos y "Comparar" de 44 px. m4: `<hgroup>` para H1 + título comercial (opcional, aplicado
+  en el boceto). m5: desactivados con tokens. m6: palabras largas. m7: "Pregunta 2 de 4" con
+  `aria-describedby`. m8: `dur-instante` a 0 con reducir movimiento e icono del botón solo con
+  `transform` y `opacity`. m9: este cuerpo.
+- Verificado en el boceto con Playwright (Chromium) a 320, 375 y 1280 px: sin errores de consola, sin
+  desbordamiento horizontal (también con el espaciado de texto de 1.4.12) y, al pasar el ratón o
+  enfocar cada botón, ni el botón ni sus vecinos cambian de posición ni de ancho.
+
 **Cobertura de estados del UX**: E1-E13 tienen componente (5.4, 5.5, 5.11, 5.12); las pantallas de 02
 §7 tienen loading, error, vacío, éxito y parcial definidos; estados de precio y talla cerrados; la
 ruleta, "Volver a…", Compartir, capa inferior, vista compartida y "Si no sabes cuál elegir" (04)
@@ -1094,9 +1317,9 @@ incluidos.
 
 **Items para accessibility-agent [system] (paso 7)**
 1. Pares de color de 3.1 (tabla completa) y el script del anexo A con los valores.
-2. Foco: contorno negro de 3 px con separación de 2 px y halo blanco de 2 px, en todos los fondos
-   (blanco, #F3F3F3, tintes, verde y naranja vivos, negro de botón: sobre el botón negro el anillo
-   queda fuera, sobre blanco).
+2. Foco (v1.2): una sola línea en color según contexto, verde #198443 o naranja #C84A00 (borde de
+   2 px + sombra de 2 px en botones y campos; contorno de 3 px separado 2 px en enlaces y opciones),
+   con contorno transparente para contraste alto. Ratios en 3.1.
 3. Componentes que necesitan validación ARIA: buscador (combobox agrupado), menú (disclosure
    navigation), panel de filtros y menú móvil (diálogo), tramos (toggle group), opciones del asistente
    (botones con `aria-pressed` + foco al H1), selector de talla (radiogroup), ruleta (status + foco),
@@ -1245,3 +1468,4 @@ Respuestas del 05-12-2026 (prevalecen sobre el cuerpo del documento):
 | Cambio posterior (05-12-2026) | Foco de una sola línea más gruesa (borde 2 px + 2 px) en botones y campos, sin doble raya; icono del botón con movimiento (el texto se desliza y el icono entra) dentro de un ancho fijo | Boceto, sección 5. Revisar en el paso 7 que el foco del botón negro se ve lo suficiente |
 | Cambio posterior (05-12-2026) | Fondo de los campos al enfocar más claro: el tinte suave mezclado al 50 % con blanco (opaco). Verde (#F3FBF6) para buscar y filtrar; naranja (#FFF7F2) para formularios. Paso 6 cerrado por el usuario ("ya puedes seguir") | Tokens `color-campo-foco-verde` y `color-campo-foco-naranja` |
 | Q7. Logo provisional | Sí, por probar. Primero se probó balón sonriente con pie y bota; al verlo, el usuario pidió solo el balón sonriente con menos detalle y, tras verlo, eligió **el dibujo de la portada ("Fútbol sin rodeos.")** | Símbolo en el boceto (sección 5 y cabeceras) y en `06-logo-provisional.svg` |
+| v1.2 (05-12-2026) | Aplicadas las correcciones de accesibilidad del paso 7 (`07-accessibility-system.md`: B1-B4, M1-M5, m1-m9) con las respuestas del usuario Q1 (foco en color según contexto: verde en botones, buscador y filtros; naranja en formularios), Q2 (A) y Q3 (A); ninguna decisión del usuario cambia | Cuerpo del documento actualizado (tokens de foco y de campo, Botón, Campo, Foco, Etiqueta, Iconos, Logo, movimiento, "nada se desplaza" con su excepción) y boceto `06-design-system-muestra.html` corregido |

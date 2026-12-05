@@ -4,7 +4,8 @@
 "pendiente" se apunta aquí en el momento en que se decide, con su origen. Ningún agente puede
 aplazar algo sin añadirlo a este archivo. Al hacerlo, se marca con `[x]` y la fecha.
 
-Última actualización: 05-12-2026 (añadida la sección 11 desde el design system, paso 6; antes, sección 9
+Última actualización: 05-12-2026 (design system v1.2: cerrados los puntos de las secciones 11 y 12 que
+resuelven las correcciones del paso 7; antes, sección 11 desde el design system, paso 6, y sección 9
 desde QA temprano, paso 5).
 
 ## 1. Equipo: acciones fuera del código
@@ -218,26 +219,38 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       automáticamente; revisar a mano los iconos importantes (por ejemplo el regalo) en la fase de
       ilustraciones. Origen: usuario, 05-12-2026.
 - [ ] Comprobar en navegador real que el logo pequeño se lee a 16 px (favicon). Origen: paso 6.
-- [ ] Paso 7 (accesibilidad): comprobar que el foco de una sola línea se ve bien en el botón negro
+- [x] Paso 7 (accesibilidad): comprobar que el foco de una sola línea se ve bien en el botón negro
       (el borde negro crece sobre fondo blanco) y cumple WCAG 2.2 AA. Origen: usuario, 05-12-2026.
+      Resuelto en v1.2 (05-12-2026): el paso 7 lo midió y el usuario eligió foco de una sola línea en
+      color según contexto (verde #198443 en botones, buscador y filtros; naranja #C84A00 en
+      formularios), ≥ 3:1 sobre blanco y sobre negro; aplicado en el documento y en el boceto.
 
 ## 12. Accesibilidad del design system (paso 7, docs/pipeline/07-accessibility-system.md)
 
-- [ ] Respuestas del usuario a Q1 (foco del botón negro), Q2 (excepción a "nada se desplaza" al
+- [x] Respuestas del usuario a Q1 (foco del botón negro), Q2 (excepción a "nada se desplaza" al
       agrandar la letra) y Q3 (foco y hueco de la ruleta). Origen: paso 7, preguntas Q1-Q3.
-- [ ] Aplicar los 4 bloqueantes antes de que ui-agent copie el boceto (o que ui-agent los aplique en su
+      Resuelto en v1.2 (05-12-2026): Q1 = C (color según contexto), Q2 = A, Q3 = A; aplicadas.
+- [x] Aplicar los 4 bloqueantes antes de que ui-agent copie el boceto (o que ui-agent los aplique en su
       paso): B1 fila de producto (columna propia para Guardar, etiquetas que parten línea), B2 nombre
       accesible del logo, B3 etiqueta asociada al buscador, B4 color del placeholder (#595959).
-      Origen: paso 7, sección 3.1.
-- [ ] design-system-agent: actualizar el cuerpo de 06-design-system.md con lo vigente de los cambios
+      Origen: paso 7, sección 3.1. Resuelto en v1.2 (05-12-2026), en el boceto y en el documento;
+      comprobado con Playwright a 320, 375 y 1280 px.
+- [x] design-system-agent: actualizar el cuerpo de 06-design-system.md con lo vigente de los cambios
       posteriores (foco de una sola línea con box-shadow de 2 px en botones y campos; campos con borde
       negro de 2 px en píldora; iconos Phosphor; icono del botón a la derecha; tramos en píldora) y
       añadir las reglas de M1-M5 (contorno transparente para contraste alto, 4 px libres en
       contenedores con overflow, reservas con min-height en em, regiones de estado, pie de diálogos
-      fuera de la zona que se desplaza). Origen: paso 7, m9 y M1-M5.
+      fuera de la zona que se desplaza). Origen: paso 7, m9 y M1-M5. Resuelto en v1.2 (05-12-2026),
+      con los menores m1-m8 incluidos.
 - [ ] Paso 10 (accessibility-agent [interface]): comprobar en Firefox y Safari (no disponibles en el
       paso 7) el color del placeholder, que el foco con tabulador respeta scroll-padding-bottom con la
       capa inferior, el modo de contraste alto de Windows, y recorrido con NVDA, VoiceOver y TalkBack
       (buscador combobox, asistente, ruleta, filtros, capa inferior). Origen: paso 7, "No medido".
 - [ ] Al abrir catalán, gallego o euskera: comprobar palabras largas en títulos grandes a 320 px
-      (overflow-wrap y hyphens con el lang correcto). Origen: paso 7, m6.
+      (overflow-wrap y hyphens con el lang correcto). Origen: paso 7, m6. La regla ya está en v1.2;
+      queda la comprobación con textos reales.
+- [ ] Paso 10: comprobar con lectores de pantalla el nombre del logo ("{marca}, inicio"); Chrome lo
+      calcula con un espacio antes de la coma ("{marca} , inicio") por el texto oculto, sin efecto
+      esperado en el control por voz. Origen: design system v1.2 (verificación de B2).
+- [ ] Usuario: decidir el color de la línea de foco en un campo de formulario con error (hoy naranja,
+      como el resto de formularios; el paso 7, m2, sugería rojo). Origen: design system v1.2.
