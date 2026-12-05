@@ -32,8 +32,10 @@ productos.
   y proponer opciones antes de decidir.
 - Prioridad: marca y confianza antes que volumen.
 - Automatización máxima desde el inicio; revisión humana solo para excepciones.
-- Marca: ALPIE. Dominio principal previsto: cortitayalpie.com (decisión del 05-12-2026; antes
-  alpiefutbol.com, que puede quedar como redirección). Aún no comprados.
+- Marca (decisión del 05-12-2026): "Cortita y al pie" (sustituye a ALPIE). Dominio principal
+  previsto: cortitayalpie.com, provisional y casi seguro; aún no comprado. Pendiente comprobar
+  marcas registradas "Cortita y al pie" en OEPM y EUIPO (clases 25, 28 y 35): el autocompletar
+  de Google muestra otros usos (radio, libro, podcast, fútbol 5, una tienda de camisetas).
 - Idiomas (decisión del 05-12-2026, tras el research): lanzar solo en castellano, pero con la
   web preparada desde el principio para añadir catalán/valenciano, gallego y euskera sin
   reestructurar (rutas por idioma, textos fuera del código, hreflang listo).

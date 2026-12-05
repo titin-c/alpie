@@ -903,3 +903,9 @@ revisar? Con eso ajusto el orden de publicación.
   datos del research (sección 5.2).
 - Dominios `cortitayalpie.com`, `alpie.es`, `alpie.com`, `alpiefutbol.com`: no accesibles desde
   este entorno (sin respuesta); su disponibilidad no se ha comprobado.
+
+---
+
+## Validación del usuario (05-12-2026)
+
+- **Q1 Marca y dominio:** la marca pasa a ser **"Cortita y al pie"** (opción C), con dominio cortitayalpie.com. Así marca y dominio coinciden. Riesgo conocido y aceptado: otros usos de la expresión (radio, libro, podcast, fútbol 5, tienda de camisetas); queda pendiente comprobar registros en OEPM/EUIPO. Donde el informe dice "ALPIE" en títulos, datos estructurados o perfiles, léase "Cortita y al pie". Resto de preguntas (Q2-Q15) pendientes.
