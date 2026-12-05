@@ -12,6 +12,11 @@ búsquedas al mes), sin desglose mensual. Exportados por el equipo el 05-12-2026
 | keyword-planner-2026-12-05-120522.tsv | Ropa y complementos |
 | keyword-planner-2026-12-05-120603.tsv | Precio y comparativas |
 | keyword-planner-2026-12-05-120635.tsv | Jugadores y Mundial |
+| keyword-planner-2026-12-05-121248.tsv | URL Fútbol Emotion: botas de niño (mezcla términos del sitio) |
+| keyword-planner-2026-12-05-121318.tsv | URL Fútbol Emotion: botas de niño (variante) |
+| keyword-planner-2026-12-05-121344.tsv | URL Fútbol Emotion: botas de niño (variante) |
+| keyword-planner-2026-12-05-121408.tsv | URL Fútbol Emotion: botas de niño césped artificial (AG) |
+| keyword-planner-2026-12-05-121429.tsv | URL Fútbol Emotion: espinilleras de niño |
 
 ## Limitaciones
 
@@ -21,6 +26,14 @@ búsquedas al mes), sin desglose mensual. Exportados por el equipo el 05-12-2026
 - Algunas semillas no devolvieron dato: "top futbol mujer", "chandal futbol", "botas aitana
   bonmati", "regalo futbolero original", "regalo dia del padre futbolero", "regalo cumpleaños
   futbolero", "botas futbol calidad precio" (con otra redacción sí hay dato, rango 50).
+
+## Infantil (desde URLs, sin escribir "niño")
+
+- "botas de futbol sin cordones" 5.000; "botas futbol sin cordones", "botas nike/adidas sin
+  cordones", "zapatillas futbol sala sin cordones" 500.
+- "botas de futbol para ninos" (sin tilde) 500; "futbol para ninos" 500.
+- "espinilleras pequeñas" 5.000 (proxy de espinilleras infantiles).
+- "botas de futbol para niñas" 50.
 
 ## Lo más relevante (rango)
 
