@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Boceto de pantallas (paso 8, v1.0) · solo para revisión</title>
+<!-- Solo para este boceto: en la app las fuentes se autoalojan con next/font. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* =========================================================================
+   1) CSS COPIADO TAL CUAL de docs/pipeline/06-design-system-muestra.html (v1.4):
+      tokens, base y componentes. No se ha cambiado ninguna regla.
+   ========================================================================= */
+/* =========================================================================
+   TOKENS (mismos nombres que en docs/pipeline/06-design-system.md)
+   1) brand-*  -> identidad sustituible (R-MARCA). Único sitio a tocar si cambia la marca.
+   2) funcionales -> los componentes SOLO usan estos, nunca brand-* directamente.
+   ========================================================================= */
+:root{
+  /* --- marca (sustituible) --- */
+  --brand-ink:#000000;
+  --brand-paper:#FFFFFF;
+  --brand-accent-1:#22B35B;          /* verde vivo: ilustración y rellenos con texto negro */
+  --brand-accent-1-ink:#0A6A30;      /* verde para texto sobre claro */
+  --brand-accent-1-tint:#E6F6EC;
+  --brand-accent-2:#FF6A13;          /* naranja vivo: ilustración y rellenos con texto negro */
+  --brand-accent-2-ink:#A63A00;      /* naranja para texto sobre claro */
+  --brand-accent-2-tint:#FFEFE5;
+  --brand-font-display:"Fredoka", "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --brand-font-text:"Atkinson Hyperlegible Next","Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* --- funcionales: color --- */
+  --color-fondo:var(--brand-paper);
+  --color-fondo-sutil:#F3F3F3;
+  --color-texto:var(--brand-ink);
+  --color-texto-secundario:#595959;
+  --color-borde-control:#767676;
+  --color-separador:#D6D6D6;
+  --color-separador-fuerte:var(--brand-ink);
+  --color-accion:var(--brand-ink);
+  --color-accion-hover:#1F1F1F;
+  --color-sobre-accion:var(--brand-paper);
+  --color-destacado-1:var(--brand-accent-1);
+  --color-destacado-1-texto:var(--brand-accent-1-ink);
+  --color-destacado-1-suave:var(--brand-accent-1-tint);
+  --color-campo-foco-verde:#F3FBF6;--color-campo-foco-naranja:#FFF7F2;
+  --color-destacado-2:var(--brand-accent-2);
+  --color-destacado-2-texto:var(--brand-accent-2-ink);
+  --color-destacado-2-suave:var(--brand-accent-2-tint);
+  --color-aviso-texto:var(--brand-accent-2-ink);
+  --color-error:#B42318;
+  --color-error-suave:#FDECEA;
+  --color-campo-foco-error:#FBF3F2; /* rojo de error muy claro, misma intensidad que los fondos de foco verde y naranja */
+  --color-foco-verde:#198443;   /* verde de marca oscurecido: 4,75:1 sobre blanco y 4,42:1 sobre negro */
+  --color-foco-naranja:#C84A00; /* naranja de marca oscurecido: 4,73:1 sobre blanco y 4,44:1 sobre negro */
+  --color-foco:var(--brand-ink); /* foco negro en todo (verde y naranja se confundían con éxito y aviso) */
+  --color-foco-sobre-negro:var(--color-foco-naranja); /* excepción: botón negro, foco naranja (4,44:1 sobre negro, 4,73:1 sobre blanco) */
+
+  /* --- tipografía --- */
+  --fuente-display:var(--brand-font-display);
+  --fuente-texto:var(--brand-font-text);
+  --texto-xs:.8125rem;  /* 13 */
+  --texto-sm:.875rem;   /* 14 */
+  --texto-md:1rem;      /* 16 */
+  --texto-lg:1.125rem;  /* 18 */
+  --titulo-sm:1.25rem;  /* 20 */
+  --titulo-md:1.5rem;   /* 24 */
+  --titulo-lg:2rem;     /* 32 */
+  --display-sm:2.5rem;  /* 40 */
+  --display-md:3.5rem;  /* 56 */
+  --display-lg:5rem;    /* 80 */
+
+  /* --- espacio (base 4) --- */
+  --esp-1:4px;--esp-2:8px;--esp-3:12px;--esp-4:16px;--esp-5:20px;--esp-6:24px;--esp-8:32px;--esp-10:40px;--esp-12:48px;--esp-16:64px;--esp-24:96px;
+
+  /* --- bordes, radios, trazo --- */
+  --borde-fino:1px;--borde-grueso:2px;
+  --radio-0:0;--radio-pastilla:999px;--radio-boton:999px;
+  --trazo-ilustracion:6px;
+
+  /* --- objetivos táctiles --- */
+  --tactil-min:44px;--control-alto:48px;
+
+  /* --- movimiento --- */
+  --dur-instante:80ms;--dur-rapida:120ms;--dur-base:200ms;--dur-lenta:320ms;--dur-ruleta:900ms;
+  --curva-salida:cubic-bezier(.2,.8,.2,1);
+  --curva-entrada-salida:cubic-bezier(.45,0,.2,1);
+}
+@media (prefers-reduced-motion: reduce){
+  :root{--dur-instante:0ms;--dur-rapida:0ms;--dur-base:0ms;--dur-lenta:0ms;--dur-ruleta:0ms;}
+}
+html.reducir-mov{--dur-instante:0ms;--dur-rapida:0ms;--dur-base:0ms;--dur-lenta:0ms;--dur-ruleta:0ms;}
+
+/* ======================= base ======================= */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-fondo);color:var(--color-texto);font-family:var(--fuente-texto);font-size:var(--texto-md);line-height:1.55}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--color-foco);outline-offset:2px} /* enlaces, opciones y botones de icono: una sola línea separada */
+::placeholder{color:var(--color-texto-secundario);opacity:1} /* B4: #595959 = 7,00 blanco; 6,65 #F3FBF6; 6,62 #FFF7F2 */
+.display,h1,h2{overflow-wrap:break-word;hyphens:auto} /* m6 */
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+p{margin:0 0 var(--esp-3)}
+
+/* ======================= documento de muestra ======================= */
+.doc{max-width:1280px;margin:0 auto;padding:var(--esp-6) var(--esp-4) var(--esp-24)}
+.doc-cabecera{border-bottom:var(--borde-grueso) solid var(--color-texto);padding-bottom:var(--esp-6);margin-bottom:var(--esp-12);display:grid;gap:var(--esp-4)}
+.doc-titulo{font-family:var(--fuente-display);font-weight:700;font-size:clamp(2rem,6vw,var(--display-md));line-height:1;margin:0;letter-spacing:-.01em}
+.doc-nota{max-width:70ch;color:var(--color-texto-secundario)}
+.doc-controles{display:flex;flex-wrap:wrap;gap:var(--esp-2);align-items:center}
+.doc-seccion{margin-bottom:var(--esp-24)}
+.doc-h2{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-lg);line-height:1.1;margin:0 0 var(--esp-2)}
+.doc-sub{color:var(--color-texto-secundario);max-width:72ch;margin-bottom:var(--esp-6)}
+.marco-etq{font-size:var(--texto-sm);font-weight:700;margin:0 0 var(--esp-2)}
+.lienzos{display:flex;gap:var(--esp-8);align-items:flex-start;flex-wrap:wrap}
+.lienzo{border:var(--borde-fino) solid var(--color-texto);background:var(--color-fondo)}
+.lienzo--movil{width:375px;max-width:100%}
+.lienzos > div,.anim-demos > div{min-width:0;max-width:100%} /* que el marco móvil de la muestra quepa a 320-375 px */
+.scroll-x{position:relative;overflow-x:auto;max-width:100%;padding:var(--esp-1) var(--esp-1) var(--esp-2)} /* M2: 4 px libres para que el foco no se recorte */
+.lienzo--escritorio{width:1180px}
+.marco{container-type:inline-size}
+.ejemplo{display:inline-block;font-size:var(--texto-xs);font-weight:700;border:var(--borde-fino) solid currentColor;padding:0 var(--esp-1);margin-right:var(--esp-1);vertical-align:.1em;border-radius:var(--radio-pastilla);padding:0 6px}
+
+/* ======================= componentes ======================= */
+/* Botón */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:var(--control-alto);padding:var(--esp-2) var(--esp-6);font:600 var(--texto-md)/1.2 var(--fuente-texto);text-align:center;border:var(--borde-grueso) solid var(--color-accion);border-radius:var(--radio-boton);cursor:pointer;text-decoration:none;transition:background-color var(--dur-rapida) var(--curva-salida),color var(--dur-rapida) var(--curva-salida),transform var(--dur-instante) var(--curva-salida)}
+.btn:active{transform:translateY(1px)}
+/* Foco (paso 7, Q1 = C según contexto): una sola línea; el borde de 2 px pasa a color y se ve de 4 px.
+   Verde #198443 en botones, buscador y filtros; naranja #C84A00 en formularios. No mueve nada.
+   M1: contorno transparente (invisible en modo normal; el modo de contraste alto lo pinta). */
+.btn:focus-visible{outline:2px solid transparent;outline-offset:0;border-color:var(--color-foco);box-shadow:0 0 0 2px var(--color-foco)}
+.btn--primario:focus-visible{border-color:var(--color-foco-sobre-negro);box-shadow:0 0 0 2px var(--color-foco-sobre-negro)}
+/* Icono del botón (m8): hueco fijo de 28 px (8 + 20) siempre reservado a la derecha, así el ancho
+   no cambia nunca. Solo se animan transform y opacity: en reposo el texto está desplazado 14 px a la
+   derecha (queda centrado) y el icono, invisible; al pasar el ratón o enfocar, el texto se desliza a
+   su sitio y el icono entra por la derecha. */
+.btn-t{display:block;min-width:0;transform:translateX(14px);transition:transform var(--dur-base) var(--curva-salida)}
+.btn-ico{width:20px;height:20px;margin-left:var(--esp-2);flex:none;opacity:0;transform:translateX(-8px);transition:opacity var(--dur-base) var(--curva-salida),transform var(--dur-base) var(--curva-salida);pointer-events:none}
+.btn:not(:has(.btn-ico)) .btn-t{transform:none}
+.btn:hover .btn-t,.btn:focus-visible .btn-t{transform:none}
+.btn:hover .btn-ico,.btn:focus-visible .btn-ico{opacity:1;transform:none}
+@media (hover:none){.btn .btn-t{transform:none}.btn .btn-ico{opacity:1;transform:none}}
+.btn--primario{background:var(--color-accion);color:var(--color-sobre-accion)}
+.btn--primario:hover{background:var(--color-accion-hover)}
+.btn--secundario{background:var(--color-fondo);color:var(--color-texto)}
+.btn--secundario:hover{background:var(--color-fondo-sutil)}
+.btn--ancho{width:100%}
+/* m5: desactivado con tokens, no con opacidad (no depende del fondo) */
+.btn[aria-disabled="true"]{background:var(--color-fondo);color:var(--color-texto-secundario);border-color:var(--color-borde-control);cursor:progress}
+.enlace-accion{display:inline-flex;align-items:center;min-height:var(--tactil-min);font-weight:600;text-decoration:underline;text-underline-offset:.25em;background:none;border:0;padding:0;font-size:var(--texto-md);cursor:pointer;color:inherit;font-family:inherit}
+.icono{width:20px;height:20px;flex:none}
+
+/* Etiquetas (pastillas de dato) */
+.etq{display:inline-flex;align-items:center;gap:6px;font-size:var(--texto-sm);line-height:1.2;font-weight:500;padding:4px 10px;border-radius:var(--radio-pastilla);border:0;background:var(--color-fondo-sutil);color:var(--color-texto);white-space:normal;min-width:0} /* B1/M3: puede partir línea si el texto crece */
+.etq--talla-no{background:var(--color-destacado-1-suave)}
+.etq--talla-edad{background:var(--color-fondo-sutil)}
+.etq--talla-saber{background:var(--color-destacado-2-suave)}
+.etq--motivo{background:var(--color-fondo-sutil)}
+.etqs{display:flex;flex-wrap:wrap;gap:6px}
+
+/* Precio y comprobación */
+.precio{font-weight:700;font-size:var(--texto-lg);line-height:1.2;font-variant-numeric:tabular-nums}
+.precio small{font-weight:400;font-size:var(--texto-sm)}
+.precio--sin-cifra{font-weight:500;font-size:var(--texto-md)}
+.comprob{font-size:var(--texto-sm);color:var(--color-texto-secundario);display:flex;gap:6px;align-items:flex-start}
+.comprob--aviso{color:var(--color-aviso-texto);font-weight:500}
+
+/* Cabecera */
+.cab{border-bottom:var(--borde-fino) solid var(--color-separador-fuerte)}
+.cab-fila{display:flex;align-items:center;gap:var(--esp-3);padding:var(--esp-3) var(--esp-4)}
+.logo{display:flex;align-items:center;gap:var(--esp-2);text-decoration:none;min-height:var(--tactil-min);min-width:0}
+.logo-simbolo{width:37px;height:44px;flex:none}
+.logo-nombre{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-sm);line-height:1;letter-spacing:-.01em;overflow-wrap:anywhere}
+.cab-acciones{margin-left:auto;display:flex;gap:var(--esp-1)}
+.boton-icono{width:var(--tactil-min);height:var(--tactil-min);display:inline-grid;place-items:center;background:none;border:0;cursor:pointer;color:inherit}
+.buscador{display:flex;align-items:center;gap:var(--esp-2);border:var(--borde-grueso) solid var(--color-texto);border-radius:var(--radio-boton);min-height:var(--control-alto);height:auto;padding:0 var(--esp-5);transition:background-color var(--dur-rapida) var(--curva-salida);margin:0 var(--esp-4) var(--esp-3)}
+.buscador input{border:0;flex:1;font:inherit;font-size:var(--texto-md);background:transparent;min-width:0;align-self:stretch;padding:var(--esp-2) 0}
+.buscador input:focus-visible{outline:none;box-shadow:none}
+.buscador:focus-within{outline:2px solid transparent;outline-offset:0;border-color:var(--color-foco);box-shadow:0 0 0 2px var(--color-foco);background:var(--color-campo-foco-verde)}
+.campo{display:flex;flex-direction:column;gap:var(--esp-2);font-weight:700;font-size:var(--texto-sm);flex:1 1 260px}
+.campo input{min-height:var(--control-alto);border:var(--borde-grueso) solid var(--color-texto);border-radius:var(--radio-boton);padding:0 var(--esp-5);font:inherit;font-weight:400;font-size:var(--texto-md);background:var(--color-fondo);transition:background-color var(--dur-rapida) var(--curva-salida)}
+.campo input:focus{outline:2px solid transparent;outline-offset:0;border-color:var(--color-foco);box-shadow:0 0 0 2px var(--color-foco)}
+.campo--verde input:focus{background:var(--color-campo-foco-verde)}
+.campo--naranja input:focus{background:var(--color-campo-foco-naranja)}
+.campo input[aria-invalid="true"]{border-color:var(--color-error)}
+.campo input[aria-invalid="true"]:focus{border-color:var(--color-error);box-shadow:0 0 0 2px var(--color-error);background:var(--color-campo-foco-error)} /* error: foco rojo y fondo rojo muy claro */
+.campo-error{display:flex;gap:var(--esp-1);align-items:flex-start;color:var(--color-error);font-weight:500;min-height:1.5em;margin:0}
+.campo-error .icono{width:18px;height:18px;margin-top:2px}
+.iconos-tri{display:flex;flex-wrap:wrap;gap:var(--esp-4) var(--esp-6);list-style:none;margin:0;padding:0}
+.iconos-tri li{display:flex;flex-direction:column;align-items:center;gap:var(--esp-1);font-size:var(--texto-xs);width:72px;text-align:center}
+.fila-demo{display:flex;flex-wrap:wrap;gap:var(--esp-3);align-items:center}
+.nav{display:none}
+
+/* Héroe: título comercial + H1 SEO */
+.heroe{display:grid;gap:var(--esp-4);padding:var(--esp-8) var(--esp-4) var(--esp-8)}
+.display{font-family:var(--fuente-display);font-weight:700;font-size:var(--display-sm);line-height:.95;letter-spacing:-.015em;margin:0}
+.h1-seo{font-family:var(--fuente-texto);font-weight:700;font-size:var(--titulo-sm);line-height:1.25;margin:0;max-width:30ch}
+.heroe-ilus{width:100%;max-width:320px;justify-self:center}
+.antetitulo{font-size:var(--texto-md);color:var(--color-texto)}
+.heroe-texto p:not(.display){color:var(--color-texto-secundario);max-width:52ch}
+
+/* Accesos de portada: filas tipográficas, no cards */
+.accesos{list-style:none;margin:0;padding:0;border-top:var(--borde-fino) solid var(--color-separador-fuerte)}
+.accesos li{border-bottom:var(--borde-fino) solid var(--color-separador-fuerte)}
+.acceso{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:var(--esp-4);padding:var(--esp-4);text-decoration:none;min-height:80px;transition:background-color var(--dur-base) var(--curva-salida)}
+.acceso:hover{background:var(--color-fondo-sutil)}
+.acceso-t{font-family:var(--fuente-display);font-weight:600;font-size:var(--titulo-md);line-height:1.05}
+.acceso-d{display:block;font-family:var(--fuente-texto);font-weight:400;font-size:var(--texto-sm);color:var(--color-texto-secundario);margin-top:2px}
+.acceso-flecha{width:28px;height:28px;transition:transform var(--dur-base) var(--curva-salida)}
+.acceso:hover .acceso-flecha{transform:translateX(4px)}
+
+/* Bloque estacional: banda, no card */
+.temporada{background:var(--color-destacado-1-suave);border-top:var(--borde-fino) solid var(--color-separador-fuerte);border-bottom:var(--borde-fino) solid var(--color-separador-fuerte);display:grid;gap:var(--esp-4);padding:var(--esp-8) var(--esp-4);margin-top:var(--esp-12)}
+.temporada-t{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-lg);line-height:1;margin:0}
+.temporada-ilus{width:120px}
+
+/* Lista de productos en filas */
+.seccion{padding:var(--esp-12) var(--esp-4) var(--esp-8)}
+.seccion-cab{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:var(--esp-4);border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2);margin-bottom:0}
+.seccion-t{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-md);margin:0;line-height:1.1}
+.filas{list-style:none;margin:0;padding:0}
+.fila{display:grid;grid-template-columns:88px minmax(0,1fr) var(--tactil-min);gap:var(--esp-4);padding:var(--esp-4) 0;border-bottom:var(--borde-fino) solid var(--color-separador);position:relative}
+.fila-img{width:88px;height:88px;background:var(--color-fondo-sutil);display:grid;place-items:center}
+.fila-img svg{width:64px;height:64px}
+.fila-nombre{font-weight:700;font-size:var(--texto-md);line-height:1.3;margin:0 0 var(--esp-1)}
+.fila-nombre,.fila-motivo{overflow-wrap:break-word;hyphens:auto} /* B1: palabras largas no invaden la columna de Guardar */
+.fila-nombre a{text-decoration:none}
+.fila-nombre a::after{content:"";position:absolute;inset:0}
+.fila-nombre a:hover{text-decoration:underline}
+.fila-motivo{font-size:var(--texto-sm);margin:0 0 var(--esp-2)}
+.fila > *{min-width:0}
+.fila-precio{grid-column:2 / 4}
+.fila .etqs{position:relative;z-index:1}
+.btn-guardar{position:relative;grid-column:3;grid-row:1;align-self:start;z-index:1} /* B1: columna propia de 44 px; el hueco existe siempre */
+
+/* Contenedor de escritorio (consulta de contenedor) */
+@container (min-width: 900px){
+  .cab-fila{padding:var(--esp-4) var(--esp-8)}
+  .logo-nombre{font-size:var(--titulo-md)}
+  .boton-menu{display:none}
+  .buscador{margin:0;width:340px}
+  .cab-fila .buscador-escritorio{display:flex}
+  .buscador-movil{display:none}
+  .nav{display:block;border-top:var(--borde-fino) solid var(--color-separador)}
+  .nav ul{list-style:none;margin:0;padding:0 var(--esp-8);display:flex;gap:var(--esp-6);flex-wrap:wrap}
+  .nav a{display:inline-flex;align-items:center;min-height:var(--tactil-min);text-decoration:none;font-weight:500;font-size:var(--texto-sm)}
+  .nav a:hover{text-decoration:underline}
+  .heroe{grid-template-columns:7fr 5fr;align-items:center;padding:var(--esp-16) var(--esp-8);gap:var(--esp-8)}
+  .display{font-size:var(--display-lg)}
+  .h1-seo{font-size:var(--titulo-md)}
+  .antetitulo{font-size:var(--titulo-sm)}
+  .heroe-ilus{max-width:420px}
+  .accesos{display:grid;grid-template-columns:repeat(3,1fr);margin:0 var(--esp-8);border-bottom:var(--borde-fino) solid var(--color-separador-fuerte)}
+  .accesos li{border-bottom:0;border-right:var(--borde-fino) solid var(--color-separador-fuerte)}
+  .accesos li:last-child{border-right:0}
+  .acceso{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;min-height:240px;align-items:start;gap:var(--esp-3);padding:var(--esp-6)}
+  .acceso svg.acceso-ilus{grid-row:1;width:72px;height:72px}
+  .acceso-t{grid-row:2;align-self:end}
+  .acceso-flecha{grid-row:3}
+  .acceso-t{font-size:var(--titulo-lg)}
+  .temporada{grid-template-columns:auto 1fr auto;align-items:center;padding:var(--esp-8);margin:var(--esp-16) var(--esp-8) 0;gap:var(--esp-8)}
+  .temporada-ilus{width:200px}
+  .seccion{padding:var(--esp-16) var(--esp-8)}
+  .seccion-t{font-size:var(--titulo-lg)}
+  .fila{grid-template-columns:120px minmax(0,1fr) 240px var(--tactil-min);align-items:start}
+  .fila-img{width:120px;height:120px}
+  .fila-precio{grid-column:3;grid-row:1;text-align:right}
+  .btn-guardar{grid-column:4}
+  .fila-precio .comprob{justify-content:flex-end}
+}
+.buscador-escritorio{display:none}
+
+.enlace-suelto{display:inline-flex;align-items:center;min-height:var(--tactil-min);font-size:var(--texto-sm);font-weight:600} /* m3 */
+
+/* Migas y Volver a */
+.volver{display:inline-flex;align-items:center;gap:var(--esp-2);min-height:var(--tactil-min);font-weight:600;text-decoration:underline;text-underline-offset:.25em}
+.migas ol{list-style:none;display:flex;flex-wrap:wrap;gap:var(--esp-1);margin:0;padding:0;font-size:var(--texto-sm);color:var(--color-texto-secundario)}
+.migas li+li::before{content:"/";margin-right:var(--esp-1);color:var(--color-texto-secundario)}
+.migas a{display:inline-flex;align-items:center;min-height:var(--tactil-min)}
+
+/* Respuesta corta: única excepción de "caja" en contenido editorial: regla gruesa a la izquierda, sin fondo */
+.respuesta-corta{border-left:6px solid var(--color-destacado-1);padding:var(--esp-1) 0 var(--esp-1) var(--esp-4);margin:var(--esp-6) 0}
+.respuesta-corta h2{font-family:var(--fuente-texto);font-size:var(--texto-md);font-weight:700;margin:0 0 var(--esp-1)}
+.respuesta-corta p{margin:0;font-size:var(--texto-lg);line-height:1.45}
+
+/* Ofertas */
+.ofertas-resumen{border-top:var(--borde-grueso) solid var(--color-separador-fuerte);padding:var(--esp-4) 0 var(--esp-3)}
+.ofertas-resumen .precio{font-size:var(--titulo-md)}
+.ofertas-grupo{margin-top:var(--esp-6)}
+.ofertas-grupo-t{font-size:var(--texto-sm);font-weight:700;margin:0 0 var(--esp-1);padding-bottom:var(--esp-2);border-bottom:var(--borde-fino) solid var(--color-separador-fuerte)}
+.ofertas-grupo-motivo{font-size:var(--texto-sm);color:var(--color-texto-secundario);margin:var(--esp-2) 0 0}
+.ofertas{list-style:none;margin:0;padding:0}
+.oferta{padding:var(--esp-4) 0;border-bottom:var(--borde-fino) solid var(--color-separador);display:grid;gap:var(--esp-2)}
+.oferta-l1{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 var(--esp-3)}
+.oferta-tienda{font-weight:700}
+.oferta-l2{font-size:var(--texto-sm)}
+.oferta--agotada .oferta-tienda,.oferta--agotada .oferta-l2{color:var(--color-texto-secundario)}
+.afiliacion{font-size:var(--texto-sm);color:var(--color-texto-secundario);margin-top:var(--esp-4)}
+
+/* Asistente */
+.asis{padding:var(--esp-6) var(--esp-4) var(--esp-8)}
+.asis-top{display:flex;justify-content:space-between;align-items:center;gap:var(--esp-3);margin-bottom:var(--esp-4)}
+.progreso{display:flex;gap:4px;margin-bottom:var(--esp-2)}
+.progreso span{height:6px;flex:1;background:var(--color-separador)}
+.progreso span.hecho{background:var(--color-texto)}
+.progreso span.actual{background:var(--color-destacado-1);outline:1px solid var(--color-texto)}
+.asis-paso{font-size:var(--texto-sm);font-weight:700;margin:0}
+.asis-pregunta{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-lg);line-height:1.05;margin:var(--esp-2) 0 var(--esp-2)}
+.asis-ayuda{color:var(--color-texto-secundario);margin-bottom:var(--esp-6)}
+.opciones{list-style:none;margin:0;padding:0;border-top:var(--borde-fino) solid var(--color-separador-fuerte)}
+.opcion{width:100%;display:grid;grid-template-columns:48px 1fr;gap:var(--esp-4);align-items:center;text-align:left;background:var(--color-fondo);border:0;border-left:4px solid transparent;border-bottom:var(--borde-fino) solid var(--color-separador-fuerte);padding:var(--esp-3) var(--esp-2);min-height:72px;font:inherit;color:inherit;cursor:pointer;transition:background-color var(--dur-rapida) var(--curva-salida)}
+.opcion:hover{background:var(--color-fondo-sutil)}
+.opcion[aria-pressed="true"]{background:var(--color-destacado-1-suave);border-left-color:var(--color-texto)} /* M1: barra con borde (se ve en contraste alto), no con sombra */
+.opcion svg{width:48px;height:48px}
+.opcion-t{font-weight:700;font-size:var(--texto-lg);display:block;line-height:1.25}
+.opcion-d{font-size:var(--texto-sm);color:var(--color-texto-secundario);display:block}
+.opcion--salida .opcion-t{font-weight:500}
+.mensaje-estado{font-size:var(--texto-sm);min-height:1.5em;margin-top:var(--esp-3)}
+
+/* Ruleta */
+.ruleta{display:grid;gap:var(--esp-6);padding:var(--esp-8) var(--esp-4);border-top:var(--borde-grueso) solid var(--color-separador-fuerte)}
+.ruleta-cab{display:grid;grid-template-columns:96px 1fr;gap:var(--esp-4);align-items:center}
+.rueda{width:96px;height:96px;transition:transform var(--dur-ruleta) var(--curva-salida)}
+.ruleta-t{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-md);margin:0;line-height:1.05}
+/* Q3/m1: el hueco del resultado existe desde el principio (nada se desplaza). Reservas con
+   min-height en em, nunca altura fija (M3): con letra ampliada el texto puede crecer (Q2). */
+.ruleta-resultado{border-top:var(--borde-fino) solid var(--color-separador-fuerte);padding-top:var(--esp-6);display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--esp-4)}
+.ruleta-resultado :is(.ruleta-img,.ruleta-idea-t,.ruleta-motivo,.ruleta-etq){transition:opacity var(--dur-base) var(--curva-salida)}
+.ruleta-resultado.girando :is(.ruleta-img,.ruleta-idea-t,.ruleta-motivo,.ruleta-etq){opacity:0} /* las acciones no se ocultan: pueden tener el foco */
+.ruleta-idea-t{font-weight:700;font-size:var(--texto-lg);line-height:1.3;margin:0 0 var(--esp-1);min-height:calc(3 * 1.3 * var(--texto-lg))} /* 3 líneas de nombre, en rem: no depende del texto de espera */
+.ruleta-motivo{font-size:var(--texto-sm);line-height:1.45;margin:0 0 var(--esp-2);min-height:calc(2 * 1.45 * var(--texto-sm))} /* 2 líneas */
+.ruleta-etq{min-height:calc(1.2 * var(--texto-sm) + 8px)}
+@container (max-width: 359px){.ruleta-resultado{grid-template-columns:minmax(0,1fr)}} /* muy estrecho: imagen encima para que el nombre quepa en su hueco */
+.ruleta-resultado.en-espera .ruleta-idea-t{font-weight:400;font-size:var(--texto-md);color:var(--color-texto-secundario)}
+.ruleta-resultado.en-espera .ruleta-oculto{visibility:hidden} /* reserva el sitio de precio y acciones sin que se puedan enfocar */
+.ruleta-idea-t:focus{outline:none}
+.ruleta-idea-t:focus-visible{outline:3px solid var(--color-foco);outline-offset:2px}
+.ruleta-acciones{display:flex;flex-wrap:wrap;gap:var(--esp-2);margin-top:var(--esp-3)}
+.ruleta-img{width:96px;height:96px;background:var(--color-fondo-sutil);display:grid;place-items:center}
+.ruleta-img svg{width:72px;height:72px}
+
+/* Paleta y tipos */
+.tabla{width:100%;border-collapse:collapse;font-size:var(--texto-sm)}
+.tabla th,.tabla td{text-align:left;padding:var(--esp-2) var(--esp-3) var(--esp-2) 0;border-bottom:var(--borde-fino) solid var(--color-separador);vertical-align:middle}
+.tabla th{border-bottom:var(--borde-grueso) solid var(--color-texto);font-weight:700}
+.muestra-color{width:40px;height:40px;border:var(--borde-fino) solid var(--color-texto)}
+.par{display:inline-block;padding:4px 10px;font-weight:700;border:1px solid var(--color-separador)}
+.tipos{display:grid;gap:var(--esp-8)}
+.tipo-par{border-top:var(--borde-fino) solid var(--color-separador-fuerte);padding-top:var(--esp-4);display:grid;gap:var(--esp-2)}
+.tipo-par h3{font-size:var(--texto-sm);margin:0}
+.tipo-d{font-size:clamp(2.2rem,6vw,var(--display-md));line-height:1;margin:0}
+.tipo-c{max-width:62ch;margin:0}
+.anim-demos{display:flex;flex-wrap:wrap;gap:var(--esp-6);align-items:center}
+.capa-demo{position:relative;width:375px;max-width:100%;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end;border:var(--borde-fino) solid var(--color-texto);overflow:hidden;background:var(--color-fondo-sutil)}
+.capa-inf{position:relative;background:var(--color-fondo);border-top:var(--borde-grueso) solid var(--color-texto);padding:var(--esp-4);transform:translateY(0);transition:transform var(--dur-lenta) var(--curva-salida)}
+.capa-inf.fuera{transform:translateY(110%)}
+html.reducir-mov .capa-inf,html.reducir-mov .rueda{transition:none}
+.ilus-fila{display:flex;flex-wrap:wrap;gap:var(--esp-6);align-items:end}
+.ilus-fila figure{margin:0;width:110px;text-align:center;font-size:var(--texto-sm)}
+.ilus-fila svg{width:96px;height:96px;margin:0 auto var(--esp-2)}
+.ficha-titulo{font-family:var(--fuente-texto);font-weight:700;font-size:var(--titulo-md);line-height:1.15;margin:var(--esp-3) 0 var(--esp-2)}
+
+/* =========================================================================
+   2) PASO 8 (ui-agent): composición de pantallas y componentes nuevos.
+      Solo tokens del design system. Los tres tokens marcados "PROPUESTO" no existen
+      todavía en 06-design-system.md: se proponen a design-system-agent (08-ui.md §4).
+   ========================================================================= */
+:root{
+  --color-velo:rgb(0 0 0 / .6);   /* PROPUESTO: fondo oscuro de drawer y modal (negro al 60 %) */
+  --ancho-panel:440px;            /* PROPUESTO: ancho del drawer lateral en escritorio */
+  --ancho-aviso:480px;            /* PROPUESTO: ancho máximo del modal en escritorio */
+}
+
+/* ---------- Documento del boceto (no es la web) ---------- */
+.doc{max-width:1360px}
+.doc-indice ol{display:flex;flex-wrap:wrap;gap:var(--esp-2) var(--esp-6);margin:0;padding:0;list-style:none}
+.doc-indice a{display:inline-flex;align-items:center;min-height:var(--tactil-min);font-weight:600}
+.p-sec{margin-bottom:var(--esp-24);scroll-margin-top:var(--esp-4)}
+.estados-ctl{display:flex;flex-wrap:wrap;gap:var(--esp-2);margin:0 0 var(--esp-6)}
+.estados-ctl-t{width:100%;font-size:var(--texto-sm);font-weight:700;margin:0}
+.lienzos{margin-bottom:var(--esp-8)}
+@media (max-width:407px){.lienzo-movil{margin-inline:calc(-1 * var(--esp-4))}.lienzo-movil .marco-etq{padding-inline:var(--esp-4)}}
+
+/* ---------- Marcos de dispositivo: la pantalla se desplaza dentro; las capas se apoyan en el marco ---------- */
+.dispositivo{position:relative;overflow:hidden;background:var(--color-fondo);outline:var(--borde-fino) solid var(--color-texto)}
+.dispositivo--movil{width:375px;max-width:100%;height:760px}
+.dispositivo--escritorio{width:1280px;height:820px}
+.pantalla{height:100%;overflow:auto;overscroll-behavior:contain}
+.pantalla.con-capa{padding-bottom:var(--alto-capa-inferior,0px);scroll-padding-bottom:var(--alto-capa-inferior,0px)}
+
+/* ---------- Bloques de página ---------- */
+.bloque{padding:var(--esp-8) var(--esp-4) 0}
+.cabeza{padding:var(--esp-3) var(--esp-4) 0}
+.titulo-pag{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-lg);line-height:1.05;letter-spacing:-.01em;margin:var(--esp-2) 0 var(--esp-3)}
+.titulo-pag--ficha{font-size:var(--titulo-md);line-height:1.1}
+.firma{font-size:var(--texto-sm);color:var(--color-texto-secundario);margin:0 0 var(--esp-3)}
+.fila-acciones{display:flex;flex-wrap:wrap;gap:var(--esp-2);align-items:center}
+.seccion-t--sm{font-size:var(--titulo-sm)}
+.texto-sec{color:var(--color-texto-secundario)}
+.medida{max-width:70ch}
+.icono--aviso{color:var(--color-aviso-texto)}
+.aviso-linea{display:flex;gap:var(--esp-2);align-items:flex-start;color:var(--color-aviso-texto);font-weight:500;font-size:var(--texto-sm);margin:var(--esp-2) 0}
+.aviso-linea .icono{margin-top:2px}
+.linea-reloj{display:flex;gap:var(--esp-2);align-items:flex-start;font-size:var(--texto-sm);margin:var(--esp-3) 0 0}
+.linea-reloj .icono{margin-top:2px}
+
+/* Cabecera: estado actual del menú (5.1) */
+.nav a[aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px}
+
+/* Menú móvil (5.1): índice tipográfico dentro de un drawer a pantalla completa */
+.menu-lista{list-style:none;margin:0;padding:0;border-top:var(--borde-fino) solid var(--color-separador-fuerte)}
+.menu-lista a{display:flex;align-items:center;justify-content:space-between;min-height:56px;font-family:var(--fuente-display);font-weight:600;font-size:var(--titulo-md);text-decoration:none;border-bottom:var(--borde-fino) solid var(--color-separador-fuerte);padding:var(--esp-2) var(--esp-1)}
+
+/* ---------- Botón compacto (5.8: "Comparar" con min-height de tactil-min) ---------- */
+.btn--compacto{min-height:var(--tactil-min)}
+/* Texto que cambia sin cambiar el ancho: las dos etiquetas ocupan la misma celda y solo se ve una (5.0b) */
+.btn-dos{display:grid}
+.btn-dos > *{grid-area:1/1}
+.btn-dos > [data-oculto]{visibility:hidden}
+.cuenta{display:inline-block;min-width:2.2em;text-align:left}
+
+/* ---------- NUEVO C-04: botón de icono con borde (flechas del carrusel) ---------- */
+.btn-icono{display:inline-grid;place-items:center;width:var(--control-alto);height:var(--control-alto);flex:none;border:var(--borde-grueso) solid var(--color-accion);border-radius:var(--radio-boton);background:var(--color-fondo);color:var(--color-texto);cursor:pointer;transition:background-color var(--dur-rapida) var(--curva-salida)}
+.btn-icono:hover{background:var(--color-fondo-sutil)}
+.btn-icono:focus-visible{outline:2px solid transparent;outline-offset:0;border-color:var(--color-foco);box-shadow:0 0 0 2px var(--color-foco)}
+.btn-icono[aria-disabled="true"]{border-color:var(--color-borde-control);color:var(--color-texto-secundario);cursor:default;background:var(--color-fondo)}
+.btn-icono .icono{width:20px;height:20px}
+
+/* ---------- NUEVO C-01: carrusel ---------- */
+.carrusel{display:grid;gap:var(--esp-3);min-width:0}
+.carrusel-cab{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--esp-3);border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)}
+.carrusel-cab .seccion-t{margin:0}
+.carrusel-ctl{display:flex;gap:var(--esp-2);align-items:center;margin-left:auto}
+.carrusel-ctl[hidden]{display:flex;visibility:hidden} /* sin desplazamiento posible: los controles no se ven, pero su hueco se mantiene */
+.carrusel-pista{list-style:none;margin:0;padding:var(--esp-1);display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:var(--esp-4);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:var(--esp-1);scrollbar-width:none}
+.carrusel-pista::-webkit-scrollbar{display:none}
+.carrusel-pista > li{scroll-snap-align:start;min-width:0}
+.carrusel--ancho .carrusel-pista{grid-auto-columns:100%}
+.carrusel--colecciones .carrusel-pista{grid-auto-columns:60%}
+.carrusel-pie{display:flex;justify-content:space-between;align-items:center;gap:var(--esp-3);min-height:var(--tactil-min)}
+.carrusel-pos{font-size:var(--texto-sm);color:var(--color-texto-secundario);margin:0;font-variant-numeric:tabular-nums}
+
+/* Tesela de rejilla editorial (5.3) dentro del carrusel */
+.tesela{position:relative;display:grid;gap:var(--esp-2);align-content:start}
+.tesela-img{aspect-ratio:1;background:var(--color-fondo-sutil);display:grid;place-items:center;overflow:hidden}
+.tesela-img svg{width:62%;height:62%;transition:transform var(--dur-base) var(--curva-salida)}
+.tesela:hover .tesela-img svg{transform:scale(1.04)}
+.tesela-nombre{font-weight:700;line-height:1.3;margin:0;overflow-wrap:break-word;hyphens:auto}
+.tesela-nombre a{text-decoration:none}
+.tesela-nombre a::after{content:"";position:absolute;inset:0}
+.tesela-nombre a:hover{text-decoration:underline}
+.tesela-motivo{font-size:var(--texto-sm);margin:0}
+.tesela .precio,.tesela .comprob{margin:0}
+
+/* Colección: índice tipográfico (6.2) con regla negra arriba, no tarjeta */
+.coleccion{position:relative;display:grid;gap:var(--esp-2);border-top:var(--borde-grueso) solid var(--color-separador-fuerte);padding-top:var(--esp-3);text-decoration:none;min-height:100%}
+.coleccion svg.coleccion-ilus{width:56px;height:56px}
+.coleccion-t{font-family:var(--fuente-display);font-weight:600;font-size:var(--titulo-sm);line-height:1.1}
+.coleccion-d{font-size:var(--texto-sm);color:var(--color-texto-secundario)}
+.coleccion .acceso-flecha{width:24px;height:24px}
+.coleccion:hover .acceso-flecha{transform:translateX(4px)}
+.coleccion:hover .coleccion-t{text-decoration:underline}
+
+/* ---------- NUEVO C-05: entrada al hacer scroll (sutil; sin desplazamiento con "reducir movimiento") ---------- */
+.js .aparece{opacity:0;transform:translateY(var(--esp-4));transition:opacity var(--dur-lenta) var(--curva-salida),transform var(--dur-lenta) var(--curva-salida);transition-delay:calc(var(--i,0) * var(--dur-instante))}
+.js .aparece.visto{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.js .aparece{transform:none}}
+html.reducir-mov .aparece{transform:none}
+@keyframes entra-heroe{from{transform:translateY(calc(-1 * var(--esp-6))) rotate(-4deg)}60%{transform:translateY(var(--esp-1)) rotate(1deg)}to{transform:none}}
+.heroe-ilus{animation:entra-heroe calc(2 * var(--dur-lenta)) var(--curva-salida) both}
+@media (prefers-reduced-motion: reduce){.heroe-ilus{animation:none}}
+html.reducir-mov .heroe-ilus{animation:none}
+
+/* ---------- NUEVO C-02: drawer (acciones) y C-03: modal (avisos) ---------- */
+.velo{position:absolute;inset:0;z-index:40;background:var(--color-velo);opacity:0;transition:opacity var(--dur-lenta) var(--curva-salida)}
+.velo.abierto{opacity:1}
+.velo[hidden],.drawer[hidden],.aviso[hidden]{display:none}
+.drawer{position:absolute;z-index:41;left:0;right:0;bottom:0;max-height:88%;display:flex;flex-direction:column;background:var(--color-fondo);border-top:var(--borde-grueso) solid var(--color-texto);transform:translateY(100%);transition:transform var(--dur-lenta) var(--curva-entrada-salida)}
+.drawer.abierto{transform:none;transition-timing-function:var(--curva-salida)}
+.drawer--pantalla{top:0;max-height:none;border-top:0}
+.dispositivo--escritorio .drawer{top:0;left:auto;width:var(--ancho-panel);max-width:100%;max-height:none;border-top:0;border-left:var(--borde-grueso) solid var(--color-texto);transform:translateX(100%)}
+.dispositivo--escritorio .drawer.abierto{transform:none}
+.drawer-cab{display:flex;align-items:center;justify-content:space-between;gap:var(--esp-3);padding:var(--esp-3) var(--esp-4);border-bottom:var(--borde-fino) solid var(--color-separador-fuerte);flex:none}
+.drawer-t{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-md);line-height:1.1;margin:0}
+.drawer-t:focus{outline:none}
+.drawer-t:focus-visible{outline:3px solid var(--color-foco);outline-offset:2px}
+.drawer-cuerpo{flex:1;overflow:auto;padding:var(--esp-4)} /* M2: deja más de 4 px alrededor de los controles */
+.drawer-pie{flex:none;display:flex;gap:var(--esp-3);align-items:center;justify-content:space-between;padding:var(--esp-3) var(--esp-4);border-top:var(--borde-fino) solid var(--color-separador-fuerte);background:var(--color-fondo)} /* M5: fuera de la zona que se desplaza */
+.drawer-pie .btn{flex:1}
+.aviso{position:absolute;z-index:41;left:var(--esp-4);right:var(--esp-4);top:50%;max-height:calc(100% - 2 * var(--esp-8));display:flex;flex-direction:column;background:var(--color-fondo);border:var(--borde-grueso) solid var(--color-texto);opacity:0;transform:translateY(-50%) translateY(var(--esp-4));transition:opacity var(--dur-base) var(--curva-salida),transform var(--dur-base) var(--curva-salida)}
+.aviso.abierto{opacity:1;transform:translateY(-50%)}
+.dispositivo--escritorio .aviso{left:50%;right:auto;width:var(--ancho-aviso);transform:translate(-50%,-50%) translateY(var(--esp-4))}
+.dispositivo--escritorio .aviso.abierto{transform:translate(-50%,-50%)}
+.aviso-cuerpo{overflow:auto;padding:var(--esp-6) var(--esp-6) var(--esp-4)}
+.aviso-ilus{width:72px;height:72px;margin-bottom:var(--esp-3)}
+.aviso-t{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-md);line-height:1.1;margin:0 0 var(--esp-3)}
+.aviso-pie{flex:none;display:flex;flex-wrap:wrap;gap:var(--esp-3);padding:var(--esp-1) var(--esp-6) var(--esp-6)}
+.aviso-pie .btn{flex:1 1 auto}
+
+/* Capa inferior: bandeja de comparación (5.8, 5.11) */
+.capa-inferior{position:absolute;left:0;right:0;bottom:0;z-index:20;background:var(--color-fondo);border-top:var(--borde-grueso) solid var(--color-texto);padding:var(--esp-3) var(--esp-4);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--esp-1) var(--esp-3);align-items:center;transform:translateY(110%);transition:transform var(--dur-lenta) var(--curva-salida)}
+.capa-inferior.visible{transform:none}
+.capa-inferior[hidden]{display:none}
+.capa-inferior p{margin:0}
+.capa-inferior .mensaje-estado{grid-column:1 / -1;margin:0}
+
+/* ---------- Herramientas de listado, chips, tramos, filtros, tallas ---------- */
+.herramientas{display:flex;flex-wrap:wrap;gap:var(--esp-2);align-items:center;padding:var(--esp-3) 0;border-bottom:var(--borde-fino) solid var(--color-separador-fuerte)}
+.herramientas > .btn{flex:1 1 0}
+.contador{font-size:var(--texto-sm);font-weight:700;margin:var(--esp-3) 0 0;min-height:1.5em}
+.chips{display:flex;flex-wrap:wrap;gap:var(--esp-2);padding:var(--esp-2) 0 0;margin:0;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:var(--esp-2);min-height:var(--tactil-min);padding:var(--esp-1) var(--esp-4);border:0;border-radius:var(--radio-pastilla);background:var(--color-accion);color:var(--color-sobre-accion);font:500 var(--texto-sm)/1.2 var(--fuente-texto);cursor:pointer;transition:background-color var(--dur-rapida) var(--curva-salida)}
+.chip:hover{background:var(--color-accion-hover)}
+.chip:focus-visible{outline:3px solid var(--color-foco-sobre-negro);outline-offset:2px}
+.chip .icono{width:16px;height:16px}
+.coincide{font-size:var(--texto-sm);margin:var(--esp-2) 0 0}
+.tramos{display:flex;flex-wrap:wrap;gap:var(--esp-2);list-style:none;margin:0;padding:0}
+.tramo{min-height:var(--control-alto);padding:var(--esp-2) var(--esp-5);border:var(--borde-grueso) solid var(--color-accion);border-radius:var(--radio-boton);background:var(--color-fondo);color:var(--color-texto);font:600 var(--texto-md)/1.2 var(--fuente-texto);cursor:pointer;transition:background-color var(--dur-rapida) var(--curva-salida),color var(--dur-rapida) var(--curva-salida)}
+.tramo:hover{background:var(--color-fondo-sutil)}
+.tramo[aria-pressed="true"]{background:var(--color-accion);color:var(--color-sobre-accion)}
+.tramo:focus-visible{outline:2px solid transparent;outline-offset:0;border-color:var(--color-foco);box-shadow:0 0 0 2px var(--color-foco)}
+.tramo[aria-pressed="true"]:focus-visible{border-color:var(--color-foco-sobre-negro);box-shadow:0 0 0 2px var(--color-foco-sobre-negro)}
+.tramos-t{font-weight:700;margin:0 0 var(--esp-2)}
+.filtro{border:0;margin:0 0 var(--esp-6);padding:0;min-width:0}
+.filtro legend{font-weight:700;padding:0;margin-bottom:var(--esp-2)}
+.casillas{list-style:none;margin:0;padding:0;border-top:var(--borde-fino) solid var(--color-separador-fuerte)}
+.casilla{display:flex;align-items:center;gap:var(--esp-3);min-height:var(--control-alto);border-bottom:var(--borde-fino) solid var(--color-separador);cursor:pointer;padding:var(--esp-1) 0}
+.casilla input{width:24px;height:24px;margin:0;accent-color:var(--color-accion);flex:none;cursor:pointer}
+.casilla input:focus-visible{outline:3px solid var(--color-foco);outline-offset:2px}
+.casilla-n{margin-left:auto;color:var(--color-texto-secundario);font-size:var(--texto-sm)}
+.casilla--vacia{color:var(--color-texto-secundario);cursor:default}
+.nota{font-size:var(--texto-sm);color:var(--color-texto-secundario);margin:var(--esp-2) 0 0}
+.tallas{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:var(--esp-2);border:0;padding:0;margin:0}
+.talla{position:relative;display:block}
+.talla input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.talla span{display:grid;place-items:center;min-height:var(--control-alto);border:var(--borde-grueso) solid var(--color-accion);border-radius:var(--radio-boton);font-weight:600;padding:var(--esp-1) var(--esp-2);text-align:center;line-height:1.15;transition:background-color var(--dur-rapida) var(--curva-salida)}
+.talla small{display:block;font-weight:400;font-size:var(--texto-xs)}
+.talla input:checked + span{background:var(--color-accion);color:var(--color-sobre-accion)}
+.talla input:focus-visible + span{border-color:var(--color-foco);box-shadow:0 0 0 2px var(--color-foco)}
+.talla input:checked:focus-visible + span{border-color:var(--color-foco-sobre-negro);box-shadow:0 0 0 2px var(--color-foco-sobre-negro)}
+.talla--agotada span{border-color:var(--color-borde-control);color:var(--color-texto-secundario)}
+.opciones-radio{list-style:none;margin:0;padding:0;border-top:var(--borde-fino) solid var(--color-separador-fuerte)}
+
+/* ---------- Ficha ---------- */
+.ficha{display:grid;gap:var(--esp-4);padding:var(--esp-2) var(--esp-4) 0;min-width:0}
+.ficha > *{min-width:0}
+.galeria-img{aspect-ratio:1;background:var(--color-fondo-sutil);display:grid;place-items:center;margin:0}
+.galeria-img svg{width:60%;height:60%}
+.galeria-img figcaption{font-size:var(--texto-xs)}
+.datos{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);margin:0;border-top:var(--borde-fino) solid var(--color-separador-fuerte)}
+.datos dt,.datos dd{margin:0;padding:var(--esp-3) 0;border-bottom:var(--borde-fino) solid var(--color-separador)}
+.datos dt{color:var(--color-texto-secundario);font-size:var(--texto-sm);padding-right:var(--esp-3)}
+.datos dd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 var(--esp-3);align-items:center}
+.datos .enlace-accion{min-height:var(--tactil-min)}
+.si-no{display:grid;gap:var(--esp-6)}
+.si-no h3{font-size:var(--texto-md);margin:0 0 var(--esp-2)}
+.si-no ul{margin:0;padding:0;list-style:none;border-top:var(--borde-fino) solid var(--color-separador-fuerte)}
+.si-no li{display:flex;gap:var(--esp-2);padding:var(--esp-2) 0;border-bottom:var(--borde-fino) solid var(--color-separador)}
+.si-no li .icono{margin-top:3px}
+.complementos{border-top:var(--borde-fino) solid var(--color-separador-fuerte);padding-top:var(--esp-3)}
+.complementos p{margin:0 0 var(--esp-2)}
+.mensaje-guardar{font-size:var(--texto-sm);margin:var(--esp-2) 0 0}
+.mensaje-guardar:empty{margin:0}
+.regalo-bloque{border-left:6px solid var(--color-destacado-2);padding:var(--esp-1) 0 var(--esp-1) var(--esp-4)}
+.regalo-bloque h2{font-size:var(--texto-md);margin:0 0 var(--esp-1)}
+
+/* ---------- Estados (5.12) ---------- */
+.esq{background:var(--color-fondo-sutil)}
+.esq-fila{display:grid;grid-template-columns:88px minmax(0,1fr);gap:var(--esp-4);padding:var(--esp-4) 0;border-bottom:var(--borde-fino) solid var(--color-separador)}
+.esq-img{width:88px;height:88px}
+.esq-linea{min-height:var(--esp-4);margin-bottom:var(--esp-2)}
+.esq-linea--corta{width:60%}
+.esq-oferta{min-height:var(--esp-24);margin-top:var(--esp-4)}
+.estado-error{border-left:4px solid var(--color-error);padding:var(--esp-3) 0 var(--esp-3) var(--esp-4);display:grid;gap:var(--esp-3);justify-items:start;margin:var(--esp-4) 0}
+.estado-error p{margin:0;display:flex;gap:var(--esp-2);align-items:flex-start}
+.estado-error .icono{color:var(--color-error);margin-top:3px}
+.vacio{display:grid;gap:var(--esp-3);padding:var(--esp-8) 0;justify-items:start}
+.vacio-ilus{width:96px;height:96px}
+.vacio-t{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-sm);line-height:1.15;margin:0}
+.vacio-t:focus{outline:none}
+.vacio-t:focus-visible{outline:3px solid var(--color-foco);outline-offset:2px}
+.vacio p{margin:0}
+.quitar-lista{list-style:none;margin:0;padding:0}
+.banda{background:var(--color-destacado-1-suave);border-top:var(--borde-fino) solid var(--color-separador-fuerte);border-bottom:var(--borde-fino) solid var(--color-separador-fuerte);padding:var(--esp-6) var(--esp-4);display:grid;gap:var(--esp-3);justify-items:start}
+.banda h2,.banda h3{margin:0}
+.banda p,.banda ul{margin:0}
+.banda ul{padding-left:var(--esp-5)}
+
+/* ---------- Asistente ---------- */
+.asis-pag{display:grid;gap:var(--esp-8)}
+.asis-col{min-width:0}
+.asis-volver[data-oculto]{visibility:hidden}
+.asis .h1-seo{margin:0 0 var(--esp-4)}
+.asis-pregunta:focus,.asis-res-t:focus{outline:none}
+.asis-pregunta:focus-visible,.asis-res-t:focus-visible{outline:3px solid var(--color-foco);outline-offset:2px}
+.asis-res-t{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-lg);line-height:1.05;margin:0 0 var(--esp-2)}
+.asis-lado{display:none}
+.asis-seccion{margin-top:var(--esp-8)}
+.asis-seccion .seccion-t{border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)}
+.fila-btn{margin-top:var(--esp-3);position:relative;z-index:1}
+
+/* ---------- Guía ---------- */
+.indice-guia{border-top:var(--borde-grueso) solid var(--color-separador-fuerte);padding-top:var(--esp-3);margin:var(--esp-6) 0}
+.indice-guia h2{font-size:var(--texto-md);margin:0 0 var(--esp-1)}
+.indice-guia ol{margin:0;padding-left:var(--esp-5)}
+.indice-guia a{display:inline-flex;min-height:var(--tactil-min);align-items:center}
+.guia h2.seccion-t{margin:var(--esp-12) 0 var(--esp-3);scroll-margin-top:var(--esp-4)}
+.tabla-scroll{overflow-x:auto;padding:var(--esp-1)}
+.tabla-scroll:focus-visible{outline:3px solid var(--color-foco);outline-offset:2px}
+.tabla caption{text-align:left;font-weight:700;padding-bottom:var(--esp-2)}
+.faq details{border-bottom:var(--borde-fino) solid var(--color-separador-fuerte)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:var(--esp-3);min-height:var(--control-alto);font-weight:700;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:var(--titulo-sm);font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 var(--esp-4)}
+.guia-ilus{width:160px;height:160px}
+
+/* ---------- Pie (5.1) ---------- */
+.pie{border-top:var(--borde-grueso) solid var(--color-separador-fuerte);margin-top:var(--esp-16);padding:var(--esp-8) var(--esp-4) var(--esp-12);display:grid;gap:var(--esp-6);font-size:var(--texto-sm)}
+.pie-cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--esp-6)}
+.pie h2{font-size:var(--texto-sm);margin:0 0 var(--esp-1)}
+.pie ul{list-style:none;margin:0;padding:0}
+.pie a{display:inline-flex;align-items:center;min-height:var(--tactil-min)}
+.pie p{margin:0}
+.pie .enlace-accion{font-size:var(--texto-sm)}
+
+/* ---------- Escritorio (consulta de contenedor, como el design system) ---------- */
+@container (min-width: 900px){
+  .bloque{padding:var(--esp-16) var(--esp-8) 0}
+  .cabeza{padding:var(--esp-4) var(--esp-8) 0}
+  .titulo-pag{font-size:var(--display-sm)}
+  .titulo-pag--ficha{font-size:var(--titulo-lg)}
+  .carrusel-pista{grid-auto-columns:calc((100% - 3 * var(--esp-6)) / 4);gap:var(--esp-6)}
+  .carrusel--colecciones .carrusel-pista{grid-auto-columns:calc((100% - 4 * var(--esp-6)) / 5)}
+  .carrusel--ancho .carrusel-pista{grid-auto-columns:100%}
+  .rejilla-7-5{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--esp-8);align-items:start}
+  .herramientas > .btn{flex:none}
+  .ficha{grid-template-columns:minmax(0,7fr) minmax(0,5fr);grid-template-areas:"galeria compra" "texto compra";gap:var(--esp-4) var(--esp-12);padding:var(--esp-4) var(--esp-8) 0;align-items:start}
+  .ficha-galeria{grid-area:galeria}
+  .ficha-compra{grid-area:compra}
+  .ficha-texto{grid-area:texto}
+  .si-no{grid-template-columns:1fr 1fr}
+  .asis-pag{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--esp-16);padding:0 var(--esp-8)}
+  .asis{padding:var(--esp-8) 0}
+  .asis-lado{display:grid;gap:var(--esp-4);align-content:start;padding-top:var(--esp-16)}
+  .asis-lado svg{width:240px;height:240px}
+  .banda{padding:var(--esp-8)}
+  .pie{padding:var(--esp-12) var(--esp-8);margin-top:var(--esp-24)}
+  .pie-cols{grid-template-columns:repeat(4,1fr)}
+  .guia-lado{position:sticky;top:var(--esp-4)}
+}
+
+/* Utilidades del boceto */
+[data-estados][hidden],[data-vista][hidden]{display:none !important}
+.btn .btn-ico use{pointer-events:none}
+.btn[aria-pressed="true"]{background:var(--color-destacado-2-suave)} /* Guardar activo: fondo naranja suave; el texto "Guardado en tu lista" lo confirma */
+.etq--talla-no,.etq--talla-saber,.etq--talla-edad{font-weight:500}
+.icono-corazon{fill:none;stroke:currentColor;stroke-width:2}
+[aria-pressed="true"] .icono-corazon{fill:var(--color-destacado-2)}
+</style>
+</head>
+<body>
+
+<!-- Iconos funcionales: Phosphor (MIT), peso bold, línea negra (en botones y tamaños pequeños, solo línea; CLAUDE.md).
+     Los de "i-" con trazado copiado del boceto del design system; los demás, del mismo juego Phosphor. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-salida" viewBox="0 0 256 256"><path d="M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z"/></symbol>
+    <symbol id="i-compartir" viewBox="0 0 256 256"><path d="M176,156a43.78,43.78,0,0,0-29.09,11L106.1,140.8a44.07,44.07,0,0,0,0-25.6L146.91,89a43.83,43.83,0,1,0-13-20.17L93.09,95a44,44,0,1,0,0,65.94L133.9,187.2A44,44,0,1,0,176,156Zm0-120a20,20,0,1,1-20,20A20,20,0,0,1,176,36ZM64,148a20,20,0,1,1,20-20A20,20,0,0,1,64,148Zm112,72a20,20,0,1,1,20-20A20,20,0,0,1,176,220Z"/></symbol>
+    <symbol id="i-corazon" viewBox="0 0 256 256"><path d="M178,36c-20.09,0-37.92,7.93-50,21.56C115.92,43.93,98.09,36,78,36a66.08,66.08,0,0,0-66,66c0,72.34,105.81,130.14,110.31,132.57a12,12,0,0,0,11.38,0C138.19,232.14,244,174.34,244,102A66.08,66.08,0,0,0,178,36Zm-5.49,142.36A328.69,328.69,0,0,1,128,210.16a328.69,328.69,0,0,1-44.51-31.8C61.82,159.77,36,131.42,36,102A42,42,0,0,1,78,60c17.8,0,32.7,9.4,38.89,24.54a12,12,0,0,0,22.22,0C145.3,69.4,160.2,60,178,60a42,42,0,0,1,42,42C220,131.42,194.18,159.77,172.51,178.36Z"/></symbol>
+    <symbol id="i-ajustes" viewBox="0 0 256 256"><path d="M128,76a52,52,0,1,0,52,52A52.06,52.06,0,0,0,128,76Zm0,80a28,28,0,1,1,28-28A28,28,0,0,1,128,156Zm92-27.21v-1.58l14-17.51a12,12,0,0,0,2.23-10.59A111.75,111.75,0,0,0,225,71.89,12,12,0,0,0,215.89,66L193.61,63.5l-1.11-1.11L190,40.1A12,12,0,0,0,184.11,31a111.67,111.67,0,0,0-27.23-11.27A12,12,0,0,0,146.3,22L128.79,36h-1.58L109.7,22a12,12,0,0,0-10.59-2.23A111.75,111.75,0,0,0,71.89,31.05,12,12,0,0,0,66,40.11L63.5,62.39,62.39,63.5,40.1,66A12,12,0,0,0,31,71.89,111.67,111.67,0,0,0,19.77,99.12,12,12,0,0,0,22,109.7l14,17.51v1.58L22,146.3a12,12,0,0,0-2.23,10.59,111.75,111.75,0,0,0,11.29,27.22A12,12,0,0,0,40.11,190l22.28,2.48,1.11,1.11L66,215.9A12,12,0,0,0,71.89,225a111.67,111.67,0,0,0,27.23,11.27A12,12,0,0,0,109.7,234l17.51-14h1.58l17.51,14a12,12,0,0,0,10.59,2.23A111.75,111.75,0,0,0,184.11,225a12,12,0,0,0,5.91-9.06l2.48-22.28,1.11-1.11L215.9,190a12,12,0,0,0,9.06-5.91,111.67,111.67,0,0,0,11.27-27.23A12,12,0,0,0,234,146.3Zm-24.12-4.89a70.1,70.1,0,0,1,0,8.2,12,12,0,0,0,2.61,8.22l12.84,16.05A86.47,86.47,0,0,1,207,166.86l-20.43,2.27a12,12,0,0,0-7.65,4,69,69,0,0,1-5.8,5.8,12,12,0,0,0-4,7.65L166.86,207a86.47,86.47,0,0,1-10.49,4.35l-16.05-12.85a12,12,0,0,0-7.5-2.62c-.24,0-.48,0-.72,0a70.1,70.1,0,0,1-8.2,0,12.06,12.06,0,0,0-8.22,2.6L99.63,211.33A86.47,86.47,0,0,1,89.14,207l-2.27-20.43a12,12,0,0,0-4-7.65,69,69,0,0,1-5.8-5.8,12,12,0,0,0-7.65-4L49,166.86a86.47,86.47,0,0,1-4.35-10.49l12.84-16.05a12,12,0,0,0,2.61-8.22,70.1,70.1,0,0,1,0-8.2,12,12,0,0,0-2.61-8.22L44.67,99.63A86.47,86.47,0,0,1,49,89.14l20.43-2.27a12,12,0,0,0,7.65-4,69,69,0,0,1,5.8-5.8,12,12,0,0,0,4-7.65L89.14,49a86.47,86.47,0,0,1,10.49-4.35l16.05,12.85a12.06,12.06,0,0,0,8.22,2.6,70.1,70.1,0,0,1,8.2,0,12,12,0,0,0,8.22-2.6l16.05-12.85A86.47,86.47,0,0,1,166.86,49l2.27,20.43a12,12,0,0,0,4,7.65,69,69,0,0,1,5.8,5.8,12,12,0,0,0,7.65,4L207,89.14a86.47,86.47,0,0,1,4.35,10.49l-12.84,16.05A12,12,0,0,0,195.88,123.9Z"/></symbol>
+    <symbol id="i-regalo" viewBox="0 0 256 256"><path d="M216,68H190.06A33.82,33.82,0,0,0,196,49.69,36.62,36.62,0,0,0,158.31,12,33.44,33.44,0,0,0,134,23.25a54.65,54.65,0,0,0-6,8.3,54.65,54.65,0,0,0-6-8.3A33.44,33.44,0,0,0,97.69,12,36.62,36.62,0,0,0,60,49.69,33.82,33.82,0,0,0,65.94,68H40A20,20,0,0,0,20,88v32a20,20,0,0,0,16,19.6V200a20,20,0,0,0,20,20H200a20,20,0,0,0,20-20V139.6A20,20,0,0,0,236,120V88A20,20,0,0,0,216,68Zm-4,48H140V92h72ZM152,39.17A9.59,9.59,0,0,1,159,36h.35A12.62,12.62,0,0,1,172,49,9.59,9.59,0,0,1,168.83,56c-6.9,6.12-18.25,9.26-27.63,10.76C142.7,57.42,145.84,46.07,152,39.17ZM87.7,39.7A12.8,12.8,0,0,1,96.61,36H97A9.59,9.59,0,0,1,104,39.17c6.12,6.9,9.26,18.24,10.75,27.61C105.45,65.27,94,62.13,87.17,56A9.59,9.59,0,0,1,84,49,12.72,12.72,0,0,1,87.7,39.7ZM44,92h72v24H44Zm16,48h56v56H60Zm80,56V140h56v56Z"/></symbol>
+    <symbol id="i-otra" viewBox="0 0 256 256"><path d="M228,48V96a12,12,0,0,1-12,12H168a12,12,0,0,1,0-24h19l-7.8-7.8a75.55,75.55,0,0,0-53.32-22.26h-.43A75.49,75.49,0,0,0,72.39,75.57,12,12,0,1,1,55.61,58.41a99.38,99.38,0,0,1,69.87-28.47H126A99.42,99.42,0,0,1,196.2,59.23L204,67V48a12,12,0,0,1,24,0ZM183.61,180.43a75.49,75.49,0,0,1-53.09,21.63h-.43A75.55,75.55,0,0,1,76.77,179.8L69,172H88a12,12,0,0,0,0-24H40a12,12,0,0,0-12,12v48a12,12,0,0,0,24,0V189l7.8,7.8A99.42,99.42,0,0,0,130,226.06h.56a99.38,99.38,0,0,0,69.87-28.47,12,12,0,0,0-16.78-17.16Z"/></symbol>
+    <symbol id="i-flecha" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></symbol>
+    <symbol id="i-abajo" viewBox="0 0 256 256"><path d="M216.49,104.49l-80,80a12,12,0,0,1-17,0l-80-80a12,12,0,0,1,17-17L128,159l71.51-71.52a12,12,0,0,1,17,17Z"/></symbol>
+    <symbol id="i-comparar" viewBox="0 0 256 256"><path d="M216.49,184.49l-32,32a12,12,0,0,1-17-17L179,188H48a12,12,0,0,1,0-24H179l-11.52-11.51a12,12,0,0,1,17-17l32,32A12,12,0,0,1,216.49,184.49Zm-145-64a12,12,0,0,0,17-17L77,92H208a12,12,0,0,0,0-24H77L88.49,56.49a12,12,0,0,0-17-17l-32,32a12,12,0,0,0,0,17Z"/></symbol>
+    <symbol id="i-carrito" viewBox="0 0 256 256"><path d="M233.21,56.31A12,12,0,0,0,224,52H66L60.53,21.85A12,12,0,0,0,48.73,12H24a12,12,0,0,0,0,24H38.71L63.62,173a28,28,0,0,0,4.07,10.21A32,32,0,1,0,123,196h34a32,32,0,1,0,31-24H91.17a4,4,0,0,1-3.93-3.28L84.92,156H196.1a28,28,0,0,0,27.55-23l12.16-66.86A12,12,0,0,0,233.21,56.31ZM100,204a8,8,0,1,1-8-8A8,8,0,0,1,100,204Zm88,8a8,8,0,1,1,8-8A8,8,0,0,1,188,212Zm12-83.28A4,4,0,0,1,196.1,132H80.56L70.38,76H209.62Z"/></symbol>
+
+    <symbol id="i-izq" viewBox="0 0 256 256"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></symbol>
+    <symbol id="i-der" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></symbol>
+    <symbol id="i-pausa" viewBox="0 0 256 256"><path d="M200,28H160a20,20,0,0,0-20,20V208a20,20,0,0,0,20,20h40a20,20,0,0,0,20-20V48A20,20,0,0,0,200,28Zm-4,176H164V52h32ZM96,28H56A20,20,0,0,0,36,48V208a20,20,0,0,0,20,20H96a20,20,0,0,0,20-20V48A20,20,0,0,0,96,28ZM92,204H60V52H92Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 256 256"><path d="M234.49,111.07,90.41,22.94A20,20,0,0,0,60,39.87V216.13a20,20,0,0,0,30.41,16.93l144.08-88.13a19.82,19.82,0,0,0,0-33.86ZM84,208.85V47.15L216.16,128Z"/></symbol>
+    <symbol id="i-orden" viewBox="0 0 256 256"><path d="M120.49,167.51a12,12,0,0,1,0,17l-32,32a12,12,0,0,1-17,0l-32-32a12,12,0,1,1,17-17L68,179V48a12,12,0,0,1,24,0V179l11.51-11.52A12,12,0,0,1,120.49,167.51Zm96-96-32-32a12,12,0,0,0-17,0l-32,32a12,12,0,0,0,17,17L164,77V208a12,12,0,0,0,24,0V77l11.51,11.52a12,12,0,0,0,17-17Z"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 256 256"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></symbol>
+    <symbol id="i-enviar" viewBox="0 0 256 256"><path d="M231.87,114l-168-95.89A20,20,0,0,0,35.1,42.53L66.8,128,35.1,213.47A20,20,0,0,0,53.82,240a20.12,20.12,0,0,0,10-2.68l.07,0,168-96.07a20,20,0,0,0,0-34.82ZM63.43,211.46,89.65,140H136a12,12,0,0,0,0-24H89.65L63.43,44.54,206.22,128Z"/></symbol>
+    <symbol id="i-regla" viewBox="0 0 256 256"><path d="M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z"/></symbol>
+    <!-- 24 px de línea (los del boceto del design system) -->
+    <symbol id="i24-buscar" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i24-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i24-atras" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i24-flecha" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i24-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i24-aviso" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i24-error" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i24-corazon" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    <symbol id="i24-si" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i24-no" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="trama-rayas" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#000" stroke-width="2.4"/>
+    </pattern>
+    <pattern id="trama-puntos" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.8" fill="#000"/><circle cx="8" cy="8" r="1.8" fill="#000"/>
+    </pattern>
+  </defs>
+</svg>
+
+
+<div class="doc">
+  <header class="doc-cabecera">
+    <h1 class="doc-titulo">Boceto de pantallas</h1>
+    <p class="doc-nota"><strong>Solo para revisión, no es la web.</strong> Paso 8 del pipeline (ui-agent), v1.0, 05-12-2026. Seis pantallas, cada una en un marco de móvil (375 px, diseñado primero) y otro de escritorio (1280 px). Dentro de cada marco la página se desplaza como en un dispositivo; los drawers y los modales se abren dentro del marco. Todo lo marcado <span class="ejemplo">Ejemplo</span> es inventado para enseñar la forma (productos, tiendas, recuentos, textos de criterio); ningún precio es real ("00,00 €"). Los títulos comerciales y los antetítulos H1 son ejemplos pendientes de aprobación del usuario. CSS, iconos e ilustraciones copiados del boceto del design system (v1.4); especificación completa en <code>docs/pipeline/08-ui.md</code>.</p>
+    <div class="doc-controles" role="group" aria-label="Controles del boceto">
+      <button class="btn btn--secundario" type="button" id="cambiar-marca"><span class="btn-t">Probar otro nombre de marca</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button>
+      <button class="btn btn--secundario" type="button" id="toggle-rm" aria-pressed="false"><span class="btn-t">Simular "reducir movimiento"</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-ajustes"/></svg></button>
+      <span class="doc-nota" id="marca-actual" aria-live="polite"></span>
+    </div>
+    <nav class="doc-indice" aria-label="Pantallas del boceto"><ol>
+      <li><a href="#p1">1. Portada</a></li><li><a href="#p2">2. Listado con filtros</a></li><li><a href="#p3">3. Ficha de producto</a></li><li><a href="#p4">4. Regalos con ruleta</a></li><li><a href="#p5">5. Asistente</a></li><li><a href="#p6">6. Guía</a></li><li><a href="#pendiente">Pendiente</a></li>
+    </ol></nav>
+  </header>
+
+  <section class="p-sec" id="p1" aria-labelledby="p1-t">
+    <h2 class="doc-h2" id="p1-t">1. Portada</h2>
+    <p class="doc-sub">H1 de SEO como antetítulo y título comercial debajo. Tres accesos en orden fijo, bloque de temporada (diciembre: Navidad y Reyes), carrusel de ideas por edad que avanza solo cada 5 s con botón "Pausar" visible, carruseles de producto y de presupuesto, bloque de confianza. Sin ningún modal al llegar (Google penaliza en móvil las ventanas que tapan el contenido al entrar desde el buscador). Entradas al hacer scroll: fundido y subida de 16 px; con "reducir movimiento", sin desplazamiento.</p>
+    <div class="estados-ctl" role="group" aria-label="Estado de la portada"><p class="estados-ctl-t">Estado</p>
+      <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Normal</button><button class="tramo" type="button" data-estado="cargando" aria-pressed="false">Cargando</button><button class="tramo" type="button" data-estado="sintemporada" aria-pressed="false">Sin bloque de temporada</button><button class="tramo" type="button" data-estado="previa" aria-pressed="false">Vista previa sin precios</button>
+    </div>
+    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 px · Portada/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="portada" role="region" aria-label="Portada en móvil"></div></div></div>
+    <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Portada/Escritorio (desplázate en horizontal si tu pantalla es estrecha)</p><div class="dispositivo dispositivo--escritorio" data-pantalla="portada" role="region" aria-label="Portada en escritorio"></div></div>
+  </section>
+
+  <section class="p-sec" id="p2" aria-labelledby="p2-t">
+    <h2 class="doc-h2" id="p2-t">2. Listado de categoría con filtros</h2>
+    <p class="doc-sub">"Botas de fútbol para niños y niñas". "Filtrar" y "Ordenar" abren un drawer (desde abajo en móvil, lateral en escritorio) con el pie fuera de la zona que se desplaza. Chips de filtros activos, contador en región de estado, coincidencia con colección, filas con Guardar y Comparar (bandeja inferior). Prueba con el teclado: Escape cierra y el foco vuelve al botón.</p>
+    <div class="estados-ctl" role="group" aria-label="Estado del listado"><p class="estados-ctl-t">Estado</p>
+      <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Normal</button><button class="tramo" type="button" data-estado="cargando" aria-pressed="false">Cargando</button><button class="tramo" type="button" data-estado="error" aria-pressed="false">Error al cargar</button><button class="tramo" type="button" data-estado="vacio" aria-pressed="false">Sin resultados (E3)</button><button class="tramo" type="button" data-estado="pocos" aria-pressed="false">Pocos productos (E11)</button><button class="tramo" type="button" data-estado="previa" aria-pressed="false">Vista previa sin precios</button>
+    </div>
+    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 px · Listado/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="listado" role="region" aria-label="Listado en móvil"></div></div></div>
+    <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Listado/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="listado" role="region" aria-label="Listado en escritorio"></div></div>
+  </section>
+
+  <section class="p-sec" id="p3" aria-labelledby="p3-t">
+    <h2 class="doc-h2" id="p3-t">3. Ficha de producto con tabla de ofertas</h2>
+    <p class="doc-sub">Galería en carrusel, veredicto ("Respuesta corta"), resumen de precio alto en móvil, "Elegir talla" en drawer (con "No sé su talla" a la vista), complementos y "¿Te ha ayudado?" antes de las ofertas, grupos de ofertas en orden fijo. "¿El precio no coincide? Avísanos" abre un drawer con formulario; al enviar, un modal confirma "Gracias, lo revisamos" y el foco vuelve al enlace.</p>
+    <div class="estados-ctl" role="group" aria-label="Estado de la ficha"><p class="estados-ctl-t">Estado</p>
+      <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Normal</button><button class="tramo" type="button" data-estado="cargando" aria-pressed="false">Cargando precios</button><button class="tramo" type="button" data-estado="error" aria-pressed="false">Error en precios (E1)</button><button class="tramo" type="button" data-estado="talla" aria-pressed="false">Talla elegida</button><button class="tramo" type="button" data-estado="e5" aria-pressed="false">Talla agotada (E5)</button><button class="tramo" type="button" data-estado="sintalla" aria-pressed="false">Feed sin talla</button><button class="tramo" type="button" data-estado="agotado" aria-pressed="false">Todo agotado (E6b)</button><button class="tramo" type="button" data-estado="descatalogado" aria-pressed="false">Descatalogado (E9)</button><button class="tramo" type="button" data-estado="regalo" aria-pressed="false">Modo regalo</button><button class="tramo" type="button" data-estado="previa" aria-pressed="false">Vista previa sin precios</button>
+    </div>
+    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 px · Ficha/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="ficha" role="region" aria-label="Ficha en móvil"></div></div></div>
+    <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Ficha/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="ficha" role="region" aria-label="Ficha en escritorio"></div></div>
+  </section>
+
+  <section class="p-sec" id="p4" aria-labelledby="p4-t">
+    <h2 class="doc-h2" id="p4-t">4. Regalos por edad y presupuesto, con ruleta</h2>
+    <p class="doc-sub">"Regalos de fútbol para niños de 11 y 12 años". Tramos de precio como primer control, aviso de plazos de temporada, "Si no sabes cuál elegir" y la ruleta (solo con más de 6 ideas), ideas por tipo en carruseles ordenadas por etiqueta de talla.</p>
+    <div class="estados-ctl" role="group" aria-label="Estado de regalos"><p class="estados-ctl-t">Estado</p>
+      <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Normal</button><button class="tramo" type="button" data-estado="tramo" aria-pressed="false">Tramo elegido</button><button class="tramo" type="button" data-estado="sinideas" aria-pressed="false">Tramo sin ideas</button><button class="tramo" type="button" data-estado="sinruleta" aria-pressed="false">6 ideas o menos (sin ruleta)</button><button class="tramo" type="button" data-estado="cargando" aria-pressed="false">Cargando</button><button class="tramo" type="button" data-estado="error" aria-pressed="false">Error al cargar</button><button class="tramo" type="button" data-estado="compartida" aria-pressed="false">Vista compartida</button>
+    </div>
+    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 px · Regalos/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="regalos" role="region" aria-label="Regalos en móvil"></div></div></div>
+    <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Regalos/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="regalos" role="region" aria-label="Regalos en escritorio"></div></div>
+  </section>
+
+  <section class="p-sec" id="p5" aria-labelledby="p5-t">
+    <h2 class="doc-h2" id="p5-t">5. Asistente "Encuentra tu bota"</h2>
+    <p class="doc-sub">Funciona: responde las 4 preguntas (avance a los 250 ms) y verás el resultado. "Pista o pabellón" lleva a zapatillas de fútbol sala; "No lo sé" y "Juega en varios", al resultado por tipo de campo; "Hasta 30 €" enseña la relajación. "Empezar de nuevo" (estado Retomar) pide confirmación en un modal.</p>
+    <div class="estados-ctl" role="group" aria-label="Estado del asistente"><p class="estados-ctl-t">Estado</p>
+      <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Preguntas</button><button class="tramo" type="button" data-estado="retomar" aria-pressed="false">Retomar</button><button class="tramo" type="button" data-estado="resultado" aria-pressed="false">Resultado</button><button class="tramo" type="button" data-estado="nose" aria-pressed="false">Resultado "No lo sé"</button><button class="tramo" type="button" data-estado="varios" aria-pressed="false">Resultado "Juega en varios"</button><button class="tramo" type="button" data-estado="e7" aria-pressed="false">Sin coincidencias (E7)</button><button class="tramo" type="button" data-estado="error" aria-pressed="false">Error al calcular</button>
+    </div>
+    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 px · Asistente/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="asistente" role="region" aria-label="Asistente en móvil"></div></div></div>
+    <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Asistente/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="asistente" role="region" aria-label="Asistente en escritorio"></div></div>
+  </section>
+
+  <section class="p-sec" id="p6" aria-labelledby="p6-t">
+    <h2 class="doc-h2" id="p6-t">6. Guía editorial</h2>
+    <p class="doc-sub">"Qué talla de balón de fútbol necesitas". La tabla de tallas por categoría no tiene todavía fuente aprobada (RFEF o federación territorial): sus celdas dicen "Pendiente" y la tabla no se publica hasta tenerla. Estado "Sin fuente todavía": cómo se ve la guía si se publica antes.</p>
+    <div class="estados-ctl" role="group" aria-label="Estado de la guía"><p class="estados-ctl-t">Estado</p>
+      <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Con tabla (fuente pendiente)</button><button class="tramo" type="button" data-estado="sinfuente" aria-pressed="false">Sin fuente todavía</button><button class="tramo" type="button" data-estado="sinproductos" aria-pressed="false">Productos sin cargar</button>
+    </div>
+    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 px · Guia/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="guia" role="region" aria-label="Guía en móvil"></div></div></div>
+    <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Guia/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="guia" role="region" aria-label="Guía en escritorio"></div></div>
+  </section>
+
+  <section class="p-sec" id="pendiente" aria-labelledby="pend-t">
+    <h2 class="doc-h2" id="pend-t">Pendiente (no diseñado en este paso)</h2>
+    <p class="doc-sub">Los enlaces de los marcos que no llevan a una de las seis pantallas apuntan aquí. Siguen en docs/PENDIENTES.md, sección 13: buscador abierto, comparador, hubs y resto de categorías, páginas legales, 404 y error, banner de cookies, newsletter.</p>
+  </section>
+</div>
+
+<!-- =====================================================================
+     PIEZAS COMUNES (se insertan en cada pantalla)
+     ===================================================================== -->
+<template id="inc-cabecera">
+  <header class="cab">
+    <div class="cab-fila">
+      <a class="logo" href="#p1"><svg class="logo-simbolo" viewBox="0 0 40 48" aria-hidden="true"><use href="#sym-logo-peq"/></svg><span class="logo-nombre"><span data-marca>Cortita y al pie</span><span class="sr">, inicio</span></span></a>
+      <form class="buscador buscador-escritorio" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-e">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-e" type="search" placeholder="Busca botas, balones…"></form>
+      <div class="cab-acciones"><button class="boton-icono boton-menu" type="button" aria-label="Menú" aria-haspopup="dialog" data-abre="menu"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px"><use href="#i24-menu"/></svg></button></div>
+    </div>
+    <form class="buscador buscador-movil" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-m">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-m" type="search" placeholder="Busca botas, balones…"></form>
+    <nav class="nav" aria-label="Principal"><ul>
+      <li><a href="#p4">Regalos</a></li><li><a href="#p2">Botas</a></li><li><a href="#pendiente">Fútbol sala</a></li><li><a href="#pendiente">Balones</a></li><li><a href="#pendiente">Guantes de portero</a></li><li><a href="#pendiente">Espinilleras</a></li><li><a href="#pendiente">Camisetas</a></li><li><a href="#pendiente">Entrenador y árbitro</a></li><li><a href="#p6">Guías</a></li>
+    </ul></nav>
+  </header>
+</template>
+
+<template id="inc-pie">
+  <footer class="pie">
+    <div class="pie-cols">
+      <div><h2>Regalos</h2><ul><li><a href="#p4">Para niños de 11 y 12 años</a></li><li><a href="#pendiente">Regalos de fútbol baratos</a></li><li><a href="#pendiente">Para su entrenador</a></li></ul></div>
+      <div><h2>Productos</h2><ul><li><a href="#p2">Botas para niños y niñas</a></li><li><a href="#pendiente">Balones de fútbol</a></li><li><a href="#pendiente">Guantes de portero</a></li></ul></div>
+      <div><h2>Guías</h2><ul><li><a href="#p6">Talla de balón</a></li><li><a href="#pendiente">Tipos de tacos</a></li><li><a href="#pendiente">Talla de botas</a></li></ul></div>
+      <div><h2>Sobre nosotros</h2><ul><li><a href="#pendiente">Cómo elegimos</a></li><li><a href="#pendiente">Afiliación</a></li><li><a href="#pendiente">Autenticidad de camisetas</a></li><li><a href="#pendiente">Aviso legal y privacidad</a></li></ul></div>
+    </div>
+    <p class="texto-sec">Si compras desde nuestros enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.</p>
+    <p class="texto-sec">Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+    <p class="texto-sec">Equipo <span data-marca>Cortita y al pie</span> · <button class="enlace-accion" type="button">Configurar cookies</button></p>
+  </footer>
+</template>
+
+<template id="inc-capas">
+  <div class="velo" hidden data-velo></div>
+  <div class="drawer drawer--pantalla" role="dialog" aria-modal="true" aria-labelledby="menu-t" data-capa="menu" hidden>
+    <div class="drawer-cab"><h2 class="drawer-t" id="menu-t" tabindex="-1" data-foco-inicial>Menú</h2><button class="enlace-accion" type="button" data-cierra>Cerrar</button></div>
+    <div class="drawer-cuerpo"><nav aria-label="Principal (menú)"><ul class="menu-lista">
+      <li><a href="#p4">Regalos <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li><li><a href="#p2">Botas <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li><li><a href="#pendiente">Fútbol sala <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li><li><a href="#pendiente">Balones <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li><li><a href="#pendiente">Guantes de portero <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li><li><a href="#pendiente">Espinilleras <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li><li><a href="#pendiente">Camisetas <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li><li><a href="#pendiente">Entrenador y árbitro <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li><li><a href="#p6">Guías <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li>
+    </ul></nav></div>
+  </div>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="comp-t" data-capa="compartir" hidden>
+    <div class="drawer-cab"><h2 class="drawer-t" id="comp-t" tabindex="-1">Compartir</h2><button class="enlace-accion" type="button" data-cierra>Cerrar</button></div>
+    <div class="drawer-cuerpo">
+      <p class="medida">En el móvil se abre directamente el menú de compartir del teléfono. Si no está disponible (como en muchos ordenadores), copia el enlace y pégalo donde quieras.</p>
+      <div class="campo campo--verde"><label for="comp-url">Enlace de esta página</label><input id="comp-url" type="text" readonly value="https://cortitayalpie.com/…" data-foco-inicial></div>
+      <p class="mensaje-estado" role="status" data-copiado></p>
+    </div>
+    <div class="drawer-pie"><button class="btn btn--primario" type="button" data-copiar><span class="btn-t">Copiar enlace</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-copiar"/></svg></button></div>
+  </div>
+</template>
+
+<!-- =====================================================================
+     1. PORTADA
+     ===================================================================== -->
+<template id="tpl-portada">
+  <div class="pantalla marco">
+    <div data-incluir="cabecera"></div>
+    <main>
+      <div class="heroe">
+        <div class="heroe-texto">
+          <hgroup>
+            <h1 class="h1-seo antetitulo">Botas, balones y regalos de fútbol, elegidos con criterio</h1>
+            <p class="display" style="margin-top:var(--esp-3)">Fútbol sin rodeos.</p>
+          </hgroup>
+          <p style="margin-top:var(--esp-3)">Te decimos qué mirar y comparamos precios de varias tiendas, con la fecha en que los comprobamos.</p>
+        </div>
+        <svg class="heroe-ilus" viewBox="0 0 320 260" aria-hidden="true"><use href="#sym-heroe"/></svg>
+      </div>
+
+      <ul class="accesos">
+        <li class="aparece" style="--i:0"><a class="acceso" href="#p2"><svg class="acceso-ilus" viewBox="0 0 120 120" aria-hidden="true" width="56" height="56"><use href="#sym-bota"/></svg><span class="acceso-t">Para mi hijo o hija<span class="acceso-d">Botas, espinilleras y guantes por edad</span></span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li>
+        <li class="aparece" style="--i:1"><a class="acceso" href="#p4"><svg class="acceso-ilus" viewBox="0 0 120 120" aria-hidden="true" width="56" height="56"><use href="#sym-regalo"/></svg><span class="acceso-t">Para regalar<span class="acceso-d">Ideas por edad y presupuesto, sin saber de fútbol</span></span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li>
+        <li class="aparece" style="--i:2"><a class="acceso" href="#p3"><svg class="acceso-ilus" viewBox="0 0 120 120" aria-hidden="true" width="56" height="56"><use href="#sym-camiseta"/></svg><span class="acceso-t">Para mí<span class="acceso-d">Compara precios del modelo que buscas</span></span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li>
+      </ul>
+
+      <section class="temporada aparece" aria-labelledby="po-temp-t" data-estados="normal cargando previa">
+        <svg class="temporada-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-regalo"/></svg>
+        <div>
+          <h2 class="temporada-t" id="po-temp-t">Regalos de Navidad y Reyes</h2>
+          <p style="margin:var(--esp-2) 0 0">Ideas por edad y por presupuesto. ¿Es para Reyes? Mira el plazo de entrega en la tienda antes de pagar.</p>
+        </div>
+        <a class="btn btn--primario" href="#p4"><span class="btn-t">Ver regalos</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
+      </section>
+
+      <div class="bloque" data-estados="normal previa sintemporada"><div data-gen="carr:po-ideas"></div></div>
+      <div class="bloque"><div data-gen="carr:po-prod"></div></div>
+      <div class="bloque" data-estados="normal sintemporada"><div data-gen="carr:po-sel"></div></div>
+      <div class="bloque" data-estados="previa"><div data-gen="carr:po-sel-previa"></div></div>
+      <div class="bloque" data-estados="cargando" aria-busy="true">
+        <h2 class="seccion-t">Nuestra selección</h2>
+        <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
+        <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
+      </div>
+      <div class="bloque" data-estados="normal sintemporada"><div data-gen="carr:po-precio"></div></div>
+
+      <section class="bloque aparece" aria-labelledby="po-conf-t">
+        <h2 class="seccion-t" id="po-conf-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">Cómo elegimos</h2>
+        <p class="medida" style="margin-top:var(--esp-3)"><span class="ejemplo">Ejemplo</span> Recomendamos lo que encaja con cada jugador, no lo que más comisión deja. Si compras desde nuestros enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.</p>
+        <a class="enlace-suelto" href="#pendiente">Lee cómo elegimos y cómo nos financiamos</a>
+      </section>
+    </main>
+    <div data-incluir="pie"></div>
+  </div>
+  <div class="capas"></div>
+</template>
+
+<!-- =====================================================================
+     2. LISTADO
+     ===================================================================== -->
+<template id="tpl-listado">
+  <div class="pantalla marco">
+    <div data-incluir="cabecera" data-actual="Botas"></div>
+    <main>
+      <div class="cabeza">
+        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Botas de fútbol</a></li><li><a href="#p2" aria-current="page">Para niños y niñas</a></li></ol></nav>
+        <h1 class="titulo-pag">Botas de fútbol para niños y niñas</h1>
+        <p class="firma">Actualizado el <time datetime="2026-12-05">05/12/2026</time> · Equipo <span data-marca>Cortita y al pie</span></p>
+        <section class="respuesta-corta medida" aria-labelledby="li-rc"><h2 id="li-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Elige primero por el campo donde juega y después por cómo se calza: si aún no se ata los cordones, mejor velcro o sin cordones. La talla, en la ficha de cada bota.</p></section>
+        <div class="fila-acciones">
+          <button class="btn btn--secundario" type="button" data-abre="compartir" aria-haspopup="dialog"><span class="btn-t">Compartir</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-compartir"/></svg></button>
+          <a class="btn btn--secundario" href="#p5"><span class="btn-t">Encuentra su bota en 4 preguntas</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
+        </div>
+      </div>
+
+      <div class="bloque" data-estados="normal cargando error vacio pocos"><div data-gen="carr:li-sel"></div></div>
+
+      <section class="bloque" aria-labelledby="li-todas-t">
+        <h2 class="seccion-t" id="li-todas-t">Todas las botas para niños y niñas</h2>
+        <div class="herramientas">
+          <button class="btn btn--secundario" type="button" data-abre="filtros" aria-haspopup="dialog" data-estados="normal cargando error vacio pocos previa"><span class="btn-t">Filtrar <span class="cuenta" data-cuenta>(2)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-ajustes"/></svg></button>
+          <button class="btn btn--secundario" type="button" data-abre="orden" aria-haspopup="dialog" data-estados="normal cargando error vacio pocos"><span class="btn-t">Ordenar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-orden"/></svg></button>
+        </div>
+        <p class="contador" role="status" data-contador><span class="ejemplo">Ejemplo</span> 12 botas</p>
+        <ul class="chips" aria-label="Filtros activos" data-chips></ul>
+        <p class="coincide" data-estados="normal">Ver la selección: <a href="#pendiente">Botas de fútbol para césped artificial</a></p>
+
+        <ul class="filas" data-gen="filas:ninos" data-estados="normal"></ul>
+        <ul class="filas" data-gen="filas:previa" data-estados="previa"></ul>
+        <div data-estados="cargando" aria-busy="true">
+          <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
+          <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
+          <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
+        </div>
+        <div class="estado-error" data-estados="error">
+          <p role="status"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-error"/></svg><span>No hemos podido cargar las botas. Inténtalo de nuevo.</span></p>
+          <button class="btn btn--secundario" type="button" data-reintentar><span class="btn-t">Reintentar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button>
+        </div>
+        <div class="vacio" data-estados="vacio">
+          <svg class="vacio-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg>
+          <h3 class="vacio-t">No hay botas con estos filtros.</h3>
+          <p>Quita uno para ver más:</p>
+          <ul class="quitar-lista">
+            <li><button class="enlace-accion" type="button">Quitar «Velcro» <span class="texto-sec">&nbsp;(<span class="ejemplo">Ejemplo</span> 12 botas)</span></button></li>
+            <li><button class="enlace-accion" type="button">Quitar «Pista o pabellón (IC)» <span class="texto-sec">&nbsp;(<span class="ejemplo">Ejemplo</span> 4 botas)</span></button></li>
+          </ul>
+          <button class="btn btn--secundario" type="button"><span class="btn-t">Quitar todos los filtros</span></button>
+        </div>
+        <div data-estados="pocos">
+          <ul class="filas" data-gen="filas:pocos"></ul>
+          <p class="aviso-linea"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Ahora hay pocas opciones con estos filtros. Mira también <a href="#pendiente">botas sin cordones</a> o <a href="#pendiente">botas multitacos</a>.</span></p>
+        </div>
+
+        <div class="fila-acciones" style="margin-top:var(--esp-6)" data-estados="normal previa">
+          <button class="btn btn--secundario" type="button" data-ver-mas><span class="btn-t">Ver más botas</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-abajo"/></svg></button>
+          <nav aria-label="Páginas"><a class="enlace-suelto" href="#p2" aria-current="page">Página 1</a> · <a class="enlace-suelto" href="#p2">Página 2</a></nav>
+        </div>
+        <p class="mensaje-estado" role="status" data-ver-mas-estado></p>
+      </section>
+
+      <div class="bloque"><div data-gen="carr:li-lat"></div></div>
+
+      <section class="bloque aparece" aria-labelledby="li-mirar-t">
+        <h2 class="seccion-t" id="li-mirar-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">Qué mirar antes de comprar</h2>
+        <ol class="medida" style="padding-left:var(--esp-5)">
+          <li><span class="ejemplo">Ejemplo</span> El campo donde juega: cada suela es para un tipo de campo.</li>
+          <li>Si se ata los cordones sin ayuda.</li>
+          <li>La talla: se elige en la ficha, con la tabla de la marca.</li>
+        </ol>
+      </section>
+
+      <section class="bloque faq" aria-labelledby="li-faq-t">
+        <h2 class="seccion-t" id="li-faq-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">Preguntas frecuentes</h2>
+        <details><summary><span><span class="ejemplo">Ejemplo</span> ¿Qué botas necesita para césped artificial?</span></summary><p>Respuesta aprobada por el equipo, con enlace a la guía de tipos de tacos.</p></details>
+        <details><summary><span><span class="ejemplo">Ejemplo</span> ¿Con velcro o con cordones?</span></summary><p>Respuesta aprobada por el equipo.</p></details>
+      </section>
+    </main>
+    <div data-incluir="pie"></div>
+  </div>
+  <div class="capas">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="fil-t" data-capa="filtros" hidden>
+      <div class="drawer-cab"><h2 class="drawer-t" id="fil-t" tabindex="-1" data-foco-inicial>Filtrar</h2><button class="enlace-accion" type="button" data-cierra>Cerrar</button></div>
+      <form class="drawer-cuerpo" onsubmit="return false" data-filtros>
+        <p class="nota" style="margin:0 0 var(--esp-4)"><span class="ejemplo">Ejemplo</span> Grupos y recuentos de ejemplo: salen de los atributos de cada tipo de producto.</p>
+        <fieldset class="filtro"><legend>Tipo de campo</legend><ul class="casillas">
+          <li><label class="casilla"><input type="checkbox" value="Césped artificial (AG)" checked> Césped artificial (AG) <span class="casilla-n">(12)</span></label></li>
+          <li><label class="casilla"><input type="checkbox" value="Hierba natural (FG)"> Hierba natural (FG) <span class="casilla-n">(8)</span></label></li>
+          <li><label class="casilla"><input type="checkbox" value="Tierra (TF)"> Tierra (TF) <span class="casilla-n">(5)</span></label></li>
+          <li><label class="casilla casilla--vacia"><input type="checkbox" value="Pista o pabellón (IC)" disabled> Pista o pabellón (IC) <span class="casilla-n">(0)</span></label></li>
+        </ul><p class="nota">¿No sabes qué campo es? <a href="#pendiente">Guía de tipos de tacos</a></p></fieldset>
+        <fieldset class="filtro"><legend>Cierre</legend><ul class="casillas">
+          <li><label class="casilla"><input type="checkbox" value="Con cordones"> Con cordones <span class="casilla-n">(14)</span></label></li>
+          <li><label class="casilla"><input type="checkbox" value="Velcro" checked> Velcro <span class="casilla-n">(6)</span></label></li>
+          <li><label class="casilla"><input type="checkbox" value="Sin cordones"> Sin cordones <span class="casilla-n">(4)</span></label></li>
+        </ul></fieldset>
+        <fieldset class="filtro"><legend>Precio máximo</legend><ul class="casillas">
+          <li><label class="casilla"><input type="radio" name="precio" value="" checked> Sin límite</label></li>
+          <li><label class="casilla"><input type="radio" name="precio" value="Hasta 30 €"> Hasta 30 € <span class="casilla-n">(5)</span></label></li>
+          <li><label class="casilla"><input type="radio" name="precio" value="Hasta 50 €"> Hasta 50 € <span class="casilla-n">(9)</span></label></li>
+          <li><label class="casilla"><input type="radio" name="precio" value="Hasta 100 €"> Hasta 100 € <span class="casilla-n">(12)</span></label></li>
+        </ul><p class="nota">Las botas sin precio en nuestra web (por ejemplo, las de Amazon) no aparecen al filtrar por precio.</p></fieldset>
+        <fieldset class="filtro"><legend>Para quién</legend><ul class="casillas">
+          <li><label class="casilla"><input type="checkbox" value="Niña"> Niña (incluye unisex) <span class="casilla-n">(10)</span></label></li>
+          <li><label class="casilla"><input type="checkbox" value="Niño"> Niño (incluye unisex) <span class="casilla-n">(11)</span></label></li>
+        </ul></fieldset>
+        <fieldset class="filtro"><legend>Talla <span class="texto-sec" style="font-weight:400">(solo si la tienda nos la da)</span></legend><div class="tallas">
+          <label class="talla"><input type="checkbox" value="Talla 30"><span>30</span></label><label class="talla"><input type="checkbox" value="Talla 31"><span>31</span></label><label class="talla"><input type="checkbox" value="Talla 32"><span>32</span></label><label class="talla"><input type="checkbox" value="Talla 33"><span>33</span></label><label class="talla"><input type="checkbox" value="Talla 34"><span>34</span></label><label class="talla"><input type="checkbox" value="Talla 35"><span>35</span></label>
+        </div></fieldset>
+        <p class="sr" role="status" data-filtros-estado></p>
+      </form>
+      <div class="drawer-pie"><button class="enlace-accion" type="button" data-quitar-todos>Quitar todos</button><button class="btn btn--primario" type="button" data-aplicar-filtros><span class="btn-t">Ver <span data-n>12</span> botas</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button></div>
+    </div>
+
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="ord-t" data-capa="orden" hidden>
+      <div class="drawer-cab"><h2 class="drawer-t" id="ord-t" tabindex="-1">Ordenar</h2><button class="enlace-accion" type="button" data-cierra>Cerrar</button></div>
+      <form class="drawer-cuerpo" onsubmit="return false">
+        <fieldset class="filtro"><legend class="sr">Orden de la lista</legend><ul class="casillas">
+          <li><label class="casilla"><input type="radio" name="orden" value="Nuestro orden" checked data-foco-inicial> Nuestro orden (primero las que más recomendamos)</label></li>
+          <li><label class="casilla"><input type="radio" name="orden" value="Precio: de menor a mayor"> Precio: de menor a mayor</label></li>
+          <li><label class="casilla"><input type="radio" name="orden" value="Precio: de mayor a menor"> Precio: de mayor a menor</label></li>
+        </ul><p class="nota">Al ordenar por precio, las botas sin precio en nuestra web van al final.</p></fieldset>
+      </form>
+      <div class="drawer-pie"><button class="btn btn--primario" type="button" data-aplicar-orden><span class="btn-t">Ver 12 botas</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button></div>
+    </div>
+
+    <div class="capa-inferior" role="region" aria-labelledby="ban-t" data-bandeja hidden>
+      <p id="ban-t"><strong>Comparar (<span data-ban-n>1</span> de 3)</strong></p>
+      <button class="btn btn--primario btn--compacto" type="button" data-comparar-ir aria-disabled="true"><span class="btn-t">Comparar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-comparar"/></svg></button>
+      <p class="mensaje-estado" role="status" data-ban-estado></p>
+    </div>
+  </div>
+</template>
+
+<!-- =====================================================================
+     3. FICHA
+     ===================================================================== -->
+<template id="tpl-ficha">
+  <div class="pantalla marco">
+    <div data-incluir="cabecera" data-actual="Botas"></div>
+    <main>
+      <div class="cabeza">
+        <a class="volver" href="#p2" data-estados="normal cargando error talla e5 sintalla agotado descatalogado previa"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-atras"/></svg>Volver a Botas de fútbol para niños y niñas</a>
+        <a class="volver" href="#p4" data-estados="regalo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-atras"/></svg>Volver a Regalos de fútbol para niños de 11 y 12 años</a>
+        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Botas de fútbol</a></li><li><a href="#p2">Para niños y niñas</a></li></ol></nav>
+      </div>
+      <div class="ficha">
+        <div class="ficha-galeria"><div data-gen="carr:fi-gal"></div></div>
+
+        <div class="ficha-compra">
+          <h1 class="titulo-pag titulo-pag--ficha"><span class="ejemplo">Ejemplo</span> Bota multitacos de niño, modelo A</h1>
+          <div class="etqs"><span class="etq etq--talla-saber">Hay que saber su talla</span><span class="etq etq--motivo">Césped artificial (AG)</span><span class="etq etq--motivo">Sin cordones</span></div>
+          <div class="fila-acciones" style="margin-top:var(--esp-4)">
+            <button class="btn btn--secundario" type="button" aria-pressed="false" data-guardar-ficha><span class="btn-t">Guardar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-corazon"/></svg></button>
+            <button class="btn btn--secundario" type="button" data-abre="compartir" aria-haspopup="dialog"><span class="btn-t">Compartir</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-compartir"/></svg></button>
+          </div>
+          <div class="mensaje-guardar" role="status" data-msg-guardar></div>
+
+          <section class="respuesta-corta" aria-labelledby="fi-rc"><h2 id="fi-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Buena bota de entrada para césped artificial, sin cordones para que se la ponga solo. Si juega en hierba natural, mira otra versión.</p></section>
+
+          <section class="regalo-bloque" aria-labelledby="fi-reg-t" data-estados="regalo">
+            <h2 id="fi-reg-t">Por qué es buen regalo a esta edad</h2>
+            <p style="margin:0"><span class="ejemplo">Ejemplo</span> Texto aprobado por el equipo para 11 y 12 años.</p>
+            <p class="aviso-linea"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Si no sabes su talla, elige uno sin talla. <a href="#p4">Ver 3 ideas sin talla de este tramo</a></span></p>
+          </section>
+
+          <section aria-labelledby="fi-of-t" style="margin-top:var(--esp-6)">
+            <h2 class="seccion-t seccion-t--sm" id="fi-of-t">Precios en tiendas</h2>
+
+            <div class="complementos" data-estados="normal talla sintalla regalo previa e5" style="margin-top:var(--esp-3)">
+              <p><strong>Con estas botas suele hacer falta:</strong> <a href="#pendiente">espinilleras</a> y <a href="#pendiente">medias</a>.</p>
+              <div class="fila-acciones"><span id="fi-ayuda-t">¿Te ha ayudado esta ficha?</span><button class="btn btn--secundario btn--compacto" type="button" data-ayuda aria-describedby="fi-ayuda-t"><span class="btn-t">Sí</span></button><button class="btn btn--secundario btn--compacto" type="button" data-ayuda aria-describedby="fi-ayuda-t"><span class="btn-t">No</span></button></div>
+              <p class="mensaje-estado" role="status" data-ayuda-estado></p>
+            </div>
+
+            <div class="ofertas-resumen" data-estados="normal cargando error talla e5 sintalla regalo previa">
+              <p class="precio" style="margin:0" data-estados="normal cargando error talla e5 sintalla regalo">Desde 00,00 € <small>en 3 tiendas</small></p>
+              <p class="precio precio--sin-cifra" style="margin:0" data-estados="previa">Precio: consúltalo en cada tienda</p>
+              <p class="comprob" style="margin:var(--esp-1) 0 var(--esp-3)"><span role="status" data-talla-estado>Mostrando todas las tallas</span></p>
+              <button class="btn btn--secundario btn--ancho" type="button" data-abre="talla" aria-haspopup="dialog"><span class="btn-t">Elegir talla</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-regla"/></svg></button>
+            </div>
+
+            <p class="aviso-linea" data-estados="sintalla"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Comprueba la talla en la tienda: estas tiendas no nos dicen qué tallas les quedan.</span></p>
+
+            <div data-estados="e5" style="margin-top:var(--esp-4)">
+              <p class="aviso-linea"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>La talla 33 no aparece disponible en las tiendas que seguimos.</span></p>
+              <p style="margin:0 0 var(--esp-2)">Tallas cercanas disponibles: 32 y 34 <span class="texto-sec">(no son equivalentes: compruébalo antes)</span>.</p>
+              <button class="enlace-accion" type="button" data-ver-todas>Ver todas las ofertas sin filtrar por talla</button>
+            </div>
+
+            <div data-estados="normal talla sintalla regalo">
+              <div class="ofertas-grupo">
+                <h3 class="ofertas-grupo-t">Precios comprobados</h3>
+                <ul class="ofertas">
+                  <li class="oferta">
+                    <div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo A</span><span class="precio">00,00 €</span></div>
+                    <div class="oferta-l2">Disponible · Envío: míralo en la tienda</div>
+                    <p class="comprob" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg><span>Comprobado <time datetime="2026-12-05T09:40">hoy a las 9:40</time></span></p>
+                    <a class="btn btn--primario btn--ancho btn-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en Tienda Ejemplo A <span class="sr">(se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a>
+                  </li>
+                  <li class="oferta">
+                    <div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo B</span><span class="precio">00,00 €</span></div>
+                    <div class="oferta-l2">Disponible · Envío: míralo en la tienda</div>
+                    <p class="comprob comprob--aviso" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Comprobado <time datetime="2026-12-03T18:10">hace 2 días</time> · puede haber cambiado</span></p>
+                    <a class="btn btn--secundario btn--ancho btn-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en Tienda Ejemplo B <span class="sr">(se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a>
+                  </li>
+                </ul>
+              </div>
+              <div class="ofertas-grupo">
+                <h3 class="ofertas-grupo-t">Precios sin comprobar recientemente</h3>
+                <p class="ofertas-grupo-motivo">No cuentan para el "desde" ni para las listas por precio.</p>
+                <ul class="ofertas">
+                  <li class="oferta">
+                    <div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo C</span><span class="precio">00,00 €</span></div>
+                    <div class="oferta-l2">Disponible según la tienda · Envío: míralo en la tienda</div>
+                    <p class="comprob comprob--aviso" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Comprobado <time datetime="2026-11-26T08:00">hace 9 días</time> · puede haber cambiado</span></p>
+                    <a class="btn btn--secundario btn--ancho btn-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en Tienda Ejemplo C <span class="sr">(se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a>
+                  </li>
+                </ul>
+              </div>
+              <div class="ofertas-grupo">
+                <h3 class="ofertas-grupo-t">Sin precio en nuestra web</h3>
+                <p class="ofertas-grupo-motivo">Amazon no nos deja mostrar su precio actualizado todavía. Míralo en su web.</p>
+                <ul class="ofertas">
+                  <li class="oferta">
+                    <div class="oferta-l1"><span class="oferta-tienda">Amazon</span><span class="precio precio--sin-cifra">Precio: consúltalo en Amazon</span></div>
+                    <a class="btn btn--secundario btn--ancho btn-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver precio y disponibilidad en Amazon <span class="sr">(se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a>
+                  </li>
+                </ul>
+              </div>
+              <div class="ofertas-grupo">
+                <h3 class="ofertas-grupo-t">Agotado</h3>
+                <ul class="ofertas">
+                  <li class="oferta oferta--agotada">
+                    <div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo D</span><span class="oferta-l2">Agotado</span></div>
+                    <p class="comprob" style="margin:0">Comprobado <time datetime="2026-12-05T07:15">hoy a las 7:15</time></p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div data-estados="previa">
+              <div class="ofertas-grupo">
+                <h3 class="ofertas-grupo-t">Dónde comprarla</h3>
+                <p class="ofertas-grupo-motivo">Todavía no mostramos precios: míralos en cada tienda.</p>
+                <ul class="ofertas">
+                  <li class="oferta"><div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo A</span></div><a class="btn btn--primario btn--ancho btn-salida" href="#p3"><span class="btn-t">Ver en Tienda Ejemplo A <span class="sr">(se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a></li>
+                  <li class="oferta"><div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo B</span></div><a class="btn btn--secundario btn--ancho btn-salida" href="#p3"><span class="btn-t">Ver en Tienda Ejemplo B <span class="sr">(se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div data-estados="cargando" aria-busy="true"><div class="esq esq-oferta"></div><div class="esq esq-oferta"></div></div>
+
+            <div class="estado-error" data-estados="error">
+              <p role="status"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-error"/></svg><span>No hemos podido cargar los precios. Inténtalo de nuevo.</span></p>
+              <button class="btn btn--secundario" type="button" data-reintentar><span class="btn-t">Reintentar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button>
+            </div>
+
+            <div class="vacio" data-estados="agotado" style="padding-top:var(--esp-4)">
+              <svg class="vacio-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg>
+              <p class="vacio-t">Ahora no está disponible</p>
+              <p>Ahora no lo encontramos disponible en las tiendas que seguimos (comprobado <time datetime="2026-12-05T09:40">hoy a las 9:40</time>). Puede estar en otras.</p>
+              <p class="texto-sec">Abajo tienes alternativas parecidas.</p>
+            </div>
+            <div class="vacio" data-estados="descatalogado" style="padding-top:var(--esp-4)">
+              <svg class="vacio-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg>
+              <p class="vacio-t">Ya no se vende</p>
+              <p>Este modelo ya no se vende en las tiendas que seguimos.</p>
+              <a class="btn btn--primario" href="#p3"><span class="btn-t">Ver el modelo que lo sustituye</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
+            </div>
+
+            <p class="sr" role="status" data-ofertas-estado></p>
+            <p class="afiliacion">Si compras desde estos enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más. <a href="#pendiente">Cómo elegimos</a></p>
+            <p class="linea-reloj" style="margin-top:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg><span>Plazos de entrega y cambios: consúltalos en la tienda.</span></p>
+            <button class="enlace-accion" type="button" data-abre="precio" aria-haspopup="dialog" data-estados="normal talla sintalla regalo e5">¿El precio no coincide? Avísanos</button>
+          </section>
+        </div>
+
+        <div class="ficha-texto">
+          <section aria-labelledby="fi-quien-t" style="margin-top:var(--esp-8)">
+            <h2 class="seccion-t" id="fi-quien-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2);margin-bottom:var(--esp-4)">¿Para quién es?</h2>
+            <div class="si-no">
+              <div><h3>Sí, si…</h3><ul><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-si"/></svg><span><span class="ejemplo">Ejemplo</span> Juega en césped artificial casi siempre.</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-si"/></svg><span>Todavía no se ata los cordones.</span></li></ul></div>
+              <div><h3>Mejor otra, si…</h3><ul><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-no"/></svg><span><span class="ejemplo">Ejemplo</span> Juega en hierba natural: mira la versión FG.</span></li></ul></div>
+            </div>
+          </section>
+          <section aria-labelledby="fi-datos-t" style="margin-top:var(--esp-8)">
+            <h2 class="seccion-t" id="fi-datos-t" style="margin-bottom:var(--esp-3)">Datos</h2>
+            <dl class="datos">
+              <dt>Tipo de campo</dt><dd><span><span class="ejemplo">Ejemplo</span> Césped artificial (AG)</span><a class="enlace-suelto" href="#pendiente">Fuente</a></dd>
+              <dt>Cierre</dt><dd>Sin cordones</dd>
+              <dt>Para quién</dt><dd>Niño o niña</dd>
+              <dt>Tallas</dt><dd>Las que tenga cada tienda</dd>
+            </dl>
+            <p class="nota">Si un dato no tiene fuente, no lo mostramos.</p>
+          </section>
+        </div>
+      </div>
+
+      <div class="bloque" data-estados="normal cargando error talla e5 sintalla regalo previa"><div data-gen="carr:fi-ver"></div></div>
+      <div class="bloque"><div data-gen="carr:fi-alt"></div></div>
+      <section class="bloque" aria-labelledby="fi-tam-t">
+        <h2 class="seccion-t" id="fi-tam-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">También está en</h2>
+        <ul class="accesos" style="border-top:0">
+          <li><a class="acceso" href="#p2" style="grid-template-columns:1fr auto;min-height:var(--control-alto)"><span class="acceso-t" style="font-size:var(--titulo-sm)">Botas de fútbol para niños y niñas</span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li>
+          <li><a class="acceso" href="#pendiente" style="grid-template-columns:1fr auto;min-height:var(--control-alto)"><span class="acceso-t" style="font-size:var(--titulo-sm)">Botas de fútbol sin cordones</span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li>
+          <li><a class="acceso" href="#p4" style="grid-template-columns:1fr auto;min-height:var(--control-alto)"><span class="acceso-t" style="font-size:var(--titulo-sm)">Regalos de fútbol para niños de 8 a 10 años</span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li>
+        </ul>
+      </section>
+    </main>
+    <div data-incluir="pie"></div>
+  </div>
+  <div class="capas">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="ta-t" data-capa="talla" hidden>
+      <div class="drawer-cab"><h2 class="drawer-t" id="ta-t" tabindex="-1" data-foco-inicial>Elegir talla</h2><button class="enlace-accion" type="button" data-cierra>Cerrar</button></div>
+      <div class="drawer-cuerpo">
+        <div data-vista="tallas">
+          <fieldset class="filtro"><legend>Tallas que tienen las tiendas <span class="ejemplo">Ejemplo</span></legend>
+            <div class="tallas">
+              <label class="talla"><input type="radio" name="talla" value="30"><span>30</span></label><label class="talla"><input type="radio" name="talla" value="31"><span>31</span></label><label class="talla"><input type="radio" name="talla" value="32"><span>32</span></label><label class="talla talla--agotada"><input type="radio" name="talla" value="33" data-agotada><span>33<small>agotada</small></span></label><label class="talla"><input type="radio" name="talla" value="34"><span>34</span></label><label class="talla"><input type="radio" name="talla" value="35"><span>35</span></label>
+            </div>
+          </fieldset>
+          <button class="enlace-accion" type="button" data-ver-guia>No sé su talla</button>
+        </div>
+        <div data-vista="guia" hidden>
+          <h3 class="seccion-t seccion-t--sm" tabindex="-1" data-guia-t style="margin:0 0 var(--esp-3)">Cómo acertar con la talla</h3>
+          <ol class="medida" style="padding-left:var(--esp-5)"><li><span class="ejemplo">Ejemplo</span> Mide su pie de talón a dedo, de pie.</li><li>Busca esa medida en la tabla de tallas de la marca, en la tienda.</li><li>Si dudas entre dos tallas, pregunta en la tienda antes de pagar.</li></ol>
+          <p><a href="#pendiente">Guía completa: talla de botas de fútbol</a></p>
+          <button class="enlace-accion" type="button" data-ver-tallas>Volver a las tallas</button>
+        </div>
+        <p class="mensaje-estado" role="status" data-talla-aviso></p>
+      </div>
+      <div class="drawer-pie"><button class="enlace-accion" type="button" data-sin-talla>Ver todas las tallas</button><button class="btn btn--primario" type="button" data-aplicar-talla><span class="btn-t">Ver ofertas en esta talla</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button></div>
+    </div>
+
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="pr-t" data-capa="precio" hidden>
+      <div class="drawer-cab"><h2 class="drawer-t" id="pr-t" tabindex="-1" data-foco-inicial>¿El precio no coincide?</h2><button class="enlace-accion" type="button" data-cierra>Cerrar</button></div>
+      <form class="drawer-cuerpo" onsubmit="return false" data-form-precio novalidate>
+        <p class="medida">Dinos en qué tienda lo has visto distinto y lo revisamos.</p>
+        <fieldset class="filtro" aria-describedby="pr-err" data-grupo-tienda><legend>Tienda</legend><ul class="casillas">
+          <li><label class="casilla"><input type="radio" name="tienda" value="A"> Tienda Ejemplo A</label></li>
+          <li><label class="casilla"><input type="radio" name="tienda" value="B"> Tienda Ejemplo B</label></li>
+          <li><label class="casilla"><input type="radio" name="tienda" value="C"> Tienda Ejemplo C</label></li>
+        </ul><p class="campo-error" id="pr-err" data-err></p></fieldset>
+        <div class="campo campo--naranja"><label for="pr-precio">Precio que ves en la tienda (opcional)</label><input id="pr-precio" type="text" inputmode="decimal" placeholder="00,00 €" autocomplete="off"></div>
+      </form>
+      <div class="drawer-pie"><button class="btn btn--primario" type="button" data-enviar-precio><span class="btn-t">Enviar aviso</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-enviar"/></svg></button></div>
+    </div>
+
+    <div class="aviso" role="dialog" aria-modal="true" aria-labelledby="gr-t" aria-describedby="gr-d" data-capa="gracias" hidden>
+      <div class="aviso-cuerpo"><svg class="aviso-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-balon"/></svg><h2 class="aviso-t" id="gr-t">Gracias, lo revisamos</h2><p id="gr-d" style="margin:0">Revisaremos el precio de esa tienda. Mientras tanto, el que vale es el que ves en la tienda.</p></div>
+      <div class="aviso-pie"><button class="btn btn--primario" type="button" data-cierra data-foco-inicial><span class="btn-t">Entendido</span></button></div>
+    </div>
+  </div>
+</template>
+
+<!-- =====================================================================
+     4. REGALOS
+     ===================================================================== -->
+<template id="tpl-regalos">
+  <div class="pantalla marco">
+    <div data-incluir="cabecera" data-actual="Regalos"></div>
+    <main>
+      <section class="banda" aria-labelledby="re-comp-t" data-estados="compartida">
+        <p class="seccion-t seccion-t--sm" id="re-comp-t">Te han compartido esta selección de 3 regalos</p>
+        <p><span data-marca>Cortita y al pie</span> compara precios de material de fútbol en varias tiendas.</p>
+        <p class="texto-sec">Precios actualizados <time datetime="2026-12-05T10:15">hoy a las 10:15</time>. Pueden no coincidir con los que vio quien te lo envió.</p>
+        <a class="btn btn--secundario" href="#p4"><span class="btn-t">Haz tu propia lista</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
+      </section>
+      <div class="cabeza">
+        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Regalos de fútbol</a></li><li><a href="#p4" aria-current="page">Para niños de 11 y 12 años</a></li></ol></nav>
+      </div>
+      <div class="heroe" style="padding-top:var(--esp-4)">
+        <div class="heroe-texto">
+          <hgroup>
+            <h1 class="h1-seo antetitulo">Regalos de fútbol para niños de 11 y 12 años</h1>
+            <p class="display" style="margin-top:var(--esp-3)">Regalos que aciertan</p>
+          </hgroup>
+          <p style="margin-top:var(--esp-3)"><span class="ejemplo">Ejemplo</span> Ideas elegidas por el equipo para esta edad. Primero van las que no necesitan talla, para que aciertes sin saber de fútbol.</p>
+          <button class="btn btn--secundario" type="button" data-abre="compartir" aria-haspopup="dialog"><span class="btn-t">Compartir</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-compartir"/></svg></button>
+        </div>
+        <svg class="heroe-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-regalo"/></svg>
+      </div>
+
+      <section class="bloque" aria-labelledby="re-tr-t" style="padding-top:0">
+        <h2 class="tramos-t" id="re-tr-t">¿Cuánto quieres gastar?</h2>
+        <ul class="tramos" data-tramos>
+          <li><button class="tramo" type="button" aria-pressed="false">Hasta 10 €</button></li>
+          <li><button class="tramo" type="button" aria-pressed="false">Entre 10 y 20 €</button></li>
+          <li><button class="tramo" type="button" aria-pressed="false">Entre 20 y 40 €</button></li>
+          <li><button class="tramo" type="button" aria-pressed="false">Entre 40 y 70 €</button></li>
+          <li><button class="tramo" type="button" aria-pressed="false">Más de 70 €</button></li>
+        </ul>
+        <p class="contador" role="status" data-tramo-estado>Mostrando todas las ideas</p>
+        <p class="nota" data-estados="tramo">Las ideas sin precio en nuestra web (por ejemplo, las de Amazon) no aparecen al elegir un tramo.</p>
+        <p class="linea-reloj"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg><span>¿Es para Reyes? Mira el plazo de entrega en la tienda antes de pagar.</span></p>
+      </section>
+
+      <div class="bloque" data-estados="sinideas">
+        <div class="vacio" style="padding-top:0">
+          <svg class="vacio-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-regalo"/></svg>
+          <h2 class="vacio-t">Entre 40 y 70 € no tenemos ideas para esta edad todavía</h2>
+          <p>Prueba con el tramo de al lado:</p>
+          <div class="fila-acciones"><button class="btn btn--secundario" type="button" data-tramo-ir="Entre 20 y 40 €"><span class="btn-t">Ver entre 20 y 40 €</span></button><button class="btn btn--secundario" type="button" data-tramo-ir="Más de 70 €"><span class="btn-t">Ver más de 70 €</span></button></div>
+        </div>
+      </div>
+
+      <div class="bloque rejilla-7-5" data-estados="normal tramo sinruleta compartida">
+        <section aria-labelledby="re-si-t">
+          <h2 class="seccion-t" id="re-si-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">Si no sabes cuál elegir</h2>
+          <ul class="filas" data-gen="filas:segura"></ul>
+        </section>
+        <section class="ruleta" aria-labelledby="re-ru-t" data-ruleta data-estados="normal tramo compartida" style="padding-inline:0">
+          <div class="ruleta-cab">
+            <svg class="rueda" viewBox="0 0 120 120" aria-hidden="true" data-rueda><use href="#sym-rueda"/></svg>
+            <div>
+              <h2 class="ruleta-t" id="re-ru-t">¿Sigues sin decidirte?</h2>
+              <p style="margin:var(--esp-1) 0 0;font-size:var(--texto-sm);color:var(--color-texto-secundario)">Te damos una idea al azar entre las que el equipo ha elegido para 11 y 12 años<span data-ru-tramo></span>.</p>
+            </div>
+          </div>
+          <button class="btn btn--primario btn--ancho" type="button" data-girar><span class="btn-t">Ruleta de regalos</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-regalo"/></svg></button>
+          <div class="ruleta-resultado en-espera" data-ru-res>
+            <div class="ruleta-img" data-ru-img></div>
+            <div class="ruleta-idea">
+              <p class="ruleta-idea-t" tabindex="-1" data-ru-t>Pulsa «Ruleta de regalos» y aquí te damos una idea.</p>
+              <p class="ruleta-motivo" data-ru-m></p>
+              <div class="etqs ruleta-etq" data-ru-etq></div>
+              <div class="ruleta-oculto">
+                <p class="precio precio--sin-cifra" style="margin:var(--esp-2) 0 0">Precio: consúltalo en la tienda</p>
+                <div class="ruleta-acciones">
+                  <button class="btn btn--secundario" type="button" data-otra><span class="btn-t">Otra idea</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button>
+                  <button class="btn btn--secundario" type="button" aria-pressed="false" data-guardar-ficha><span class="btn-t">Guardar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-corazon"/></svg></button>
+                  <button class="btn btn--secundario" type="button" data-abre="compartir" aria-haspopup="dialog"><span class="btn-t">Compartir</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-compartir"/></svg></button>
+                </div>
+                <div class="mensaje-guardar" role="status" data-msg-guardar></div>
+              </div>
+            </div>
+          </div>
+          <p class="sr" role="status" data-ru-estado></p>
+        </section>
+      </div>
+
+      <div class="bloque" data-estados="cargando" aria-busy="true">
+        <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
+        <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
+      </div>
+      <div class="bloque" data-estados="error">
+        <div class="estado-error">
+          <p role="status"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-error"/></svg><span>No hemos podido cargar las ideas. Inténtalo de nuevo.</span></p>
+          <button class="btn btn--secundario" type="button" data-reintentar><span class="btn-t">Reintentar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button>
+        </div>
+      </div>
+
+      <div data-estados="normal tramo sinruleta compartida">
+        <div class="bloque"><div data-gen="carr:re-casa"></div></div>
+        <div class="bloque"><div data-gen="carr:re-equipo"></div></div>
+        <div class="bloque"><div data-gen="carr:re-perso"></div><p class="linea-reloj"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg><span>Los productos personalizados suelen tardar más: compruébalo en la tienda.</span></p></div>
+        <div class="bloque"><div data-gen="carr:re-entrenar"></div></div>
+      </div>
+
+      <section class="bloque aparece" aria-labelledby="re-talla-t">
+        <h2 class="seccion-t" id="re-talla-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">Si no sabes su talla</h2>
+        <p class="medida" style="margin-top:var(--esp-3)">Elige una idea con <span class="etq etq--talla-no">No necesita talla</span>. Si te gusta una con talla, pregunta antes a su familia o mira la <a href="#pendiente">guía de tallas</a>.</p>
+      </section>
+      <div class="bloque"><div data-gen="carr:re-otras"></div></div>
+      <p class="afiliacion bloque">Si compras desde estos enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más. <a href="#pendiente">Cómo elegimos</a></p>
+    </main>
+    <div data-incluir="pie"></div>
+  </div>
+  <div class="capas"></div>
+</template>
+
+<!-- =====================================================================
+     5. ASISTENTE
+     ===================================================================== -->
+<template id="tpl-asistente">
+  <div class="pantalla marco">
+    <div data-incluir="cabecera" data-actual="Botas"></div>
+    <main class="asis-pag">
+      <div class="asis-col asis" data-asistente>
+        <div class="asis-top"><button class="enlace-accion asis-volver" type="button" data-volver><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-atras"/></svg>Volver</button><a class="enlace-accion" href="#p1">Salir</a></div>
+        <h1 class="h1-seo antetitulo">¿Qué botas necesitas?</h1>
+        <div data-asis-cuerpo></div>
+        <p class="mensaje-estado" role="status" data-asis-estado></p>
+      </div>
+      <aside class="asis-lado" aria-label="Cómo funciona">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg>
+        <p class="seccion-t seccion-t--sm" style="margin:0">4 preguntas, sin jerga</p>
+        <p class="texto-sec" style="margin:0">La talla la eliges después, en la ficha de cada bota. Tus respuestas se guardan solo en este navegador.</p>
+      </aside>
+    </main>
+    <div data-incluir="pie"></div>
+  </div>
+  <div class="capas">
+    <div class="aviso" role="alertdialog" aria-modal="true" aria-labelledby="ar-t" aria-describedby="ar-d" data-capa="reinicio" hidden>
+      <div class="aviso-cuerpo"><h2 class="aviso-t" id="ar-t">¿Empezar de nuevo?</h2><p id="ar-d" style="margin:0">Se borran las respuestas que diste en este navegador.</p></div>
+      <div class="aviso-pie"><button class="btn btn--secundario" type="button" data-cierra data-foco-inicial><span class="btn-t">Cancelar</span></button><button class="btn btn--primario" type="button" data-reiniciar><span class="btn-t">Empezar de nuevo</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button></div>
+    </div>
+  </div>
+</template>
+
+<!-- =====================================================================
+     6. GUÍA
+     ===================================================================== -->
+<template id="tpl-guia">
+  <div class="pantalla marco">
+    <div data-incluir="cabecera" data-actual="Guías"></div>
+    <main>
+      <div class="cabeza">
+        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Guías</a></li><li><a href="#p6" aria-current="page">Talla de balón</a></li></ol></nav>
+      </div>
+      <div class="bloque rejilla-7-5 guia" style="padding-top:0">
+        <article>
+          <h1 class="titulo-pag">Qué talla de balón de fútbol necesitas</h1>
+          <p class="firma">Actualizado el <time datetime="2026-12-05">05/12/2026</time> · Equipo <span data-marca>Cortita y al pie</span></p>
+          <section class="respuesta-corta medida" aria-labelledby="gu-rc"><h2 id="gu-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Depende de la categoría en la que juega. Mira la tabla y, si juega en un club, confírmalo con su entrenador.</p></section>
+          <nav class="indice-guia" aria-labelledby="gu-ind-t"><h2 id="gu-ind-t">En esta guía</h2><ol><li><a href="#gu-tabla">Tallas por categoría</a></li><li><a href="#gu-ver">Cómo saber la talla de un balón</a></li><li><a href="#gu-sala">Balón de fútbol sala</a></li><li><a href="#gu-faq">Preguntas frecuentes</a></li></ol></nav>
+          <p class="medida">Si ya sabes la talla, mira nuestra selección de <a href="#pendiente">balones de fútbol</a>.</p>
+
+          <h2 class="seccion-t" id="gu-tabla">Tallas por categoría</h2>
+          <div data-estados="normal sinproductos">
+            <div class="tabla-scroll" role="region" aria-labelledby="gu-cap" tabindex="0">
+              <table class="tabla">
+                <caption id="gu-cap">Talla de balón por categoría <span class="ejemplo">Ejemplo</span></caption>
+                <thead><tr><th scope="col">Talla</th><th scope="col">Categoría y edad</th><th scope="col">Fuente</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Talla 3</th><td>Pendiente de fuente aprobada</td><td>Pendiente</td></tr>
+                  <tr><th scope="row">Talla 4</th><td>Pendiente de fuente aprobada</td><td>Pendiente</td></tr>
+                  <tr><th scope="row">Talla 5</th><td>Pendiente de fuente aprobada</td><td>Pendiente</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="nota">Solo publicamos la tabla con la norma de la federación (RFEF o territorial) y su fecha.</p>
+          </div>
+          <div data-estados="sinfuente">
+            <p class="medida"><span class="ejemplo">Ejemplo</span> Todavía no tenemos la norma oficial de cada categoría. Mientras tanto, pregunta a su entrenador qué talla usa su equipo.</p>
+          </div>
+
+          <h2 class="seccion-t" id="gu-ver">Cómo saber la talla de un balón</h2>
+          <p class="medida"><span class="ejemplo">Ejemplo</span> Texto de la guía aprobado por el equipo, con su fuente.</p>
+          <h2 class="seccion-t" id="gu-sala">Balón de fútbol sala</h2>
+          <p class="medida"><span class="ejemplo">Ejemplo</span> Texto aprobado. Enlace a <a href="#pendiente">balones de fútbol sala</a>.</p>
+          <h2 class="seccion-t" id="gu-faq">Preguntas frecuentes</h2>
+          <div class="faq">
+            <details><summary><span><span class="ejemplo">Ejemplo</span> ¿Qué talla de balón se usa en fútbol 7?</span></summary><p>Respuesta con fuente, aprobada por el equipo.</p></details>
+            <details><summary><span><span class="ejemplo">Ejemplo</span> ¿Qué balón compro para un niño de 5 años?</span></summary><p>Respuesta con fuente, aprobada por el equipo.</p></details>
+          </div>
+        </article>
+        <aside class="guia-lado" aria-label="Balones">
+          <svg class="guia-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-balon"/></svg>
+          <a class="btn btn--primario" href="#pendiente"><span class="btn-t">Ver balones de fútbol</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
+        </aside>
+      </div>
+      <div class="bloque"><div data-gen="carr:gu-tallas"></div></div>
+      <div class="bloque" data-estados="normal sinfuente"><div data-gen="carr:gu-prod"></div></div>
+    </main>
+    <div data-incluir="pie"></div>
+  </div>
+  <div class="capas"></div>
+</template>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Héroe: balón con cara y patas, sobre mancha naranja con trama -->
+    <symbol id="sym-logo-peq" viewBox="0 0 40 48">
+      <g stroke="#000" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 32 L 11.5 39 M26 32 L 28.5 39" fill="none"/>
+        <path d="M4 39 L 15 38.5 L 16 46 L 3.5 46 Z" fill="#22B35B"/>
+        <path d="M25 38.5 L 36 39 L 36.5 46 L 24 46 Z" fill="#22B35B"/>
+        <path d="M20.5 2.5 C 29.5 2.5, 36.5 9, 36 18 C 35.5 26.5, 28.5 33, 20 32.8 C 11 32.5, 4.2 26, 4.5 17.5 C 4.8 9, 11.5 2.5, 20.5 2.5 Z" fill="#fff"/>
+        <circle cx="16.5" cy="14.5" r="2" fill="#000" stroke="none"/>
+        <circle cx="26" cy="14" r="2" fill="#000" stroke="none"/>
+        <path d="M14.5 20.5 Q 21 26 28 20" fill="none"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-logo" viewBox="12 6 300 248">
+      <g stroke="#000" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M44 64 C 76 14, 226 4, 282 54 C 318 98, 300 196, 238 224 C 168 252, 62 240, 30 182 C 12 142, 18 96, 44 64 Z" fill="#FF6A13"/>
+        <path d="M44 64 C 76 14, 226 4, 282 54 C 318 98, 300 196, 238 224 C 168 252, 62 240, 30 182 C 12 142, 18 96, 44 64 Z" fill="url(#trama-rayas)" stroke="none" opacity=".22"/>
+        <path d="M137 186 L121 226 M186 184 L206 222" fill="none"/>
+        <path d="M96 222 L128 219 L136 238 L90 240 Z" fill="#22B35B"/>
+        <path d="M198 218 L234 221 L240 239 L194 238 Z" fill="#22B35B"/>
+        <path d="M100 240 l0 6 M118 240 l0 6 M206 239 l0 6 M226 239 l0 6" stroke-width="6"/>
+        <path d="M161 48 C 206 46, 236 84, 232 124 C 229 168, 196 194, 158 192 C 114 190, 88 158, 90 118 C 92 76, 120 50, 161 48 Z" fill="#fff"/>
+        <path d="M194 148 L214 156 L212 178 L192 186 L180 168 Z" fill="#22B35B"/>
+        <path d="M96 104 C 104 112, 112 124, 116 138 L 100 150 C 94 136, 92 120, 96 104 Z" fill="#22B35B"/>
+        <path d="M150 50 L 168 64 L 190 56" fill="none"/>
+        <ellipse cx="141" cy="104" rx="7" ry="11" fill="#000"/>
+        <ellipse cx="183" cy="99" rx="6" ry="8" fill="#000"/>
+        <path d="M134 128 Q 160 150 192 122" fill="none"/>
+        <path d="M252 120 l26 -8 M256 142 l30 0 M250 164 l24 9" fill="none" stroke-width="6"/>
+      </g>
+        </symbol>
+
+    <symbol id="sym-heroe" viewBox="0 0 320 260">
+      <g stroke="#000" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M44 64 C 76 14, 226 4, 282 54 C 318 98, 300 196, 238 224 C 168 252, 62 240, 30 182 C 12 142, 18 96, 44 64 Z" fill="#FF6A13"/>
+        <path d="M44 64 C 76 14, 226 4, 282 54 C 318 98, 300 196, 238 224 C 168 252, 62 240, 30 182 C 12 142, 18 96, 44 64 Z" fill="url(#trama-rayas)" stroke="none" opacity=".22"/>
+        <path d="M137 186 L121 226 M186 184 L206 222" fill="none"/>
+        <path d="M96 222 L128 219 L136 238 L90 240 Z" fill="#22B35B"/>
+        <path d="M198 218 L234 221 L240 239 L194 238 Z" fill="#22B35B"/>
+        <path d="M100 240 l0 6 M118 240 l0 6 M206 239 l0 6 M226 239 l0 6" stroke-width="6"/>
+        <path d="M161 48 C 206 46, 236 84, 232 124 C 229 168, 196 194, 158 192 C 114 190, 88 158, 90 118 C 92 76, 120 50, 161 48 Z" fill="#fff"/>
+        <path d="M194 148 L214 156 L212 178 L192 186 L180 168 Z" fill="#22B35B"/>
+        <path d="M96 104 C 104 112, 112 124, 116 138 L 100 150 C 94 136, 92 120, 96 104 Z" fill="#22B35B"/>
+        <path d="M150 50 L 168 64 L 190 56" fill="none"/>
+        <ellipse cx="141" cy="104" rx="7" ry="11" fill="#000"/>
+        <ellipse cx="183" cy="99" rx="6" ry="8" fill="#000"/>
+        <path d="M134 128 Q 160 150 192 122" fill="none"/>
+        <path d="M252 120 l26 -8 M256 142 l30 0 M250 164 l24 9" fill="none" stroke-width="6"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-bota" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M18 74 C 18 58, 30 52, 44 50 L 58 30 C 66 26, 74 30, 76 38 L 80 56 C 92 60, 104 66, 106 78 L 104 86 L 20 88 Z" fill="#22B35B"/>
+        <path d="M58 30 L 76 38 L 80 56 L 60 58 Z" fill="url(#trama-rayas)" stroke="none" opacity=".35"/>
+        <path d="M50 52 l14 -4 M54 60 l14 -4 M58 68 l14 -4" fill="none" stroke-width="5"/>
+        <path d="M16 88 L 106 86" fill="none"/>
+        <path d="M30 88 l0 10 M52 88 l0 10 M74 87 l0 10 M94 87 l0 10" stroke-width="7"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-balon" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M61 14 C 88 14, 108 36, 106 63 C 104 90, 84 108, 58 106 C 32 104, 14 84, 15 58 C 16 33, 36 14, 61 14 Z" fill="#fff"/>
+        <path d="M60 42 L 78 54 L 72 76 L 50 76 L 43 55 Z" fill="#FF6A13"/>
+        <path d="M60 42 L 60 16 M78 54 L 102 46 M72 76 L 86 96 M50 76 L 36 96 M43 55 L 18 50" fill="none" stroke-width="5"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-guante" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M34 78 L 30 40 C 30 32, 42 30, 44 40 L 46 30 C 48 20, 60 20, 60 30 L 62 26 C 66 18, 76 20, 76 30 L 78 34 C 82 28, 92 30, 90 40 L 88 76 C 104 64, 110 74, 102 84 L 86 98 L 40 98 Z" fill="#FF6A13"/>
+        <path d="M38 92 L 88 92 L 88 112 L 38 112 Z" fill="#fff"/>
+        <path d="M38 92 L 88 92 L 88 112 L 38 112 Z" fill="url(#trama-rayas)" stroke="none" opacity=".5"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-espinillera" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M34 18 C 52 12, 70 12, 86 18 C 92 46, 90 78, 60 108 C 30 78, 28 46, 34 18 Z" fill="#22B35B"/>
+        <path d="M44 30 C 54 27, 66 27, 76 30 C 78 50, 74 70, 60 88 C 46 70, 42 50, 44 30 Z" fill="url(#trama-puntos)" stroke="none" opacity=".55"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-camiseta" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M42 18 C 50 26, 70 26, 78 18 L 104 32 L 96 52 L 84 48 L 86 104 L 34 104 L 36 48 L 24 52 L 16 32 Z" fill="#FF6A13"/>
+        <path d="M54 28 L 66 28 L 66 104 L 54 104 Z" fill="#fff"/>
+        <path d="M54 28 L 66 28 L 66 104 L 54 104 Z" fill="url(#trama-rayas)" stroke="none" opacity=".4"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-silbato" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M24 30 C 14 40, 16 58, 30 62" fill="none"/>
+        <path d="M28 54 C 28 40, 40 34, 54 36 L 98 36 L 98 54 L 74 54 C 80 74, 66 90, 50 88 C 36 86, 28 74, 28 54 Z" fill="#FF6A13"/>
+        <circle cx="50" cy="64" r="9" fill="#22B35B"/>
+        <path d="M84 36 L 84 46" fill="none"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-regalo" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M20 50 L 100 46 L 102 64 L 22 66 Z" fill="#22B35B"/>
+        <path d="M26 66 L 96 64 L 92 108 L 30 110 Z" fill="#22B35B"/>
+        <path d="M26 66 L 96 64 L 92 108 L 30 110 Z" fill="url(#trama-rayas)" stroke="none" opacity=".3"/>
+        <path d="M54 48 L 66 47 L 68 108 L 56 109 Z" fill="#FF6A13"/>
+        <path d="M60 46 C 44 20, 24 30, 34 42 C 40 48, 52 48, 60 46 Z" fill="#FF6A13"/>
+        <path d="M60 46 C 74 18, 98 26, 88 40 C 82 47, 70 48, 60 46 Z" fill="#FF6A13"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-cono" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M54 18 L 66 18 L 88 96 L 32 96 Z" fill="#FF6A13"/>
+        <path d="M46 46 L 74 46 L 80 68 L 40 68 Z" fill="#fff"/>
+        <path d="M18 96 L 102 96 L 102 106 L 18 106 Z" fill="#000"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-artificial" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 70 L 106 70 L 106 104 L 14 104 Z" fill="#22B35B"/>
+        <path d="M24 70 l4 -16 M40 70 l-2 -18 M56 70 l4 -16 M72 70 l-2 -18 M88 70 l4 -16 M100 70 l-2 -14" fill="none" stroke-width="5"/>
+        <circle cx="34" cy="86" r="4" fill="#000"/><circle cx="58" cy="92" r="4" fill="#000"/><circle cx="80" cy="84" r="4" fill="#000"/><circle cx="96" cy="94" r="4" fill="#000"/>
+      </g>
+    </symbol>
+    <symbol id="sym-natural" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 70 L 106 70 L 106 104 L 14 104 Z" fill="#22B35B"/>
+        <path d="M14 70 L 106 70 L 106 104 L 14 104 Z" fill="url(#trama-rayas)" stroke="none" opacity=".35"/>
+        <path d="M26 70 C 26 58, 30 50, 36 44 M48 70 C 46 56, 50 46, 58 40 M72 70 C 72 58, 76 50, 84 46 M94 70 C 92 60, 96 54, 102 50" fill="none" stroke-width="5"/>
+        <circle cx="92" cy="26" r="12" fill="#FF6A13"/>
+      </g>
+    </symbol>
+    <symbol id="sym-tierra" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 74 C 40 66, 80 66, 106 74 L 106 104 L 14 104 Z" fill="#FF6A13"/>
+        <path d="M14 74 C 40 66, 80 66, 106 74 L 106 104 L 14 104 Z" fill="url(#trama-puntos)" stroke="none" opacity=".45"/>
+        <path d="M30 56 l6 -4 M70 50 l8 2" fill="none" stroke-width="5"/>
+      </g>
+    </symbol>
+    <symbol id="sym-pista" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 66 L 106 66 L 106 104 L 14 104 Z" fill="#fff"/>
+        <path d="M60 66 L 60 104" fill="none" stroke-width="5"/>
+        <circle cx="60" cy="85" r="10" fill="none" stroke-width="5"/>
+        <path d="M14 66 L 14 104 M106 66 L 106 104" fill="none"/>
+        <path d="M20 30 L 100 30 L 100 54 L 20 54 Z" fill="#22B35B"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-rueda" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="60" cy="60" r="50" fill="#fff"/>
+        <path d="M60 60 L 60 10 A 50 50 0 0 1 103 35 Z" fill="#22B35B"/>
+        <path d="M60 60 L 103 85 A 50 50 0 0 1 60 110 Z" fill="#FF6A13"/>
+        <path d="M60 60 L 17 85 A 50 50 0 0 1 17 35 Z" fill="url(#trama-rayas)"/>
+        <path d="M60 60 L 103 35 M60 60 L 17 35 M60 60 L 17 85 M60 60 L103 85 M60 60 L 60 110" fill="none" stroke-width="4"/>
+        <circle cx="60" cy="60" r="9" fill="#000"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<script>
+/* =========================================================================
+   Boceto de pantallas (paso 8). Todo es demostración: en la web real los listados
+   se sirven en el HTML del servidor (SEO 7.9) y los componentes salen del design system.
+   ========================================================================= */
+const reducir=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('reducir-mov');
+const ico=(n,c='icono')=>`<svg class="${c}" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-${n}"/></svg>`;
+const i24=(n,c='icono')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-${n}"/></svg>`;
+const EJ='<span class="ejemplo">Ejemplo</span>';
+
+/* ---------- Datos de ejemplo (inventados) ---------- */
+const P={
+  a:{n:'Bota multitacos de niño, modelo A',m:'Para césped artificial y sin cordones: se pone sola.',s:'sym-bota',e:[['m','Césped artificial (AG)'],['saber']],p:'ok'},
+  b:{n:'Bota de tacos de niña y niño, modelo B',m:'Suela para hierba natural, con cordones.',s:'sym-bota',e:[['m','Hierba natural (FG)'],['saber']],p:'antiguo'},
+  c:{n:'Bota con velcro, modelo C',m:'Velcro: no hace falta atar cordones.',s:'sym-bota',e:[['m','Césped artificial (AG)'],['saber']],p:'amazon'},
+  d:{n:'Bota multitacos, modelo D',m:'Multitacos para tierra y moqueta.',s:'sym-bota',e:[['m','Tierra (TF)'],['saber']],p:'ok'},
+  e:{n:'Bota ligera de niña y niño, modelo E',m:'Ligera para quien empieza.',s:'sym-bota',e:[['m','Césped artificial (AG)'],['saber']],p:'ok'},
+  va:{n:'Bota multitacos de adulto, modelo A',m:'La misma bota en tallas de adulto.',s:'sym-bota',e:[['m','Césped artificial (AG)'],['saber']],p:'ok'},
+  vb:{n:'Bota de tacos, modelo A (FG)',m:'Versión para hierba natural.',s:'sym-bota',e:[['m','Hierba natural (FG)'],['saber']],p:'ok'},
+  vc:{n:'Zapatilla de fútbol sala, modelo A',m:'Versión para pista o pabellón.',s:'sym-pista',e:[['m','Pista o pabellón (IC)'],['saber']],p:'amazon'},
+  bal:{n:'Balón de entrenamiento, modelo B',m:'Aguanta campos duros.',s:'sym-balon',e:[['edad']],p:'amazon'},
+  cono:{n:'Juego de conos de entrenamiento, modelo C',m:'Para entrenar en casa o en el parque.',s:'sym-cono',e:[['no']],p:'antiguo'},
+  gu:{n:'Guantes de portero de niño, modelo G',m:'Agarre para entrenar.',s:'sym-guante',e:[['saber']],p:'ok'},
+  esp:{n:'Espinilleras pequeñas, modelo H',m:'Caben bajo la media.',s:'sym-espinillera',e:[['saber']],p:'ok'},
+  r1:{n:'Portería plegable para jardín, modelo D',m:'Para jugar en casa sin saber su talla.',s:'sym-cono',e:[['no']],p:'ok'},
+  r2:{n:'Juego de puntería con portería, modelo K',m:'Para retar a toda la familia.',s:'sym-cono',e:[['no']],p:'amazon'},
+  r3:{n:'Balón firmado de recuerdo, modelo E',m:'Para quien colecciona cosas de su equipo.',s:'sym-balon',e:[['edad']],p:'ok'},
+  r4:{n:'Bufanda de su equipo, modelo L',m:'Para ir al estadio.',s:'sym-camiseta',e:[['no']],p:'ok'},
+  r5:{n:'Camiseta de su club, modelo H',m:'Mira antes qué talla usa.',s:'sym-camiseta',e:[['saber']],p:'antiguo'},
+  r6:{n:'Balón con su nombre, modelo N',m:'Le hará ilusión verlo con su nombre.',s:'sym-balon',e:[['edad']],p:'ok'},
+  r7:{n:'Espinilleras con su nombre, modelo F',m:'Personalizadas para su equipo.',s:'sym-espinillera',e:[['saber']],p:'ok'},
+  r8:{n:'Juego de conos y escalera de agilidad, modelo G',m:'Para entrenar solo en el parque.',s:'sym-cono',e:[['no']],p:'ok'},
+  r9:{n:'Silbato y tarjetas de árbitro, modelo I',m:'Para el que siempre quiere pitar.',s:'sym-silbato',e:[['no']],p:'amazon'},
+  r10:{n:'Bolsa para las botas, modelo J',m:'Práctica para ir al entrenamiento.',s:'sym-regalo',e:[['no']],p:'ok'},
+  g3:{n:'Balón de entrenamiento talla 3, modelo P',m:'Ligero para los más pequeños.',s:'sym-balon',e:[['edad']],p:'ok'},
+  g4:{n:'Balón de entrenamiento talla 4, modelo Q',m:'Para fútbol 7.',s:'sym-balon',e:[['edad']],p:'antiguo'},
+  g5:{n:'Balón de entrenamiento talla 5, modelo R',m:'Para entrenar en césped artificial.',s:'sym-balon',e:[['edad']],p:'amazon'},
+  gs:{n:'Balón de fútbol sala, modelo S',m:'Bota menos en pista.',s:'sym-balon',e:[['edad']],p:'ok'},
+  z1:{n:'Zapatilla de fútbol sala, modelo T',m:'Suela lisa para pista o pabellón.',s:'sym-pista',e:[['m','Pista o pabellón (IC)'],['saber']],p:'ok'},
+  z2:{n:'Zapatilla de fútbol sala con velcro, modelo U',m:'Velcro y suela que no marca.',s:'sym-pista',e:[['m','Pista o pabellón (IC)'],['saber']],p:'ok'}
+};
+const COL={
+  ideas:[['sym-regalo','Para 5 a 7 años','Ideas por edad','#p4'],['sym-regalo','Para 8 a 10 años','Ideas por edad','#p4'],['sym-regalo','Para 11 y 12 años','Ideas por edad','#p4'],['sym-camiseta','Para adolescentes','Ideas por edad','#p4'],['sym-balon','Para niñas futboleras','Ideas para ella','#p4'],['sym-cono','Para su entrenador','Ideas por precio','#p4'],['sym-silbato','Para un árbitro','Ideas por precio','#p4'],['sym-regalo','Regalos de fútbol baratos','Hasta 10, entre 10 y 20 y entre 20 y 40 €','#pendiente']],
+  prod:[['sym-bota','Botas de fútbol','Por campo, edad y presupuesto','#p2'],['sym-pista','Fútbol sala','Zapatillas para pista','#pendiente'],['sym-balon','Balones','Por talla y uso','#pendiente'],['sym-guante','Guantes de portero','Por talla de mano','#pendiente'],['sym-espinillera','Espinilleras','Pequeñas y personalizadas','#pendiente'],['sym-camiseta','Camisetas','De club y de selección','#pendiente'],['sym-cono','Para entrenadores','Material de entrenamiento','#pendiente'],['sym-silbato','Para árbitros','Silbatos y tarjetas','#pendiente']],
+  precio:[['sym-bota','Botas por menos de 30 €','Selección con precio comprobado','#pendiente'],['sym-bota','Botas por menos de 50 €','Selección con precio comprobado','#pendiente'],['sym-bota','Botas por menos de 100 €','Selección con precio comprobado','#pendiente'],['sym-regalo','Regalos de fútbol baratos','Por tramos de precio','#pendiente']],
+  lat:[['sym-bota','Botas sin cordones','Por cierre','#pendiente'],['sym-artificial','Para césped artificial','Por campo','#pendiente'],['sym-bota','Por menos de 30 €','Por presupuesto','#pendiente'],['sym-regalo','Regalos para 8 a 10 años','Regalos de esa edad','#p4'],['sym-bota','Talla de botas','Guía','#pendiente']],
+  otras:[['sym-regalo','Para 5 a 7 años','Otra edad','#p4'],['sym-regalo','Para 8 a 10 años','Otra edad','#p4'],['sym-camiseta','Para adolescentes','Otra edad','#p4'],['sym-balon','Para niñas futboleras','Para quién','#p4'],['sym-cono','Para su entrenador','Para quién','#p4'],['sym-silbato','Para un árbitro','Para quién','#p4']],
+  tallas:[['sym-balon','Balones talla 3','Por talla','#pendiente'],['sym-balon','Balones talla 4','Por talla','#pendiente'],['sym-balon','Balones talla 5','Por talla','#pendiente'],['sym-pista','Balones de fútbol sala','Por uso','#pendiente'],['sym-balon','Balón del Mundial 2026','Versiones','#pendiente']]
+};
+const CARR={
+  'po-ideas':{t:'Ideas por edad y para quién',tipo:'col',items:COL.ideas,auto:5000,clase:'carrusel--colecciones'},
+  'po-prod':{t:'Por tipo de producto',tipo:'col',items:COL.prod,clase:'carrusel--colecciones'},
+  'po-sel':{t:'Nuestra selección',tipo:'tes',items:['a','bal','cono','gu','esp'],pie:'<a class="enlace-suelto" href="#pendiente">Cómo elegimos</a>'},
+  'po-sel-previa':{t:'Nuestra selección',tipo:'tes',items:['a','bal','cono','gu','esp'],precio:'previa',pie:'<a class="enlace-suelto" href="#pendiente">Cómo elegimos</a>'},
+  'po-precio':{t:'Por presupuesto',tipo:'col',items:COL.precio,clase:'carrusel--colecciones'},
+  'li-sel':{t:'Nuestra selección',tipo:'tes',items:['a','c','e','d']},
+  'li-lat':{t:'También te puede servir',tipo:'col',items:COL.lat,clase:'carrusel--colecciones'},
+  'fi-gal':{t:'Fotos del producto',tipo:'gal',clase:'carrusel--ancho',sinTitulo:true,abajo:true},
+  'fi-ver':{t:'Otras versiones',tipo:'tes',items:['va','vb','vc']},
+  'fi-alt':{t:'Alternativas parecidas',tipo:'tes',items:['b','c','d','e']},
+  're-casa':{t:'Para jugar en casa',tipo:'tes',items:['r1','r2','r3']},
+  're-equipo':{t:'De su equipo o jugador',tipo:'tes',items:['r4','r3','r5']},
+  're-perso':{t:'Personalizados',tipo:'tes',items:['r6','r7']},
+  're-entrenar':{t:'Para entrenar',tipo:'tes',items:['r8','r9','r10','cono']},
+  're-otras':{t:'Otras edades y para quién',tipo:'col',items:COL.otras,clase:'carrusel--colecciones'},
+  'gu-tallas':{t:'Balones por talla',tipo:'col',items:COL.tallas,clase:'carrusel--colecciones'},
+  'gu-prod':{t:'Balones que recomendamos',tipo:'tes',items:['g3','g4','g5','gs']}
+};
+const LISTAS={ninos:['a','b','c','d','e'],previa:['a','b','c'],pocos:['a','c','e'],segura:['r8']};
+
+/* ---------- Generadores de marcado (mismas clases que el design system) ---------- */
+const ETQ={no:['etq--talla-no','No necesita talla'],edad:['etq--talla-edad','Elige según su edad'],saber:['etq--talla-saber','Hay que saber su talla']};
+const etqs=e=>e.map(([k,t])=>k==='m'?`<span class="etq etq--motivo">${t}</span>`:`<span class="etq ${ETQ[k][0]}">${ETQ[k][1]}</span>`).join('');
+function precio(k){
+  if(k==='amazon') return '<p class="precio precio--sin-cifra" style="margin:var(--esp-2) 0 0">Precio: consúltalo en Amazon</p>';
+  if(k==='previa') return '<p class="precio precio--sin-cifra" style="margin:var(--esp-2) 0 0">Precio: consúltalo en la tienda</p>';
+  const comp=k==='antiguo'
+    ?`<p class="comprob comprob--aviso" style="margin:0">${i24('aviso')}<span>Comprobado <time datetime="2026-12-02T09:40">hace 3 días</time> · puede haber cambiado</span></p>`
+    :`<p class="comprob" style="margin:0">${i24('reloj')}<span>Comprobado <time datetime="2026-12-05T09:40">hoy a las 9:40</time></span></p>`;
+  return `<p class="precio" style="margin:var(--esp-2) 0 0">Desde 00,00 €</p>${comp}`;
+}
+function fila(k,i,o={}){
+  const p=P[k];
+  return `<li class="fila aparece" style="--i:${i}">
+    <div class="fila-img"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${p.s}"/></svg></div>
+    <div><p class="fila-nombre"><a href="#p3">${EJ} ${p.n}</a></p><p class="fila-motivo">${o.motivo||p.m}</p>
+      ${o.aviso?`<p class="aviso-linea">${i24('aviso')}<span>${o.aviso}</span></p>`:''}
+      <div class="etqs">${etqs(p.e)}</div>
+      ${o.comparar?`<button class="btn btn--secundario btn--compacto fila-btn" type="button" aria-pressed="false" data-comparar><span class="btn-t">Comparar<span class="sr">: ${p.n}</span></span>${ico('comparar','btn-ico')}</button>`:''}
+      ${o.boton?`<a class="btn btn--primario fila-btn" href="#p3"><span class="btn-t">${o.boton}</span>${ico('flecha','btn-ico')}</a>`:''}
+    </div>
+    <div class="fila-precio">${precio(o.precio||p.p)}</div>
+    <button class="boton-icono btn-guardar" type="button" aria-pressed="false" aria-label="Guardar en mi lista: ${p.n}"><svg class="icono icono-corazon" viewBox="0 0 24 24" style="width:24px;height:24px" aria-hidden="true"><use href="#i24-corazon"/></svg></button>
+  </li>`;
+}
+const tesela=(k,i,pr)=>{const p=P[k];return `<div class="tesela aparece" style="--i:${i}"><div class="tesela-img"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${p.s}"/></svg></div><p class="tesela-nombre"><a href="#p3">${EJ} ${p.n}</a></p><p class="tesela-motivo">${p.m}</p><div class="etqs">${etqs(p.e)}</div>${precio(pr||p.p)}</div>`;};
+const coleccion=([s,t,d,h],i)=>`<a class="coleccion aparece" href="${h}" style="--i:${i}"><svg class="coleccion-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#${s}"/></svg><span class="coleccion-t">${t}</span><span class="coleccion-d">${d}</span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a>`;
+function carr(id,c){
+  let items;
+  if(c.tipo==='tes') items=c.items.map((k,i)=>`<li>${tesela(k,i,c.precio)}</li>`);
+  else if(c.tipo==='col') items=c.items.map((x,i)=>`<li>${coleccion(x,i)}</li>`);
+  else items=[1,2,3].map(n=>`<li><figure class="galeria-img"><svg viewBox="0 0 120 120" role="img" aria-label="Ejemplo: foto ${n} del producto (en la web, la imagen del feed o de Amazon con su texto alternativo)"><use href="#sym-bota"/></svg></figure></li>`);
+  const pausa=c.auto?`<button class="btn btn--secundario btn--compacto carrusel-pausa" type="button"><span class="btn-t btn-dos"><span data-t-pausar>Pausar</span><span data-t-reanudar data-oculto>Reanudar</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-pausa"/></svg></button>`:'';
+  const ctl=`<div class="carrusel-ctl">${pausa}<button class="btn-icono carrusel-ant" type="button" aria-label="Anterior" aria-controls="${id}-p">${ico('izq')}</button><button class="btn-icono carrusel-sig" type="button" aria-label="Siguiente" aria-controls="${id}-p">${ico('der')}</button></div>`;
+  const nombre=c.sinTitulo?`aria-label="${c.t}"`:`aria-labelledby="${id}-t"`;
+  const tit=c.sinTitulo?'':`<h2 class="seccion-t" id="${id}-t">${c.t}</h2>`;
+  return `<section class="carrusel ${c.clase||''}" aria-roledescription="carrusel" ${nombre} data-carrusel ${c.auto?`data-auto="${c.auto}"`:''}>
+    ${c.abajo?tit:`<div class="carrusel-cab">${tit}${ctl}</div>`}
+    <ul class="carrusel-pista" id="${id}-p">${items.join('')}</ul>
+    <div class="carrusel-pie"><p class="carrusel-pos" aria-hidden="true"></p>${c.abajo?ctl:(c.pie||'')}</div>
+    <p class="sr carrusel-estado" role="status"></p>
+  </section>`;
+}
+
+/* ---------- Construcción de los marcos ---------- */
+function unicos(root,suf){
+  const ids=new Set();
+  root.querySelectorAll('[id]').forEach(e=>{ids.add(e.id);e.id=e.id+suf;});
+  root.querySelectorAll('*').forEach(e=>{
+    ['for','aria-labelledby','aria-describedby','aria-controls'].forEach(a=>{
+      if(e.hasAttribute(a)) e.setAttribute(a,e.getAttribute(a).split(/\s+/).map(t=>ids.has(t)?t+suf:t).join(' '));
+    });
+    if(e.tagName==='A'){const h=e.getAttribute('href');if(h&&h[0]==='#'&&ids.has(h.slice(1))) e.setAttribute('href','#'+h.slice(1)+suf);}
+  });
+}
+document.querySelectorAll('.dispositivo[data-pantalla]').forEach((d,n)=>{
+  const frag=document.getElementById('tpl-'+d.dataset.pantalla).content.cloneNode(true);
+  frag.querySelectorAll('[data-incluir]').forEach(ph=>{
+    const inc=document.getElementById('inc-'+ph.dataset.incluir).content.cloneNode(true);
+    if(ph.dataset.actual) inc.querySelectorAll('.nav a').forEach(a=>{if(a.textContent===ph.dataset.actual) a.setAttribute('aria-current','page');});
+    ph.replaceWith(inc);
+  });
+  frag.querySelector('.capas').appendChild(document.getElementById('inc-capas').content.cloneNode(true));
+  frag.querySelectorAll('[data-gen]').forEach(ph=>{
+    const [tipo,clave]=ph.dataset.gen.split(':');
+    if(tipo==='carr'){const t=document.createElement('template');t.innerHTML=carr(clave,CARR[clave]);ph.replaceWith(t.content);}
+    else ph.innerHTML=LISTAS[clave].map((k,i)=>fila(k,i,{comparar:clave==='ninos'||clave==='pocos',precio:clave==='previa'?'previa':null})).join('');
+  });
+  unicos(frag,'-'+n);
+  d.appendChild(frag);
+  d.dataset.tipo=d.classList.contains('dispositivo--movil')?'movil':'escritorio';
+});
+
+/* ---------- Entradas al hacer scroll (C-05) ---------- */
+function vigilar(d){
+  const pan=d.querySelector('.pantalla');
+  if(!pan._io) pan._io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visto');pan._io.unobserve(en.target);}}),{root:pan,threshold:.1});
+  d.querySelectorAll('.aparece:not(.visto)').forEach(el=>pan._io.observe(el));
+}
+
+/* ---------- Estados ---------- */
+function ponerEstado(d,est){
+  d.dataset.estado=est;
+  d.querySelectorAll('[data-estados]').forEach(el=>{el.hidden=!el.dataset.estados.split(' ').includes(est);});
+  d.dispatchEvent(new CustomEvent('estado',{detail:est}));
+  d.querySelectorAll('[data-carrusel]').forEach(c=>c._estado&&c._estado());
+}
+document.querySelectorAll('.estados-ctl').forEach(g=>{
+  const sec=g.closest('.p-sec');
+  g.addEventListener('click',e=>{
+    const b=e.target.closest('[data-estado]');if(!b)return;
+    g.querySelectorAll('[data-estado]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    sec.querySelectorAll('.dispositivo').forEach(d=>ponerEstado(d,b.dataset.estado));
+  });
+});
+
+/* ---------- C-02 / C-03: drawer y modal ---------- */
+const FOCO='a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
+const visibles=c=>[...c.querySelectorAll(FOCO)].filter(e=>e.offsetParent!==null&&!e.closest('[hidden]'));
+function abrir(capa,disp){
+  const d=capa.closest('.dispositivo'), velo=d.querySelector('[data-velo]');
+  const otra=d.querySelector('.drawer.abierto,.aviso.abierto');
+  if(otra&&otra!==capa) cerrar(otra,{sinFoco:true});
+  capa._disp=disp||capa._disp;
+  velo.hidden=false;capa.hidden=false;capa.inert=false;
+  d.querySelectorAll('.pantalla,.capa-inferior').forEach(e=>e.inert=true);
+  void capa.offsetWidth;
+  velo.classList.add('abierto');capa.classList.add('abierto');
+  const ini=capa.querySelector('[data-foco-inicial]:not([hidden])')||visibles(capa)[0];
+  if(ini) ini.focus();
+}
+function cerrar(capa,{sinFoco=false}={}){
+  const d=capa.closest('.dispositivo'), velo=d.querySelector('[data-velo]');
+  capa.classList.remove('abierto');capa.inert=true;
+  if(!d.querySelector('.drawer.abierto,.aviso.abierto')) velo.classList.remove('abierto');
+  d.querySelectorAll('.pantalla,.capa-inferior').forEach(e=>e.inert=false);
+  const t=reducir()?0:320;
+  setTimeout(()=>{if(!capa.classList.contains('abierto')) capa.hidden=true;if(!d.querySelector('.drawer.abierto,.aviso.abierto')) velo.hidden=true;},t);
+  if(!sinFoco&&capa._disp&&capa._disp.isConnected) capa._disp.focus();
+}
+const capaDe=(el,nombre)=>el.closest('.dispositivo').querySelector(`[data-capa="${nombre}"]`);
+document.addEventListener('click',e=>{
+  const ab=e.target.closest('[data-abre]');
+  if(ab){const c=capaDe(ab,ab.dataset.abre);if(c){e.preventDefault();abrir(c,ab);}return;}
+  const ci=e.target.closest('[data-cierra]');
+  if(ci){cerrar(ci.closest('.drawer,.aviso'));return;}
+  if(e.target.matches('[data-velo]')){const c=e.target.closest('.dispositivo').querySelector('.drawer.abierto,.aviso.abierto');if(c) cerrar(c);}
+});
+document.addEventListener('keydown',e=>{
+  const c=e.target.closest&&e.target.closest('.drawer.abierto,.aviso.abierto');
+  if(!c) return;
+  if(e.key==='Escape'){e.preventDefault();cerrar(c);return;}
+  if(e.key==='Tab'){
+    const f=visibles(c);if(!f.length) return;
+    const primero=f[0],ultimo=f[f.length-1];
+    if(e.shiftKey&&(document.activeElement===primero||!f.includes(document.activeElement))){e.preventDefault();ultimo.focus();}
+    else if(!e.shiftKey&&document.activeElement===ultimo){e.preventDefault();primero.focus();}
+  }
+});
+
+/* ---------- C-01: carrusel ---------- */
+function initCarrusel(c){
+  const pista=c.querySelector('.carrusel-pista'),ant=c.querySelector('.carrusel-ant'),sig=c.querySelector('.carrusel-sig');
+  const pos=c.querySelector('.carrusel-pos'),est=c.querySelector('.carrusel-estado'),ctl=c.querySelector('.carrusel-ctl'),pausa=c.querySelector('.carrusel-pausa');
+  const items=[...pista.children];
+  const visiblesIdx=()=>{const r=pista.getBoundingClientRect();return items.map((li,i)=>{const b=li.getBoundingClientRect();return b.left>=r.left-4&&b.right<=r.right+4?i:-1}).filter(i=>i>=0);};
+  const texto=()=>{const v=visiblesIdx();if(!v.length) return '';return v.length>1?`${v[0]+1} a ${v[v.length-1]+1} de ${items.length}`:`${v[0]+1} de ${items.length}`;};
+  function estado(){
+    if(!pista.offsetParent) return;
+    const max=pista.scrollWidth-pista.clientWidth;
+    ctl.hidden=max<=2;
+    ant.setAttribute('aria-disabled',String(pista.scrollLeft<=2));
+    sig.setAttribute('aria-disabled',String(pista.scrollLeft>=max-2));
+    if(pos) pos.textContent=max<=2?'':texto();
+  }
+  c._estado=estado;
+  const paso=()=>{const w=items[0].getBoundingClientRect().width+parseFloat(getComputedStyle(pista).columnGap||0);return w*Math.max(1,Math.floor((pista.clientWidth+4)/w));};
+  const mover=dir=>pista.scrollBy({left:dir*paso(),behavior:reducir()?'auto':'smooth'});
+  let t;pista.addEventListener('scroll',()=>{clearTimeout(t);t=setTimeout(estado,80);},{passive:true});
+  const anunciar=()=>setTimeout(()=>{est.textContent='Mostrando '+texto();},reducir()?50:450);
+  let pausado=false,dentro=false;
+  ant.addEventListener('click',()=>{if(ant.getAttribute('aria-disabled')==='true')return;parar();mover(-1);anunciar();});
+  sig.addEventListener('click',()=>{if(sig.getAttribute('aria-disabled')==='true')return;parar();mover(1);anunciar();});
+  function pintarPausa(){if(!pausa)return;pausa.querySelector('[data-t-pausar]').toggleAttribute('data-oculto',pausado);pausa.querySelector('[data-t-reanudar]').toggleAttribute('data-oculto',!pausado);pausa.querySelector('use').setAttribute('href',pausado?'#i-play':'#i-pausa');}
+  function parar(){if(pausa&&!pausado){pausado=true;pintarPausa();}}
+  if(c.dataset.auto){
+    pausado=reducir(); pintarPausa();
+    pausa.addEventListener('click',()=>{pausado=!pausado;pintarPausa();});
+    c.addEventListener('mouseenter',()=>dentro=true);c.addEventListener('mouseleave',()=>dentro=false);
+    c.addEventListener('focusin',()=>dentro=true);c.addEventListener('focusout',e=>{if(!c.contains(e.relatedTarget)) dentro=false;});
+    setInterval(()=>{
+      if(pausado||dentro||document.hidden||!pista.offsetParent) return;
+      const max=pista.scrollWidth-pista.clientWidth;
+      if(pista.scrollLeft>=max-2) pista.scrollTo({left:0,behavior:reducir()?'auto':'smooth'}); else mover(1);
+    },+c.dataset.auto);
+  }
+  estado();
+}
+
+/* ---------- Comunes: guardar, compartir, salida a tienda ---------- */
+document.addEventListener('click',e=>{
+  const g=e.target.closest('.btn-guardar');
+  if(g){g.setAttribute('aria-pressed',String(g.getAttribute('aria-pressed')!=='true'));return;}
+  const gf=e.target.closest('[data-guardar-ficha]');
+  if(gf){
+    const on=gf.getAttribute('aria-pressed')!=='true';gf.setAttribute('aria-pressed',String(on));
+    const msg=gf.closest('.ficha-compra,.ruleta-oculto').querySelector('[data-msg-guardar]');
+    const donde=gf.closest('.dispositivo').dataset.tipo==='movil'?'este móvil':'este navegador';
+    msg.innerHTML=on?`Guardado en tu lista. Se guarda en ${donde}. Para tenerla en otro sitio, compártela. <button class="enlace-accion" type="button" data-deshacer>Deshacer</button>`:'Quitado de tu lista.';
+    return;
+  }
+  const dh=e.target.closest('[data-deshacer]');
+  if(dh){const z=dh.closest('.ficha-compra,.ruleta-oculto');const b=z.querySelector('[data-guardar-ficha]');b.setAttribute('aria-pressed','false');z.querySelector('[data-msg-guardar]').textContent='Quitado de tu lista.';b.focus();return;}
+  const cp=e.target.closest('[data-copiar]');
+  if(cp){const z=cp.closest('.drawer');const ok=()=>z.querySelector('[data-copiado]').textContent='Enlace copiado';
+    try{navigator.clipboard.writeText(z.querySelector('input').value).then(ok,ok);}catch(err){ok();}return;}
+  const s=e.target.closest('.btn-salida');
+  if(s){e.preventDefault();if(s.getAttribute('aria-disabled')==='true')return;
+    const t=s.querySelector('.btn-t'),antes=t.innerHTML,reg=s.closest('section').querySelector('[data-ofertas-estado]');
+    s.setAttribute('aria-disabled','true');t.textContent='Abriendo la tienda…';if(reg) reg.textContent='Abriendo la tienda…';
+    setTimeout(()=>{t.innerHTML=antes;s.removeAttribute('aria-disabled');if(reg) reg.textContent='';},2000);return;}
+  const rt=e.target.closest('[data-reintentar]');
+  if(rt){const d=rt.closest('.dispositivo');const st=d.querySelector('.estado-error:not([hidden]) [role="status"] span, .estado-error [role="status"] span');rt.setAttribute('aria-disabled','true');setTimeout(()=>rt.removeAttribute('aria-disabled'),1500);return;}
+});
+
+/* ---------- 2. Listado: filtros, orden, chips, comparar ---------- */
+function initListado(d){
+  const form=d.querySelector('[data-filtros]'),chips=d.querySelector('[data-chips]'),cont=d.querySelector('[data-contador]');
+  const cuenta=d.querySelector('[data-cuenta]'),n=d.querySelector('[data-n]'),festado=d.querySelector('[data-filtros-estado]');
+  const marcados=()=>[...form.querySelectorAll('input:checked')].filter(i=>i.value);
+  const total=()=>Math.max(0,24-marcados().length*6);
+  function pintarChips(){
+    const m=marcados();
+    chips.innerHTML=m.map(i=>`<li><button class="chip" type="button" data-quitar="${i.value}" aria-label="Quitar filtro: ${i.value}">${i.value}${i24('no')}</button></li>`).join('')+(m.length?`<li><button class="enlace-accion" type="button" data-quitar-todos-chips>Quitar todos</button></li>`:'');
+    cuenta.textContent=m.length?`(${m.length})`:'';
+    cont.innerHTML=`${EJ} ${total()} botas`;
+  }
+  form.addEventListener('change',()=>{n.textContent=total();festado.textContent=`${total()} botas con estos filtros`;});
+  d.querySelector('[data-quitar-todos]').addEventListener('click',()=>{form.querySelectorAll('input[type=checkbox]').forEach(i=>i.checked=false);form.querySelector('input[name=precio][value=""]').checked=true;n.textContent=total();festado.textContent=`Filtros quitados. ${total()} botas`;});
+  d.querySelector('[data-aplicar-filtros]').addEventListener('click',e=>{pintarChips();cerrar(e.target.closest('.drawer'));});
+  d.querySelector('[data-aplicar-orden]').addEventListener('click',e=>{const v=d.querySelector('input[name=orden]:checked').value;cerrar(e.target.closest('.drawer'));cont.innerHTML=`${EJ} ${total()} botas · ${v}`;});
+  chips.addEventListener('click',e=>{
+    const b=e.target.closest('[data-quitar]');
+    if(b){const li=b.parentElement;const sigu=li.nextElementSibling;form.querySelectorAll('input').forEach(i=>{if(i.value===b.dataset.quitar) i.checked=false;});pintarChips();
+      const destino=chips.querySelector('.chip')||d.querySelector('[data-abre="filtros"]');destino.focus();return;}
+    if(e.target.closest('[data-quitar-todos-chips]')){form.querySelectorAll('input[type=checkbox]').forEach(i=>i.checked=false);pintarChips();d.querySelector('[data-abre="filtros"]').focus();}
+  });
+  pintarChips();
+  const vm=d.querySelector('[data-ver-mas]'),vme=d.querySelector('[data-ver-mas-estado]');
+  vm.addEventListener('click',()=>{vme.textContent='En la web se añaden 12 botas más debajo y el foco va a la primera nueva.';});
+  // Comparar y bandeja (capa inferior)
+  const ban=d.querySelector('[data-bandeja]'),bn=d.querySelector('[data-ban-n]'),be=d.querySelector('[data-ban-estado]'),bir=d.querySelector('[data-comparar-ir]'),pan=d.querySelector('.pantalla');
+  d.addEventListener('click',e=>{
+    const b=e.target.closest('[data-comparar]');
+    if(b){
+      const on=b.getAttribute('aria-pressed')!=='true';
+      const n=d.querySelectorAll('[data-comparar][aria-pressed="true"]').length;
+      if(on&&n>=3){be.textContent='Puedes comparar hasta 3. Quita uno para añadir este.';return;}
+      b.setAttribute('aria-pressed',String(on));
+      const m=d.querySelectorAll('[data-comparar][aria-pressed="true"]').length;
+      bn.textContent=m;ban.hidden=m===0;
+      bir.setAttribute('aria-disabled',String(m<2));
+      be.textContent=m===0?'':m<2?'Elige al menos otro producto para comparar.':'Listo para comparar.';
+      requestAnimationFrame(()=>{ban.classList.toggle('visible',m>0);pan.style.setProperty('--alto-capa-inferior',(m?ban.offsetHeight:0)+'px');pan.classList.toggle('con-capa',m>0);});
+      return;
+    }
+    if(e.target.closest('[data-comparar-ir]')){be.textContent=bir.getAttribute('aria-disabled')==='true'?'Elige al menos otro producto para comparar.':'El comparador se diseña en la siguiente tanda de pantallas.';}
+  });
+}
+
+/* ---------- 3. Ficha: talla, aviso de precio ---------- */
+function initFicha(d){
+  const est=d.querySelector('[data-talla-estado]'),dr=d.querySelector('[data-capa="talla"]'),aviso=d.querySelector('[data-talla-aviso]');
+  const vistaT=dr.querySelector('[data-vista="tallas"]'),vistaG=dr.querySelector('[data-vista="guia"]');
+  const textos={talla:'Mostrando ofertas en talla 32',e5:'Talla 33: sin ofertas disponibles',sintalla:'Mostrando todas las tallas'};
+  d.addEventListener('estado',e=>{est.textContent=textos[e.detail]||'Mostrando todas las tallas';});
+  dr.querySelector('[data-ver-guia]').addEventListener('click',()=>{vistaT.hidden=true;vistaG.hidden=false;dr.querySelector('[data-guia-t]').focus();});
+  dr.querySelector('[data-ver-tallas]').addEventListener('click',()=>{vistaG.hidden=true;vistaT.hidden=false;dr.querySelector('[data-ver-guia]').focus();});
+  dr.querySelector('[data-sin-talla]').addEventListener('click',()=>{dr.querySelectorAll('input[name=talla]').forEach(i=>i.checked=false);est.textContent='Mostrando todas las tallas';cerrar(dr);});
+  dr.querySelector('[data-aplicar-talla]').addEventListener('click',()=>{
+    const t=dr.querySelector('input[name=talla]:checked');
+    if(!t){aviso.textContent='Elige una talla o pulsa «Ver todas las tallas».';return;}
+    aviso.textContent='';
+    est.textContent=t.dataset.agotada!==undefined?`Talla ${t.value}: sin ofertas disponibles`:`Mostrando ofertas en talla ${t.value}`;
+    cerrar(dr);
+  });
+  d.querySelector('[data-ver-todas]').addEventListener('click',()=>{est.textContent='Mostrando todas las tallas';});
+  d.querySelectorAll('[data-ayuda]').forEach(b=>b.addEventListener('click',()=>{d.querySelector('[data-ayuda-estado]').textContent='Gracias por decírnoslo.';}));
+  // ¿El precio no coincide?
+  const pr=d.querySelector('[data-capa="precio"]'),err=pr.querySelector('[data-err]'),grupo=pr.querySelector('[data-grupo-tienda]');
+  pr.querySelector('[data-enviar-precio]').addEventListener('click',()=>{
+    const t=pr.querySelector('input[name=tienda]:checked');
+    if(!t){err.innerHTML=`${i24('error')}Elige la tienda donde has visto otro precio.`;pr.querySelectorAll('input[name=tienda]').forEach(i=>i.setAttribute('aria-invalid','true'));pr.querySelector('input[name=tienda]').focus();return;}
+    err.textContent='';pr.querySelectorAll('input[name=tienda]').forEach(i=>i.removeAttribute('aria-invalid'));
+    const gracias=d.querySelector('[data-capa="gracias"]');
+    const vuelta=pr._disp;cerrar(pr,{sinFoco:true});abrir(gracias,vuelta);
+  });
+}
+
+/* ---------- 4. Regalos: tramos y ruleta ---------- */
+function initRegalos(d){
+  const tramos=[...d.querySelectorAll('[data-tramos] .tramo')],st=d.querySelector('[data-tramo-estado]'),rt=d.querySelector('[data-ru-tramo]');
+  function elegir(txt){
+    tramos.forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===txt)));
+    st.textContent=txt?`Mostrando ideas ${txt.toLowerCase()}`:'Mostrando todas las ideas';
+    rt.textContent=txt?`, ${txt.toLowerCase()}`:'';
+  }
+  tramos.forEach(b=>b.addEventListener('click',()=>elegir(b.getAttribute('aria-pressed')==='true'?'':b.textContent)));
+  d.querySelectorAll('[data-tramo-ir]').forEach(b=>b.addEventListener('click',()=>{const g=d.closest('.p-sec').querySelector('[data-estado="tramo"]');g.click();elegir(b.dataset.tramoIr);}));
+  d.addEventListener('estado',e=>elegir(e.detail==='tramo'?'Entre 20 y 40 €':e.detail==='sinideas'?'Entre 40 y 70 €':''));
+  // Ruleta (QA-09; reglas del design system 5.9 y del paso 7, Q3 = A)
+  const R=d.querySelector('[data-ruleta]');
+  const ideas=['r1','r2','r3','r4','r6','r8','r9','r10'];
+  let anterior=-1,giro=0;
+  const rueda=R.querySelector('[data-rueda]'),res=R.querySelector('[data-ru-res]'),nom=R.querySelector('[data-ru-t]'),estR=R.querySelector('[data-ru-estado]');
+  function girar(){
+    if(ideas.length<=6) return;
+    const primera=anterior===-1;
+    let i;do{i=Math.floor(Math.random()*ideas.length);}while(i===anterior);anterior=i;
+    const p=P[ideas[i]],k=p.e[0][0];
+    const pintar=()=>{
+      nom.textContent='Ejemplo · '+p.n;R.querySelector('[data-ru-m]').textContent=p.m;
+      R.querySelector('[data-ru-etq]').innerHTML=`<span class="etq ${ETQ[k][0]}">${ETQ[k][1]}</span>`;
+      R.querySelector('[data-ru-img]').innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${p.s}"/></svg>`;
+      res.classList.remove('en-espera','girando');
+      if(primera){estR.textContent='';nom.focus();} else estR.textContent=`Idea: ${p.n}. ${ETQ[k][1]}.`;
+    };
+    if(reducir()){pintar();return;}
+    giro+=540+Math.floor(Math.random()*180);rueda.style.transform=`rotate(${giro}deg)`;
+    if(!primera) res.classList.add('girando');
+    setTimeout(pintar,900);
+  }
+  R.querySelector('[data-girar]').addEventListener('click',girar);
+  R.querySelector('[data-otra]').addEventListener('click',girar);
+}
+
+/* ---------- 5. Asistente (F5 con los textos aprobados en 04 U13-U15 y 05 Q5) ---------- */
+const PREG={
+  p1:{n:1,t:'¿Quién va a jugar con las botas?',a:'¿Ya usa tallas de adulto? Elige «chica o mujer» o «chico u hombre». Si no lo sabes, elige «niño o niña»: te avisaremos al elegir la talla.',o:[['nino','Un niño o una niña'],['mujer','Una chica o una mujer'],['hombre','Un chico o un hombre']]},
+  p2:{n:2,t:'¿En qué tipo de campo juega casi siempre?',a:'Si juega en un club, el entrenador te lo dice en un momento.',o:[['ag','Césped artificial','Hierba de plástico, con bolitas negras de goma.','sym-artificial'],['fg','Hierba natural','Hierba de verdad.','sym-natural'],['tierra','Tierra','Campo de tierra o arena.','sym-tierra'],['pista','Pista o pabellón','Suelo liso, como en fútbol sala o en el patio del colegio.','sym-pista'],['varios','Juega en varios','','',1],['nose','No lo sé','','',1]]},
+  p3:{n:3,t:'¿Cuánto quieres gastar como máximo?',a:'',o:[['30','Hasta 30 €'],['50','Hasta 50 €'],['100','Hasta 100 €'],['mas','Más de 100 €'],['sin','No tengo un límite','','',1]]},
+  p4n:{n:4,t:'¿Se ata los cordones sin ayuda?',a:'',o:[['si','Sí, sin ayuda'],['no','Todavía no','Te enseñaremos botas con velcro o sin cordones.'],['igual','No lo sé / me da igual','','',1]]},
+  p4a:{n:4,t:'¿Prefieres botas con cordones o sin cordones?',a:'',o:[['con','Con cordones'],['sin','Sin cordones'],['igual','No lo sé / me da igual','','',1]]}
+};
+const ETQ_RES={p1:'Quién juega',p2:'Campo',p3:'Gasto máximo',p4:'Cordones'};
+function initAsistente(d){
+  const A=d.querySelector('[data-asistente]'),cuerpo=A.querySelector('[data-asis-cuerpo]'),est=A.querySelector('[data-asis-estado]'),volver=A.querySelector('[data-volver]');
+  let r={},paso='p1';
+  const orden=()=>['p1','p2','p3',r.p1&&r.p1!=='nino'?'p4a':'p4n'];
+  const texto=(k,v)=>{const q=PREG[k==='p4'?(r.p1&&r.p1!=='nino'?'p4a':'p4n'):k];const o=q.o.find(x=>x[0]===v);return o?o[1]:'';};
+  function foco(sel,mover){const h=cuerpo.querySelector(sel);if(mover&&h) h.focus();}
+  function pregunta(k,mover=true){
+    paso=k;const q=PREG[k];const n=q.n;
+    volver.toggleAttribute('data-oculto',n===1);
+    const sel=r[k.slice(0,2)];
+    cuerpo.innerHTML=`<div class="progreso" aria-hidden="true">${[1,2,3,4].map(i=>`<span class="${i<n?'hecho':i===n?'actual':''}"></span>`).join('')}</div>
+      <p class="asis-paso" id="${d.id||''}paso-${k}-${d.dataset.tipo}">Pregunta ${n} de 4</p>
+      <h2 class="asis-pregunta" tabindex="-1" aria-describedby="${d.id||''}paso-${k}-${d.dataset.tipo}">${q.t}</h2>
+      ${q.a?`<p class="asis-ayuda">${q.a}</p>`:'<p class="asis-ayuda"></p>'}
+      <ul class="opciones">${q.o.map(([v,t,ay,s,sal])=>`<li><button class="opcion${sal?' opcion--salida':''}" type="button" aria-pressed="${sel===v}" data-v="${v}">${s?`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${s}"/></svg>`:'<span aria-hidden="true"></span>'}<span><span class="opcion-t">${t}</span>${ay?`<span class="opcion-d">${ay}</span>`:''}</span></button></li>`).join('')}</ul>`;
+    foco('.asis-pregunta',mover);
+  }
+  function resultado(modo,mover=true){
+    paso='res';volver.setAttribute('data-oculto','');
+    const resumen=`<dl class="datos">${['p1','p2','p3','p4'].map(k=>`<dt>${ETQ_RES[k]}</dt><dd><span>${texto(k,r[k])||'—'}</span><button class="enlace-accion" type="button" data-ir="${k}">Cambiar<span class="sr">: ${ETQ_RES[k].toLowerCase()}</span></button></dd>`).join('')}</dl>`;
+    const acciones=(g)=>`<div class="fila-acciones" style="margin-top:var(--esp-6)"><button class="btn btn--secundario" type="button" data-abre="compartir" aria-haspopup="dialog"><span class="btn-t">Compartir</span>${ico('compartir','btn-ico')}</button><button class="btn btn--secundario" type="button" aria-pressed="false" data-guardar-res><span class="btn-t">${g}</span>${ico('corazon','btn-ico')}</button></div>`;
+    let h='';
+    if(modo==='nose'||modo==='varios'){
+      const secs=[['Para césped artificial (AG)','Para césped artificial: ver precios','a'],['Para hierba natural (FG)','Para hierba natural: ver precios','b'],['Para tierra (TF)','Para tierra: ver precios','d'],['Para pista o pabellón (IC)','Para pista o pabellón: ver precios','vc']];
+      if(modo==='varios') secs.unshift(['Para varios campos','Para varios campos: ver precios','e']);
+      h=`<h2 class="asis-res-t" tabindex="-1">Una bota para cada tipo de campo</h2>
+        <section class="banda" aria-labelledby="ant-${d.dataset.tipo}" style="margin-top:var(--esp-4)"><h3 class="seccion-t seccion-t--sm" id="ant-${d.dataset.tipo}">Antes de elegir: ¿en qué campo juega?</h3><ul><li>Pregunta al entrenador o mira el grupo del equipo.</li><li>Si el campo es verde y tiene bolitas negras de goma, es césped artificial.</li><li>Si es un pabellón o una pista, son zapatillas de fútbol sala.</li></ul><button class="btn btn--secundario" type="button" data-ir="p2"><span class="btn-t">Ya lo sé: cambiar la respuesta</span>${ico('flecha','btn-ico')}</button></section>
+        ${modo==='varios'?`<p class="nota">${EJ} "Para varios campos" usará la tabla campo → suela que apruebe el equipo (pendiente).</p>`:''}
+        ${secs.map(([t,b,k],i)=>`<section class="asis-seccion" aria-label="${t}"><h3 class="seccion-t seccion-t--sm">${t}</h3><ul class="filas">${fila(k,i,{boton:b})}</ul></section>`).join('')}
+        ${acciones('Guardar las 4 y decidir cuando lo sepas')}`;
+    } else if(modo==='e7'){
+      h=`<div class="vacio"><svg class="vacio-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg><h2 class="vacio-t asis-res-t" tabindex="-1">No tenemos botas que encajen con todo</h2><p>${EJ} Para pista o pabellón y hasta 30 € en adulto no hay ninguna ahora.</p><button class="btn btn--primario" type="button" data-ir="p3"><span class="btn-t">Cambiar esta respuesta</span>${ico('flecha','btn-ico')}</button><a class="enlace-suelto" href="#p2">Ver la categoría con tu tipo de campo</a></div>`;
+    } else if(modo==='error'){
+      h=`<h2 class="asis-res-t" tabindex="-1">Tu recomendación</h2><div class="estado-error"><p>${i24('error')}<span>No hemos podido calcular tu recomendación. Tus respuestas siguen guardadas.</span></p><button class="btn btn--secundario" type="button" data-reintentar-asis><span class="btn-t">Reintentar</span>${ico('otra','btn-ico')}</button></div>`;
+    } else {
+      const sala=r.p2==='pista',relaja=r.p3==='30';
+      const ks=sala?['z1','z2','vc']:['a','c','e'];
+      const mot=sala?['Suela lisa para pista o pabellón.','Velcro y suela que no marca.','Ligera para pista.']:['Para césped artificial, como nos has dicho.','Velcro: no hace falta atar cordones.','Para césped artificial y ligera.'];
+      h=`<h2 class="asis-res-t" tabindex="-1">${sala?'Para pista: zapatillas de fútbol sala':'Te recomendamos estas 3'}</h2>
+        ${sala?`<p class="aviso-linea">${i24('aviso')}<span>Para pista se usan zapatillas de fútbol sala, no botas de tacos.</span></p>`:''}
+        <p class="asis-ayuda">${EJ} Elegidas por lo que nos has dicho. La talla, en la ficha de cada una.</p>
+        ${resumen}
+        ${relaja?`<p class="aviso-linea">${i24('aviso')}<span>Hasta 30 € solo hay 1; te mostramos 2 más hasta 50 €.</span></p>`:''}
+        <ul class="filas">${ks.map((k,i)=>fila(k,i,{boton:'Ver precios y tallas',motivo:mot[i],aviso:(relaja&&i>0)?'Cuesta más de 30 €: hasta 30 € no hemos encontrado más.':(i===2&&!sala&&r.p4==='no'?null:null)})).join('')}</ul>
+        ${acciones('Guardar')}`;
+      if(relaja) setTimeout(()=>est.textContent='Hasta 30 € solo hay 1; te mostramos 2 más hasta 50 €.',300);
+    }
+    cuerpo.innerHTML=h;vigilar(d);
+    foco('.asis-res-t',mover);
+  }
+  function retomar(){
+    paso='ret';volver.setAttribute('data-oculto','');
+    cuerpo.innerHTML=`<div class="banda" style="margin-top:var(--esp-2)"><h2 class="seccion-t seccion-t--sm asis-res-t" tabindex="-1" style="font-size:var(--titulo-sm)">¿Seguir donde lo dejaste?</h2><p>Respondiste 2 de 4 preguntas en este navegador.</p><div class="fila-acciones"><button class="btn btn--primario" type="button" data-seguir><span class="btn-t">Seguir</span>${ico('flecha','btn-ico')}</button><button class="btn btn--secundario" type="button" data-abre="reinicio" aria-haspopup="dialog"><span class="btn-t">Empezar de nuevo</span></button></div></div>`;
+  }
+  cuerpo.addEventListener('click',e=>{
+    const o=e.target.closest('.opcion');
+    if(o){
+      cuerpo.querySelectorAll('.opcion').forEach(x=>x.setAttribute('aria-pressed',String(x===o)));
+      const k=paso.slice(0,2);r[k]=o.dataset.v;est.textContent=`Has elegido «${o.querySelector('.opcion-t').textContent}».`;
+      setTimeout(()=>{const ord=orden();const i=ord.indexOf(paso);
+        if(i<3) pregunta(ord[i+1]); else resultado(r.p2==='nose'?'nose':r.p2==='varios'?'varios':(r.p2==='pista'&&r.p3==='30'&&r.p1!=='nino')?'e7':'normal');},250);
+      return;
+    }
+    const ir=e.target.closest('[data-ir]');
+    if(ir){const k=ir.dataset.ir;pregunta(k==='p4'?orden()[3]:k);return;}
+    if(e.target.closest('[data-seguir]')){r={p1:'nino',p2:'ag'};pregunta('p3');return;}
+    if(e.target.closest('[data-reintentar-asis]')){resultado('normal');return;}
+    const g=e.target.closest('[data-guardar-res]');
+    if(g){g.setAttribute('aria-pressed',String(g.getAttribute('aria-pressed')!=='true'));est.textContent=g.getAttribute('aria-pressed')==='true'?`Guardado en tu lista. Se guarda en ${d.dataset.tipo==='movil'?'este móvil':'este navegador'}.`:'Quitado de tu lista.';}
+  });
+  volver.addEventListener('click',()=>{const ord=orden();const i=ord.indexOf(paso);if(i>0) pregunta(ord[i-1]);});
+  d.querySelector('[data-reiniciar]').addEventListener('click',e=>{cerrar(e.target.closest('.aviso'),{sinFoco:true});r={};est.textContent='Respuestas borradas.';pregunta('p1');});
+  d.addEventListener('estado',e=>{
+    const m=e.detail;est.textContent='';
+    if(m==='normal'){r={};pregunta('p1',false);}
+    else if(m==='retomar') retomar();
+    else {r={p1:'nino',p2:m==='nose'?'nose':m==='varios'?'varios':'ag',p3:m==='resultado'?'30':'50',p4:'no'};resultado(m==='resultado'?'normal':m,false);}
+  });
+}
+
+/* ---------- Por marco ---------- */
+document.querySelectorAll('.dispositivo[data-pantalla]').forEach(d=>{
+  d.querySelectorAll('[data-carrusel]').forEach(initCarrusel);
+  vigilar(d);
+  const tipo=d.dataset.pantalla;
+  if(tipo==='listado') initListado(d);
+  if(tipo==='ficha') initFicha(d);
+  if(tipo==='regalos') initRegalos(d);
+  if(tipo==='asistente') initAsistente(d);
+  ponerEstado(d,'normal');
+});
+window.addEventListener('resize',()=>document.querySelectorAll('[data-carrusel]').forEach(c=>c._estado()));
+
+/* ---------- Controles del documento ---------- */
+const nombres=['Cortita y al pie','CyP','Nombre de marca bastante más largo de prueba'];let iMarca=0;
+document.getElementById('cambiar-marca').addEventListener('click',()=>{iMarca=(iMarca+1)%nombres.length;document.querySelectorAll('[data-marca]').forEach(e=>e.textContent=nombres[iMarca]);document.getElementById('marca-actual').textContent='Nombre de marca probado: '+nombres[iMarca];});
+const rmBtn=document.getElementById('toggle-rm');
+rmBtn.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('reducir-mov');rmBtn.setAttribute('aria-pressed',String(on));});
+</script>
+</body>
+</html>

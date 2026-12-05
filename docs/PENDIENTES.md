@@ -260,3 +260,22 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Pantallas después de las seis primeras (portada, listado con filtros, ficha, regalos con
       ruleta, asistente, guía): buscador abierto, comparador, páginas legales, 404 y error, banner
       de cookies, newsletter. Origen: PRE del paso 8, 05-12-2026.
+- [ ] design-system-agent: incorporar a 06-design-system.md los componentes nuevos del paso 8
+      (C-01 carrusel, C-02 drawer, C-03 modal de aviso, C-04 botón de icono con borde, C-05 entrada
+      al hacer scroll) y los tokens propuestos --color-velo (negro al 60 %), --ancho-panel (440 px)
+      y --ancho-aviso (480 px), si el usuario los aprueba. Origen: paso 8, docs/pipeline/08-ui.md §4.
+- [ ] design-system-agent: corregir el cuerpo de 06-design-system.md donde aún dice "línea verde" o
+      "foco verde" (5.0b botón, 5.5 tramos y chips, 5.6); CLAUDE.md manda foco negro en todo. Revisar
+      también 5.5 (filtros en columna fija en escritorio) y 5.7 (pregunta del asistente como H1) según
+      lo que decida el usuario. Origen: paso 8, 08-ui.md §6.
+- [ ] Fase 2: ventana de aviso "el precio ha cambiado" al volver a una ficha guardada (exige guardar el
+      precio visto), solo si el usuario lo pide. Origen: paso 8, pregunta 8.
+- [ ] Fase 2: "Guardar" con panel para elegir entre varias listas (hoy, toque directo con "Deshacer").
+      Origen: paso 8, pregunta 10.
+- [ ] Usuario: decidir si el panel "Compartir" de ordenador añade WhatsApp y correo además de
+      "Copiar enlace". Origen: paso 8, pregunta 5.
+- [ ] Guía de talla de balón: la tabla de tallas por categoría queda con celdas "Pendiente" hasta
+      aprobar la fuente (RFEF o federación territorial); la etiqueta "Elige según su edad" depende de
+      la misma fuente. Origen: paso 8, pantalla 6.
+- [ ] Asistente "Juega en varios": la sección "Para varios campos" espera la tabla campo → suela
+      (QA-13). Origen: paso 8, pantalla 5.
