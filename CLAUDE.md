@@ -153,8 +153,9 @@ el campo queda vacío).
   rueda dentada…), visible al pasar el ratón o enfocar y siempre en móvil.
 - Campos (buscador, formularios) en píldora como los botones; al enfocarlos el fondo se tiñe de
   muy claro: verde #F3FBF6 (buscar y filtrar) o naranja #FFF7F2 (formularios).
-- Foco: una sola línea, sin doble raya: el borde pasa a color y se engrosa a 4 px. Colores de
-  foco (en prueba): verde #198443 y naranja #C84A00, que cumplen ≥ 3:1 sobre blanco y sobre negro.
+- Foco: una sola línea, sin doble raya: el borde pasa a color y se engrosa a 4 px. Según
+  contexto: verde #198443 en botones, buscador y filtros; naranja #C84A00 en formularios. Ambos
+  cumplen ≥ 3:1 sobre blanco y sobre negro.
 - Icono de botón: el texto se desliza y el icono entra por la derecha (con movimiento), dentro de
   un hueco siempre reservado: el botón nunca cambia de tamaño ni empuja nada.
 - REGLA IMPORTANTE (usuario, 05-12-2026): **nada se desplaza**. Ningún cambio de estado (pasar el
