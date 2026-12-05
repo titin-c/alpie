@@ -14,7 +14,12 @@ jugador, no listar productos.
 - Alcance inicial: solo botas de fútbol. Después, otro material de fútbol.
 - Prioridad: marca y confianza antes que volumen.
 - Automatización máxima desde el inicio; revisión humana solo para excepciones.
-- Dominio previsto: alpiefutbol.com (alpiefutbol.es y cortitayalpie.com redirigen). Aún no comprados.
+- Marca: ALPIE. Dominio principal previsto: cortitayalpie.com (decisión del 05-12-2026; antes
+  alpiefutbol.com, que puede quedar como redirección). Aún no comprados.
+- Idiomas: castellano y lenguas cooficiales (catalán/valenciano, gallego, euskera) desde el
+  inicio; tenerlo en cuenta en SEO (hreflang, URLs por idioma).
+- Contenido SEO: las categorías funcionan como blog o lo acompañan, para posicionar por términos
+  y nichos (comparativas, "las 10 mejores…", por superficie, por perfil, etc.).
 
 ## Stack
 
