@@ -1,7 +1,7 @@
 # Cortita y al pie: design system (paso 6 del pipeline)
 
-Fecha: **05-12-2026**. Autor: design-system-agent. Versión: **v1**. Estado: **propuesta pendiente de
-validación del usuario**.
+Fecha: **05-12-2026**. Autor: design-system-agent. Versión: **v1.1**. Estado: **aprobado por el usuario el
+05-12-2026** (respuestas en "Validación del usuario", al final; prevalecen sobre el cuerpo).
 Marca de trabajo: "Cortita y al pie" (no definitiva). En este documento **{marca}** es "el nombre que
 esté configurado", nunca un texto fijo.
 Boceto visual obligatorio para revisar: `docs/pipeline/06-design-system-muestra.html` (abrir en el
@@ -245,8 +245,10 @@ todo en rem para respetar el tamaño de letra del sistema.
   aciertan"). Es un elemento visual: se marca como párrafo (`<p class="display">`), **no** como
   encabezado, para que el árbol de encabezados sea el de SEO y el de accesibilidad a la vez. Se lee
   (no lleva `aria-hidden`): es contenido visible y los lectores de pantalla deben encontrarlo.
-- **Orden**: el orden del código es el orden visual (WCAG 1.3.2). Opción por defecto: título comercial
-  arriba y H1 inmediatamente debajo en `titulo-sm`/`titulo-md`, texto 700.
+- **Orden (decisión del usuario, Q5)**: el H1 de SEO va **arriba como antetítulo** (texto 700,
+  `texto-md` en móvil y `titulo-sm` en escritorio, color de texto principal, nunca gris claro ni
+  mayúsculas) y el título comercial **debajo**, en grande. El orden del código es el orden visual
+  (WCAG 1.3.2): primero el `<h1>`, luego el `<p class="display">`.
 - **Una sola voz grande**: si la página no tiene título comercial (fichas, guías, la mayoría de
   colecciones), el H1 toma el estilo display (`titulo-lg`/`titulo-md`, display 700). Si coinciden,
   hay un solo elemento: el H1 con estilo display.
@@ -255,7 +257,8 @@ todo en rem para respetar el tamaño de letra del sistema.
   algo que la página no cumple ("Las mejores…" sin ranking, precios).
 - Dónde hay título comercial: portada, hubs de primer nivel, landings de regalo y bloques de
   temporada. Es un texto en nombre de la marca: **aprobación humana** (CLAUDE.md), con un campo propio
-  en el panel (`titulo_comercial`, por idioma), vacío por defecto.
+  en el panel (`titulo_comercial`, por idioma), vacío por defecto. **Aprueba el usuario** tanto el
+  título comercial como el antetítulo H1 de esas páginas (Q5).
 
 ### 3.3 Espaciado (base 4 px)
 
@@ -450,12 +453,14 @@ px; variantes en Etiqueta de talla, motivo y chip. No es interactiva salvo los c
 
 **Logo (hueco de marca)** — R-MARCA 4
 - Propósito: identificar la web sin depender del nombre ni de su longitud.
-- Anatomía: símbolo (cuadrado, 36 px en cabecera) + nombre en `brand-font-display` 700 (`titulo-sm`
+- Anatomía: símbolo (provisional aprobado para probar, Q7: balón sonriente y pie con bota de fútbol,
+  proporción 17:13, 56 × 43 px en cabecera; archivo `docs/pipeline/06-logo-provisional.svg`) + nombre en `brand-font-display` 700 (`titulo-sm`
   móvil, `titulo-md` escritorio). Variantes desde configuración: horizontal, solo símbolo, monocromo,
   favicon, OG.
 - Reglas: zona de respeto = 0,5 × alto del símbolo; el nombre parte en dos líneas si no cabe (probado
   con "CyP" y con un nombre de 45 caracteres en el boceto: botón "Probar otro nombre de marca"); el
-  símbolo es un hueco (en el boceto, el balón provisional).
+  símbolo es un hueco configurable. Por debajo de 32 px (favicon) la bota no se lee: usar solo el
+  balón sonriente. La bota no lleva rayas, logotipos ni rasgos de ninguna marca real.
 - Accesibilidad: enlace a la portada con nombre accesible "{marca}, inicio".
 
 **Cabecera**
@@ -888,7 +893,8 @@ Cualquier otro contenedor nuevo necesita justificación escrita en este document
   degradados.
 - Botones verdes o naranjas; texto en verde o naranja vivos; texto blanco sobre verde o naranja.
 - Radios en botones, campos, imágenes o paneles (solo pastillas de dato).
-- Etiquetas en MAYÚSCULAS con espaciado, "antetítulos" sobre cada encabezado, cadenas "A · B · C"
+- Etiquetas en MAYÚSCULAS con espaciado, "antetítulos" decorativos sobre cada encabezado (la única
+  excepción es el H1 de SEO como antetítulo del título comercial, 3.2), cadenas "A · B · C"
   decorativas (el punto medio solo separa datos reales en metadatos), "→" añadido al texto de los
   botones, tipografía monoespaciada para datos.
 - Carruseles automáticos; animaciones de entrada al hacer scroll; ilustraciones animadas en bucle.
@@ -1217,4 +1223,14 @@ def ratio(a, b):
 
 ## Validación del usuario
 
-(Pendiente.)
+Respuestas del 05-12-2026 (prevalecen sobre el cuerpo del documento):
+
+| Pregunta | Respuesta | Qué cambia |
+| --- | --- | --- |
+| Q1. Tipografías | A | Fredoka (títulos) + Atkinson Hyperlegible Next (texto). B y C descartadas |
+| Q2. Verde #22B35B y naranja #FF6A13 | Sí | Se mantienen, con #0A6A30 y #A63A00 para texto |
+| Q3. Rojo solo para errores | Sí | #B42318, siempre con icono y texto, nunca decorativo |
+| Q4. Ilustraciones definitivas | C | Se pulen los bocetos con agentes y una persona revisa que sean originales (sin copiar ni imitar obras de terceros) antes de publicarlas |
+| Q5. Títulos comerciales | Título comercial sin etiqueta de encabezado y antetítulo SEO con el H1; los aprueba el usuario | H1 arriba como antetítulo, título comercial debajo (3.2); boceto actualizado |
+| Q6. Modo oscuro | Fuera del lanzamiento | Apuntado en PENDIENTES |
+| Q7. Logo provisional | Sí, con un balón más trabajado y sonriente y un pie con bota de fútbol, "por probar" | Símbolo nuevo en el boceto (sección 5 y cabeceras) y en `06-logo-provisional.svg` |

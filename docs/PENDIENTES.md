@@ -198,13 +198,14 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 
 ## 11. Design system (paso 6, docs/pipeline/06-design-system.md)
 
-- [ ] Equipo: decidir quién dibuja las ilustraciones definitivas (unos 12 iconos de tipo, 4-6
-      cabeceras, 5 estados vacíos y dibujos de guías), con cesión de derechos y revisión de
-      originalidad (sin copiar ni imitar obras de terceros). Origen: design system, pregunta Q4.
-- [ ] Equipo: logo definitivo cuando el nombre sea definitivo; hasta entonces, logo tipográfico
-      provisional desde la configuración de marca. Origen: design system Q7, R-MARCA.
+- [ ] Ilustraciones definitivas (unos 12 iconos de tipo, 4-6 cabeceras, 5 estados vacíos y
+      dibujos de guías): decidido pulir los bocetos con agentes; falta hacerlo y que una persona
+      revise que son originales (sin copiar ni imitar obras de terceros). Origen: design system Q4.
+- [ ] Logo: el símbolo actual (balón sonriente y pie con bota) es provisional "por probar". Logo
+      definitivo cuando el nombre sea definitivo, antes de comprar el dominio. Origen: design system
+      Q7, R-MARCA.
 - [ ] Modo oscuro: fuera del lanzamiento (otra paleta, contrastes y adaptación de ilustraciones).
-      Origen: design system Q6 (propuesta).
+      Origen: design system Q6 (aprobado).
 - [ ] Comprobar las fuentes elegidas con textos reales en catalán (punto volado "l·l"), gallego y
       euskera antes de abrir esos idiomas. Origen: design system 3.2.
 - [ ] Componentes propios del panel interno (colas, estados de revisión, cambios con deshacer) cuando

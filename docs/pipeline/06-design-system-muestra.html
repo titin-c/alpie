@@ -147,7 +147,7 @@ p{margin:0 0 var(--esp-3)}
 .cab{border-bottom:var(--borde-fino) solid var(--color-separador-fuerte)}
 .cab-fila{display:flex;align-items:center;gap:var(--esp-3);padding:var(--esp-3) var(--esp-4)}
 .logo{display:flex;align-items:center;gap:var(--esp-2);text-decoration:none;min-height:var(--tactil-min);min-width:0}
-.logo-simbolo{width:36px;height:36px;flex:none}
+.logo-simbolo{width:56px;height:43px;flex:none}
 .logo-nombre{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-sm);line-height:1;letter-spacing:-.01em;overflow-wrap:anywhere}
 .cab-acciones{margin-left:auto;display:flex;gap:var(--esp-1)}
 .boton-icono{width:var(--tactil-min);height:var(--tactil-min);display:inline-grid;place-items:center;background:none;border:0;cursor:pointer;color:inherit}
@@ -162,6 +162,7 @@ p{margin:0 0 var(--esp-3)}
 .display{font-family:var(--fuente-display);font-weight:700;font-size:var(--display-sm);line-height:.95;letter-spacing:-.015em;margin:0}
 .h1-seo{font-family:var(--fuente-texto);font-weight:700;font-size:var(--titulo-sm);line-height:1.25;margin:0;max-width:30ch}
 .heroe-ilus{width:100%;max-width:320px;justify-self:center}
+.antetitulo{font-size:var(--texto-md);color:var(--color-texto)}
 .heroe-texto p:not(.display){color:var(--color-texto-secundario);max-width:52ch}
 
 /* Accesos de portada: filas tipográficas, no cards */
@@ -211,6 +212,7 @@ p{margin:0 0 var(--esp-3)}
   .heroe{grid-template-columns:7fr 5fr;align-items:center;padding:var(--esp-16) var(--esp-8);gap:var(--esp-8)}
   .display{font-size:var(--display-lg)}
   .h1-seo{font-size:var(--titulo-md)}
+  .antetitulo{font-size:var(--titulo-sm)}
   .heroe-ilus{max-width:420px}
   .accesos{display:grid;grid-template-columns:repeat(3,1fr);margin:0 var(--esp-8);border-bottom:var(--borde-fino) solid var(--color-separador-fuerte)}
   .accesos li{border-bottom:0;border-right:var(--borde-fino) solid var(--color-separador-fuerte)}
@@ -341,7 +343,7 @@ html.reducir-mov .capa-inf,html.reducir-mov .rueda{transition:none}
   <!-- ================= 1. PORTADA ================= -->
   <section class="doc-seccion" aria-labelledby="s1">
     <h2 class="doc-h2" id="s1">1. Portada</h2>
-    <p class="doc-sub">Mismo marcado en dos anchos. Arriba, el título comercial (grande, redondeado, elemento visual que no es encabezado); debajo, el H1 de SEO, distinto y visible. Los tres accesos son filas tipográficas separadas por reglas de 1 px, no tarjetas. La lista de productos son filas.</p>
+    <p class="doc-sub">Mismo marcado en dos anchos. Arriba, el antetítulo de SEO: es el H1, con la palabra clave, visible y más pequeño. Debajo, el título comercial: grande y redondeado, marcado como párrafo, no como encabezado. Los dos textos los aprueba el equipo. Los tres accesos son filas tipográficas separadas por reglas de 1 px, no tarjetas. La lista de productos son filas.</p>
     <div class="lienzos">
       <div>
         <p class="marco-etq">Móvil · 375 px</p>
@@ -359,7 +361,7 @@ html.reducir-mov .capa-inf,html.reducir-mov .rueda{transition:none}
     <h2 class="doc-h2" id="s2">2. Ficha de producto: ofertas apiladas en móvil</h2>
     <p class="doc-sub">Llegada desde una landing de regalo: aparece "Volver a…" encima de la miga (que sigue siendo la de la categoría principal). Grupos de ofertas en orden fijo: recientes por precio, sin comprobar en 7 días, sin precio en nuestra web, agotadas. "¿El precio no coincide?" una sola vez.</p>
     <div class="lienzo lienzo--movil marco">
-      <div class="cab"><div class="cab-fila"><a class="logo" href="#s2"><svg class="logo-simbolo" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-balon"/></svg><span class="logo-nombre" data-marca>Cortita y al pie</span></a></div></div>
+      <div class="cab"><div class="cab-fila"><a class="logo" href="#s2"><svg class="logo-simbolo" viewBox="0 0 170 130" aria-hidden="true"><use href="#sym-logo"/></svg><span class="logo-nombre" data-marca>Cortita y al pie</span></a></div></div>
       <div style="padding:var(--esp-4)">
         <a class="volver" href="#s2"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver a Regalos para niños de 11 y 12 años</a>
         <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#s2">Inicio</a></li><li><a href="#s2">Balones de fútbol</a></li><li><a href="#s2" aria-current="page">Talla 4</a></li></ol></nav>
@@ -495,7 +497,15 @@ html.reducir-mov .capa-inf,html.reducir-mov .rueda{transition:none}
 
   <!-- ================= 5. SISTEMA ================= -->
   <section class="doc-seccion" aria-labelledby="s5">
-    <h2 class="doc-h2" id="s5">5. Paleta, tipografía, ilustración y movimiento</h2>
+    <h2 class="doc-h2" id="s5">5. Logo provisional, paleta, tipografía, ilustración y movimiento</h2>
+
+    <h3 class="seccion-t" style="margin:var(--esp-8) 0 var(--esp-3)">Logo provisional (por probar)</h3>
+    <p class="doc-sub">Balón sonriente y pie con bota de fútbol, con el mismo trazo que las ilustraciones. El nombre se escribe con la fuente de títulos y sale de la configuración de marca. Bota sin rayas ni logotipos de ninguna marca. Abajo, el mismo logo a tamaño de cabecera, de icono y de favicon.</p>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--esp-8);padding:var(--esp-6) 0;border-top:var(--borde-fino) solid var(--color-separador);border-bottom:var(--borde-fino) solid var(--color-separador)">
+      <svg viewBox="0 0 170 130" width="300" height="229" role="img" aria-label="Símbolo provisional: balón sonriente y bota de fútbol"><use href="#sym-logo"/></svg>
+      <div style="display:flex;align-items:center;gap:var(--esp-3)"><svg viewBox="0 0 170 130" width="104" height="80" aria-hidden="true"><use href="#sym-logo"/></svg><span class="logo-nombre" data-marca style="font-size:var(--titulo-lg)">Cortita y al pie</span></div>
+      <div style="display:flex;align-items:flex-end;gap:var(--esp-4)"><svg viewBox="0 0 170 130" width="56" height="43" aria-hidden="true"><use href="#sym-logo"/></svg><svg viewBox="0 0 170 130" width="32" height="25" aria-hidden="true"><use href="#sym-logo"/></svg><svg viewBox="0 0 170 130" width="16" height="12" aria-hidden="true"><use href="#sym-logo"/></svg></div>
+    </div>
 
     <h3 class="seccion-t" style="margin:var(--esp-8) 0 var(--esp-3)">Paleta y contrastes (WCAG 2.2 AA)</h3>
     <p class="doc-sub">Blanco y negro mandan. El verde y el naranja vivos no sirven como color de texto sobre blanco (2,7:1 y 2,9:1): se usan en ilustración y como relleno con texto negro encima (7,7:1 y 7,3:1). Para texto hay variantes oscuras.</p>
@@ -574,7 +584,7 @@ html.reducir-mov .capa-inf,html.reducir-mov .rueda{transition:none}
 <template id="tpl-portada">
   <header class="cab">
     <div class="cab-fila">
-      <a class="logo" href="#s1" aria-label="Inicio"><svg class="logo-simbolo" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-balon"/></svg><span class="logo-nombre" data-marca>Cortita y al pie</span></a>
+      <a class="logo" href="#s1" aria-label="Inicio"><svg class="logo-simbolo" viewBox="0 0 170 130" aria-hidden="true"><use href="#sym-logo"/></svg><span class="logo-nombre" data-marca>Cortita y al pie</span></a>
       <form class="buscador buscador-escritorio" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><label class="sr">Buscar</label><input type="search" placeholder="Busca botas, balones, regalos…"></form>
       <div class="cab-acciones"><button class="boton-icono boton-menu" type="button" aria-label="Menú"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
     </div>
@@ -586,8 +596,8 @@ html.reducir-mov .capa-inf,html.reducir-mov .rueda{transition:none}
 
   <div class="heroe">
     <div class="heroe-texto">
-      <p class="display">Fútbol sin rodeos.</p>
-      <h2 class="h1-seo" style="margin-top:var(--esp-4)">Botas, balones y regalos de fútbol elegidos con criterio</h2>
+      <h2 class="h1-seo antetitulo">Botas, balones y regalos de fútbol elegidos con criterio</h2>
+      <p class="display" style="margin-top:var(--esp-3)">Fútbol sin rodeos.</p>
       <p style="margin-top:var(--esp-3)">Te decimos qué mirar y comparamos precios de varias tiendas, con la fecha en que los comprobamos.</p>
     </div>
     <svg class="heroe-ilus" viewBox="0 0 320 260" aria-hidden="true"><use href="#sym-heroe"/></svg>
@@ -649,6 +659,40 @@ html.reducir-mov .capa-inf,html.reducir-mov .rueda{transition:none}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
     <!-- Héroe: balón con cara y patas, sobre mancha naranja con trama -->
+    <symbol id="sym-logo" viewBox="0 0 170 130">
+      <g stroke="#000" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- pierna con media -->
+    <path d="M14 4 L 44 2 C 46 22, 48 40, 54 58 L 28 70 C 22 50, 16 26, 14 4 Z" fill="#22B35B"/>
+    <path d="M17 22 L 46 19 M20 38 L 49 34" fill="none" stroke-width="4"/>
+    <path d="M18 26 L 46 23 L 48 32 L 20 36 Z" fill="url(#trama-rayas)" stroke="none" opacity=".45"/>
+    <!-- bota -->
+    <path d="M26 64 C 30 60, 46 54, 56 56 C 62 66, 70 72, 84 76 C 96 79, 104 84, 102 94 C 101 100, 94 102, 86 102 L 34 102 C 24 102, 20 96, 21 86 C 22 78, 23 70, 26 64 Z" fill="#FF6A13"/>
+    <path d="M22 92 L 101 92" fill="none" stroke-width="4"/>
+    <path d="M22 94 C 40 96, 80 96, 101 94 L 99 100 C 92 102, 40 102, 24 101 Z" fill="url(#trama-puntos)" stroke="none" opacity=".6"/>
+    <!-- tacos -->
+    <path d="M32 102 L 32 110 M48 102 L 48 110 M70 102 L 70 110 M90 101 L 90 108" fill="none" stroke-width="6"/>
+    <!-- cordones -->
+    <path d="M58 64 L 66 60 M64 69 L 72 65 M70 73 L 78 69" fill="none" stroke="#fff" stroke-width="3.2"/>
+    <!-- líneas de movimiento -->
+    <path d="M4 82 L 12 82 M2 94 L 14 94" fill="none" stroke-width="4"/>
+    <!-- balón -->
+    <path d="M126 22 C 150 22, 166 42, 165 66 C 164 92, 146 110, 122 109 C 98 108, 82 90, 83 66 C 84 42, 102 22, 126 22 Z" fill="#fff"/>
+    <path d="M124 23 L 118 34 L 130 36 L 136 26" fill="#000" stroke-width="3"/>
+    <path d="M159 48 L 152 56 L 158 68 L 164 64" fill="#000" stroke-width="3"/>
+    <path d="M90 88 L 98 82 L 108 92 L 102 104" fill="#000" stroke-width="3"/>
+    <path d="M150 96 L 144 90 L 136 100 L 140 106" fill="#000" stroke-width="3"/>
+    <!-- cara -->
+    <ellipse cx="112" cy="58" rx="5.5" ry="7.5" fill="#000" stroke="none"/>
+    <ellipse cx="136" cy="56" rx="6.5" ry="8.5" fill="#000" stroke="none"/>
+    <circle cx="114" cy="55" r="2" fill="#fff" stroke="none"/>
+    <circle cx="138.5" cy="53" r="2.2" fill="#fff" stroke="none"/>
+    <path d="M108 74 C 114 90, 138 92, 146 72 C 132 78, 120 78, 108 74 Z" fill="#000" stroke-width="4"/>
+    <path d="M116 80 C 124 86, 136 85, 140 79" fill="#FF6A13" stroke="none"/>
+    <ellipse cx="102" cy="70" rx="6" ry="4" fill="#FF6A13" stroke="none"/>
+    <ellipse cx="150" cy="68" rx="6" ry="4" fill="#FF6A13" stroke="none"/>
+  </g>
+    </symbol>
+
     <symbol id="sym-heroe" viewBox="0 0 320 260">
       <g stroke="#000" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
         <path d="M44 64 C 76 14, 226 4, 282 54 C 318 98, 300 196, 238 224 C 168 252, 62 240, 30 182 C 12 142, 18 96, 44 64 Z" fill="#FF6A13"/>

@@ -133,6 +133,17 @@ el campo queda vacío).
   ClaudeBot, Google-Extended, CCBot…).
 - Sin camisetas "réplicas"; guía de camisetas baratas y fiables.
 
+## Design system (paso 6, aprobado el 05-12-2026)
+
+- Detalle en docs/pipeline/06-design-system.md. Blanco y negro; verde #22B35B y naranja #FF6A13
+  solo en ilustración y rellenos (texto: #0A6A30 y #A63A00); rojo #B42318 solo para errores.
+- Tipografías: Fredoka (títulos) + Atkinson Hyperlegible Next (texto).
+- Títulos: H1 de SEO arriba como antetítulo y título comercial debajo, en grande, sin etiqueta de
+  encabezado. Ambos los aprueba el usuario.
+- Ilustraciones: bocetos pulidos con agentes y revisión humana de originalidad.
+- Logo provisional por probar: balón sonriente y pie con bota (docs/pipeline/06-logo-provisional.svg).
+- Sin modo oscuro en el lanzamiento.
+
 ## Calidad y legal
 
 - Accesibilidad: WCAG 2.2 nivel AA.
