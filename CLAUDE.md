@@ -158,11 +158,11 @@ el campo queda vacío).
   campo con error, foco rojo #B42318 y fondo rojo muy claro #FBF3F2.
 - Icono de botón: el texto se desliza y el icono entra por la derecha (con movimiento), dentro de
   un hueco siempre reservado: el botón nunca cambia de tamaño ni empuja nada.
-- REGLA IMPORTANTE (usuario, 05-12-2026): **nada se desplaza**. Ningún cambio de estado (pasar el
-  ratón, foco, cargando, icono que aparece, mensaje, imagen que carga) puede cambiar el tamaño de
-  un elemento ni mover lo que tiene al lado: los huecos se reservan desde el principio. Marea mucho.
-  Única excepción (paso 7, Q2): cuando la persona agranda la letra o la pantalla es muy estrecha,
-  un texto puede crecer y empujar lo de debajo para no quedar cortado (WCAG 1.4.4/1.4.10/1.4.12).
+- Regla de los botones (usuario, 05-12-2026): un botón nunca crece ni empuja lo que tiene al lado
+  (hueco del icono reservado). Es solo para botones: NO es una regla general de "nada se mueve".
+- Animaciones y carruseles: bienvenidos, sobre todo en móvil (con pausa si se mueven solos más de
+  5 s y respetando "reducir movimiento").
+- Acciones en drawer (panel que sale desde abajo en móvil); avisos en modal con fondo oscuro.
 
 ## Calidad y legal
 

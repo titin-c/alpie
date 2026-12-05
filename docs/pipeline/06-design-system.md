@@ -1,10 +1,10 @@
 # Cortita y al pie: design system (paso 6 del pipeline)
 
-Fecha: **05-12-2026**. Autor: design-system-agent. Versión: **v1.3**. Estado: **aprobado por el usuario el
+Fecha: **05-12-2026**. Autor: design-system-agent. Versión: **v1.4**. Estado: **aprobado por el usuario el
 05-12-2026** (respuestas en "Validación del usuario", al final; prevalecen sobre el cuerpo).
 v1.2: el cuerpo recoge los cambios posteriores aprobados (foco de una sola línea en color según
 contexto, campos y botones en píldora, icono del botón a la derecha, Phosphor en tritono, logo grande y
-pequeño, "nada se desplaza") y las correcciones de accesibilidad del paso 7
+pequeño, botones que no empujan a sus vecinos) y las correcciones de accesibilidad del paso 7
 (`docs/pipeline/07-accessibility-system.md`: B1-B4, M1-M5, m1-m9 y respuestas Q1-Q3).
 Marca de trabajo: "Cortita y al pie" (no definitiva). En este documento **{marca}** es "el nombre que
 esté configurado", nunca un texto fijo.
@@ -59,8 +59,8 @@ Respuestas del usuario al PRE de este paso (resumen):
    tipográficos. Un contenedor solo cuando es una capa (diálogo, panel, capa inferior) o un bloque con
    función única y nombrada (sección 6.3).
 4. **Ilustración con carácter, interfaz sobria.** El gesto torpe y desenfadado está en los dibujos y en
-   los títulos redondeados; los controles son píldoras sobrias, quietas y previsibles: **nada se
-   desplaza** (ningún estado cambia el tamaño de un elemento ni mueve a sus vecinos; 6.1).
+   los títulos redondeados; los controles son píldoras previsibles: **un botón nunca crece ni
+   empuja lo que tiene al lado** (5.0b). Las animaciones y los carruseles son bienvenidos (v1.4).
 5. **Honestidad visible.** Cada precio con su comprobación; cada estado (sin cifra, antiguo, agotado,
    talla) con texto explícito, nunca solo con color.
 6. **Pensado para quien tiene menos soltura.** Texto base de 16 px, letra de alta legibilidad, controles
@@ -361,8 +361,11 @@ Reglas:
 - Con `prefers-reduced-motion: reduce` todas las duraciones pasan a 0, también `dur-instante` (m8): las
   capas aparecen, la ruleta cambia la idea sin girar, el icono del botón aparece sin deslizarse.
   Ningún contenido depende de ver la animación.
-- Nada se mueve solo: sin carruseles automáticos (A-13), sin entradas al hacer scroll, sin parallax,
-  sin ilustraciones animadas en bucle. Nada parpadea (WCAG 2.3.1).
+- Animaciones y carruseles bienvenidos (decisión del usuario, v1.4), sobre todo en móvil: entradas al
+  hacer scroll, carruseles de productos e ideas, ilustraciones con movimiento. Requisitos AA: todo lo
+  que se mueva solo más de 5 s lleva botón de pausa visible (WCAG 2.2.2); nada parpadea más de 3 veces
+  por segundo (2.3.1); con "reducir movimiento" se quitan desplazamientos y giros (se mantienen
+  fundidos cortos); el carrusel se maneja también con teclado y con botones anterior/siguiente.
 - Solo se animan `transform` y `opacity` (y colores en 120 ms): no mueven la maquetación. El icono del
   botón también: nunca se animan `width`, `margin` ni `padding` (m8).
 - El avance del asistente espera 250 ms tras el toque para que se vea la opción marcada (U16); con
@@ -475,15 +478,15 @@ asistente, sinónimos e ideas de la ruleta son también datos (configuración ed
 
 ### 5.0b Primitivas
 
-**Regla "nada se desplaza"** (usuario, 05-12-2026; excepción del paso 7, Q2)
-- Ningún cambio de estado (pasar el ratón, foco, pulsado, cargando, icono que aparece, mensaje,
-  imagen que carga, idea nueva de la ruleta) cambia el tamaño de un elemento ni mueve lo que tiene al
-  lado. Los huecos se reservan desde el principio.
+**Regla de los botones: no empujan** (usuario, 05-12-2026; acotada en v1.4)
+- Un botón nunca cambia de tamaño al pasar el ratón, enfocarlo o mostrar su icono, y nunca empuja lo
+  que tiene al lado: el hueco del icono está reservado desde el principio. La regla se refiere solo a
+  esto; el resto de la página puede animarse y moverse (v1.4: el usuario aclara que nunca pidió una
+  regla general).
 - Las reservas se hacen con **altura mínima** (`min-height` en `rem` o `em`), nunca con `height` fija
   en un elemento con texto, ni con `overflow:hidden`, `white-space:nowrap` o puntos suspensivos (M3).
-- **Única excepción** (Q2 = A): cuando la persona agranda la letra o hace zoom, o la pantalla es muy
-  estrecha, un texto puede crecer y empujar lo de debajo para no quedar cortado (WCAG 1.4.4, 1.4.10,
-  1.4.12). Con la letra normal no se mueve nada.
+- Excepción (Q2 del paso 7 = A): con la letra ampliada, zoom o pantalla muy estrecha, el texto del
+  botón puede partir línea para no quedar cortado (WCAG 1.4.4, 1.4.10, 1.4.12).
 
 **Foco** (v1.3: el usuario cambió la decisión de Q1 del paso 7; el verde y el naranja se
 confundían con los estados de éxito y de aviso)
@@ -1008,8 +1011,10 @@ entregue la especificación corta del panel (PENDIENTES sección 10).
 2. **Una voz grande por pantalla**: título comercial o H1 en display, no ambos grandes.
 3. **Un H1 por página**, visible, antes de cualquier H2; H2 para secciones, H3 dentro de ellas; el
    estilo visual no decide el nivel del encabezado.
-4. **Una capa inferior a la vez** (5.11); ninguna capa al entrar (D20); nunca diálogo modal al
-   entrar ni en el primer toque desde Google.
+4. **Acciones en drawer** (panel que sale desde abajo en móvil o desde el lateral en escritorio) y
+   **avisos en modal con fondo oscuro** (decisión del usuario, v1.4). Un drawer o un modal a la vez.
+   Nota informativa: Google penaliza en móvil las ventanas que tapan el contenido nada más llegar
+   desde el buscador; un aviso así al entrar debe ser pequeño o esperar a que la persona interactúe.
 5. **Una ilustración de cabecera por página** como mucho; los iconos de tipo no cuentan.
 6. **Una trama por ilustración** y **nunca verde junto a naranja sin contorno negro**.
 7. **Estado = texto (+ icono)**; el color nunca es la única señal (WCAG 1.4.1).
@@ -1023,11 +1028,11 @@ entregue la especificación corta del panel (PENDIENTES sección 10).
     largo, R-MARCA 4).
 14. **"Comparar" solo en tipos comparables y fuera de regalos**; **"Compartir" siempre con ese
     texto**.
-15. **Nada se desplaza** (5.0b): huecos reservados con `min-height` en `rem`/`em`; nunca `height` fija
-    en texto, `overflow:hidden`, `white-space:nowrap` ni puntos suspensivos en texto (M3). Única
-    excepción: letra ampliada, zoom o pantalla muy estrecha (Q2).
-16. **Foco de una sola línea en color según contexto**: verde en botones, buscador y filtros; naranja
-    en formularios. Nunca `outline:none` sin `outline` transparente (M1).
+15. **Los botones no empujan** (5.0b): el botón no cambia de tamaño en ningún estado y no mueve a sus
+    vecinos. Nunca `height` fija en texto, `overflow:hidden`, `white-space:nowrap` ni puntos
+    suspensivos en texto (M3).
+16. **Foco de una sola línea, negro** (v1.3); naranja en el botón negro; rojo con fondo rojo muy
+    claro en campos con error. Nunca `outline:none` sin `outline` transparente (M1).
 17. **4 px libres** alrededor de botones y campos dentro de todo contenedor con `overflow` (M2).
 18. **Pie de diálogo fuera de la zona que se desplaza** (M5).
 19. **Todo mensaje que aparece sin mover el foco va en una región `role="status"`** ya presente en el
@@ -1067,14 +1072,13 @@ Cualquier otro contenedor nuevo necesita justificación escrita en este document
   excepción es el H1 de SEO como antetítulo del título comercial, 3.2), cadenas "A · B · C"
   decorativas (el punto medio solo separa datos reales en metadatos), "→" añadido al texto de los
   botones, tipografía monoespaciada para datos.
-- Carruseles automáticos; animaciones de entrada al hacer scroll; ilustraciones animadas en bucle.
-- **Cualquier desplazamiento**: un estado (hover, foco, cargando, icono, aviso, imagen, idea nueva de la ruleta) que cambie el tamaño de un elemento o mueva a sus vecinos. Los huecos se reservan desde el principio (regla del usuario, 05-12-2026). Única excepción: letra ampliada, zoom o pantalla muy estrecha (Q2 del paso 7).
+- Carrusel o animación que se mueve solo más de 5 s sin botón de pausa (WCAG 2.2.2); parpadeos.
+- **Botón que crece o empuja a sus vecinos** al pasar el ratón, enfocar o mostrar su icono (regla del usuario).
 - Reservas con `height` fija, `overflow:hidden`, `white-space:nowrap` o `text-overflow:ellipsis` en texto (cortan el texto al ampliar la letra, M3).
 - `outline:none` sin contorno transparente; foco con doble raya o halo; estado hecho solo con sombra o fondo (desaparece en contraste alto, M1).
 - Animar `width`, `margin` o `padding` (el icono del botón se anima con `transform` y `opacity`, m8).
 - Desactivados con opacidad (m5); placeholder sin su token o como única etiqueta (B3, B4); enlace o botón con `aria-label` que no contenga el texto visible (B2).
-- Ventanas modales al entrar; información solo al pasar el ratón; botones desactivados sin decir
-  por qué.
+- Información solo al pasar el ratón; botones desactivados sin decir por qué.
 - Texto dentro de ilustraciones; personas o menores reconocibles; escudos o logos de terceros en
   ilustración.
 - Cualquier valor de color, tamaño o espacio fuera de los tokens; clases arbitrarias de Tailwind.
@@ -1479,3 +1483,4 @@ Respuestas del 05-12-2026 (prevalecen sobre el cuerpo del documento):
 | Q7. Logo provisional | Sí, por probar. Primero se probó balón sonriente con pie y bota; al verlo, el usuario pidió solo el balón sonriente con menos detalle y, tras verlo, eligió **el dibujo de la portada ("Fútbol sin rodeos.")** | Símbolo en el boceto (sección 5 y cabeceras) y en `06-logo-provisional.svg` |
 | v1.2 (05-12-2026) | Aplicadas las correcciones de accesibilidad del paso 7 (`07-accessibility-system.md`: B1-B4, M1-M5, m1-m9) con las respuestas del usuario Q1 (foco en color según contexto: verde en botones, buscador y filtros; naranja en formularios), Q2 (A) y Q3 (A); ninguna decisión del usuario cambia | Cuerpo del documento actualizado (tokens de foco y de campo, Botón, Campo, Foco, Etiqueta, Iconos, Logo, movimiento, "nada se desplaza" con su excepción) y boceto `06-design-system-muestra.html` corregido |
 | v1.3 (05-12-2026) | El usuario cambia el foco: verde y naranja se confundían con éxito y aviso. Foco negro en todo; en el botón negro, naranja #C84A00; en campos con error, línea roja #B42318 y fondo rojo muy claro #FBF3F2. Se mantienen los fondos claros verde y naranja de los campos | Boceto y tokens actualizados |
+| v1.4 (05-12-2026) | El usuario aclara que "nada se desplaza" se refería solo a los botones que crecían y empujaban a sus vecinos: se acota a eso. Le encantan las animaciones y los carruseles, sobre todo en móvil (se quitan de los anti-patrones, con los requisitos AA de pausa y "reducir movimiento"). Acciones en drawer; avisos en modal con fondo oscuro | Reglas 4 y 15, movimiento, 5.0b y anti-patrones actualizados |

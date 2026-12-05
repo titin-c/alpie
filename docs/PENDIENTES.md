@@ -254,3 +254,9 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       esperado en el control por voz. Origen: design system v1.2 (verificación de B2).
 - [ ] Usuario: decidir el color de la línea de foco en un campo de formulario con error (hoy naranja,
       como el resto de formularios; el paso 7, m2, sugería rojo). Origen: design system v1.2.
+
+## 13. Pantallas (paso 8)
+
+- [ ] Pantallas después de las seis primeras (portada, listado con filtros, ficha, regalos con
+      ruleta, asistente, guía): buscador abierto, comparador, páginas legales, 404 y error, banner
+      de cookies, newsletter. Origen: PRE del paso 8, 05-12-2026.
