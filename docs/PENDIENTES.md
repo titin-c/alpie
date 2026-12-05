@@ -214,3 +214,9 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       recalcula los pares desde los tokens, lint que prohíbe valores fuera de tokens, capturas con
       nombre de marca corto y largo y con "reducir movimiento". Origen: design system 10.
 
+- [ ] Elegir galería de iconos (comparativa en docs/pipeline/06-iconos-comparativa.html: Phosphor
+      regular/bold/duotone, Tabler, Iconoir, Lucide; todas MIT/ISC). Buscar además opciones de
+      estilo dibujado a mano y comprobar su licencia antes de proponerlas. Origen: usuario, 05-12-2026.
+- [ ] Confirmar el icono que aparece al pasar el ratón en los botones (flecha, carrito, rueda
+      dentada… según el contexto; en móvil siempre visible) y pasarlo al design system cuando se
+      apruebe. Origen: usuario, 05-12-2026.
