@@ -900,3 +900,16 @@ Es poco trabajo y no afecta al SEO. ¿De acuerdo?
   (oportunidad, fase 2, junto a la lista con cuenta).
 - Página o estado sin conexión (versión ligera cuando falla la red): fase 2, según datos de
   rendimiento reales.
+
+---
+
+## Validación del usuario (05-12-2026) — PASO 4 APROBADO
+
+1. **P1:** opción A. Sin precio con fuente no entran en páginas, filtros ni asistente por precio; sí en edad/receptor/superficie con "Precio: consúltalo en Amazon". Páginas de precio con 3+ productos con precio de feed.
+2. **P2:** aprobada la estructura del resultado con "No lo sé" / "Juega en varios".
+3. **P3:** 7 días: la cifra sigue visible, pero deja de contar para listas, filtros y "desde".
+4. **P4:** "Atrás" sale de la página; los filtros no crean pasos de historial.
+5. **P5:** fuente RFEF/territorial para talla de balón; etiquetas "No necesita talla" / "Elige según su edad" / "Hay que saber su talla".
+6. **P6:** la frase de Amazon puede ir en singular ("Como afiliado de Amazon, obtengo ingresos…"): excepción aceptada a la regla de no revelar cuántos somos.
+7. **P7:** aprobado el bloque "Si no sabes cuál elegir" (≈25 ideas seguras elegidas por el equipo). **Nuevo:** botón "Ruleta de regalos" para indecisos: gira y muestra una idea al azar, elegida solo entre las ideas seguras aprobadas por el equipo (respetando el tramo de precio y la edad elegidos si los hay).
+8. **P8:** botón "Compartir" (menú nativo del móvil) en fichas, colecciones, regalos y resultado del asistente desde el lanzamiento.

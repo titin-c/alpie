@@ -59,6 +59,9 @@ productos.
 - Asistente "Encuentra tu bota": 4 preguntas; la talla va después del resultado.
 - Catálogo con filtros y ficha de cada producto con tabla de ofertas por tienda.
 - Comparador de hasta 3 productos del mismo tipo.
+- Regalos: bloque "Si no sabes cuál elegir" y botón "Ruleta de regalos" (idea al azar entre las
+  ideas seguras aprobadas por el equipo). Botón "Compartir" en fichas, colecciones, regalos y
+  resultado del asistente.
 - Guías (primeras botas, talla, superficies, cuidado) y bloque "Criterio de vestuario".
 - Páginas legales y banner de cookies.
 - Panel interno para revisar y publicar borradores, multiusuario (varias personas del equipo
@@ -140,6 +143,8 @@ equipo) y Google Search Console cuando la web esté publicada.
   y las servidas por Amazon (SiteStripe/API). No descargar ni copiar fotos de tiendas ni marcas.
   Mientras no haya feeds, ilustración genérica o iconos por categoría.
 - Nunca inventar datos técnicos ni precios.
+- Excepción aceptada: la frase obligatoria de Amazon puede ir en singular ("Como afiliado de
+  Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables").
 
 ## Próximo hito de desarrollo
 
