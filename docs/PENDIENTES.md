@@ -4,7 +4,7 @@
 "pendiente" se apunta aquí en el momento en que se decide, con su origen. Ningún agente puede
 aplazar algo sin añadirlo a este archivo. Al hacerlo, se marca con `[x]` y la fecha.
 
-Última actualización: 05-12-2026.
+Última actualización: 05-12-2026 (añadida la sección 8 desde usabilidad, paso 4).
 
 ## 1. Equipo: acciones fuera del código
 
@@ -98,3 +98,27 @@ Origen: SEO sección 3 (detalle de URL, palabra clave y volumen en docs/pipeline
 - [ ] Cifras de mercado del research v1 (licencias, coste de equipar a un niño) sin reverificar.
       Origen: research P10.
 - [ ] Fechas del Mundial femenino 2027. Origen: SEO calendario.
+
+## 8. Usabilidad (paso 4, docs/pipeline/04-usability.md)
+
+- [ ] Repetir una revisión corta de usabilidad sobre wireframes y UI cuando existan: el paso 4 se
+      hizo sin interfaz visual (solo flujos y textos). Origen: usabilidad, sección 0.
+- [ ] Ampliar el test con usuarios reales (5-8 entrevistas, ya pendiente en la sección 1) con las
+      tareas de más riesgo: regalo sin saber talla (T4), asistente sin saber el campo (T5), persona
+      mayor con poca soltura en el móvil (X1) y enlace recibido por WhatsApp (X4); incluir un niño
+      con su familia. Origen: usabilidad, riesgos.
+- [ ] "Avísame si vuelve" (stock o talla agotada, estado E5 del UX): fase 2, junto a los avisos de
+      bajada de precio. Origen: UX E5, detectado sin apuntar en usabilidad.
+- [ ] Medir tras el lanzamiento: peso de los navegadores integrados (WhatsApp, Instagram),
+      abandono por pregunta del asistente, uso del comparador y del botón "Compartir". Origen:
+      usabilidad U12, U25.
+- [ ] Lista de deseos creada por el propio niño o niña ("carta a los Reyes") y compartible con su
+      familia: fase 2, junto a la lista con cuenta. Origen: usabilidad X3.
+- [ ] Versión ligera o estado sin conexión cuando falla la red: fase 2, según datos reales de
+      rendimiento. Origen: usabilidad X2, U8.
+- [ ] Comprobar en el acuerdo de Amazon Afiliados si la frase obligatoria admite plural (regla de no
+      revelar cuántos somos) y si se puede indicar disponibilidad sin API. Origen: usabilidad U17,
+      U24, pregunta P6.
+- [ ] Conseguir y aprobar una fuente para la talla de balón por categoría o edad (norma de la
+      federación). Origen: usabilidad U3, pregunta P5.
+
