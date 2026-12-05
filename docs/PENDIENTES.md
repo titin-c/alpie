@@ -220,3 +220,24 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Comprobar en navegador real que el logo pequeño se lee a 16 px (favicon). Origen: paso 6.
 - [ ] Paso 7 (accesibilidad): comprobar que el foco de una sola línea se ve bien en el botón negro
       (el borde negro crece sobre fondo blanco) y cumple WCAG 2.2 AA. Origen: usuario, 05-12-2026.
+
+## 12. Accesibilidad del design system (paso 7, docs/pipeline/07-accessibility-system.md)
+
+- [ ] Respuestas del usuario a Q1 (foco del botón negro), Q2 (excepción a "nada se desplaza" al
+      agrandar la letra) y Q3 (foco y hueco de la ruleta). Origen: paso 7, preguntas Q1-Q3.
+- [ ] Aplicar los 4 bloqueantes antes de que ui-agent copie el boceto (o que ui-agent los aplique en su
+      paso): B1 fila de producto (columna propia para Guardar, etiquetas que parten línea), B2 nombre
+      accesible del logo, B3 etiqueta asociada al buscador, B4 color del placeholder (#595959).
+      Origen: paso 7, sección 3.1.
+- [ ] design-system-agent: actualizar el cuerpo de 06-design-system.md con lo vigente de los cambios
+      posteriores (foco de una sola línea con box-shadow de 2 px en botones y campos; campos con borde
+      negro de 2 px en píldora; iconos Phosphor; icono del botón a la derecha; tramos en píldora) y
+      añadir las reglas de M1-M5 (contorno transparente para contraste alto, 4 px libres en
+      contenedores con overflow, reservas con min-height en em, regiones de estado, pie de diálogos
+      fuera de la zona que se desplaza). Origen: paso 7, m9 y M1-M5.
+- [ ] Paso 10 (accessibility-agent [interface]): comprobar en Firefox y Safari (no disponibles en el
+      paso 7) el color del placeholder, que el foco con tabulador respeta scroll-padding-bottom con la
+      capa inferior, el modo de contraste alto de Windows, y recorrido con NVDA, VoiceOver y TalkBack
+      (buscador combobox, asistente, ruleta, filtros, capa inferior). Origen: paso 7, "No medido".
+- [ ] Al abrir catalán, gallego o euskera: comprobar palabras largas en títulos grandes a 320 px
+      (overflow-wrap y hyphens con el lang correcto). Origen: paso 7, m6.
