@@ -143,6 +143,7 @@ el campo queda vacío).
 - Ilustraciones: bocetos pulidos con agentes y revisión humana de originalidad.
 - Logo provisional por probar: el dibujo de la portada "Fútbol sin rodeos." (docs/pipeline/06-logo-provisional.svg).
 - Sin modo oscuro en el lanzamiento.
+- Botones redondeados (con borde o fondo negro); etiquetas redondeadas sin borde, solo relleno.
 
 ## Calidad y legal
 

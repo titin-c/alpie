@@ -70,7 +70,7 @@
 
   /* --- bordes, radios, trazo --- */
   --borde-fino:1px;--borde-grueso:2px;
-  --radio-0:0;--radio-pastilla:999px;
+  --radio-0:0;--radio-pastilla:999px;--radio-boton:999px;
   --trazo-ilustracion:6px;
 
   /* --- objetivos táctiles --- */
@@ -117,7 +117,7 @@ p{margin:0 0 var(--esp-3)}
 
 /* ======================= componentes ======================= */
 /* Botón */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--esp-2);min-height:var(--control-alto);padding:0 var(--esp-5);font:600 var(--texto-md)/1.2 var(--fuente-texto);border:var(--borde-grueso) solid var(--color-accion);border-radius:var(--radio-0);cursor:pointer;text-decoration:none;transition:background-color var(--dur-rapida) var(--curva-salida),color var(--dur-rapida) var(--curva-salida),transform var(--dur-instante) var(--curva-salida)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--esp-2);min-height:var(--control-alto);padding:0 var(--esp-5);font:600 var(--texto-md)/1.2 var(--fuente-texto);border:var(--borde-grueso) solid var(--color-accion);border-radius:var(--radio-boton);cursor:pointer;text-decoration:none;transition:background-color var(--dur-rapida) var(--curva-salida),color var(--dur-rapida) var(--curva-salida),transform var(--dur-instante) var(--curva-salida)}
 .btn:active{transform:translateY(1px)}
 .btn--primario{background:var(--color-accion);color:var(--color-sobre-accion)}
 .btn--primario:hover{background:var(--color-accion-hover)}
@@ -129,11 +129,11 @@ p{margin:0 0 var(--esp-3)}
 .icono{width:20px;height:20px;flex:none}
 
 /* Etiquetas (pastillas de dato) */
-.etq{display:inline-flex;align-items:center;gap:6px;font-size:var(--texto-sm);line-height:1.2;font-weight:500;padding:4px 10px;border-radius:var(--radio-pastilla);border:var(--borde-fino) solid var(--color-texto);background:var(--color-fondo);color:var(--color-texto);white-space:nowrap}
+.etq{display:inline-flex;align-items:center;gap:6px;font-size:var(--texto-sm);line-height:1.2;font-weight:500;padding:4px 10px;border-radius:var(--radio-pastilla);border:0;background:var(--color-fondo-sutil);color:var(--color-texto);white-space:nowrap}
 .etq--talla-no{background:var(--color-destacado-1-suave)}
-.etq--talla-edad{background:var(--color-fondo)}
+.etq--talla-edad{background:var(--color-fondo-sutil)}
 .etq--talla-saber{background:var(--color-destacado-2-suave)}
-.etq--motivo{border-color:transparent;background:var(--color-fondo-sutil)}
+.etq--motivo{background:var(--color-fondo-sutil)}
 .etqs{display:flex;flex-wrap:wrap;gap:6px}
 
 /* Precio y comprobación */

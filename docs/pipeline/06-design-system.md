@@ -295,11 +295,12 @@ que tienen, no según la pantalla (lo que el boceto ya hace).
 
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `borde-fino` | 1 px | Separadores, contorno de etiqueta |
+| `borde-fino` | 1 px | Separadores |
 | `borde-grueso` | 2 px | Botón secundario, campo de búsqueda, inicio de sección, borde superior de capa |
 | `regla-acento` | 6 px | Única regla gruesa: borde izquierdo de "Respuesta corta" |
-| `radio-0` | 0 | **Todo**: botones, campos, imágenes, paneles, capas |
-| `radio-pastilla` | 999 px | **Solo** etiquetas de dato (talla, motivo, atributo, chips de filtro) |
+| `radio-0` | 0 | Campos, imágenes, paneles, capas |
+| `radio-boton` | 999 px | Botones primario y secundario (decisión del usuario, 05-12-2026) |
+| `radio-pastilla` | 999 px | Etiquetas de dato (talla, motivo, atributo) y chips de filtro: **sin borde**, solo color de relleno, para distinguirlas de los botones |
 | `trazo-ilustracion` | 6 px a 120 px de lienzo (5 % del lado) | Contorno de ilustración; nunca menos de 3 px renderizados |
 | `trazo-icono` | 2,25 px a 24 px | Iconos funcionales de línea |
 | Sombra | ninguna | La separación se hace con reglas y con el fondo sutil |
@@ -435,7 +436,7 @@ asistente, sinónimos e ideas de la ruleta son también datos (configuración ed
 - Variantes: **primario** (fondo negro, texto blanco, borde 2 px negro), **secundario** (fondo blanco,
   borde 2 px negro, texto negro), **enlace** (texto 600 subrayado, sin caja, 44 px de alto). Sin
   variante "peligro" en la web pública.
-- Tamaño único: 48 px de alto, padding horizontal `esp-5`, texto `texto-md` 600, `radio-0`; ancho
+- Tamaño único: 48 px de alto, padding horizontal `esp-5`, texto `texto-md` 600, `radio-boton` (redondeado); ancho
   completo en móvil cuando es la acción del bloque.
 - Estados: normal · hover (primario #1F1F1F; secundario fondo #F3F3F3) · pulsado (baja 1 px, 80 ms) ·
   foco (anillo del sistema) · desactivado (solo mientras procesa: `aria-disabled`, texto que dice qué
@@ -443,7 +444,7 @@ asistente, sinónimos e ideas de la ruleta son también datos (configuración ed
 - Icono opcional a la izquierda (o a la derecha solo el de "se abre en otra pestaña"), 20 px.
 - Texto: verbo + objeto, igual en todo el flujo ("Ver en [tienda]", "Ver precios y tallas").
 
-**Etiqueta (pastilla de dato)**: `radio-pastilla`, borde 1 px negro, `texto-sm` 500, padding 4 × 10
+**Etiqueta (pastilla de dato)**: `radio-pastilla`, **sin borde, solo relleno** (lo que la distingue del botón, que lleva borde o fondo negro), `texto-sm` 500, padding 4 × 10
 px; variantes en Etiqueta de talla, motivo y chip. No es interactiva salvo los chips de filtro activo
 (botones de 44 px de alto).
 
@@ -543,9 +544,9 @@ secundario, con `<time>`.
 **Etiqueta de talla** [datos] (E-09, U3)
 | Valor | Texto | Estilo | Icono |
 | --- | --- | --- | --- |
-| `no_necesita` | No necesita talla | Pastilla, fondo `destacado-1-suave`, texto negro, contorno negro | check |
-| `segun_edad` | Elige según su edad | Pastilla blanca, contorno negro | regla | 
-| `hay_que_saber` | Hay que saber su talla | Pastilla, fondo `destacado-2-suave`, texto negro, contorno negro | regla |
+| `no_necesita` | No necesita talla | Pastilla, fondo `destacado-1-suave`, texto negro, sin contorno | check |
+| `segun_edad` | Elige según su edad | Pastilla, fondo `fondo-sutil` (#F3F3F3), texto negro, sin contorno | regla | 
+| `hay_que_saber` | Hay que saber su talla | Pastilla, fondo `destacado-2-suave`, texto negro, sin contorno | regla |
 - Solo se muestra "Elige según su edad" si el tipo o producto tiene fuente aprobada (balones: RFEF o
   territorial); sin fuente, "Hay que saber su talla" con enlace a la guía (QA-29). Texto siempre
   visible; el color es redundante.
@@ -892,7 +893,7 @@ Cualquier otro contenedor nuevo necesita justificación escrita en este document
 - Contenido troceado en tarjetas iguales con borde, radio y sombra; sombras de cualquier tipo;
   degradados.
 - Botones verdes o naranjas; texto en verde o naranja vivos; texto blanco sobre verde o naranja.
-- Radios en botones, campos, imágenes o paneles (solo pastillas de dato).
+- Radios en campos, imágenes o paneles (solo botones y pastillas de dato); etiquetas con borde (se confundirían con botones).
 - Etiquetas en MAYÚSCULAS con espaciado, "antetítulos" decorativos sobre cada encabezado (la única
   excepción es el H1 de SEO como antetítulo del título comercial, 3.2), cadenas "A · B · C"
   decorativas (el punto medio solo separa datos reales en metadatos), "→" añadido al texto de los
@@ -986,7 +987,7 @@ Cualquier otro contenedor nuevo necesita justificación escrita en este document
   --spacing-6: 24px; --spacing-8: 32px; --spacing-12: 48px; --spacing-16: 64px; --spacing-24: 96px;
   --spacing-tactil: 44px; --spacing-control: 48px;
 
-  --radius-0: 0; --radius-pastilla: 999px;
+  --radius-0: 0; --radius-pastilla: 999px; --radius-boton: 999px;
 
   --breakpoint-md: 40rem; --breakpoint-lg: 64rem; --breakpoint-xl: 80rem;
 
@@ -1233,4 +1234,5 @@ Respuestas del 05-12-2026 (prevalecen sobre el cuerpo del documento):
 | Q4. Ilustraciones definitivas | C | Se pulen los bocetos con agentes y una persona revisa que sean originales (sin copiar ni imitar obras de terceros) antes de publicarlas |
 | Q5. Títulos comerciales | Título comercial sin etiqueta de encabezado y antetítulo SEO con el H1; los aprueba el usuario | H1 arriba como antetítulo, título comercial debajo (3.2); boceto actualizado |
 | Q6. Modo oscuro | Fuera del lanzamiento | Apuntado en PENDIENTES |
+| Cambio posterior (05-12-2026) | Botones con bordes redondeados; etiquetas sin borde, solo color de relleno | `radio-boton` 999 px; pastillas sin contorno (3.5, 5) |
 | Q7. Logo provisional | Sí, por probar. Primero se probó balón sonriente con pie y bota; al verlo, el usuario pidió solo el balón sonriente con menos detalle y, tras verlo, eligió **el dibujo de la portada ("Fútbol sin rodeos.")** | Símbolo en el boceto (sección 5 y cabeceras) y en `06-logo-provisional.svg` |
