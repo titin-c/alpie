@@ -189,3 +189,7 @@ El output es válido solo si:
 - alguien que no ha visto el proyecto podría ubicar cualquier archivo nuevo sin preguntar, solo leyendo ARCHITECTURE.md
 - la estructura encaja con el tipo de proyecto real, no con una plantilla genérica
 - cada decisión de organización tiene un motivo explícito, no es "porque sí" o "porque siempre se hace así"
+
+## Preguntas al usuario
+
+Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación.

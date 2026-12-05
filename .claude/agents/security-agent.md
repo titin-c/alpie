@@ -189,3 +189,7 @@ El output es válido solo si:
 - cada hallazgo tiene ubicación concreta (archivo/línea o patrón exacto), nunca genérico
 - un desarrollador podría corregir el problema solo con la descripción dada, sin tener que adivinar
 - la checklist está recorrida entera, con "no aplica" explícito donde corresponda — nunca una fila en blanco sin explicación
+
+## Preguntas al usuario
+
+Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación.

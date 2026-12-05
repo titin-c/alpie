@@ -690,3 +690,15 @@ Resultados de buscador (WebSearch; solo títulos y URL, no leídos):
 - https://www.diezminutos.es/maternidad/ninos/g45751155/regalos-de-futbol-ninos/
 - https://www.nike.com/es/a/regalos-para-futbolistas
 - https://ui.awin.com/merchant-profile/68158 y otros perfiles de Awin citados en P4
+
+---
+
+## Validación del usuario (05-12-2026): APROBADO con cambios
+
+1. Idiomas: lanzar solo en castellano, con la web preparada para añadir catalán, gallego y euskera sin reestructurar.
+2. Primeras páginas aprobadas (nichos 1-6 y 18). Además, navegación por varias vías: un producto aparece en varias categorías y colecciones (mujer > botas, "más compradas", "por menos de 30 €", regalos por edad).
+3. Marcas blancas de Amazon: sí, se recomiendan. Objetivo: vender cantidad.
+4. Camisetas: no se restringe a tiendas oficiales; la autenticidad es responsabilidad de la tienda y se indicará en los textos legales.
+5. Programas de afiliación: aún no hay ninguno identificado; el equipo no conoce las redes. Pendiente de explicar y dar de alta.
+6. Dominios añadidos al entorno: ui.awin.com, sprintersports.com, futbolmania.com, decimas.es, nike.com, adidas.es, eu.puma.com.
+7. Keyword Planner: pendiente; el equipo necesita instrucciones para obtenerlo.

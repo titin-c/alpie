@@ -222,3 +222,7 @@ El output es válido solo si:
 - un dev puede implementarlo sin tomar decisiones de diseño
 - respeta completamente el design system y los requisitos de accesibilidad
 - no introduce inconsistencias respecto a UX
+
+## Preguntas al usuario
+
+Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación.

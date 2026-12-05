@@ -177,3 +177,7 @@ El output es válido solo si:
 - las cifras coinciden con los estudios previos del proyecto o se explica por qué no;
 - cada borrado o 301 de duplicados lleva su verificación de la sección G;
 - el resto de agentes (ux, ui, architecture, dev) puede aplicar la estrategia sin rehacer el análisis.
+
+## Preguntas al usuario
+
+Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación.

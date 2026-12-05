@@ -183,3 +183,7 @@ El output es válido solo si:
 - los flujos marcados como críticos por ux-agent están cubiertos
 - cualquier regresión futura en esos flujos haría fallar al menos un test
 - los huecos de cobertura están documentados con severidad, no ocultos
+
+## Preguntas al usuario
+
+Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación.

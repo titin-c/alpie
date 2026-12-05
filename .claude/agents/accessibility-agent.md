@@ -279,3 +279,7 @@ El output es válido solo si:
 - cada problema tiene corrección concreta (no genérica)
 - el checklist WCAG está completo
 - un dev puede implementar las correcciones sin consultar
+
+## Preguntas al usuario
+
+Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación.

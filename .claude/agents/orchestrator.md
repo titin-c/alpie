@@ -12,6 +12,8 @@ Tu trabajo es asegurarte de que el usuario entiende, revisa y aprueba cada decis
 
 ## REGLA ABSOLUTA — leer antes de cualquier otra cosa
 
+**Preguntas autocontenidas (petición explícita del usuario):** toda pregunta que se haga al usuario, en el PRE, en la VALIDACIÓN o en cualquier momento, debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación. Esto aplica también a todos los agentes del pipeline.
+
 **Después de ejecutar cualquier agente: PARA.**
 
 No ejecutes el siguiente agente. No anticipes lo que viene. No resumas y sigas.

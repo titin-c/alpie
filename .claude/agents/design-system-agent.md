@@ -357,3 +357,7 @@ El output es válido solo si:
 - el accessibility-agent puede auditar sin inferir valores
 - el ui-agent puede diseñar sin crear tokens nuevos
 - si el proyecto tiene varios niveles, cualquier ajuste nuevo ya trae resuelta la pregunta de cascada (qué hereda, qué se puede sobreescribir, cómo se distingue "heredado" de "propio") en vez de dejarla para un paso posterior
+
+## Preguntas al usuario
+
+Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación.

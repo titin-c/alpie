@@ -185,3 +185,7 @@ El output es válido solo si:
 - las correcciones son accionables por dev-agent/architecture-agent sin tener que volver a medir desde cero
 - la auditoría cubre tanto la eficiencia de código/servidor como la carga real en el navegador, nunca solo una de las dos
 - si el proyecto tiene parte pública y panel de administración, ambos quedan cubiertos explícitamente, no solo el que tiene más visibilidad
+
+## Preguntas al usuario
+
+Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación.

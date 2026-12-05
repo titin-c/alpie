@@ -16,15 +16,24 @@ productos.
   arbitraje (silbatos), regalos… Priorizar nichos y productos que más se venden.
 - Landings y categorías por nicho e intención de búsqueda: p. ej. "regalos de fútbol para niños
   de 12 años", "las 10 mejores botas por menos de 30 €".
-- Objetivos: tráfico orgánico, marca y ventas de afiliación.
+- Objetivos: tráfico orgánico, marca y ventas de afiliación. Se busca vender cantidad.
+- Navegación por varias vías a la vez: un mismo producto aparece en varias categorías y
+  colecciones (p. ej. mujer > botas, "las botas más compradas", "botas por menos de 30 €",
+  "regalos para 12 años"). Modelo de productos con categorías múltiples, no solo botas.
+- Primeras páginas: botas por presupuesto, botas de niño y niña, regalos de fútbol por edad,
+  guantes de portero de niño, espinilleras, zapatillas de fútbol sala y guías de talla.
+- Se recomiendan también marcas blancas de Amazon si se venden bien.
+- Camisetas de club y selección: se enlazan sin restringir a tiendas oficiales; la autenticidad
+  es responsabilidad de la tienda y se indicará en los textos legales.
 - Norma de trabajo: no inventar ni presuponer datos; si falta información, preguntar al equipo
   y proponer opciones antes de decidir.
 - Prioridad: marca y confianza antes que volumen.
 - Automatización máxima desde el inicio; revisión humana solo para excepciones.
 - Marca: ALPIE. Dominio principal previsto: cortitayalpie.com (decisión del 05-12-2026; antes
   alpiefutbol.com, que puede quedar como redirección). Aún no comprados.
-- Idiomas: castellano y lenguas cooficiales (catalán/valenciano, gallego, euskera) desde el
-  inicio; tenerlo en cuenta en SEO (hreflang, URLs por idioma).
+- Idiomas (decisión del 05-12-2026, tras el research): lanzar solo en castellano, pero con la
+  web preparada desde el principio para añadir catalán/valenciano, gallego y euskera sin
+  reestructurar (rutas por idioma, textos fuera del código, hreflang listo).
 - Contenido SEO: las categorías funcionan como blog o lo acompañan, para posicionar por términos
   y nichos (comparativas, "las 10 mejores…", por superficie, por perfil, etc.).
 
@@ -88,6 +97,11 @@ el campo queda vacío).
 
 Sugerencias de Google (autocompletar), Google Trends, Google Keyword Planner (CSV exportado por el
 equipo) y Google Search Console cuando la web esté publicada.
+
+## Cómo trabajar con el equipo
+
+- Cada pregunta al equipo debe entenderse sola: incluir el resumen o el dato necesario junto a
+  la pregunta. Nunca "mira arriba" ni "ver sección X" como única explicación.
 
 ## Reglas para todo texto público
 

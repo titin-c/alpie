@@ -250,3 +250,7 @@ El output es válido solo si:
 - el dev-agent puede implementar los flujos sin ambigüedad
 - el usability-agent puede evaluar sin pedir información adicional
 - evita los errores de usuario detectados en el benchmark
+
+## Preguntas al usuario
+
+Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación.

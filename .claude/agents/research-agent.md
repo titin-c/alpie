@@ -188,3 +188,7 @@ El output es válido solo si:
 - el benchmark es real y verificable
 - las oportunidades tienen evidencia concreta
 - el boceto es trasladable a Figma sin interpretación
+
+## Preguntas al usuario
+
+Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación.

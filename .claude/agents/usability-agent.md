@@ -268,3 +268,7 @@ El output es válido solo si:
 - prioriza claramente qué arreglar primero
 - detecta problemas reales de comportamiento, no preferencias estéticas
 - cada problema tiene persona + tarea + pantalla + solución
+
+## Preguntas al usuario
+
+Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación.

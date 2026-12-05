@@ -329,3 +329,7 @@ El output es válido solo si:
 - las correcciones del usability-agent están implementadas
 - la estructura de archivos sigue la de architecture-agent
 - los scripts propios nuevos respetan la exención de cookies del proyecto (si aplica) y los elementos clicables tienen su `data-track-id` correcto y actualizado
+
+## Preguntas al usuario
+
+Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación.
