@@ -1,0 +1,89 @@
+# ALPIE — contexto del proyecto
+
+Fuente: documento de traspaso del proyecto (29-11-2026). Antes de cambiar una decisión de este
+archivo, confirmarlo con el equipo.
+
+## Qué es
+
+ALPIE ("Cortita y al pie") es una web de comparación y recomendación de botas de fútbol
+financiada con enlaces de afiliación. Más adelante podrá crecer hacia tienda o más material de
+fútbol. El valor diferencial es el criterio editorial: recomendar la bota adecuada a cada
+jugador, no listar productos.
+
+- Público: fútbol base masculino y femenino y sus familias, jugadores amateur y semiprofesionales.
+- Alcance inicial: solo botas de fútbol. Después, otro material de fútbol.
+- Prioridad: marca y confianza antes que volumen.
+- Automatización máxima desde el inicio; revisión humana solo para excepciones.
+- Dominio previsto: alpiefutbol.com (alpiefutbol.es y cortitayalpie.com redirigen). Aún no comprados.
+
+## Stack
+
+- Next.js desplegado en Vercel; base de datos Supabase (Postgres).
+- Jobs programados (cron de Vercel o Supabase) para tareas periódicas.
+- Código propio: nada de WordPress ni plugins de afiliación.
+- Claves y credenciales solo en variables de entorno del servidor, nunca en el repositorio.
+- Preferir feeds y APIs al scraping.
+
+## Funcionalidades
+
+- Portada con acceso "Para mi hijo o hija / Para mí".
+- Asistente "Encuentra tu bota": 4 preguntas con puntuación.
+- Catálogo con filtros y ficha de cada bota con tabla de ofertas por tienda.
+- Comparador de hasta 3 botas.
+- Guías (primeras botas, talla, superficies, cuidado) y bloque "Criterio de vestuario".
+- Páginas legales y banner de cookies.
+- Panel interno para revisar y publicar borradores.
+- SEO técnico: metadatos, sitemap, datos estructurados.
+
+## Modelo de datos
+
+| Tabla | Quién la rellena | Contenido |
+| --- | --- | --- |
+| botas | Equipo con ayuda de agentes; borrador desde feeds | marca, modelo, EAN/GTIN, ASIN, superficie, gama, perfil de jugador, horma, tallas, valoración |
+| ofertas | Importador automático | tienda, precio, enlace de afiliado, disponibilidad, fecha y hora de actualización |
+
+### Importador de feeds
+
+1. Consultar la lista de feeds y descargar solo los que han cambiado.
+2. Normalizar campos (nombre, marca, talla, precio, imagen, enlace).
+3. Cruzar por EAN: si la bota existe, crear o actualizar su oferta; si no, crear ficha en borrador.
+4. Marcar como no disponibles las ofertas que desaparecen del feed.
+5. Aplicar las reglas de publicación y generar el resumen diario.
+
+### Reglas de publicación
+
+| Caso | Qué pasa |
+| --- | --- |
+| EAN, marca, modelo, imagen y precio del feed, campos técnicos con alta confianza | Se publica sola |
+| Faltan datos no críticos | Se publica como "ficha básica" y un agente la completa |
+| Precio anómalo, datos contradictorios, no es una bota, texto valorativo | Cola de revisión |
+| Recomendaciones, guías nuevas, textos en nombre de la marca | Nunca sin aprobación humana |
+
+Salvaguardas: registro de cada cambio con deshacer; límite diario de fichas publicadas al
+principio; pausa automática si hay muchas alertas; el sistema nunca inventa datos (sin fuente,
+el campo queda vacío).
+
+## Afiliación
+
+- Primero redes de afiliación (Awin, Tradedoubler, Webgains…) con feeds CSV/XML, importación
+  al menos diaria. El precio mostrado debe coincidir con el de la tienda.
+- Amazon Afiliados España después: fase manual con SiteStripe; la Creators API exige 10 ventas
+  cualificadas en 30 días. Precio con fecha y hora de consulta, imágenes servidas desde Amazon,
+  frase de afiliado visible.
+- Los programas exigen web publicada con contenido antes de aprobar el alta.
+
+## Reglas para todo texto público
+
+- No revelar cuántas personas forman el equipo ni quién hace qué; hablar del equipo en conjunto.
+- Se puede decir que el equipo es apasionado del fútbol, ha jugado en categorías inferiores y
+  sigue vinculado al fútbol. Frase aprobada: "Entre nosotros también hay padres de jugadores de
+  fútbol base".
+- Tono: consejo claro y directo, en línea con "Cortita y al pie".
+- Fotos: no copiar las de tiendas ni marcas. Hasta que lleguen los feeds, ilustración genérica o
+  fotos propias.
+- Nunca inventar datos técnicos ni precios.
+
+## Próximo hito de desarrollo
+
+Web real en vista previa con 15–20 botas reales (sin fotos) y las cuatro guías, lista para
+pedir el alta en las redes de afiliación.
