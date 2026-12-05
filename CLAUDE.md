@@ -5,13 +5,20 @@ archivo, confirmarlo con el equipo.
 
 ## Qué es
 
-ALPIE ("Cortita y al pie") es una web de comparación y recomendación de botas de fútbol
-financiada con enlaces de afiliación. Más adelante podrá crecer hacia tienda o más material de
-fútbol. El valor diferencial es el criterio editorial: recomendar la bota adecuada a cada
-jugador, no listar productos.
+ALPIE ("Cortita y al pie") es una web de comparación y recomendación de productos de fútbol
+financiada con enlaces de afiliación, escalable a tienda. El valor diferencial es el criterio
+editorial: recomendar el producto adecuado a cada jugador, familia o entrenador, no listar
+productos.
 
 - Público: fútbol base masculino y femenino y sus familias, jugadores amateur y semiprofesionales.
-- Alcance inicial: solo botas de fútbol. Después, otro material de fútbol.
+- Alcance (decisión del 05-12-2026): todo el fútbol, sin cerrarse a botas. Botas, ropa (tops de
+  mujer, medias, camisetas), balones, material de entrenamiento (conos, pizarras de entrenador),
+  arbitraje (silbatos), regalos… Priorizar nichos y productos que más se venden.
+- Landings y categorías por nicho e intención de búsqueda: p. ej. "regalos de fútbol para niños
+  de 12 años", "las 10 mejores botas por menos de 30 €".
+- Objetivos: tráfico orgánico, marca y ventas de afiliación.
+- Norma de trabajo: no inventar ni presuponer datos; si falta información, preguntar al equipo
+  y proponer opciones antes de decidir.
 - Prioridad: marca y confianza antes que volumen.
 - Automatización máxima desde el inicio; revisión humana solo para excepciones.
 - Marca: ALPIE. Dominio principal previsto: cortitayalpie.com (decisión del 05-12-2026; antes
@@ -90,5 +97,5 @@ el campo queda vacío).
 
 ## Próximo hito de desarrollo
 
-Web real en vista previa con 15–20 botas reales (sin fotos) y las cuatro guías, lista para
-pedir el alta en las redes de afiliación.
+Web real en vista previa con una primera selección de productos reales y guías, lista para pedir
+el alta en las redes de afiliación.
