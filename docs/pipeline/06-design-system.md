@@ -455,13 +455,14 @@ px; variantes en Etiqueta de talla, motivo y chip. No es interactiva salvo los c
 **Logo (hueco de marca)** — R-MARCA 4
 - Propósito: identificar la web sin depender del nombre ni de su longitud.
 - Anatomía: símbolo (provisional por probar, Q7: el dibujo de la portada "Fútbol sin rodeos.", balón
-  sonriente con botas sobre fondo naranja; proporción 300:248, 52 × 43 px en cabecera; archivo `docs/pipeline/06-logo-provisional.svg`) + nombre en `brand-font-display` 700 (`titulo-sm`
+  sonriente con botas sobre fondo naranja. Dos versiones: **grande** con el fondo naranja
+  (`06-logo-provisional.svg`) y **pequeña** solo el balón con sus patitas, sin fondo
+  (`06-logo-provisional-pequeno.svg`, 34 × 44 px en cabecera, también icono y favicon); archivo `docs/pipeline/06-logo-provisional.svg`) + nombre en `brand-font-display` 700 (`titulo-sm`
   móvil, `titulo-md` escritorio). Variantes desde configuración: horizontal, solo símbolo, monocromo,
   favicon, OG.
 - Reglas: zona de respeto = 0,5 × alto del símbolo; el nombre parte en dos líneas si no cabe (probado
   con "CyP" y con un nombre de 45 caracteres en el boceto: botón "Probar otro nombre de marca"); el
-  símbolo es un hueco configurable. A 16 px (favicon) pierde detalle: comprobarlo en el paso de
-  implementación y, si no se lee, usar solo el balón con la cara.
+  símbolo es un hueco configurable. A 16 px (favicon) comprobar en implementación que se lee.
 - Accesibilidad: enlace a la portada con nombre accesible "{marca}, inicio".
 
 **Cabecera**

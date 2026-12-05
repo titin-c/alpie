@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 40 164 212" role="img" aria-label="Balón sonriente">
+      <g stroke="#000" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M137 186 L121 226 M186 184 L206 222" fill="none"/>
+        <path d="M96 222 L128 219 L136 238 L90 240 Z" fill="#22B35B"/>
+        <path d="M198 218 L234 221 L240 239 L194 238 Z" fill="#22B35B"/>
+        <path d="M100 240 l0 6 M118 240 l0 6 M206 239 l0 6 M226 239 l0 6" stroke-width="6"/>
+        <path d="M161 48 C 206 46, 236 84, 232 124 C 229 168, 196 194, 158 192 C 114 190, 88 158, 90 118 C 92 76, 120 50, 161 48 Z" fill="#fff"/>
+        <path d="M194 148 L214 156 L212 178 L192 186 L180 168 Z" fill="#22B35B"/>
+        <path d="M96 104 C 104 112, 112 124, 116 138 L 100 150 C 94 136, 92 120, 96 104 Z" fill="#22B35B"/>
+        <path d="M150 50 L 168 64 L 190 56" fill="none"/>
+        <ellipse cx="141" cy="104" rx="7" ry="11" fill="#000"/>
+        <ellipse cx="183" cy="99" rx="6" ry="8" fill="#000"/>
+        <path d="M134 128 Q 160 150 192 122" fill="none"/>
+      </g>
+    </svg>

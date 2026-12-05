@@ -141,7 +141,7 @@ el campo queda vacío).
 - Títulos: H1 de SEO arriba como antetítulo y título comercial debajo, en grande, sin etiqueta de
   encabezado. Ambos los aprueba el usuario.
 - Ilustraciones: bocetos pulidos con agentes y revisión humana de originalidad.
-- Logo provisional por probar: el dibujo de la portada "Fútbol sin rodeos." (docs/pipeline/06-logo-provisional.svg).
+- Logo provisional por probar: el dibujo de la portada "Fútbol sin rodeos.": en grande con el fondo naranja, en pequeño solo el balón con sus patitas (docs/pipeline/06-logo-provisional.svg).
 - Sin modo oscuro en el lanzamiento.
 - Botones redondeados (con borde o fondo negro); etiquetas redondeadas sin borde, solo relleno.
 - Iconos: Phosphor (MIT). Botones con icono a la derecha según el contexto (flecha, carrito,
