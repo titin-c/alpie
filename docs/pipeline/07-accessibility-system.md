@@ -468,4 +468,10 @@ C) Dejarlo como está (el foco salta siempre al nombre y el bloque aparece y emp
 
 ## Validación del usuario
 
-(Pendiente.)
+Respuestas del 05-12-2026 (prevalecen sobre el cuerpo):
+
+| Pregunta | Respuesta | Qué cambia |
+| --- | --- | --- |
+| Q1. Foco del botón negro | Probar el borde del foco en verde o naranja | Foco de una sola línea en color: el borde pasa a verde #198443 (o naranja #C84A00) y se engrosa a 4 px. Son el verde y el naranja de marca oscurecidos hasta cumplir ≥ 3:1 a la vez sobre blanco (4,75 y 4,73), sobre negro (4,42 y 4,44) y sobre los fondos claros de foco. Resuelve también el foco poco visible del botón negro. Se añade contorno transparente para el modo de contraste alto (M1). Pendiente de que el usuario elija verde, naranja o según contexto |
+| Q2. Excepción a "nada se desplaza" | A | "Nada se desplaza, salvo cuando la persona agranda la letra o la pantalla es muy estrecha" |
+| Q3. Ruleta y foco | A | Primera idea: foco al nombre; "Otra idea": foco en el botón y solo se anuncia; hueco de la idea reservado desde el principio con texto de espera |

@@ -49,7 +49,8 @@
   --color-aviso-texto:var(--brand-accent-2-ink);
   --color-error:#B42318;
   --color-error-suave:#FDECEA;
-  --color-foco:var(--brand-ink);
+  --color-foco:#198443; /* verde de marca oscurecido: 4,75:1 sobre blanco y 4,42:1 sobre negro */
+  --color-foco-verde:#198443;--color-foco-naranja:#C84A00; /* naranja: 4,73:1 blanco, 4,44:1 negro */
   --color-foco-halo:var(--brand-paper);
 
   /* --- tipografía --- */
@@ -94,7 +95,7 @@ body{margin:0;background:var(--color-fondo);color:var(--color-texto);font-family
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--color-foco);outline-offset:2px;box-shadow:0 0 0 2px var(--color-foco-halo)}
+:focus-visible{outline:3px solid var(--color-foco);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 p{margin:0 0 var(--esp-3)}
 
@@ -121,7 +122,7 @@ p{margin:0 0 var(--esp-3)}
 .btn{position:relative;display:inline-flex;transition-property:background-color,color,transform,padding;align-items:center;justify-content:center;gap:var(--esp-2);min-height:var(--control-alto);padding:0 38px;font:600 var(--texto-md)/1.2 var(--fuente-texto);border:var(--borde-grueso) solid var(--color-accion);border-radius:var(--radio-boton);cursor:pointer;text-decoration:none;transition:background-color var(--dur-rapida) var(--curva-salida),color var(--dur-rapida) var(--curva-salida),transform var(--dur-instante) var(--curva-salida)}
 .btn:active{transform:translateY(1px)}
 /* Foco: el borde de 2 px pasa a verse de 4 px (una sola línea, sin hueco ni doble raya); no mueve nada */
-.btn:focus-visible{outline:none;box-shadow:0 0 0 2px var(--color-foco)}
+.btn:focus-visible{outline:2px solid transparent;border-color:var(--color-foco);box-shadow:0 0 0 2px var(--color-foco)}
 /* Icono del botón. El ancho total no cambia nunca: en reposo el hueco del icono (28 px) está
    repartido a los dos lados (38 + 38); al pasar el ratón el texto se desliza a la izquierda
    (24 px) y el icono crece a la derecha (8 + 20 px) + 24 px. 38+38 = 24+28+24. */
@@ -167,10 +168,12 @@ p{margin:0 0 var(--esp-3)}
 .buscador{display:flex;align-items:center;gap:var(--esp-2);border:var(--borde-grueso) solid var(--color-texto);border-radius:var(--radio-boton);height:var(--control-alto);padding:0 var(--esp-5);transition:background-color var(--dur-rapida) var(--curva-salida);margin:0 var(--esp-4) var(--esp-3)}
 .buscador input{border:0;flex:1;font:inherit;font-size:var(--texto-md);background:transparent;min-width:0;height:100%}
 .buscador input:focus-visible{outline:none;box-shadow:none}
-.buscador:focus-within{outline:none;box-shadow:0 0 0 2px var(--color-foco);background:var(--color-campo-foco-verde)}
+.buscador:focus-within{outline:2px solid transparent;border-color:var(--color-foco-verde);box-shadow:0 0 0 2px var(--color-foco-verde);background:var(--color-campo-foco-verde)}
 .campo{display:flex;flex-direction:column;gap:var(--esp-2);font-weight:700;font-size:var(--texto-sm);flex:1 1 260px}
 .campo input{min-height:var(--control-alto);border:var(--borde-grueso) solid var(--color-texto);border-radius:var(--radio-boton);padding:0 var(--esp-5);font:inherit;font-weight:400;font-size:var(--texto-md);background:var(--color-fondo);transition:background-color var(--dur-rapida) var(--curva-salida)}
-.campo input:focus{outline:none;box-shadow:0 0 0 2px var(--color-foco)}
+.campo input:focus{outline:2px solid transparent;border-color:var(--color-foco);box-shadow:0 0 0 2px var(--color-foco)}
+.campo--verde{--color-foco:var(--color-foco-verde)}.campo--naranja{--color-foco:var(--color-foco-naranja)}
+body.foco-naranja{--color-foco:var(--color-foco-naranja)}
 .campo--verde input:focus{background:var(--color-campo-foco-verde)}
 .campo--naranja input:focus{background:var(--color-campo-foco-naranja)}
 .iconos-tri{display:flex;flex-wrap:wrap;gap:var(--esp-4) var(--esp-6);list-style:none;margin:0;padding:0}
@@ -356,6 +359,7 @@ html.reducir-mov .capa-inf,html.reducir-mov .rueda{transition:none}
     <p class="doc-nota"><strong>Solo para revisión, no es la web.</strong> Paso 6 del pipeline (propuesta). Todos los productos, tiendas y textos marcados <span class="ejemplo">Ejemplo</span> son inventados para enseñar la forma; ningún precio es real ("00,00 €"). Los títulos comerciales ("Fútbol sin rodeos.") son ejemplos de tono, pendientes de aprobación humana. Las ilustraciones son bocetos de dirección, dibujados para esta muestra: el ilustrador final hará las definitivas con estas reglas.</p>
     <div class="doc-controles" role="group" aria-label="Controles de la muestra">
       <button class="btn btn--secundario" type="button" id="cambiar-marca">Probar otro nombre de marca<svg class="btn-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M230.14,70.54,185.46,25.85a20,20,0,0,0-28.29,0L33.86,149.17A19.85,19.85,0,0,0,28,163.31V208a20,20,0,0,0,20,20H92.69a19.86,19.86,0,0,0,14.14-5.86L230.14,98.82a20,20,0,0,0,0-28.28ZM91,204H52V165l84-84,39,39ZM192,103,153,64l18.34-18.34,39,39Z"/></svg></button>
+      <button class="btn btn--secundario" type="button" id="toggle-foco" aria-pressed="false"><span class="btn-t">Probar foco naranja</span></button>
       <button class="btn btn--secundario" type="button" id="toggle-rm" aria-pressed="false">Simular "reducir movimiento"<svg class="btn-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M128,76a52,52,0,1,0,52,52A52.06,52.06,0,0,0,128,76Zm0,80a28,28,0,1,1,28-28A28,28,0,0,1,128,156Zm92-27.21v-1.58l14-17.51a12,12,0,0,0,2.23-10.59A111.75,111.75,0,0,0,225,71.89,12,12,0,0,0,215.89,66L193.61,63.5l-1.11-1.11L190,40.1A12,12,0,0,0,184.11,31a111.67,111.67,0,0,0-27.23-11.27A12,12,0,0,0,146.3,22L128.79,36h-1.58L109.7,22a12,12,0,0,0-10.59-2.23A111.75,111.75,0,0,0,71.89,31.05,12,12,0,0,0,66,40.11L63.5,62.39,62.39,63.5,40.1,66A12,12,0,0,0,31,71.89,111.67,111.67,0,0,0,19.77,99.12,12,12,0,0,0,22,109.7l14,17.51v1.58L22,146.3a12,12,0,0,0-2.23,10.59,111.75,111.75,0,0,0,11.29,27.22A12,12,0,0,0,40.11,190l22.28,2.48,1.11,1.11L66,215.9A12,12,0,0,0,71.89,225a111.67,111.67,0,0,0,27.23,11.27A12,12,0,0,0,109.7,234l17.51-14h1.58l17.51,14a12,12,0,0,0,10.59,2.23A111.75,111.75,0,0,0,184.11,225a12,12,0,0,0,5.91-9.06l2.48-22.28,1.11-1.11L215.9,190a12,12,0,0,0,9.06-5.91,111.67,111.67,0,0,0,11.27-27.23A12,12,0,0,0,234,146.3Zm-24.12-4.89a70.1,70.1,0,0,1,0,8.2,12,12,0,0,0,2.61,8.22l12.84,16.05A86.47,86.47,0,0,1,207,166.86l-20.43,2.27a12,12,0,0,0-7.65,4,69,69,0,0,1-5.8,5.8,12,12,0,0,0-4,7.65L166.86,207a86.47,86.47,0,0,1-10.49,4.35l-16.05-12.85a12,12,0,0,0-7.5-2.62c-.24,0-.48,0-.72,0a70.1,70.1,0,0,1-8.2,0,12.06,12.06,0,0,0-8.22,2.6L99.63,211.33A86.47,86.47,0,0,1,89.14,207l-2.27-20.43a12,12,0,0,0-4-7.65,69,69,0,0,1-5.8-5.8,12,12,0,0,0-7.65-4L49,166.86a86.47,86.47,0,0,1-4.35-10.49l12.84-16.05a12,12,0,0,0,2.61-8.22,70.1,70.1,0,0,1,0-8.2,12,12,0,0,0-2.61-8.22L44.67,99.63A86.47,86.47,0,0,1,49,89.14l20.43-2.27a12,12,0,0,0,7.65-4,69,69,0,0,1,5.8-5.8,12,12,0,0,0,4-7.65L89.14,49a86.47,86.47,0,0,1,10.49-4.35l16.05,12.85a12.06,12.06,0,0,0,8.22,2.6,70.1,70.1,0,0,1,8.2,0,12,12,0,0,0,8.22-2.6l16.05-12.85A86.47,86.47,0,0,1,166.86,49l2.27,20.43a12,12,0,0,0,4,7.65,69,69,0,0,1,5.8,5.8,12,12,0,0,0,7.65,4L207,89.14a86.47,86.47,0,0,1,4.35,10.49l-12.84,16.05A12,12,0,0,0,195.88,123.9Z"/></svg></button>
       <span class="doc-nota" id="marca-actual" aria-live="polite"></span>
     </div>
@@ -523,7 +527,7 @@ html.reducir-mov .capa-inf,html.reducir-mov .rueda{transition:none}
     <p class="doc-sub">Regla: <strong>nada se desplaza</strong>. Ningún estado cambia el tamaño de un elemento ni mueve lo que tiene al lado; los huecos se reservan desde el principio.</p>
 
     <h3 class="seccion-t" style="margin:var(--esp-8) 0 var(--esp-3)">Botones</h3>
-    <p class="doc-sub">En píldora. Al pasar el ratón o llegar con el teclado, el texto se desliza un poco a la izquierda y entra por la derecha un icono que dice qué va a pasar. El botón ya tiene reservado ese hueco: nunca cambia de tamaño y lo de al lado no se mueve. Al enfocar con el teclado, el borde se engrosa (una sola línea). En el móvil el icono se ve siempre.</p>
+    <p class="doc-sub">En píldora. Al pasar el ratón o llegar con el teclado, el texto se desliza un poco a la izquierda y entra por la derecha un icono que dice qué va a pasar. El botón ya tiene reservado ese hueco: nunca cambia de tamaño y lo de al lado no se mueve. Al enfocar con el teclado, el borde se vuelve verde y más grueso (una sola línea). Con el botón "Probar foco naranja" de arriba lo ves en naranja. En el móvil el icono se ve siempre.</p>
     <div class="fila-demo">
       <a class="btn btn--primario" href="#s5c">Ver en Tienda A<svg class="btn-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z"/></svg></a>
       <button class="btn btn--primario" type="button">Añadir a la cesta<svg class="btn-ico" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M233.21,56.31A12,12,0,0,0,224,52H66L60.53,21.85A12,12,0,0,0,48.73,12H24a12,12,0,0,0,0,24H38.71L63.62,173a28,28,0,0,0,4.07,10.21A32,32,0,1,0,123,196h34a32,32,0,1,0,31-24H91.17a4,4,0,0,1-3.93-3.28L84.92,156H196.1a28,28,0,0,0,27.55-23l12.16-66.86A12,12,0,0,0,233.21,56.31ZM100,204a8,8,0,1,1-8-8A8,8,0,0,1,100,204Zm88,8a8,8,0,1,1,8-8A8,8,0,0,1,188,212Zm12-83.28A4,4,0,0,1,196.1,132H80.56L70.38,76H209.62Z"/></svg></button>
@@ -533,7 +537,7 @@ html.reducir-mov .capa-inf,html.reducir-mov .rueda{transition:none}
     </div>
 
     <h3 class="seccion-t" style="margin:var(--esp-8) 0 var(--esp-3)">Campos</h3>
-    <p class="doc-sub">En píldora, como los botones. Al pulsar en ellos el fondo se tiñe: verde suave para buscar y filtrar, naranja suave para formularios. Al enfocar, el borde se engrosa: una sola línea, sin doble raya.</p>
+    <p class="doc-sub">En píldora, como los botones. Al pulsar en ellos el fondo se tiñe: verde suave para buscar y filtrar, naranja suave para formularios. Al enfocar, el borde se vuelve verde (buscar) o naranja (formularios) y más grueso: una sola línea, sin doble raya.</p>
     <div class="fila-demo" style="max-width:860px">
       <label class="campo campo--verde">Buscar<input type="search" placeholder="Busca botas, balones, regalos…"></label>
       <label class="campo campo--naranja">Tu correo<input type="email" placeholder="nombre@correo.es" autocomplete="email"></label>
@@ -891,6 +895,8 @@ document.getElementById('cambiar-marca').addEventListener('click',()=>{
 });
 
 // Simular reducir movimiento
+const focoBtn=document.getElementById('toggle-foco');
+focoBtn.addEventListener('click',()=>{const on=document.body.classList.toggle('foco-naranja');focoBtn.setAttribute('aria-pressed',String(on));focoBtn.querySelector('.btn-t').textContent=on?'Probar foco verde':'Probar foco naranja';});
 const rmBtn=document.getElementById('toggle-rm');
 const sistemaRM=window.matchMedia('(prefers-reduced-motion: reduce)');
 rmBtn.addEventListener('click',()=>{

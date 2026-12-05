@@ -153,12 +153,15 @@ el campo queda vacío).
   rueda dentada…), visible al pasar el ratón o enfocar y siempre en móvil.
 - Campos (buscador, formularios) en píldora como los botones; al enfocarlos el fondo se tiñe de
   muy claro: verde #F3FBF6 (buscar y filtrar) o naranja #FFF7F2 (formularios).
-- Foco: en botones y campos, el borde se engrosa (una sola línea, sin doble raya ni hueco).
+- Foco: una sola línea, sin doble raya: el borde pasa a color y se engrosa a 4 px. Colores de
+  foco (en prueba): verde #198443 y naranja #C84A00, que cumplen ≥ 3:1 sobre blanco y sobre negro.
 - Icono de botón: el texto se desliza y el icono entra por la derecha (con movimiento), dentro de
   un hueco siempre reservado: el botón nunca cambia de tamaño ni empuja nada.
 - REGLA IMPORTANTE (usuario, 05-12-2026): **nada se desplaza**. Ningún cambio de estado (pasar el
   ratón, foco, cargando, icono que aparece, mensaje, imagen que carga) puede cambiar el tamaño de
   un elemento ni mover lo que tiene al lado: los huecos se reservan desde el principio. Marea mucho.
+  Única excepción (paso 7, Q2): cuando la persona agranda la letra o la pantalla es muy estrecha,
+  un texto puede crecer y empujar lo de debajo para no quedar cortado (WCAG 1.4.4/1.4.10/1.4.12).
 
 ## Calidad y legal
 
