@@ -1,6 +1,6 @@
 # Cortita y al pie: design system (paso 6 del pipeline)
 
-Fecha: **05-12-2026**. Autor: design-system-agent. Versión: **v1.2**. Estado: **aprobado por el usuario el
+Fecha: **05-12-2026**. Autor: design-system-agent. Versión: **v1.3**. Estado: **aprobado por el usuario el
 05-12-2026** (respuestas en "Validación del usuario", al final; prevalecen sobre el cuerpo).
 v1.2: el cuerpo recoge los cambios posteriores aprobados (foco de una sola línea en color según
 contexto, campos y botones en píldora, icono del botón a la derecha, Phosphor en tritono, logo grande y
@@ -159,9 +159,11 @@ un valor fuera de tokens.
 | `color-destacado-2` / `-texto` / `-suave` | accent-2 / accent-2-ink / accent-2-tint | Ver tabla de uso |
 | `color-aviso-texto` | brand-accent-2-ink | "Comprobado hace X días · puede haber cambiado" |
 | `color-error` / `color-error-suave` | #B42318 / #FDECEA | Solo errores de formulario y de carga (E1) |
-| `color-foco-verde` | #198443 | Foco en botones, buscador, filtros, enlaces y opciones (verde de marca oscurecido hasta ≥ 3:1 sobre blanco y sobre negro) |
-| `color-foco-naranja` | #C84A00 | Foco en campos de formulario (newsletter, "¿El precio no coincide?") (naranja de marca oscurecido, mismo criterio) |
-| `color-foco` | alias: `color-foco-verde` | El que usan los componentes; el contexto de formulario lo cambia a `color-foco-naranja` (5.0b, Foco) |
+| `color-foco-verde` | #198443 | Sin uso desde v1.3 (se conserva el valor por si se recupera) |
+| `color-foco-naranja` | #C84A00 | Foco del botón negro (primario): 4,44:1 sobre negro y 4,73:1 sobre blanco (v1.3) |
+| `color-foco` | #000000 (`brand-ink`) | Foco de todo (botones blancos, campos, enlaces, opciones) salvo el botón negro y los campos con error (v1.3) |
+| `color-foco-sobre-negro` | alias: `color-foco-naranja` | Foco del botón primario negro |
+| `color-campo-foco-error` | #FBF3F2 | Fondo de un campo con error al enfocarlo (rojo muy claro, misma intensidad que los otros fondos de foco); la línea de foco es `color-error` #B42318 (6,01:1 sobre este fondo) |
 | `color-campo-foco-verde` | #F3FBF6 | Fondo del buscador y de los campos de filtro al enfocarlos (tinte verde al 50 % con blanco, opaco) |
 | `color-campo-foco-naranja` | #FFF7F2 | Fondo de los campos de formulario al enfocarlos (tinte naranja al 50 % con blanco, opaco) |
 | Texto de ejemplo (placeholder) | `color-texto-secundario` | Siempre este token, con opacidad 1 (B4); nunca el gris por defecto del navegador |
@@ -221,8 +223,9 @@ Reglas que salen de la tabla:
   (deuteranopía): nunca codifican dos estados distintos; cada estado lleva texto e icono.
 - Gris #767676 no se usa para texto (solo bordes); el gris de texto es #595959, también para el
   texto de ejemplo de los campos.
-- Foco: los píxeles de la línea pasan de blanco (o del fondo) a #198443 o #C84A00, ≥ 3:1 en todos los
-  fondos permitidos (WCAG 1.4.11 y 2.4.7; también las cifras de 2.4.13, AAA, informativo).
+- Foco (v1.3): los píxeles de la línea pasan de blanco (o del fondo) a negro (≥ 19:1), a naranja
+  #C84A00 en el botón negro (4,44:1 junto al negro, 4,73:1 sobre blanco) o a rojo #B42318 en campos
+  con error (6,57:1 sobre blanco), ≥ 3:1 en todos los fondos permitidos (WCAG 1.4.11 y 2.4.7; también las cifras de 2.4.13, AAA, informativo).
 - Modo oscuro: no se diseña al lanzar (sección 13).
 
 ### 3.2 Tipografía
@@ -482,13 +485,14 @@ asistente, sinónimos e ideas de la ruleta son también datos (configuración ed
   estrecha, un texto puede crecer y empujar lo de debajo para no quedar cortado (WCAG 1.4.4, 1.4.10,
   1.4.12). Con la letra normal no se mueve nada.
 
-**Foco** (decisión del usuario, Q1 del paso 7 = C, según contexto)
+**Foco** (v1.3: el usuario cambió la decisión de Q1 del paso 7; el verde y el naranja se
+confundían con los estados de éxito y de aviso)
 - **Una sola línea**, sin separación ni doble raya. En botones y campos: el borde de 2 px pasa a
   `color-foco` y una sombra de 2 px del mismo color lo engrosa a 4 px (`box-shadow`, no mueve nada).
-- **Color según contexto**: verde `color-foco-verde` (#198443) en botones, buscador y filtros (y, por
-  defecto, en enlaces, opciones del asistente y botones de icono); naranja `color-foco-naranja`
-  (#C84A00) en los campos de formularios. Los componentes usan `color-foco`; el contexto de formulario
-  lo cambia al naranja.
+- **Color**: negro (`color-foco`) en todo. Dos excepciones: el botón negro (primario), donde la
+  línea es naranja `color-foco-sobre-negro` (#C84A00) para que se vea junto al relleno negro; y el
+  campo con error, donde la línea es roja `color-error` (#B42318) y el fondo rojo muy claro
+  `color-campo-foco-error` (#FBF3F2).
 - **Enlaces, opciones del asistente, botones de icono y elementos con `tabindex="-1"`** (nombre de la
   idea de la ruleta, H1 de la pregunta): contorno de 3 px de `color-foco` separado 2 px, sin halo
   (sigue siendo una sola línea).
@@ -1140,7 +1144,9 @@ Cualquier otro contenedor nuevo necesita justificación escrita en este document
   --color-error-suave: #FDECEA;
   --color-foco-verde: #198443;
   --color-foco-naranja: #C84A00;
-  --color-foco: var(--color-foco-verde);        /* alias según contexto */
+  --color-foco: #000000;                        /* v1.3: negro en todo */
+  --color-foco-sobre-negro: var(--color-foco-naranja);
+  --color-campo-foco-error: #FBF3F2;
   --color-campo-foco-verde: #F3FBF6;
   --color-campo-foco-naranja: #FFF7F2;
 
@@ -1182,8 +1188,7 @@ html { scroll-padding-bottom: var(--alto-capa-inferior); }
 .display, h1, h2 { overflow-wrap: break-word; hyphens: auto; }                /* m6 */
 
 /* Foco: una sola línea. Enlaces, opciones, botones de icono, tabindex="-1" */
-:focus-visible { outline: 3px solid var(--color-foco); outline-offset: 2px; }
-.contexto-formulario { --color-foco: var(--color-foco-naranja); }              /* Q1 = C */
+:focus-visible { outline: 3px solid var(--color-foco); outline-offset: 2px; }   /* negro (v1.3) */
 
 /* Botón: píldora; hueco de icono de 28 px siempre reservado; solo transform y opacity */
 .btn { display: inline-flex; align-items: center; justify-content: center;
@@ -1191,6 +1196,8 @@ html { scroll-padding-bottom: var(--alto-capa-inferior); }
   border: var(--borde-grueso) solid var(--color-accion); border-radius: var(--radius-boton); }
 .btn:focus-visible { outline: 2px solid transparent; outline-offset: 0;        /* M1 */
   border-color: var(--color-foco); box-shadow: 0 0 0 2px var(--color-foco); }
+.btn--primario:focus-visible { border-color: var(--color-foco-sobre-negro);
+  box-shadow: 0 0 0 2px var(--color-foco-sobre-negro); }                       /* v1.3 */
 .btn-t { transform: translateX(14px); transition: transform var(--dur-base) var(--ease-salida); }
 .btn:not(:has(.btn-ico)) .btn-t { transform: none; }                         /* sin icono, sin hueco */
 .btn-ico { width: 20px; height: 20px; margin-left: var(--spacing-2); opacity: 0; transform: translateX(-8px);
@@ -1207,7 +1214,9 @@ html { scroll-padding-bottom: var(--alto-capa-inferior); }
   border-color: var(--color-foco); box-shadow: 0 0 0 2px var(--color-foco); }
 .buscador:focus-within, .campo--filtro:focus { background: var(--color-campo-foco-verde); }
 .contexto-formulario .campo:focus { background: var(--color-campo-foco-naranja); }
-.campo[aria-invalid="true"]:not(:focus) { border-color: var(--color-error); }  /* m2 */
+.campo[aria-invalid="true"] { border-color: var(--color-error); }              /* m2 */
+.campo[aria-invalid="true"]:focus { border-color: var(--color-error);
+  box-shadow: 0 0 0 2px var(--color-error); background: var(--color-campo-foco-error); } /* v1.3 */
 
 /* M2: 4 px libres en todo contenedor con overflow */
 .capa, .dialogo-cuerpo, .pie-fijo, .tabla-desplazable { padding-inline: max(var(--spacing-1), 4px); }
@@ -1469,3 +1478,4 @@ Respuestas del 05-12-2026 (prevalecen sobre el cuerpo del documento):
 | Cambio posterior (05-12-2026) | Fondo de los campos al enfocar más claro: el tinte suave mezclado al 50 % con blanco (opaco). Verde (#F3FBF6) para buscar y filtrar; naranja (#FFF7F2) para formularios. Paso 6 cerrado por el usuario ("ya puedes seguir") | Tokens `color-campo-foco-verde` y `color-campo-foco-naranja` |
 | Q7. Logo provisional | Sí, por probar. Primero se probó balón sonriente con pie y bota; al verlo, el usuario pidió solo el balón sonriente con menos detalle y, tras verlo, eligió **el dibujo de la portada ("Fútbol sin rodeos.")** | Símbolo en el boceto (sección 5 y cabeceras) y en `06-logo-provisional.svg` |
 | v1.2 (05-12-2026) | Aplicadas las correcciones de accesibilidad del paso 7 (`07-accessibility-system.md`: B1-B4, M1-M5, m1-m9) con las respuestas del usuario Q1 (foco en color según contexto: verde en botones, buscador y filtros; naranja en formularios), Q2 (A) y Q3 (A); ninguna decisión del usuario cambia | Cuerpo del documento actualizado (tokens de foco y de campo, Botón, Campo, Foco, Etiqueta, Iconos, Logo, movimiento, "nada se desplaza" con su excepción) y boceto `06-design-system-muestra.html` corregido |
+| v1.3 (05-12-2026) | El usuario cambia el foco: verde y naranja se confundían con éxito y aviso. Foco negro en todo; en el botón negro, naranja #C84A00; en campos con error, línea roja #B42318 y fondo rojo muy claro #FBF3F2. Se mantienen los fondos claros verde y naranja de los campos | Boceto y tokens actualizados |
