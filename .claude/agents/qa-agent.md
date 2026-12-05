@@ -247,3 +247,7 @@ El output es válido solo si:
 ## Preguntas al usuario
 
 Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación.
+
+## Pendientes
+
+Todo lo que propongas aplazar (otra fase, en seguimiento, pendiente) debe añadirse a `docs/PENDIENTES.md` con su origen, en la sección que corresponda. Nunca aplazar algo sin apuntarlo ahí.

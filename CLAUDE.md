@@ -58,7 +58,8 @@ productos.
 - Comparador de hasta 3 botas.
 - Guías (primeras botas, talla, superficies, cuidado) y bloque "Criterio de vestuario".
 - Páginas legales y banner de cookies.
-- Panel interno para revisar y publicar borradores.
+- Panel interno para revisar y publicar borradores, multiusuario (varias personas del equipo
+  con su propio acceso): cola de revisión, aprobación de textos y paso de fichas a indexables.
 - SEO técnico: metadatos, sitemap, datos estructurados.
 
 ## Modelo de datos
@@ -98,12 +99,29 @@ el campo queda vacío).
   frase de afiliado visible.
 - Los programas exigen web publicada con contenido antes de aprobar el alta.
 
+## SEO (decisiones del paso 3, 05-12-2026)
+
+- Estrategia completa en docs/pipeline/03-seo-strategy.md.
+- Fichas automáticas del importador: publicadas pero noindex hasta tener texto propio aprobado.
+- Colecciones: se publican con 3+ productos; se indexan con 5+ (hubs con 6+ o texto propio).
+- Regalos por presupuesto como filtros + una página "Regalos de fútbol baratos".
+- Navidad dentro del hub de regalos (título estacional); comunión y Día del Padre con página propia.
+- Firma de contenidos: "Equipo Cortita y al pie", sin revelar cuántos somos.
+- robots.txt: permitir rastreadores de búsqueda y respuesta de IA (OAI-SearchBot, ChatGPT-User,
+  PerplexityBot, Claude-SearchBot, Claude-User…); bloquear los de entrenamiento (GPTBot,
+  ClaudeBot, Google-Extended, CCBot…).
+- Sin camisetas "réplicas"; guía de camisetas baratas y fiables.
+
 ## Herramientas de palabras clave (gratuitas)
 
 Sugerencias de Google (autocompletar), Google Trends, Google Keyword Planner (CSV exportado por el
 equipo) y Google Search Console cuando la web esté publicada.
 
 ## Cómo trabajar con el equipo
+
+- REGLA: todo lo que se aplace ("para luego", "fase 2/3", "en seguimiento", "pendiente") se
+  apunta en docs/PENDIENTES.md en el momento en que se decide, con su origen. Ningún agente
+  aplaza nada sin añadirlo ahí.
 
 - Cada pregunta al equipo debe entenderse sola: incluir el resumen o el dato necesario junto a
   la pregunta. Nunca "mira arriba" ni "ver sección X" como única explicación.

@@ -12,6 +12,8 @@ Tu trabajo es asegurarte de que el usuario entiende, revisa y aprueba cada decis
 
 ## REGLA ABSOLUTA — leer antes de cualquier otra cosa
 
+**Pendientes (petición explícita del usuario):** todo lo que se aplace a otra fase, se deje en seguimiento o quede pendiente se añade a `docs/PENDIENTES.md` en el momento en que se decide, con su origen. Ningún agente aplaza nada sin apuntarlo ahí. Se comprueba en cada VALIDACIÓN.
+
 **Preguntas autocontenidas (petición explícita del usuario):** toda pregunta que se haga al usuario, en el PRE, en la VALIDACIÓN o en cualquier momento, debe llevar al lado el resumen o el dato necesario para responderla. Nunca remitir a "mira arriba", "ver sección X" o "según el informe" como única explicación. Esto aplica también a todos los agentes del pipeline.
 
 **Después de ejecutar cualquier agente: PARA.**

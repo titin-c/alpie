@@ -909,3 +909,18 @@ revisar? Con eso ajusto el orden de publicación.
 ## Validación del usuario (05-12-2026)
 
 - **Q1 Marca y dominio:** la marca pasa a ser **"Cortita y al pie"** (opción C), con dominio cortitayalpie.com. Así marca y dominio coinciden. Riesgo conocido y aceptado: otros usos de la expresión (radio, libro, podcast, fútbol 5, tienda de camisetas); queda pendiente comprobar registros en OEPM/EUIPO. Donde el informe dice "ALPIE" en títulos, datos estructurados o perfiles, léase "Cortita y al pie". Resto de preguntas (Q2-Q15) pendientes.
+- **Q2-Q3:** comprobar marcas y perfiles "cortitayalpie": pendiente del equipo (docs/PENDIENTES.md).
+- **Q4:** aprobado (filtros + página "Regalos de fútbol baratos").
+- **Q5:** lo mejor para SEO: Navidad dentro del hub de regalos con título estacional.
+- **Q6:** aprobado, páginas de hombre en P2.
+- **Q7:** aprobado. Regla nueva: todo lo aplazado va a docs/PENDIENTES.md.
+- **Q8:** aprobado (fotos propias sin menores ni datos personales).
+- **Q9:** aprobado ("Equipo Cortita y al pie").
+- **Q10:** opción B: revisar Google con Chrome conectando la app de escritorio (pendiente).
+- **Q11:** aprobado; además, el panel debe ser multiusuario para gestionarlo entre varios.
+- **Q12:** aprobado.
+- **Q13:** permitir rastreadores de búsqueda y respuesta de IA; bloquear los de entrenamiento.
+- **Q14:** Titín (acceso al DNS).
+- **Q15:** las páginas que hagan falta.
+
+**PASO 3 APROBADO.**
