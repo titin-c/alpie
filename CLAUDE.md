@@ -21,7 +21,10 @@ productos.
   colecciones (p. ej. mujer > botas, "las botas más compradas", "botas por menos de 30 €",
   "regalos para 12 años"). Modelo de productos con categorías múltiples, no solo botas.
 - Primeras páginas: botas por presupuesto, botas de niño y niña, regalos de fútbol por edad,
-  guantes de portero de niño, espinilleras, zapatillas de fútbol sala y guías de talla.
+  guantes de portero de niño, espinilleras, zapatillas de fútbol sala, guías de talla, balones
+  (con guía de tallas y balón del Mundial 2026), camisetas (incluidas las de mujer) y botas por
+  jugador. Criterio del equipo: "todo lo bueno para SEO es bueno para nosotros".
+- Datos de palabras clave en docs/data/ (Keyword Planner, rangos de volumen).
 - Se recomiendan también marcas blancas de Amazon si se venden bien.
 - Camisetas de club y selección: se enlazan sin restringir a tiendas oficiales; la autenticidad
   es responsabilidad de la tienda y se indicará en los textos legales.
