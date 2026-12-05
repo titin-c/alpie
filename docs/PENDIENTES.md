@@ -201,7 +201,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Ilustraciones definitivas (unos 12 iconos de tipo, 4-6 cabeceras, 5 estados vacíos y
       dibujos de guías): decidido pulir los bocetos con agentes; falta hacerlo y que una persona
       revise que son originales (sin copiar ni imitar obras de terceros). Origen: design system Q4.
-- [ ] Logo: el símbolo actual (balón sonriente y pie con bota) es provisional "por probar". Logo
+- [ ] Logo: el símbolo actual (el dibujo de la portada: balón sonriente con botas sobre fondo naranja) es provisional "por probar". Logo
       definitivo cuando el nombre sea definitivo, antes de comprar el dominio. Origen: design system
       Q7, R-MARCA.
 - [ ] Modo oscuro: fuera del lanzamiento (otra paleta, contrastes y adaptación de ilustraciones).

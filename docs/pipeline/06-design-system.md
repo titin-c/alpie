@@ -453,14 +453,14 @@ px; variantes en Etiqueta de talla, motivo y chip. No es interactiva salvo los c
 
 **Logo (hueco de marca)** — R-MARCA 4
 - Propósito: identificar la web sin depender del nombre ni de su longitud.
-- Anatomía: símbolo (provisional aprobado para probar, Q7: balón sonriente y pie con bota de fútbol,
-  proporción 17:13, 56 × 43 px en cabecera; archivo `docs/pipeline/06-logo-provisional.svg`) + nombre en `brand-font-display` 700 (`titulo-sm`
+- Anatomía: símbolo (provisional por probar, Q7: el dibujo de la portada "Fútbol sin rodeos.", balón
+  sonriente con botas sobre fondo naranja; proporción 300:248, 52 × 43 px en cabecera; archivo `docs/pipeline/06-logo-provisional.svg`) + nombre en `brand-font-display` 700 (`titulo-sm`
   móvil, `titulo-md` escritorio). Variantes desde configuración: horizontal, solo símbolo, monocromo,
   favicon, OG.
 - Reglas: zona de respeto = 0,5 × alto del símbolo; el nombre parte en dos líneas si no cabe (probado
   con "CyP" y con un nombre de 45 caracteres en el boceto: botón "Probar otro nombre de marca"); el
-  símbolo es un hueco configurable. Por debajo de 32 px (favicon) la bota no se lee: usar solo el
-  balón sonriente. La bota no lleva rayas, logotipos ni rasgos de ninguna marca real.
+  símbolo es un hueco configurable. A 16 px (favicon) pierde detalle: comprobarlo en el paso de
+  implementación y, si no se lee, usar solo el balón con la cara.
 - Accesibilidad: enlace a la portada con nombre accesible "{marca}, inicio".
 
 **Cabecera**
@@ -1233,4 +1233,4 @@ Respuestas del 05-12-2026 (prevalecen sobre el cuerpo del documento):
 | Q4. Ilustraciones definitivas | C | Se pulen los bocetos con agentes y una persona revisa que sean originales (sin copiar ni imitar obras de terceros) antes de publicarlas |
 | Q5. Títulos comerciales | Título comercial sin etiqueta de encabezado y antetítulo SEO con el H1; los aprueba el usuario | H1 arriba como antetítulo, título comercial debajo (3.2); boceto actualizado |
 | Q6. Modo oscuro | Fuera del lanzamiento | Apuntado en PENDIENTES |
-| Q7. Logo provisional | Sí, con un balón más trabajado y sonriente y un pie con bota de fútbol, "por probar" | Símbolo nuevo en el boceto (sección 5 y cabeceras) y en `06-logo-provisional.svg` |
+| Q7. Logo provisional | Sí, por probar. Primero se probó balón sonriente con pie y bota; al verlo, el usuario pidió solo el balón sonriente con menos detalle y, tras verlo, eligió **el dibujo de la portada ("Fútbol sin rodeos.")** | Símbolo en el boceto (sección 5 y cabeceras) y en `06-logo-provisional.svg` |
