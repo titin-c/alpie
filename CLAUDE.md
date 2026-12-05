@@ -144,6 +144,8 @@ el campo queda vacío).
 - Logo provisional por probar: el dibujo de la portada "Fútbol sin rodeos." (docs/pipeline/06-logo-provisional.svg).
 - Sin modo oscuro en el lanzamiento.
 - Botones redondeados (con borde o fondo negro); etiquetas redondeadas sin borde, solo relleno.
+- Iconos: Phosphor (MIT). Botones con icono a la derecha según el contexto (flecha, carrito,
+  rueda dentada…), visible al pasar el ratón o enfocar y siempre en móvil.
 
 ## Calidad y legal
 
