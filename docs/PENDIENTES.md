@@ -4,7 +4,8 @@
 "pendiente" se apunta aquí en el momento en que se decide, con su origen. Ningún agente puede
 aplazar algo sin añadirlo a este archivo. Al hacerlo, se marca con `[x]` y la fecha.
 
-Última actualización: 05-12-2026 (añadida la sección 8 desde usabilidad, paso 4).
+Última actualización: 05-12-2026 (añadida la sección 9 desde QA temprano, paso 5; anotados dos puntos
+de las secciones 1 y 8).
 
 ## 1. Equipo: acciones fuera del código
 
@@ -13,6 +14,7 @@ aplazar algo sin añadirlo a este archivo. Al hacerlo, se marca con `[x]` y la f
       Origen: SEO Q1/Q2.
 - [ ] Comprar cortitayalpie.com (y redirecciones: alpiefutbol.com/.es si se quieren). Titular con
       datos fiscales reales, renovación automática, privacidad whois, DNS a Vercel. Origen: traspaso.
+      Nota QA paso 5: alpiefutbol era de cuando la marca era ALPIE; confirmar si sigue (QA Q3).
 - [ ] Comprobar y reservar perfiles sociales "cortitayalpie" (Instagram, TikTok, YouTube,
       Pinterest, X). Origen: SEO Q3.
 - [ ] Actualizar el nombre en el resumen del proyecto y el acuerdo de promotores (DEVS → Cortita
@@ -118,7 +120,67 @@ Origen: SEO sección 3 (detalle de URL, palabra clave y volumen en docs/pipeline
       rendimiento. Origen: usabilidad X2, U8.
 - [ ] Comprobar en el acuerdo de Amazon Afiliados si la frase obligatoria admite plural (regla de no
       revelar cuántos somos) y si se puede indicar disponibilidad sin API. Origen: usabilidad U17,
-      U24, pregunta P6.
+      U24, pregunta P6. Nota QA paso 5: el singular ya está aceptado (P6); queda copiar el literal
+      exacto del acuerdo de Amazon.es y la parte de disponibilidad.
 - [ ] Conseguir y aprobar una fuente para la talla de balón por categoría o edad (norma de la
       federación). Origen: usabilidad U3, pregunta P5.
 
+## 9. QA temprano (paso 5, docs/pipeline/05-qa-early.md)
+
+Aplazados que faltaban en este archivo (detectados en el paso 5):
+
+- [ ] Decidir la métrica principal de los tres primeros meses (clics salientes desde orgánico, clics
+      orgánicos sin marca o páginas indexadas con tráfico). Origen: research P1, QA-21 (pregunta Q11).
+- [ ] Decidir si habrá vídeo propio. Origen: research P8.
+- [ ] Revisar a mano guías, categorías de regalo y "más vendidos" de Decathlon, El Corte Inglés y
+      Sprinter (bloquean la lectura automática). Origen: research P14.
+- [ ] Conseguir algún dato de venta de ropa de fútbol femenino (tiendas, clubes). Origen: research P7.
+- [ ] Confirmar si el pico de mayo de "regalos de fútbol" son las comuniones (Search Console).
+      Origen: research P6.
+- [ ] Asistente de regalos (además del de botas): más adelante. Origen: research secciones 10 y 11.
+- [ ] Comparativas "X vs Y": más adelante. Origen: research sección 7.
+- [ ] Newsletter segmentada por edad de los hijos y temporada; invitación de temporada con las mismas
+      reglas (fase 2). Contenido automático por temporada; inicio de sesión con Google o Apple (fase
+      3). Origen: UX sección 9.1.
+- [ ] Probar el carrusel de listas de productos (ItemList + Product completo) en listas "por menos de
+      X €" tras revisar la documentación vigente de Google. Origen: SEO 7.6 (P2 provisional).
+- [ ] Revisión de la estrategia SEO a los 3 meses de publicar (edades de regalo, "bambas",
+      "espinilleras pequeñas", páginas de hombre, marcas y líneas). Origen: SEO 8.6.
+- [ ] Herramienta de posiciones de pago, solo si hay presupuesto. Origen: SEO 8.3.
+- [ ] En seguimiento: "botas de fútbol decathlon / sprinter" (si entran como programa de afiliación) y
+      "botas de fútbol gama alta" (necesita histórico de precios y precio original en el feed).
+      Origen: SEO 4.2.
+- [ ] Decidir una vez si en otros idiomas se traduce el sufijo de público del slug de las fichas.
+      Origen: SEO 7.5.
+- [ ] Fechas límite de las páginas estacionales P2: Día del Padre (01-02-2027) y comunión
+      (01-03-2027). Origen: SEO 5.3, QA-28.
+
+Aplazados y encargos nuevos del paso 5 (con su dueño):
+
+- [ ] Equipo: fijar la fecha límite del nombre definitivo (antes de comprar el dominio y antes de pedir
+      el alta en redes y en Amazon). Origen: QA-02, pregunta Q3.
+- [ ] Equipo / legal: revisión legal de comunicación con menores (ningún texto invita a menores a
+      comprar ni a pedir que les compren; "carta a los Reyes" solo tras revisión) y edad mínima de 14
+      años para la newsletter. Origen: QA-11, usabilidad U21.
+- [ ] Equipo / legal: decidir el titular del aviso legal (persona física o sociedad), que la LSSI
+      obliga a identificar. Origen: QA-24.
+- [ ] Equipo: al revisar el acuerdo de Amazon, comprobar también el uso de su ranking "Los más
+      vendidos" sin la API y el de imágenes de SiteStripe en tarjetas propias. Origen: QA-07, UX 9.4.
+- [ ] Equipo: al solicitar cada programa de afiliación, comprobar si exige un plazo máximo de
+      antigüedad del precio mostrado (si es menor de 7 días, manda el del anunciante). Origen: QA-25.
+- [ ] Equipo: aprobar la tabla "tipo de campo → suelas válidas", con fuente de las marcas, para el
+      asistente, el filtro de superficie y sus etiquetas. Antes del paso 11. Origen: QA-13.
+- [ ] Equipo: elegir las ideas seguras de regalo (bloque "Si no sabes cuál elegir" y ruleta), unas 25,
+      por edad y tramo. Antes del lanzamiento de las landings de regalo. Origen: usabilidad P7, QA-09.
+- [ ] architecture-agent (paso 9): esquema de datos genérico según R-MODELO (tipos con jerarquía y
+      atributos, producto → variante → oferta, claves de cruce en cascada, colecciones por reglas y
+      curadas, función única de precio válido, configuración de marca). Origen: QA-04, QA-05, QA-08.
+- [ ] architecture-agent (paso 9): URLs y reglas de vistas compartidas (selección de regalos,
+      resultado del asistente, comparador), `/mi-lista/` (fase 1) y `/mi-cuenta/` (fase 2). Origen:
+      QA-18.
+- [ ] architecture-agent (paso 9): herramienta de analítica y gestor de consentimiento de cookies.
+      Origen: QA-22.
+- [ ] ux-agent o architecture-agent (según la respuesta a Q9): especificación del panel interno
+      (roles, colas, estados, auditoría). Antes del paso 9. Origen: QA-12.
+- [ ] testing-agent (paso 12): comprobación automática de que la marca no aparece escrita fuera de la
+      configuración. Origen: QA-02 (R-MARCA punto 3).
