@@ -57,6 +57,8 @@ productos.
 ## Funcionalidades
 
 (Detalle aprobado en docs/pipeline/02-ux.md; prevalece sobre esta lista.)
+Orden de prevalencia: CLAUDE.md > tabla de errata de docs/pipeline/05-qa-early.md (sección 3) >
+validación final de cada informe > cuerpo de los informes 01-04.
 
 - Portada con tres accesos: "Para mi hijo o hija", "Para regalar", "Para mí", y bloque estacional.
 - Buscador con sinónimos reales y colecciones de nicho. Las páginas "más vendidos" no se
@@ -158,7 +160,7 @@ equipo) y Google Search Console cuando la web esté publicada.
 - Se puede decir que el equipo es apasionado del fútbol, ha jugado en categorías inferiores y
   sigue vinculado al fútbol. Frase aprobada: "Entre nosotros también hay padres de jugadores de
   fútbol base".
-- Tono: consejo claro y directo, en línea con "Cortita y al pie".
+- Tono: consejo breve, claro y directo. El bloque de resumen se llama "Respuesta corta".
 - Imágenes (decisión del 05-12-2026): las de los feeds de afiliación (cedidas por el anunciante)
   y las servidas por Amazon (SiteStripe/API). No descargar ni copiar fotos de tiendas ni marcas.
   Mientras no haya feeds, ilustración genérica o iconos por categoría.

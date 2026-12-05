@@ -747,7 +747,7 @@ sin marca; C) páginas indexadas con tráfico.
 ### Respuestas del usuario (05-12-2026)
 
 1. Accesibilidad: AA.
-2. Tabla de errata: pendiente de confirmar (se resume al usuario).
+2. Tabla de errata (sección 3, E-01 a E-27): APROBADA. Prevalece sobre el cuerpo de los informes 01-04.
 3. Marca: se queda como está, sin cambio desde el panel; no es definitiva. Decidir antes de comprar el dominio.
 4. Modelo genérico aprobado, con cruce automático; el equipo no quiere revisar constantemente.
 5. Ruleta: solo con más de 6 ideas para esa edad y tramo.
@@ -758,3 +758,5 @@ sin marca; C) páginas indexadas con tráfico.
 10. Panel: especificación corta por ux-agent antes del paso 9.
 11. "Criterio de vestuario": el equipo no sabe qué es; se quita (anotado en PENDIENTES).
 12. Métrica principal: clics desde Google que acaban en una tienda.
+
+**PASO 5 APROBADO.**
