@@ -152,7 +152,10 @@ el campo queda vacío).
 - Botones con icono a la derecha según el contexto (flecha, carrito,
   rueda dentada…), visible al pasar el ratón o enfocar y siempre en móvil.
 - Campos (buscador, formularios) en píldora como los botones; al enfocarlos el fondo se tiñe de
-  verde suave o naranja suave según el contexto, siempre con anillo de foco negro.
+  verde suave o naranja suave según el contexto.
+- Foco: en botones y campos, el borde se engrosa (una sola línea, sin doble raya ni hueco).
+- Icono de botón: el texto se desliza y el icono entra por la derecha (con movimiento), dentro de
+  un hueco siempre reservado: el botón nunca cambia de tamaño ni empuja nada.
 - REGLA IMPORTANTE (usuario, 05-12-2026): **nada se desplaza**. Ningún cambio de estado (pasar el
   ratón, foco, cargando, icono que aparece, mensaje, imagen que carga) puede cambiar el tamaño de
   un elemento ni mover lo que tiene al lado: los huecos se reservan desde el principio. Marea mucho.

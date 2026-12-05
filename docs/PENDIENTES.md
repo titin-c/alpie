@@ -220,3 +220,5 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Confirmar el contexto del tinte de los campos al enfocar (propuesta: verde para buscar y
       filtrar; naranja para formularios). Origen: usuario, 05-12-2026.
 - [ ] Comprobar en navegador real que el logo pequeño se lee a 16 px (favicon). Origen: paso 6.
+- [ ] Paso 7 (accesibilidad): comprobar que el foco de una sola línea se ve bien en el botón negro
+      (el borde negro crece sobre fondo blanco) y cumple WCAG 2.2 AA. Origen: usuario, 05-12-2026.
