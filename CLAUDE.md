@@ -146,6 +146,11 @@ el campo queda vacío).
 - Botones redondeados (con borde o fondo negro); etiquetas redondeadas sin borde, solo relleno.
 - Iconos: Phosphor (MIT). Botones con icono a la derecha según el contexto (flecha, carrito,
   rueda dentada…), visible al pasar el ratón o enfocar y siempre en móvil.
+- Campos (buscador, formularios) en píldora como los botones; al enfocarlos el fondo se tiñe de
+  verde suave o naranja suave según el contexto, siempre con anillo de foco negro.
+- REGLA IMPORTANTE (usuario, 05-12-2026): **nada se desplaza**. Ningún cambio de estado (pasar el
+  ratón, foco, cargando, icono que aparece, mensaje, imagen que carga) puede cambiar el tamaño de
+  un elemento ni mover lo que tiene al lado: los huecos se reservan desde el principio. Marea mucho.
 
 ## Calidad y legal
 

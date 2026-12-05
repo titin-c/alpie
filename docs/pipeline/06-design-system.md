@@ -899,6 +899,7 @@ Cualquier otro contenedor nuevo necesita justificación escrita en este document
   decorativas (el punto medio solo separa datos reales en metadatos), "→" añadido al texto de los
   botones, tipografía monoespaciada para datos.
 - Carruseles automáticos; animaciones de entrada al hacer scroll; ilustraciones animadas en bucle.
+- **Cualquier desplazamiento**: un estado (hover, foco, cargando, icono, aviso, imagen) que cambie el tamaño de un elemento o mueva a sus vecinos. Los huecos se reservan desde el principio (regla del usuario, 05-12-2026).
 - Ventanas modales al entrar; información solo al pasar el ratón; botones desactivados sin decir
   por qué.
 - Texto dentro de ilustraciones; personas o menores reconocibles; escudos o logos de terceros en
@@ -1236,4 +1237,5 @@ Respuestas del 05-12-2026 (prevalecen sobre el cuerpo del documento):
 | Q6. Modo oscuro | Fuera del lanzamiento | Apuntado en PENDIENTES |
 | Cambio posterior (05-12-2026) | Botones con bordes redondeados; etiquetas sin borde, solo color de relleno | `radio-boton` 999 px; pastillas sin contorno (3.5, 5) |
 | Cambio posterior (05-12-2026) | Iconos de Phosphor (MIT); botones con icono a la derecha del texto al pasar el ratón o enfocar (siempre visible en móvil) | Comparativa en `06-iconos-comparativa.html`; tritono pendiente de aprobar |
+| Cambio posterior (05-12-2026) | Botones en píldora; icono con hueco reservado (nada se desplaza); campos en píldora con fondo verde o naranja suave al enfocar; tritono = partes del relleno en naranja y partes en verde, sin sombra | Ver `06-iconos-comparativa.html` |
 | Q7. Logo provisional | Sí, por probar. Primero se probó balón sonriente con pie y bota; al verlo, el usuario pidió solo el balón sonriente con menos detalle y, tras verlo, eligió **el dibujo de la portada ("Fútbol sin rodeos.")** | Símbolo en el boceto (sección 5 y cabeceras) y en `06-logo-provisional.svg` |
