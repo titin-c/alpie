@@ -743,3 +743,18 @@ sin marca; C) páginas indexadas con tráfico.
 ## Validación del usuario
 
 (Pendiente.)
+
+### Respuestas del usuario (05-12-2026)
+
+1. Accesibilidad: AA.
+2. Tabla de errata: pendiente de confirmar (se resume al usuario).
+3. Marca: se queda como está, sin cambio desde el panel; no es definitiva. Decidir antes de comprar el dominio.
+4. Modelo genérico aprobado, con cruce automático; el equipo no quiere revisar constantemente.
+5. Ruleta: solo con más de 6 ideas para esa edad y tramo.
+6. Textos de usabilidad (a-e): aprobados.
+7. Vista previa: opción A, sin dedicar mucho tiempo a esta primera fase.
+8. "Más vendidas": no se publica de momento.
+9. Regla de menores: aprobada.
+10. Panel: especificación corta por ux-agent antes del paso 9.
+11. "Criterio de vestuario": el equipo no sabe qué es; se quita (anotado en PENDIENTES).
+12. Métrica principal: clics desde Google que acaban en una tienda.

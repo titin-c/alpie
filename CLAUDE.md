@@ -59,14 +59,16 @@ productos.
 (Detalle aprobado en docs/pipeline/02-ux.md; prevalece sobre esta lista.)
 
 - Portada con tres accesos: "Para mi hijo o hija", "Para regalar", "Para mí", y bloque estacional.
-- Buscador con sinónimos reales, "Más vendidos" (con fuente) y colecciones de nicho.
+- Buscador con sinónimos reales y colecciones de nicho. Las páginas "más vendidos" no se
+  publican hasta tener una fuente válida.
 - Asistente "Encuentra tu bota": 4 preguntas; la talla va después del resultado.
 - Catálogo con filtros y ficha de cada producto con tabla de ofertas por tienda.
 - Comparador de hasta 3 productos del mismo tipo.
 - Regalos: bloque "Si no sabes cuál elegir" y botón "Ruleta de regalos" (idea al azar entre las
-  ideas seguras aprobadas por el equipo). Botón "Compartir" en fichas, colecciones, regalos y
+  ideas seguras aprobadas por el equipo; solo aparece con más de 6 ideas para esa edad y tramo,
+  no repite la anterior, giro de 1 s como máximo y sin animación si se pide reducir movimiento). Botón "Compartir" en fichas, colecciones, regalos y
   resultado del asistente.
-- Guías (primeras botas, talla, superficies, cuidado) y bloque "Criterio de vestuario".
+- Guías (primeras botas, talla, superficies, cuidado).
 - Páginas legales y banner de cookies.
 - Panel interno para revisar y publicar borradores, multiusuario (varias personas del equipo
   con su propio acceso): cola de revisión, aprobación de textos y paso de fichas a indexables.
@@ -76,14 +78,17 @@ productos.
 
 | Tabla | Quién la rellena | Contenido |
 | --- | --- | --- |
-| productos (antes "botas"; ampliado a todo el material, con categorías y colecciones múltiples) | Equipo con ayuda de agentes; borrador desde feeds | tipo, marca, modelo, EAN/GTIN, ASIN, atributos por tipo (superficie, gama, horma, talla…), valoración |
-| ofertas | Importador automático | tienda, precio, enlace de afiliado, disponibilidad, fecha y hora de actualización |
+| productos (todo el material, ampliable) | Equipo con ayuda de agentes; borrador desde feeds | tipo (jerárquico, ampliable sin cambiar el código), marca, modelo, atributos definidos por tipo, categoría principal y colecciones |
+| variantes | Importador | talla, color, EAN/GTIN, ASIN, referencias |
+| ofertas (por variante y tienda) | Importador automático | tienda, precio, enlace de afiliado, disponibilidad, fecha y hora de actualización |
 
 ### Importador de feeds
 
 1. Consultar la lista de feeds y descargar solo los que han cambiado.
 2. Normalizar campos (nombre, marca, talla, precio, imagen, enlace).
-3. Cruzar por EAN: si la bota existe, crear o actualizar su oferta; si no, crear ficha en borrador.
+3. Cruzar en cascada (EAN/GTIN → ASIN → referencia del fabricante → referencia de la tienda):
+   si el producto existe, crear o actualizar su oferta; si no, crear ficha en borrador. El cruce
+   es automático; solo los casos dudosos van a revisión.
 4. Marcar como no disponibles las ofertas que desaparecen del feed.
 5. Aplicar las reglas de publicación y generar el resumen diario.
 
@@ -93,7 +98,7 @@ productos.
 | --- | --- |
 | EAN, marca, modelo, imagen y precio del feed, campos técnicos con alta confianza | Se publica sola |
 | Faltan datos no críticos | Se publica como "ficha básica" y un agente la completa |
-| Precio anómalo, datos contradictorios, no es una bota, texto valorativo | Cola de revisión |
+| Precio anómalo, datos contradictorios, producto fuera del alcance, texto valorativo | Cola de revisión |
 | Recomendaciones, guías nuevas, textos en nombre de la marca | Nunca sin aprobación humana |
 
 Salvaguardas: registro de cada cambio con deshacer; límite diario de fichas publicadas al
@@ -105,8 +110,12 @@ el campo queda vacío).
 - Primero redes de afiliación (Awin, Tradedoubler, Webgains…) con feeds CSV/XML, importación
   al menos diaria. El precio mostrado debe coincidir con el de la tienda.
 - Amazon Afiliados España después: fase manual con SiteStripe; la Creators API exige 10 ventas
-  cualificadas en 30 días. Precio con fecha y hora de consulta, imágenes servidas desde Amazon,
-  frase de afiliado visible.
+  cualificadas en 30 días. Antes de la API: sin cifra ("Ver precio en Amazon") y fuera de todo
+  filtro o lista por precio. Con la API: precio con fecha y hora de consulta. Imágenes servidas
+  desde Amazon y frase de afiliado visible.
+- Precio válido: una sola regla para toda la web. Más de 24 h sin comprobar: se muestra con
+  "puede haber cambiado"; más de 7 días: sigue visible en su fila pero no cuenta para listas,
+  filtros, asistente, "desde" ni datos estructurados.
 - Los programas exigen web publicada con contenido antes de aprobar el alta.
 
 ## SEO (decisiones del paso 3, 05-12-2026)
@@ -121,6 +130,13 @@ el campo queda vacío).
   PerplexityBot, Claude-SearchBot, Claude-User…); bloquear los de entrenamiento (GPTBot,
   ClaudeBot, Google-Extended, CCBot…).
 - Sin camisetas "réplicas"; guía de camisetas baratas y fiables.
+
+## Calidad y legal
+
+- Accesibilidad: WCAG 2.2 nivel AA.
+- Menores: ningún texto invita a menores a comprar ni a pedir que les compren; el botón se
+  llama solo "Compartir".
+- Métrica principal de los 3 primeros meses: clics desde Google que acaban en una tienda.
 
 ## Herramientas de palabras clave (gratuitas)
 

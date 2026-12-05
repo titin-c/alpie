@@ -184,3 +184,14 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       (roles, colas, estados, auditoría). Antes del paso 9. Origen: QA-12.
 - [ ] testing-agent (paso 12): comprobación automática de que la marca no aparece escrita fuera de la
       configuración. Origen: QA-02 (R-MARCA punto 3).
+
+## 10. Decisiones del paso 5 (05-12-2026)
+
+- [ ] "Criterio de vestuario": venía del documento de traspaso, pero el equipo no sabe qué era.
+      Quitado de las funcionalidades. Recuperarlo si alguien recuerda la idea. Origen: QA Q10.
+- [ ] Especificación corta del panel interno (pantallas, roles, permisos) por ux-agent antes del
+      paso 9. Origen: QA Q9.
+- [ ] Páginas "más vendidas": no se publican hasta tener una fuente válida. Origen: QA Q7.
+- [ ] Revisión legal (Àlex): "carta a los Reyes" y edad mínima de la newsletter. Origen: QA Q8.
+- [ ] Nombre definitivo de la marca: decidir antes de comprar el dominio y pedir el alta en las
+      redes de afiliación. Origen: QA Q3.
