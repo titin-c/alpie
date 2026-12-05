@@ -144,7 +144,12 @@ el campo queda vacío).
 - Logo provisional por probar: el dibujo de la portada "Fútbol sin rodeos.": en grande con el fondo naranja, en pequeño solo el balón con sus patitas (docs/pipeline/06-logo-provisional.svg).
 - Sin modo oscuro en el lanzamiento.
 - Botones redondeados (con borde o fondo negro); etiquetas redondeadas sin borde, solo relleno.
-- Iconos: Phosphor (MIT). Botones con icono a la derecha según el contexto (flecha, carrito,
+- Iconos: Phosphor (MIT), en tritono por piezas: la pieza mayor (o la única) en blanco, solo las
+  pequeñas en naranja o verde, siempre separadas por línea negra; sin diagonales; mejor poco color.
+  En botones y tamaños pequeños, solo línea negra.
+- Logo pequeño: dibujo propio simplificado con el mismo grosor de trazo que el texto bold; nunca
+  la versión grande reducida.
+- Botones con icono a la derecha según el contexto (flecha, carrito,
   rueda dentada…), visible al pasar el ratón o enfocar y siempre en móvil.
 - Campos (buscador, formularios) en píldora como los botones; al enfocarlos el fondo se tiñe de
   verde suave o naranja suave según el contexto, siempre con anillo de foco negro.

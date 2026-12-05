@@ -214,9 +214,9 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       recalcula los pares desde los tokens, lint que prohíbe valores fuera de tokens, capturas con
       nombre de marca corto y largo y con "reducir movimiento". Origen: design system 10.
 
-- [ ] Iconos: galería elegida, Phosphor (MIT). Falta que el usuario elija entre el tritono "por
-      piezas" y "en diagonal" (docs/pipeline/06-iconos-comparativa.html; la sombra desplazada se
-      descartó) y en qué iconos va el color. Origen: usuario, 05-12-2026.
-- [ ] Pasar al boceto principal y al cuerpo del design system: botones en píldora con icono a la
-      derecha en hueco reservado; campos en píldora con fondo suave al enfocar (contexto verde u
-      naranja, pendiente de confirmar la propuesta). Origen: usuario, 05-12-2026.
+- [ ] Iconos: Phosphor en tritono por piezas (reglas en CLAUDE.md). El reparto de color se calcula
+      automáticamente; revisar a mano los iconos importantes (por ejemplo el regalo) en la fase de
+      ilustraciones. Origen: usuario, 05-12-2026.
+- [ ] Confirmar el contexto del tinte de los campos al enfocar (propuesta: verde para buscar y
+      filtrar; naranja para formularios). Origen: usuario, 05-12-2026.
+- [ ] Comprobar en navegador real que el logo pequeño se lee a 16 px (favicon). Origen: paso 6.

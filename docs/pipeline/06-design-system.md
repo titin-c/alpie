@@ -457,7 +457,9 @@ px; variantes en Etiqueta de talla, motivo y chip. No es interactiva salvo los c
 - Anatomía: símbolo (provisional por probar, Q7: el dibujo de la portada "Fútbol sin rodeos.", balón
   sonriente con botas sobre fondo naranja. Dos versiones: **grande** con el fondo naranja
   (`06-logo-provisional.svg`) y **pequeña** solo el balón con sus patitas, sin fondo
-  (`06-logo-provisional-pequeno.svg`, 34 × 44 px en cabecera, también icono y favicon); archivo `docs/pipeline/06-logo-provisional.svg`) + nombre en `brand-font-display` 700 (`titulo-sm`
+  (`06-logo-provisional-pequeno.svg`, 37 × 44 px en cabecera, también icono y favicon), dibujado
+  aparte con menos detalle para que el trazo tenga el mismo grosor que el texto en negrita (nunca
+  la versión grande reducida, que deja la línea fina); archivo `docs/pipeline/06-logo-provisional.svg`) + nombre en `brand-font-display` 700 (`titulo-sm`
   móvil, `titulo-md` escritorio). Variantes desde configuración: horizontal, solo símbolo, monocromo,
   favicon, OG.
 - Reglas: zona de respeto = 0,5 × alto del símbolo; el nombre parte en dos líneas si no cabe (probado
@@ -1239,4 +1241,5 @@ Respuestas del 05-12-2026 (prevalecen sobre el cuerpo del documento):
 | Cambio posterior (05-12-2026) | Botones con bordes redondeados; etiquetas sin borde, solo color de relleno | `radio-boton` 999 px; pastillas sin contorno (3.5, 5) |
 | Cambio posterior (05-12-2026) | Iconos de Phosphor (MIT); botones con icono a la derecha del texto al pasar el ratón o enfocar (siempre visible en móvil) | Comparativa en `06-iconos-comparativa.html`; tritono pendiente de aprobar |
 | Cambio posterior (05-12-2026) | Botones en píldora; icono con hueco reservado (nada se desplaza); campos en píldora con fondo verde o naranja suave al enfocar; tritono = partes del relleno en naranja y partes en verde, sin sombra | Ver `06-iconos-comparativa.html` |
+| Cambio posterior (05-12-2026) | Tritono por piezas: la pieza más grande siempre blanca; si solo hay una, todo blanco; solo las piezas pequeñas en naranja o verde, siempre separadas por línea negra; nunca diagonales; mejor menos color que todo coloreado | Algoritmo en el boceto; sección 5 del boceto con botones, campos, etiquetas e iconos |
 | Q7. Logo provisional | Sí, por probar. Primero se probó balón sonriente con pie y bota; al verlo, el usuario pidió solo el balón sonriente con menos detalle y, tras verlo, eligió **el dibujo de la portada ("Fútbol sin rodeos.")** | Símbolo en el boceto (sección 5 y cabeceras) y en `06-logo-provisional.svg` |
