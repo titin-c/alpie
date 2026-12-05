@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="es-ES">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Muestra del design system (paso 6) · solo para revisión</title>
+<!-- Solo para esta muestra: en la app las fuentes se autoalojan con next/font (sin peticiones a Google al navegar). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;1,400&family=Atkinson+Hyperlegible:wght@400;700&family=Baloo+2:wght@600;800&family=Figtree:wght@400;600&family=Lilita+One&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================================
+   TOKENS (mismos nombres que en docs/pipeline/06-design-system.md)
+   1) brand-*  -> identidad sustituible (R-MARCA). Único sitio a tocar si cambia la marca.
+   2) funcionales -> los componentes SOLO usan estos, nunca brand-* directamente.
+   ========================================================================= */
+:root{
+  /* --- marca (sustituible) --- */
+  --brand-ink:#000000;
+  --brand-paper:#FFFFFF;
+  --brand-accent-1:#22B35B;          /* verde vivo: ilustración y rellenos con texto negro */
+  --brand-accent-1-ink:#0A6A30;      /* verde para texto sobre claro */
+  --brand-accent-1-tint:#E6F6EC;
+  --brand-accent-2:#FF6A13;          /* naranja vivo: ilustración y rellenos con texto negro */
+  --brand-accent-2-ink:#A63A00;      /* naranja para texto sobre claro */
+  --brand-accent-2-tint:#FFEFE5;
+  --brand-font-display:"Fredoka", "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --brand-font-text:"Atkinson Hyperlegible Next","Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* --- funcionales: color --- */
+  --color-fondo:var(--brand-paper);
+  --color-fondo-sutil:#F3F3F3;
+  --color-texto:var(--brand-ink);
+  --color-texto-secundario:#595959;
+  --color-borde-control:#767676;
+  --color-separador:#D6D6D6;
+  --color-separador-fuerte:var(--brand-ink);
+  --color-accion:var(--brand-ink);
+  --color-accion-hover:#1F1F1F;
+  --color-sobre-accion:var(--brand-paper);
+  --color-destacado-1:var(--brand-accent-1);
+  --color-destacado-1-texto:var(--brand-accent-1-ink);
+  --color-destacado-1-suave:var(--brand-accent-1-tint);
+  --color-destacado-2:var(--brand-accent-2);
+  --color-destacado-2-texto:var(--brand-accent-2-ink);
+  --color-destacado-2-suave:var(--brand-accent-2-tint);
+  --color-aviso-texto:var(--brand-accent-2-ink);
+  --color-error:#B42318;
+  --color-error-suave:#FDECEA;
+  --color-foco:var(--brand-ink);
+  --color-foco-halo:var(--brand-paper);
+
+  /* --- tipografía --- */
+  --fuente-display:var(--brand-font-display);
+  --fuente-texto:var(--brand-font-text);
+  --texto-xs:.8125rem;  /* 13 */
+  --texto-sm:.875rem;   /* 14 */
+  --texto-md:1rem;      /* 16 */
+  --texto-lg:1.125rem;  /* 18 */
+  --titulo-sm:1.25rem;  /* 20 */
+  --titulo-md:1.5rem;   /* 24 */
+  --titulo-lg:2rem;     /* 32 */
+  --display-sm:2.5rem;  /* 40 */
+  --display-md:3.5rem;  /* 56 */
+  --display-lg:5rem;    /* 80 */
+
+  /* --- espacio (base 4) --- */
+  --esp-1:4px;--esp-2:8px;--esp-3:12px;--esp-4:16px;--esp-5:20px;--esp-6:24px;--esp-8:32px;--esp-10:40px;--esp-12:48px;--esp-16:64px;--esp-24:96px;
+
+  /* --- bordes, radios, trazo --- */
+  --borde-fino:1px;--borde-grueso:2px;
+  --radio-0:0;--radio-pastilla:999px;
+  --trazo-ilustracion:6px;
+
+  /* --- objetivos táctiles --- */
+  --tactil-min:44px;--control-alto:48px;
+
+  /* --- movimiento --- */
+  --dur-instante:80ms;--dur-rapida:120ms;--dur-base:200ms;--dur-lenta:320ms;--dur-ruleta:900ms;
+  --curva-salida:cubic-bezier(.2,.8,.2,1);
+  --curva-entrada-salida:cubic-bezier(.45,0,.2,1);
+}
+@media (prefers-reduced-motion: reduce){
+  :root{--dur-rapida:0ms;--dur-base:0ms;--dur-lenta:0ms;--dur-ruleta:0ms;}
+}
+html.reducir-mov{--dur-rapida:0ms;--dur-base:0ms;--dur-lenta:0ms;--dur-ruleta:0ms;}
+
+/* ======================= base ======================= */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-fondo);color:var(--color-texto);font-family:var(--fuente-texto);font-size:var(--texto-md);line-height:1.55}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--color-foco);outline-offset:2px;box-shadow:0 0 0 2px var(--color-foco-halo)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+p{margin:0 0 var(--esp-3)}
+
+/* ======================= documento de muestra ======================= */
+.doc{max-width:1280px;margin:0 auto;padding:var(--esp-6) var(--esp-4) var(--esp-24)}
+.doc-cabecera{border-bottom:var(--borde-grueso) solid var(--color-texto);padding-bottom:var(--esp-6);margin-bottom:var(--esp-12);display:grid;gap:var(--esp-4)}
+.doc-titulo{font-family:var(--fuente-display);font-weight:700;font-size:clamp(2rem,6vw,var(--display-md));line-height:1;margin:0;letter-spacing:-.01em}
+.doc-nota{max-width:70ch;color:var(--color-texto-secundario)}
+.doc-controles{display:flex;flex-wrap:wrap;gap:var(--esp-2);align-items:center}
+.doc-seccion{margin-bottom:var(--esp-24)}
+.doc-h2{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-lg);line-height:1.1;margin:0 0 var(--esp-2)}
+.doc-sub{color:var(--color-texto-secundario);max-width:72ch;margin-bottom:var(--esp-6)}
+.marco-etq{font-size:var(--texto-sm);font-weight:700;margin:0 0 var(--esp-2)}
+.lienzos{display:flex;gap:var(--esp-8);align-items:flex-start;flex-wrap:wrap}
+.lienzo{border:var(--borde-fino) solid var(--color-texto);background:var(--color-fondo)}
+.lienzo--movil{width:375px;max-width:100%}
+.scroll-x{overflow-x:auto;max-width:100%;padding-bottom:var(--esp-2)}
+.lienzo--escritorio{width:1180px}
+.marco{container-type:inline-size}
+.ejemplo{display:inline-block;font-size:var(--texto-xs);font-weight:700;border:var(--borde-fino) solid currentColor;padding:0 var(--esp-1);margin-right:var(--esp-1);vertical-align:.1em;border-radius:var(--radio-pastilla);padding:0 6px}
+
+/* ======================= componentes ======================= */
+/* Botón */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--esp-2);min-height:var(--control-alto);padding:0 var(--esp-5);font:600 var(--texto-md)/1.2 var(--fuente-texto);border:var(--borde-grueso) solid var(--color-accion);border-radius:var(--radio-0);cursor:pointer;text-decoration:none;transition:background-color var(--dur-rapida) var(--curva-salida),color var(--dur-rapida) var(--curva-salida),transform var(--dur-instante) var(--curva-salida)}
+.btn:active{transform:translateY(1px)}
+.btn--primario{background:var(--color-accion);color:var(--color-sobre-accion)}
+.btn--primario:hover{background:var(--color-accion-hover)}
+.btn--secundario{background:var(--color-fondo);color:var(--color-texto)}
+.btn--secundario:hover{background:var(--color-fondo-sutil)}
+.btn--ancho{width:100%}
+.btn[aria-disabled="true"]{opacity:.55;cursor:progress}
+.enlace-accion{display:inline-flex;align-items:center;min-height:var(--tactil-min);font-weight:600;text-decoration:underline;text-underline-offset:.25em;background:none;border:0;padding:0;font-size:var(--texto-md);cursor:pointer;color:inherit;font-family:inherit}
+.icono{width:20px;height:20px;flex:none}
+
+/* Etiquetas (pastillas de dato) */
+.etq{display:inline-flex;align-items:center;gap:6px;font-size:var(--texto-sm);line-height:1.2;font-weight:500;padding:4px 10px;border-radius:var(--radio-pastilla);border:var(--borde-fino) solid var(--color-texto);background:var(--color-fondo);color:var(--color-texto);white-space:nowrap}
+.etq--talla-no{background:var(--color-destacado-1-suave)}
+.etq--talla-edad{background:var(--color-fondo)}
+.etq--talla-saber{background:var(--color-destacado-2-suave)}
+.etq--motivo{border-color:transparent;background:var(--color-fondo-sutil)}
+.etqs{display:flex;flex-wrap:wrap;gap:6px}
+
+/* Precio y comprobación */
+.precio{font-weight:700;font-size:var(--texto-lg);line-height:1.2;font-variant-numeric:tabular-nums}
+.precio small{font-weight:400;font-size:var(--texto-sm)}
+.precio--sin-cifra{font-weight:500;font-size:var(--texto-md)}
+.comprob{font-size:var(--texto-sm);color:var(--color-texto-secundario);display:flex;gap:6px;align-items:flex-start}
+.comprob--aviso{color:var(--color-aviso-texto);font-weight:500}
+
+/* Cabecera */
+.cab{border-bottom:var(--borde-fino) solid var(--color-separador-fuerte)}
+.cab-fila{display:flex;align-items:center;gap:var(--esp-3);padding:var(--esp-3) var(--esp-4)}
+.logo{display:flex;align-items:center;gap:var(--esp-2);text-decoration:none;min-height:var(--tactil-min);min-width:0}
+.logo-simbolo{width:36px;height:36px;flex:none}
+.logo-nombre{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-sm);line-height:1;letter-spacing:-.01em;overflow-wrap:anywhere}
+.cab-acciones{margin-left:auto;display:flex;gap:var(--esp-1)}
+.boton-icono{width:var(--tactil-min);height:var(--tactil-min);display:inline-grid;place-items:center;background:none;border:0;cursor:pointer;color:inherit}
+.buscador{display:flex;align-items:center;gap:var(--esp-2);border:var(--borde-grueso) solid var(--color-texto);height:var(--control-alto);padding:0 var(--esp-3);margin:0 var(--esp-4) var(--esp-3)}
+.buscador input{border:0;flex:1;font:inherit;font-size:var(--texto-md);background:transparent;min-width:0;height:100%}
+.buscador input:focus-visible{outline:none;box-shadow:none}
+.buscador:focus-within{outline:3px solid var(--color-foco);outline-offset:2px}
+.nav{display:none}
+
+/* Héroe: título comercial + H1 SEO */
+.heroe{display:grid;gap:var(--esp-4);padding:var(--esp-8) var(--esp-4) var(--esp-8)}
+.display{font-family:var(--fuente-display);font-weight:700;font-size:var(--display-sm);line-height:.95;letter-spacing:-.015em;margin:0}
+.h1-seo{font-family:var(--fuente-texto);font-weight:700;font-size:var(--titulo-sm);line-height:1.25;margin:0;max-width:30ch}
+.heroe-ilus{width:100%;max-width:320px;justify-self:center}
+.heroe-texto p:not(.display){color:var(--color-texto-secundario);max-width:52ch}
+
+/* Accesos de portada: filas tipográficas, no cards */
+.accesos{list-style:none;margin:0;padding:0;border-top:var(--borde-fino) solid var(--color-separador-fuerte)}
+.accesos li{border-bottom:var(--borde-fino) solid var(--color-separador-fuerte)}
+.acceso{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:var(--esp-4);padding:var(--esp-4);text-decoration:none;min-height:80px;transition:background-color var(--dur-base) var(--curva-salida)}
+.acceso:hover{background:var(--color-fondo-sutil)}
+.acceso-t{font-family:var(--fuente-display);font-weight:600;font-size:var(--titulo-md);line-height:1.05}
+.acceso-d{display:block;font-family:var(--fuente-texto);font-weight:400;font-size:var(--texto-sm);color:var(--color-texto-secundario);margin-top:2px}
+.acceso-flecha{width:28px;height:28px;transition:transform var(--dur-base) var(--curva-salida)}
+.acceso:hover .acceso-flecha{transform:translateX(4px)}
+
+/* Bloque estacional: banda, no card */
+.temporada{background:var(--color-destacado-1-suave);border-top:var(--borde-fino) solid var(--color-separador-fuerte);border-bottom:var(--borde-fino) solid var(--color-separador-fuerte);display:grid;gap:var(--esp-4);padding:var(--esp-8) var(--esp-4);margin-top:var(--esp-12)}
+.temporada-t{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-lg);line-height:1;margin:0}
+.temporada-ilus{width:120px}
+
+/* Lista de productos en filas */
+.seccion{padding:var(--esp-12) var(--esp-4) var(--esp-8)}
+.seccion-cab{display:flex;align-items:baseline;justify-content:space-between;gap:var(--esp-4);border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2);margin-bottom:0}
+.seccion-t{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-md);margin:0;line-height:1.1}
+.filas{list-style:none;margin:0;padding:0}
+.fila{display:grid;grid-template-columns:88px 1fr;gap:var(--esp-4);padding:var(--esp-4) 0;border-bottom:var(--borde-fino) solid var(--color-separador);position:relative}
+.fila-img{width:88px;height:88px;background:var(--color-fondo-sutil);display:grid;place-items:center}
+.fila-img svg{width:64px;height:64px}
+.fila-nombre{font-weight:700;font-size:var(--texto-md);line-height:1.3;margin:0 0 var(--esp-1)}
+.fila-nombre a{text-decoration:none}
+.fila-nombre a::after{content:"";position:absolute;inset:0}
+.fila-nombre a:hover{text-decoration:underline}
+.fila-motivo{font-size:var(--texto-sm);margin:0 0 var(--esp-2)}
+.fila-precio{grid-column:2}
+.fila .etqs{position:relative;z-index:1}
+.btn-guardar{position:absolute;right:0;top:var(--esp-3);z-index:1}
+
+/* Contenedor de escritorio (consulta de contenedor) */
+@container (min-width: 900px){
+  .cab-fila{padding:var(--esp-4) var(--esp-8)}
+  .logo-nombre{font-size:var(--titulo-md)}
+  .boton-menu{display:none}
+  .buscador{margin:0;width:340px}
+  .cab-fila .buscador-escritorio{display:flex}
+  .buscador-movil{display:none}
+  .nav{display:block;border-top:var(--borde-fino) solid var(--color-separador)}
+  .nav ul{list-style:none;margin:0;padding:0 var(--esp-8);display:flex;gap:var(--esp-6);flex-wrap:wrap}
+  .nav a{display:inline-flex;align-items:center;min-height:var(--tactil-min);text-decoration:none;font-weight:500;font-size:var(--texto-sm)}
+  .nav a:hover{text-decoration:underline}
+  .heroe{grid-template-columns:7fr 5fr;align-items:center;padding:var(--esp-16) var(--esp-8);gap:var(--esp-8)}
+  .display{font-size:var(--display-lg)}
+  .h1-seo{font-size:var(--titulo-md)}
+  .heroe-ilus{max-width:420px}
+  .accesos{display:grid;grid-template-columns:repeat(3,1fr);margin:0 var(--esp-8);border-bottom:var(--borde-fino) solid var(--color-separador-fuerte)}
+  .accesos li{border-bottom:0;border-right:var(--borde-fino) solid var(--color-separador-fuerte)}
+  .accesos li:last-child{border-right:0}
+  .acceso{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;min-height:240px;align-items:start;gap:var(--esp-3);padding:var(--esp-6)}
+  .acceso svg.acceso-ilus{grid-row:1;width:72px;height:72px}
+  .acceso-t{grid-row:2;align-self:end}
+  .acceso-flecha{grid-row:3}
+  .acceso-t{font-size:var(--titulo-lg)}
+  .temporada{grid-template-columns:auto 1fr auto;align-items:center;padding:var(--esp-8);margin:var(--esp-16) var(--esp-8) 0;gap:var(--esp-8)}
+  .temporada-ilus{width:200px}
+  .seccion{padding:var(--esp-16) var(--esp-8)}
+  .seccion-t{font-size:var(--titulo-lg)}
+  .fila{grid-template-columns:120px 1fr 240px;align-items:start}
+  .fila-img{width:120px;height:120px}
+  .fila-precio{grid-column:3;text-align:right;padding-right:var(--esp-12)}
+  .fila-precio .comprob{justify-content:flex-end}
+}
+.buscador-escritorio{display:none}
+
+/* Migas y Volver a */
+.volver{display:inline-flex;align-items:center;gap:var(--esp-2);min-height:var(--tactil-min);font-weight:600;text-decoration:underline;text-underline-offset:.25em}
+.migas ol{list-style:none;display:flex;flex-wrap:wrap;gap:var(--esp-1);margin:0;padding:0;font-size:var(--texto-sm);color:var(--color-texto-secundario)}
+.migas li+li::before{content:"/";margin-right:var(--esp-1);color:var(--color-texto-secundario)}
+.migas a{display:inline-flex;align-items:center;min-height:var(--tactil-min)}
+
+/* Respuesta corta: única excepción de "caja" en contenido editorial: regla gruesa a la izquierda, sin fondo */
+.respuesta-corta{border-left:6px solid var(--color-destacado-1);padding:var(--esp-1) 0 var(--esp-1) var(--esp-4);margin:var(--esp-6) 0}
+.respuesta-corta h2{font-family:var(--fuente-texto);font-size:var(--texto-md);font-weight:700;margin:0 0 var(--esp-1)}
+.respuesta-corta p{margin:0;font-size:var(--texto-lg);line-height:1.45}
+
+/* Ofertas */
+.ofertas-resumen{border-top:var(--borde-grueso) solid var(--color-separador-fuerte);padding:var(--esp-4) 0 var(--esp-3)}
+.ofertas-resumen .precio{font-size:var(--titulo-md)}
+.ofertas-grupo{margin-top:var(--esp-6)}
+.ofertas-grupo-t{font-size:var(--texto-sm);font-weight:700;margin:0 0 var(--esp-1);padding-bottom:var(--esp-2);border-bottom:var(--borde-fino) solid var(--color-separador-fuerte)}
+.ofertas-grupo-motivo{font-size:var(--texto-sm);color:var(--color-texto-secundario);margin:var(--esp-2) 0 0}
+.ofertas{list-style:none;margin:0;padding:0}
+.oferta{padding:var(--esp-4) 0;border-bottom:var(--borde-fino) solid var(--color-separador);display:grid;gap:var(--esp-2)}
+.oferta-l1{display:flex;justify-content:space-between;align-items:baseline;gap:var(--esp-3)}
+.oferta-tienda{font-weight:700}
+.oferta-l2{font-size:var(--texto-sm)}
+.oferta--agotada .oferta-tienda,.oferta--agotada .oferta-l2{color:var(--color-texto-secundario)}
+.afiliacion{font-size:var(--texto-sm);color:var(--color-texto-secundario);margin-top:var(--esp-4)}
+
+/* Asistente */
+.asis{padding:var(--esp-6) var(--esp-4) var(--esp-8)}
+.asis-top{display:flex;justify-content:space-between;align-items:center;gap:var(--esp-3);margin-bottom:var(--esp-4)}
+.progreso{display:flex;gap:4px;margin-bottom:var(--esp-2)}
+.progreso span{height:6px;flex:1;background:var(--color-separador)}
+.progreso span.hecho{background:var(--color-texto)}
+.progreso span.actual{background:var(--color-destacado-1);outline:1px solid var(--color-texto)}
+.asis-paso{font-size:var(--texto-sm);font-weight:700;margin:0}
+.asis-pregunta{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-lg);line-height:1.05;margin:var(--esp-2) 0 var(--esp-2)}
+.asis-ayuda{color:var(--color-texto-secundario);margin-bottom:var(--esp-6)}
+.opciones{list-style:none;margin:0;padding:0;border-top:var(--borde-fino) solid var(--color-separador-fuerte)}
+.opcion{width:100%;display:grid;grid-template-columns:48px 1fr;gap:var(--esp-4);align-items:center;text-align:left;background:var(--color-fondo);border:0;border-bottom:var(--borde-fino) solid var(--color-separador-fuerte);padding:var(--esp-3) var(--esp-2);min-height:72px;font:inherit;color:inherit;cursor:pointer;transition:background-color var(--dur-rapida) var(--curva-salida)}
+.opcion:hover{background:var(--color-fondo-sutil)}
+.opcion[aria-pressed="true"]{background:var(--color-destacado-1-suave);box-shadow:inset 4px 0 0 var(--color-texto)}
+.opcion svg{width:48px;height:48px}
+.opcion-t{font-weight:700;font-size:var(--texto-lg);display:block;line-height:1.25}
+.opcion-d{font-size:var(--texto-sm);color:var(--color-texto-secundario);display:block}
+.opcion--salida .opcion-t{font-weight:500}
+.mensaje-estado{font-size:var(--texto-sm);min-height:1.5em;margin-top:var(--esp-3)}
+
+/* Ruleta */
+.ruleta{display:grid;gap:var(--esp-6);padding:var(--esp-8) var(--esp-4);border-top:var(--borde-grueso) solid var(--color-separador-fuerte)}
+.ruleta-cab{display:grid;grid-template-columns:96px 1fr;gap:var(--esp-4);align-items:center}
+.rueda{width:96px;height:96px;transition:transform var(--dur-ruleta) var(--curva-salida)}
+.ruleta-t{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-md);margin:0;line-height:1.05}
+.ruleta-resultado{border-top:var(--borde-fino) solid var(--color-separador-fuerte);padding-top:var(--esp-6);display:grid;grid-template-columns:96px 1fr;gap:var(--esp-4);opacity:1;transition:opacity var(--dur-base) var(--curva-salida)}
+.ruleta-resultado.oculto-anim{opacity:0}
+.ruleta-resultado[hidden]{display:none}
+.ruleta-idea-t{font-weight:700;font-size:var(--texto-lg);margin:0 0 var(--esp-1)}
+.ruleta-idea-t:focus{outline:none}
+.ruleta-idea-t:focus-visible{outline:3px solid var(--color-foco);outline-offset:2px}
+.ruleta-acciones{display:flex;flex-wrap:wrap;gap:var(--esp-2);margin-top:var(--esp-3)}
+.ruleta-img{width:96px;height:96px;background:var(--color-fondo-sutil);display:grid;place-items:center}
+.ruleta-img svg{width:72px;height:72px}
+
+/* Paleta y tipos */
+.tabla{width:100%;border-collapse:collapse;font-size:var(--texto-sm)}
+.tabla th,.tabla td{text-align:left;padding:var(--esp-2) var(--esp-3) var(--esp-2) 0;border-bottom:var(--borde-fino) solid var(--color-separador);vertical-align:middle}
+.tabla th{border-bottom:var(--borde-grueso) solid var(--color-texto);font-weight:700}
+.muestra-color{width:40px;height:40px;border:var(--borde-fino) solid var(--color-texto)}
+.par{display:inline-block;padding:4px 10px;font-weight:700;border:1px solid var(--color-separador)}
+.tipos{display:grid;gap:var(--esp-8)}
+.tipo-par{border-top:var(--borde-fino) solid var(--color-separador-fuerte);padding-top:var(--esp-4);display:grid;gap:var(--esp-2)}
+.tipo-par h3{font-size:var(--texto-sm);margin:0}
+.tipo-d{font-size:clamp(2.2rem,6vw,var(--display-md));line-height:1;margin:0}
+.tipo-c{max-width:62ch;margin:0}
+.anim-demos{display:flex;flex-wrap:wrap;gap:var(--esp-6);align-items:center}
+.capa-demo{position:relative;width:375px;max-width:100%;height:200px;border:var(--borde-fino) solid var(--color-texto);overflow:hidden;background:var(--color-fondo-sutil)}
+.capa-inf{position:absolute;left:0;right:0;bottom:0;background:var(--color-fondo);border-top:var(--borde-grueso) solid var(--color-texto);padding:var(--esp-4);transform:translateY(0);transition:transform var(--dur-lenta) var(--curva-salida)}
+.capa-inf.fuera{transform:translateY(110%)}
+html.reducir-mov .capa-inf,html.reducir-mov .rueda{transition:none}
+.ilus-fila{display:flex;flex-wrap:wrap;gap:var(--esp-6);align-items:end}
+.ilus-fila figure{margin:0;width:110px;text-align:center;font-size:var(--texto-sm)}
+.ilus-fila svg{width:96px;height:96px;margin:0 auto var(--esp-2)}
+.ficha-titulo{font-family:var(--fuente-texto);font-weight:700;font-size:var(--titulo-md);line-height:1.15;margin:var(--esp-3) 0 var(--esp-2)}
+</style>
+</head>
+<body>
+
+<!-- Definiciones compartidas de ilustración: tramas (rayas y puntos) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="trama-rayas" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#000" stroke-width="2.4"/>
+    </pattern>
+    <pattern id="trama-puntos" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.8" fill="#000"/><circle cx="8" cy="8" r="1.8" fill="#000"/>
+    </pattern>
+  </defs>
+</svg>
+
+<div class="doc">
+  <header class="doc-cabecera">
+    <h1 class="doc-titulo">Boceto del design system</h1>
+    <p class="doc-nota"><strong>Solo para revisión, no es la web.</strong> Paso 6 del pipeline (propuesta). Todos los productos, tiendas y textos marcados <span class="ejemplo">Ejemplo</span> son inventados para enseñar la forma; ningún precio es real ("00,00 €"). Los títulos comerciales ("Fútbol sin rodeos.") son ejemplos de tono, pendientes de aprobación humana. Las ilustraciones son bocetos de dirección, dibujados para esta muestra: el ilustrador final hará las definitivas con estas reglas.</p>
+    <div class="doc-controles" role="group" aria-label="Controles de la muestra">
+      <button class="btn btn--secundario" type="button" id="cambiar-marca">Probar otro nombre de marca</button>
+      <button class="btn btn--secundario" type="button" id="toggle-rm" aria-pressed="false">Simular "reducir movimiento"</button>
+      <span class="doc-nota" id="marca-actual" aria-live="polite"></span>
+    </div>
+  </header>
+
+  <!-- ================= 1. PORTADA ================= -->
+  <section class="doc-seccion" aria-labelledby="s1">
+    <h2 class="doc-h2" id="s1">1. Portada</h2>
+    <p class="doc-sub">Mismo marcado en dos anchos. Arriba, el título comercial (grande, redondeado, elemento visual que no es encabezado); debajo, el H1 de SEO, distinto y visible. Los tres accesos son filas tipográficas separadas por reglas de 1 px, no tarjetas. La lista de productos son filas.</p>
+    <div class="lienzos">
+      <div>
+        <p class="marco-etq">Móvil · 375 px</p>
+        <div class="lienzo lienzo--movil marco" data-plantilla="portada"></div>
+      </div>
+      <div class="scroll-x">
+        <p class="marco-etq">Escritorio · 1180 px (desplázate en horizontal si tu pantalla es estrecha)</p>
+        <div class="lienzo lienzo--escritorio marco" data-plantilla="portada"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. FICHA ================= -->
+  <section class="doc-seccion" aria-labelledby="s2">
+    <h2 class="doc-h2" id="s2">2. Ficha de producto: ofertas apiladas en móvil</h2>
+    <p class="doc-sub">Llegada desde una landing de regalo: aparece "Volver a…" encima de la miga (que sigue siendo la de la categoría principal). Grupos de ofertas en orden fijo: recientes por precio, sin comprobar en 7 días, sin precio en nuestra web, agotadas. "¿El precio no coincide?" una sola vez.</p>
+    <div class="lienzo lienzo--movil marco">
+      <div class="cab"><div class="cab-fila"><a class="logo" href="#s2"><svg class="logo-simbolo" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-balon"/></svg><span class="logo-nombre" data-marca>Cortita y al pie</span></a></div></div>
+      <div style="padding:var(--esp-4)">
+        <a class="volver" href="#s2"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver a Regalos para niños de 11 y 12 años</a>
+        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#s2">Inicio</a></li><li><a href="#s2">Balones de fútbol</a></li><li><a href="#s2" aria-current="page">Talla 4</a></li></ol></nav>
+        <h3 class="ficha-titulo"><span class="ejemplo">Ejemplo</span> Balón de entrenamiento modelo X, talla 4</h3>
+        <div class="etqs"><span class="etq etq--talla-saber"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v6H3zM7 9v3M11 9v3M15 9v3M19 9v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>Hay que saber su talla</span></div>
+        <section class="respuesta-corta" aria-labelledby="rc1"><h2 id="rc1">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Balón resistente para entrenar en césped artificial. La talla 4 es la de fútbol 7: compruébalo con su club.</p></section>
+
+        <section aria-labelledby="ofertas-t">
+          <h2 id="ofertas-t" class="sr">Precios en tiendas</h2>
+          <div class="ofertas-resumen">
+            <p class="precio" style="margin:0">Desde 00,00 € <small>en 3 tiendas</small></p>
+            <p class="comprob" style="margin:0">Mostrando todas las tallas · <a href="#s2">Elegir talla</a></p>
+          </div>
+
+          <div class="ofertas-grupo">
+            <h3 class="ofertas-grupo-t">Precios comprobados</h3>
+            <ul class="ofertas">
+              <li class="oferta">
+                <div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo A</span><span class="precio">00,00 €</span></div>
+                <div class="oferta-l2">Disponible · Envío: míralo en la tienda</div>
+                <p class="comprob" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Comprobado <time datetime="2026-12-05T09:40">hoy a las 9:40</time></span></p>
+                <a class="btn btn--primario btn--ancho js-salida" href="#s2" rel="sponsored nofollow">Ver en Tienda Ejemplo A <span class="sr">(se abre en otra pestaña)</span><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+              </li>
+              <li class="oferta">
+                <div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo B</span><span class="precio">00,00 €</span></div>
+                <div class="oferta-l2">Disponible · Envío: míralo en la tienda</div>
+                <p class="comprob comprob--aviso" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Comprobado <time datetime="2026-12-03T18:10">hace 2 días</time> · puede haber cambiado</span></p>
+                <a class="btn btn--secundario btn--ancho" href="#s2" rel="sponsored nofollow">Ver en Tienda Ejemplo B <span class="sr">(se abre en otra pestaña)</span></a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ofertas-grupo">
+            <h3 class="ofertas-grupo-t">Precios sin comprobar recientemente</h3>
+            <p class="ofertas-grupo-motivo">No cuentan para el "desde" ni para las listas por precio.</p>
+            <ul class="ofertas">
+              <li class="oferta">
+                <div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo C</span><span class="precio">00,00 €</span></div>
+                <div class="oferta-l2">Disponible según la tienda · Envío: míralo en la tienda</div>
+                <p class="comprob comprob--aviso" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18v.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span>Comprobado <time datetime="2026-11-26T08:00">hace 9 días</time> · puede haber cambiado</span></p>
+                <a class="btn btn--secundario btn--ancho" href="#s2" rel="sponsored nofollow">Ver en Tienda Ejemplo C <span class="sr">(se abre en otra pestaña)</span></a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ofertas-grupo">
+            <h3 class="ofertas-grupo-t">Sin precio en nuestra web</h3>
+            <p class="ofertas-grupo-motivo">Amazon no nos deja mostrar su precio actualizado todavía. Míralo en su web.</p>
+            <ul class="ofertas">
+              <li class="oferta">
+                <div class="oferta-l1"><span class="oferta-tienda">Amazon</span><span class="precio precio--sin-cifra">Precio: consúltalo en Amazon</span></div>
+                <a class="btn btn--secundario btn--ancho" href="#s2" rel="sponsored nofollow">Ver precio y disponibilidad en Amazon <span class="sr">(se abre en otra pestaña)</span></a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="ofertas-grupo">
+            <h3 class="ofertas-grupo-t">Agotado</h3>
+            <ul class="ofertas">
+              <li class="oferta oferta--agotada">
+                <div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo D</span><span class="oferta-l2">Agotado</span></div>
+                <p class="comprob" style="margin:0">Comprobado <time datetime="2026-12-05T07:15">hoy a las 7:15</time></p>
+              </li>
+            </ul>
+          </div>
+
+          <p class="afiliacion">Si compras desde estos enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más. <a href="#s2">Cómo elegimos</a></p>
+          <button class="enlace-accion" type="button">¿El precio no coincide? Avísanos</button>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. ASISTENTE ================= -->
+  <section class="doc-seccion" aria-labelledby="s3">
+    <h2 class="doc-h2" id="s3">3. Asistente: una pregunta</h2>
+    <p class="doc-sub">Opciones como botones (activar = elegir; en la app avanza tras un instante para que se vea la marca). Campo antes que sigla. Las salidas "Juega en varios" y "No lo sé" siempre visibles, con menos peso tipográfico pero el mismo tamaño táctil.</p>
+    <div class="lienzo lienzo--movil marco">
+      <div class="asis">
+        <div class="asis-top">
+          <button class="enlace-accion" type="button"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Volver</button>
+          <button class="enlace-accion" type="button">Salir</button>
+        </div>
+        <div class="progreso" aria-hidden="true"><span class="hecho"></span><span class="actual"></span><span></span><span></span></div>
+        <p class="asis-paso">Pregunta 2 de 4</p>
+        <h3 class="asis-pregunta" id="preg2">¿En qué tipo de campo juega casi siempre?</h3>
+        <p class="asis-ayuda">Si juega en un club, el entrenador te lo dice en un momento.</p>
+        <ul class="opciones" aria-labelledby="preg2">
+          <li><button class="opcion" type="button" aria-pressed="false"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-artificial"/></svg><span><span class="opcion-t">Césped artificial</span><span class="opcion-d">Hierba de plástico, con bolitas negras de goma.</span></span></button></li>
+          <li><button class="opcion" type="button" aria-pressed="false"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-natural"/></svg><span><span class="opcion-t">Hierba natural</span><span class="opcion-d">Hierba de verdad.</span></span></button></li>
+          <li><button class="opcion" type="button" aria-pressed="false"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-tierra"/></svg><span><span class="opcion-t">Tierra</span><span class="opcion-d">Campo de tierra o arena.</span></span></button></li>
+          <li><button class="opcion" type="button" aria-pressed="false"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-pista"/></svg><span><span class="opcion-t">Pista o pabellón</span><span class="opcion-d">Suelo liso, como en fútbol sala o en el patio del colegio.</span></span></button></li>
+          <li><button class="opcion opcion--salida" type="button" aria-pressed="false"><span aria-hidden="true"></span><span><span class="opcion-t">Juega en varios</span></span></button></li>
+          <li><button class="opcion opcion--salida" type="button" aria-pressed="false"><span aria-hidden="true"></span><span><span class="opcion-t">No lo sé</span></span></button></li>
+        </ul>
+        <p class="mensaje-estado" id="asis-estado" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. RULETA ================= -->
+  <section class="doc-seccion" aria-labelledby="s4">
+    <h2 class="doc-h2" id="s4">4. Ruleta de regalos</h2>
+    <p class="doc-sub">Solo aparece con más de 6 ideas seguras para la edad y el tramo activos. Nunca repite la idea anterior. Giro de 0,9 s; con "reducir movimiento" no gira: la idea cambia sin movimiento. El resultado se anuncia (región de estado) y el foco va al título de la idea.</p>
+    <div class="lienzo lienzo--movil marco">
+      <div class="ruleta">
+        <div class="ruleta-cab">
+          <svg class="rueda" id="rueda" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-rueda"/></svg>
+          <div>
+            <h3 class="ruleta-t">¿Sigues sin decidirte?</h3>
+            <p style="margin:var(--esp-1) 0 0;font-size:var(--texto-sm);color:var(--color-texto-secundario)">Te damos una idea al azar entre las que el equipo ha elegido para 11 y 12 años, entre 20 y 40 €.</p>
+          </div>
+        </div>
+        <button class="btn btn--primario btn--ancho" type="button" id="girar">Ruleta de regalos</button>
+        <div class="ruleta-resultado" id="ruleta-resultado" hidden>
+          <div class="ruleta-img" id="ruleta-img"></div>
+          <div>
+            <p class="ruleta-idea-t" id="ruleta-idea-t" tabindex="-1"></p>
+            <p style="font-size:var(--texto-sm);margin:0 0 var(--esp-2)" id="ruleta-motivo"></p>
+            <div class="etqs" id="ruleta-etq"></div>
+            <p class="precio precio--sin-cifra" style="margin:var(--esp-2) 0 0">Precio: consúltalo en la tienda</p>
+            <div class="ruleta-acciones">
+              <button class="btn btn--secundario" type="button" id="otra">Otra idea</button>
+              <button class="btn btn--secundario" type="button">Guardar</button>
+              <button class="btn btn--secundario" type="button">Compartir</button>
+            </div>
+          </div>
+        </div>
+        <p class="sr" id="ruleta-estado" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. SISTEMA ================= -->
+  <section class="doc-seccion" aria-labelledby="s5">
+    <h2 class="doc-h2" id="s5">5. Paleta, tipografía, ilustración y movimiento</h2>
+
+    <h3 class="seccion-t" style="margin:var(--esp-8) 0 var(--esp-3)">Paleta y contrastes (WCAG 2.2 AA)</h3>
+    <p class="doc-sub">Blanco y negro mandan. El verde y el naranja vivos no sirven como color de texto sobre blanco (2,7:1 y 2,9:1): se usan en ilustración y como relleno con texto negro encima (7,7:1 y 7,3:1). Para texto hay variantes oscuras.</p>
+    <div class="scroll-x">
+    <table class="tabla">
+      <thead><tr><th>Muestra</th><th>Token</th><th>Hex</th><th>Uso</th><th>Par probado</th><th>Ratio</th><th>AA texto</th></tr></thead>
+      <tbody>
+        <tr><td><div class="muestra-color" style="background:#000"></div></td><td>brand-ink</td><td>#000000</td><td>Texto, acción, reglas</td><td><span class="par" style="background:#fff;color:#000">sobre blanco</span></td><td>21,00</td><td>Sí</td></tr>
+        <tr><td><div class="muestra-color" style="background:#fff"></div></td><td>brand-paper</td><td>#FFFFFF</td><td>Fondo, texto sobre negro</td><td><span class="par" style="background:#000;color:#fff">sobre negro</span></td><td>21,00</td><td>Sí</td></tr>
+        <tr><td><div class="muestra-color" style="background:#F3F3F3"></div></td><td>neutral-50</td><td>#F3F3F3</td><td>Fondo sutil, hueco de imagen</td><td><span class="par" style="background:#F3F3F3;color:#000">negro encima</span></td><td>18,93</td><td>Sí</td></tr>
+        <tr><td><div class="muestra-color" style="background:#595959"></div></td><td>neutral-700</td><td>#595959</td><td>Texto secundario</td><td><span class="par" style="background:#fff;color:#595959">sobre blanco</span> / sobre #F3F3F3</td><td>7,00 / 6,31</td><td>Sí</td></tr>
+        <tr><td><div class="muestra-color" style="background:#767676"></div></td><td>neutral-500</td><td>#767676</td><td>Solo bordes de control (no texto)</td><td>borde sobre blanco / #F3F3F3</td><td>4,54 / 4,09</td><td>UI ≥ 3</td></tr>
+        <tr><td><div class="muestra-color" style="background:#D6D6D6"></div></td><td>neutral-200</td><td>#D6D6D6</td><td>Separador decorativo de 1 px</td><td>no transmite información</td><td>1,45</td><td>No aplica</td></tr>
+        <tr><td><div class="muestra-color" style="background:#22B35B"></div></td><td>brand-accent-1</td><td>#22B35B</td><td>Ilustración, rellenos</td><td><span class="par" style="background:#22B35B;color:#000">negro encima</span> / blanco encima</td><td>7,67 / 2,74</td><td>Negro sí · blanco no</td></tr>
+        <tr><td><div class="muestra-color" style="background:#0A6A30"></div></td><td>brand-accent-1-ink</td><td>#0A6A30</td><td>Verde para texto</td><td><span class="par" style="background:#fff;color:#0A6A30">sobre blanco</span> / sobre tinte</td><td>6,74 / 6,02</td><td>Sí</td></tr>
+        <tr><td><div class="muestra-color" style="background:#E6F6EC"></div></td><td>brand-accent-1-tint</td><td>#E6F6EC</td><td>Banda estacional, "No necesita talla"</td><td><span class="par" style="background:#E6F6EC;color:#000">negro encima</span></td><td>18,76</td><td>Sí</td></tr>
+        <tr><td><div class="muestra-color" style="background:#FF6A13"></div></td><td>brand-accent-2</td><td>#FF6A13</td><td>Ilustración, rellenos</td><td><span class="par" style="background:#FF6A13;color:#000">negro encima</span> / blanco encima</td><td>7,32 / 2,87</td><td>Negro sí · blanco no</td></tr>
+        <tr><td><div class="muestra-color" style="background:#A63A00"></div></td><td>brand-accent-2-ink</td><td>#A63A00</td><td>Naranja para texto; aviso de precio</td><td><span class="par" style="background:#fff;color:#A63A00">sobre blanco</span> / sobre tinte</td><td>6,51 / 5,80</td><td>Sí</td></tr>
+        <tr><td><div class="muestra-color" style="background:#FFEFE5"></div></td><td>brand-accent-2-tint</td><td>#FFEFE5</td><td>"Hay que saber su talla"</td><td><span class="par" style="background:#FFEFE5;color:#000">negro encima</span></td><td>18,73</td><td>Sí</td></tr>
+        <tr><td><div class="muestra-color" style="background:#B42318"></div></td><td>color-error</td><td>#B42318</td><td>Solo errores de formulario y de carga</td><td><span class="par" style="background:#fff;color:#B42318">sobre blanco</span> / sobre tinte</td><td>6,57 / 5,75</td><td>Sí</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="doc-sub" style="margin-top:var(--esp-3)">Verde vivo frente a naranja vivo: 1,05:1. Tienen casi la misma luminosidad y se confunden con daltonismo rojo-verde: <strong>nunca</strong> distinguen dos significados; en ilustración siempre los separa un contorno negro.</p>
+
+    <h3 class="seccion-t" style="margin:var(--esp-12) 0 var(--esp-3)">Tipografía: tres parejas (todas con licencia SIL OFL)</h3>
+    <div class="tipos">
+      <div class="tipo-par">
+        <h3>A · Recomendada: Fredoka (títulos) + Atkinson Hyperlegible Next (texto)</h3>
+        <p class="tipo-d" style="font-family:Fredoka;font-weight:700">Regalos que aciertan</p>
+        <p class="tipo-c" style="font-family:'Atkinson Hyperlegible Next','Atkinson Hyperlegible'">Si juega en un club, el entrenador te lo dice en un momento. Comprobado hoy a las 9:40 · 0O Il1 rn m 6b 9g. Letras pensadas para leer bien con poca vista.</p>
+      </div>
+      <div class="tipo-par">
+        <h3>B · Baloo 2 (títulos) + Figtree (texto)</h3>
+        <p class="tipo-d" style="font-family:'Baloo 2';font-weight:800">Regalos que aciertan</p>
+        <p class="tipo-c" style="font-family:Figtree">Si juega en un club, el entrenador te lo dice en un momento. Comprobado hoy a las 9:40 · 0O Il1 rn m 6b 9g.</p>
+      </div>
+      <div class="tipo-par">
+        <h3>C · Lilita One (títulos) + Instrument Sans (texto)</h3>
+        <p class="tipo-d" style="font-family:'Lilita One'">Regalos que aciertan</p>
+        <p class="tipo-c" style="font-family:'Instrument Sans'">Si juega en un club, el entrenador te lo dice en un momento. Comprobado hoy a las 9:40 · 0O Il1 rn m 6b 9g.</p>
+      </div>
+    </div>
+
+    <h3 class="seccion-t" style="margin:var(--esp-12) 0 var(--esp-3)">Ilustración: iconos de tipo (sustituyen a la foto si no hay)</h3>
+    <p class="doc-sub">Planas, contorno negro grueso y algo torpe, como mucho una trama (rayas o puntos), paleta de cuatro: negro, blanco, verde y naranja. Cada tipo de producto tiene su icono, guardado como dato del tipo.</p>
+    <div class="ilus-fila">
+      <figure><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg><figcaption>Botas</figcaption></figure>
+      <figure><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-balon"/></svg><figcaption>Balones</figcaption></figure>
+      <figure><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-guante"/></svg><figcaption>Guantes de portero</figcaption></figure>
+      <figure><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-espinillera"/></svg><figcaption>Espinilleras</figcaption></figure>
+      <figure><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-camiseta"/></svg><figcaption>Camisetas</figcaption></figure>
+      <figure><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-silbato"/></svg><figcaption>Arbitraje</figcaption></figure>
+      <figure><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-regalo"/></svg><figcaption>Regalos</figcaption></figure>
+      <figure><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-cono"/></svg><figcaption>Entrenamiento</figcaption></figure>
+    </div>
+
+    <h3 class="seccion-t" style="margin:var(--esp-12) 0 var(--esp-3)">Movimiento sutil</h3>
+    <p class="doc-sub">Solo lo que responde a una acción: pulsar (80 ms), cambios de estado (120 ms), capas que entran (320 ms, curva de salida). Nada se mueve solo. Con "reducir movimiento" las capas aparecen sin deslizarse. Prueba el botón de arriba "Simular reducir movimiento".</p>
+    <div class="anim-demos">
+      <button class="btn btn--primario" type="button">Pulsa: hunde 1 px</button>
+      <div>
+        <button class="btn btn--secundario" type="button" id="capa-btn" aria-expanded="true" aria-controls="capa-demo-inf">Ocultar capa inferior</button>
+        <div class="capa-demo" style="margin-top:var(--esp-3)">
+          <div class="capa-inf" id="capa-demo-inf">
+            <p style="margin:0 0 var(--esp-2);font-weight:700">Comparar (2 de 3)</p>
+            <button class="btn btn--primario btn--ancho" type="button">Comparar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= Plantilla de portada (se clona en los dos lienzos) ================= -->
+<template id="tpl-portada">
+  <header class="cab">
+    <div class="cab-fila">
+      <a class="logo" href="#s1" aria-label="Inicio"><svg class="logo-simbolo" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-balon"/></svg><span class="logo-nombre" data-marca>Cortita y al pie</span></a>
+      <form class="buscador buscador-escritorio" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><label class="sr">Buscar</label><input type="search" placeholder="Busca botas, balones, regalos…"></form>
+      <div class="cab-acciones"><button class="boton-icono boton-menu" type="button" aria-label="Menú"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
+    </div>
+    <form class="buscador buscador-movil" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><label class="sr">Buscar</label><input type="search" placeholder="Busca botas, balones, regalos…"></form>
+    <nav class="nav" aria-label="Principal"><ul>
+      <li><a href="#s1">Regalos</a></li><li><a href="#s1">Botas</a></li><li><a href="#s1">Fútbol sala</a></li><li><a href="#s1">Balones</a></li><li><a href="#s1">Guantes de portero</a></li><li><a href="#s1">Espinilleras</a></li><li><a href="#s1">Camisetas</a></li><li><a href="#s1">Entrenador y árbitro</a></li><li><a href="#s1">Guías</a></li>
+    </ul></nav>
+  </header>
+
+  <div class="heroe">
+    <div class="heroe-texto">
+      <p class="display">Fútbol sin rodeos.</p>
+      <h2 class="h1-seo" style="margin-top:var(--esp-4)">Botas, balones y regalos de fútbol elegidos con criterio</h2>
+      <p style="margin-top:var(--esp-3)">Te decimos qué mirar y comparamos precios de varias tiendas, con la fecha en que los comprobamos.</p>
+    </div>
+    <svg class="heroe-ilus" viewBox="0 0 320 260" aria-hidden="true"><use href="#sym-heroe"/></svg>
+  </div>
+
+  <ul class="accesos">
+    <li><a class="acceso" href="#s1"><svg class="acceso-ilus" viewBox="0 0 120 120" aria-hidden="true" width="56" height="56"><use href="#sym-bota"/></svg><span class="acceso-t">Para mi hijo o hija<span class="acceso-d">Botas, espinilleras y guantes por edad</span></span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    <li><a class="acceso" href="#s1"><svg class="acceso-ilus" viewBox="0 0 120 120" aria-hidden="true" width="56" height="56"><use href="#sym-regalo"/></svg><span class="acceso-t">Para regalar<span class="acceso-d">Ideas por edad y presupuesto, sin saber de fútbol</span></span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    <li><a class="acceso" href="#s1"><svg class="acceso-ilus" viewBox="0 0 120 120" aria-hidden="true" width="56" height="56"><use href="#sym-camiseta"/></svg><span class="acceso-t">Para mí<span class="acceso-d">Compara precios del modelo que buscas</span></span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+  </ul>
+
+  <section class="temporada" aria-label="De temporada">
+    <svg class="temporada-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-regalo"/></svg>
+    <div>
+      <h2 class="temporada-t">Regalos de Navidad y Reyes</h2>
+      <p style="margin:var(--esp-2) 0 0">Ideas por edad y por presupuesto. ¿Es para Reyes? Mira el plazo de entrega en la tienda antes de pagar.</p>
+    </div>
+    <a class="btn btn--primario" href="#s1">Ver regalos</a>
+  </section>
+
+  <section class="seccion" aria-labelledby="sel">
+    <div class="seccion-cab"><h2 class="seccion-t" id="sel">Nuestra selección</h2><a href="#s1" style="font-size:var(--texto-sm);font-weight:600">Cómo elegimos</a></div>
+    <ul class="filas">
+      <li class="fila">
+        <div class="fila-img"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg></div>
+        <div>
+          <p class="fila-nombre"><a href="#s1"><span class="ejemplo">Ejemplo</span> Bota multitacos de niño, modelo A</a></p>
+          <p class="fila-motivo">Para césped artificial y sin cordones: se pone sola.</p>
+          <div class="etqs"><span class="etq etq--motivo">Césped artificial (AG)</span><span class="etq etq--talla-saber">Hay que saber su talla</span></div>
+        </div>
+        <div class="fila-precio"><p class="precio" style="margin:var(--esp-2) 0 0">Desde 00,00 €</p><p class="comprob" style="margin:0">Comprobado hoy a las 9:40</p></div>
+        <button class="boton-icono btn-guardar" type="button" aria-pressed="false" aria-label="Guardar en mi lista: Bota multitacos de niño, modelo A"><svg class="icono" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button>
+      </li>
+      <li class="fila">
+        <div class="fila-img"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-balon"/></svg></div>
+        <div>
+          <p class="fila-nombre"><a href="#s1"><span class="ejemplo">Ejemplo</span> Balón de entrenamiento, modelo B</a></p>
+          <p class="fila-motivo">Aguanta campos duros; elige la talla según su categoría.</p>
+          <div class="etqs"><span class="etq etq--talla-edad">Elige según su edad</span></div>
+        </div>
+        <div class="fila-precio"><p class="precio precio--sin-cifra" style="margin:var(--esp-2) 0 0">Precio: consúltalo en Amazon</p></div>
+        <button class="boton-icono btn-guardar" type="button" aria-pressed="false" aria-label="Guardar en mi lista: Balón de entrenamiento, modelo B"><svg class="icono" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button>
+      </li>
+      <li class="fila">
+        <div class="fila-img"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-cono"/></svg></div>
+        <div>
+          <p class="fila-nombre"><a href="#s1"><span class="ejemplo">Ejemplo</span> Juego de conos de entrenamiento, modelo C</a></p>
+          <p class="fila-motivo">Para entrenar en casa o en el parque.</p>
+          <div class="etqs"><span class="etq etq--talla-no">No necesita talla</span></div>
+        </div>
+        <div class="fila-precio"><p class="precio" style="margin:var(--esp-2) 0 0">Desde 00,00 €</p><p class="comprob comprob--aviso" style="margin:0">Comprobado hace 3 días · puede haber cambiado</p></div>
+        <button class="boton-icono btn-guardar" type="button" aria-pressed="false" aria-label="Guardar en mi lista: Juego de conos de entrenamiento, modelo C"><svg class="icono" viewBox="0 0 24 24" style="width:24px;height:24px"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg></button>
+      </li>
+    </ul>
+  </section>
+</template>
+
+<!-- ================= Ilustraciones (bocetos de dirección; símbolos reutilizables) ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Héroe: balón con cara y patas, sobre mancha naranja con trama -->
+    <symbol id="sym-heroe" viewBox="0 0 320 260">
+      <g stroke="#000" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M44 64 C 76 14, 226 4, 282 54 C 318 98, 300 196, 238 224 C 168 252, 62 240, 30 182 C 12 142, 18 96, 44 64 Z" fill="#FF6A13"/>
+        <path d="M44 64 C 76 14, 226 4, 282 54 C 318 98, 300 196, 238 224 C 168 252, 62 240, 30 182 C 12 142, 18 96, 44 64 Z" fill="url(#trama-rayas)" stroke="none" opacity=".22"/>
+        <path d="M137 186 L121 226 M186 184 L206 222" fill="none"/>
+        <path d="M96 222 L128 219 L136 238 L90 240 Z" fill="#22B35B"/>
+        <path d="M198 218 L234 221 L240 239 L194 238 Z" fill="#22B35B"/>
+        <path d="M100 240 l0 6 M118 240 l0 6 M206 239 l0 6 M226 239 l0 6" stroke-width="6"/>
+        <path d="M161 48 C 206 46, 236 84, 232 124 C 229 168, 196 194, 158 192 C 114 190, 88 158, 90 118 C 92 76, 120 50, 161 48 Z" fill="#fff"/>
+        <path d="M194 148 L214 156 L212 178 L192 186 L180 168 Z" fill="#22B35B"/>
+        <path d="M96 104 C 104 112, 112 124, 116 138 L 100 150 C 94 136, 92 120, 96 104 Z" fill="#22B35B"/>
+        <path d="M150 50 L 168 64 L 190 56" fill="none"/>
+        <ellipse cx="141" cy="104" rx="7" ry="11" fill="#000"/>
+        <ellipse cx="183" cy="99" rx="6" ry="8" fill="#000"/>
+        <path d="M134 128 Q 160 150 192 122" fill="none"/>
+        <path d="M252 120 l26 -8 M256 142 l30 0 M250 164 l24 9" fill="none" stroke-width="6"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-bota" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M18 74 C 18 58, 30 52, 44 50 L 58 30 C 66 26, 74 30, 76 38 L 80 56 C 92 60, 104 66, 106 78 L 104 86 L 20 88 Z" fill="#22B35B"/>
+        <path d="M58 30 L 76 38 L 80 56 L 60 58 Z" fill="url(#trama-rayas)" stroke="none" opacity=".35"/>
+        <path d="M50 52 l14 -4 M54 60 l14 -4 M58 68 l14 -4" fill="none" stroke-width="5"/>
+        <path d="M16 88 L 106 86" fill="none"/>
+        <path d="M30 88 l0 10 M52 88 l0 10 M74 87 l0 10 M94 87 l0 10" stroke-width="7"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-balon" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M61 14 C 88 14, 108 36, 106 63 C 104 90, 84 108, 58 106 C 32 104, 14 84, 15 58 C 16 33, 36 14, 61 14 Z" fill="#fff"/>
+        <path d="M60 42 L 78 54 L 72 76 L 50 76 L 43 55 Z" fill="#FF6A13"/>
+        <path d="M60 42 L 60 16 M78 54 L 102 46 M72 76 L 86 96 M50 76 L 36 96 M43 55 L 18 50" fill="none" stroke-width="5"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-guante" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M34 78 L 30 40 C 30 32, 42 30, 44 40 L 46 30 C 48 20, 60 20, 60 30 L 62 26 C 66 18, 76 20, 76 30 L 78 34 C 82 28, 92 30, 90 40 L 88 76 C 104 64, 110 74, 102 84 L 86 98 L 40 98 Z" fill="#FF6A13"/>
+        <path d="M38 92 L 88 92 L 88 112 L 38 112 Z" fill="#fff"/>
+        <path d="M38 92 L 88 92 L 88 112 L 38 112 Z" fill="url(#trama-rayas)" stroke="none" opacity=".5"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-espinillera" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M34 18 C 52 12, 70 12, 86 18 C 92 46, 90 78, 60 108 C 30 78, 28 46, 34 18 Z" fill="#22B35B"/>
+        <path d="M44 30 C 54 27, 66 27, 76 30 C 78 50, 74 70, 60 88 C 46 70, 42 50, 44 30 Z" fill="url(#trama-puntos)" stroke="none" opacity=".55"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-camiseta" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M42 18 C 50 26, 70 26, 78 18 L 104 32 L 96 52 L 84 48 L 86 104 L 34 104 L 36 48 L 24 52 L 16 32 Z" fill="#FF6A13"/>
+        <path d="M54 28 L 66 28 L 66 104 L 54 104 Z" fill="#fff"/>
+        <path d="M54 28 L 66 28 L 66 104 L 54 104 Z" fill="url(#trama-rayas)" stroke="none" opacity=".4"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-silbato" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M24 30 C 14 40, 16 58, 30 62" fill="none"/>
+        <path d="M28 54 C 28 40, 40 34, 54 36 L 98 36 L 98 54 L 74 54 C 80 74, 66 90, 50 88 C 36 86, 28 74, 28 54 Z" fill="#FF6A13"/>
+        <circle cx="50" cy="64" r="9" fill="#22B35B"/>
+        <path d="M84 36 L 84 46" fill="none"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-regalo" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M20 50 L 100 46 L 102 64 L 22 66 Z" fill="#22B35B"/>
+        <path d="M26 66 L 96 64 L 92 108 L 30 110 Z" fill="#22B35B"/>
+        <path d="M26 66 L 96 64 L 92 108 L 30 110 Z" fill="url(#trama-rayas)" stroke="none" opacity=".3"/>
+        <path d="M54 48 L 66 47 L 68 108 L 56 109 Z" fill="#FF6A13"/>
+        <path d="M60 46 C 44 20, 24 30, 34 42 C 40 48, 52 48, 60 46 Z" fill="#FF6A13"/>
+        <path d="M60 46 C 74 18, 98 26, 88 40 C 82 47, 70 48, 60 46 Z" fill="#FF6A13"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-cono" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M54 18 L 66 18 L 88 96 L 32 96 Z" fill="#FF6A13"/>
+        <path d="M46 46 L 74 46 L 80 68 L 40 68 Z" fill="#fff"/>
+        <path d="M18 96 L 102 96 L 102 106 L 18 106 Z" fill="#000"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-artificial" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 70 L 106 70 L 106 104 L 14 104 Z" fill="#22B35B"/>
+        <path d="M24 70 l4 -16 M40 70 l-2 -18 M56 70 l4 -16 M72 70 l-2 -18 M88 70 l4 -16 M100 70 l-2 -14" fill="none" stroke-width="5"/>
+        <circle cx="34" cy="86" r="4" fill="#000"/><circle cx="58" cy="92" r="4" fill="#000"/><circle cx="80" cy="84" r="4" fill="#000"/><circle cx="96" cy="94" r="4" fill="#000"/>
+      </g>
+    </symbol>
+    <symbol id="sym-natural" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 70 L 106 70 L 106 104 L 14 104 Z" fill="#22B35B"/>
+        <path d="M14 70 L 106 70 L 106 104 L 14 104 Z" fill="url(#trama-rayas)" stroke="none" opacity=".35"/>
+        <path d="M26 70 C 26 58, 30 50, 36 44 M48 70 C 46 56, 50 46, 58 40 M72 70 C 72 58, 76 50, 84 46 M94 70 C 92 60, 96 54, 102 50" fill="none" stroke-width="5"/>
+        <circle cx="92" cy="26" r="12" fill="#FF6A13"/>
+      </g>
+    </symbol>
+    <symbol id="sym-tierra" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 74 C 40 66, 80 66, 106 74 L 106 104 L 14 104 Z" fill="#FF6A13"/>
+        <path d="M14 74 C 40 66, 80 66, 106 74 L 106 104 L 14 104 Z" fill="url(#trama-puntos)" stroke="none" opacity=".45"/>
+        <path d="M30 56 l6 -4 M70 50 l8 2" fill="none" stroke-width="5"/>
+      </g>
+    </symbol>
+    <symbol id="sym-pista" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 66 L 106 66 L 106 104 L 14 104 Z" fill="#fff"/>
+        <path d="M60 66 L 60 104" fill="none" stroke-width="5"/>
+        <circle cx="60" cy="85" r="10" fill="none" stroke-width="5"/>
+        <path d="M14 66 L 14 104 M106 66 L 106 104" fill="none"/>
+        <path d="M20 30 L 100 30 L 100 54 L 20 54 Z" fill="#22B35B"/>
+      </g>
+    </symbol>
+
+    <symbol id="sym-rueda" viewBox="0 0 120 120">
+      <g stroke="#000" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="60" cy="60" r="50" fill="#fff"/>
+        <path d="M60 60 L 60 10 A 50 50 0 0 1 103 35 Z" fill="#22B35B"/>
+        <path d="M60 60 L 103 85 A 50 50 0 0 1 60 110 Z" fill="#FF6A13"/>
+        <path d="M60 60 L 17 85 A 50 50 0 0 1 17 35 Z" fill="url(#trama-rayas)"/>
+        <path d="M60 60 L 103 35 M60 60 L 17 35 M60 60 L 17 85 M60 60 L103 85 M60 60 L 60 110" fill="none" stroke-width="4"/>
+        <circle cx="60" cy="60" r="9" fill="#000"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+// Clona la portada en los dos lienzos (misma estructura, dos anchos)
+const tpl=document.getElementById('tpl-portada');
+document.querySelectorAll('[data-plantilla="portada"]').forEach(m=>m.appendChild(tpl.content.cloneNode(true)));
+
+// Prueba de nombre de marca (R-MARCA): corto, actual y largo
+const nombres=['Cortita y al pie','CyP','Nombre de marca bastante más largo de prueba'];
+let iMarca=0;
+const salidaMarca=document.getElementById('marca-actual');
+document.getElementById('cambiar-marca').addEventListener('click',()=>{
+  iMarca=(iMarca+1)%nombres.length;
+  document.querySelectorAll('[data-marca]').forEach(e=>e.textContent=nombres[iMarca]);
+  salidaMarca.textContent='Nombre de marca probado: '+nombres[iMarca];
+});
+
+// Simular reducir movimiento
+const rmBtn=document.getElementById('toggle-rm');
+const sistemaRM=window.matchMedia('(prefers-reduced-motion: reduce)');
+rmBtn.addEventListener('click',()=>{
+  const on=document.documentElement.classList.toggle('reducir-mov');
+  rmBtn.setAttribute('aria-pressed',String(on));
+});
+const reducir=()=>sistemaRM.matches||document.documentElement.classList.contains('reducir-mov');
+
+// Asistente: marca la opción y anuncia el avance
+const estadoAsis=document.getElementById('asis-estado');
+document.querySelectorAll('.opcion').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.opcion').forEach(o=>o.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+  const t=b.querySelector('.opcion-t').textContent;
+  estadoAsis.textContent='Has elegido "'+t+'". En la web pasaría a la pregunta 3 de 4.';
+}));
+
+// Guardar (corazón)
+document.addEventListener('click',e=>{
+  const g=e.target.closest('.btn-guardar'); if(!g) return;
+  const p=g.getAttribute('aria-pressed')==='true'; g.setAttribute('aria-pressed',String(!p));
+  g.querySelector('path').setAttribute('fill',p?'none':'#FF6A13');
+});
+
+// Capa inferior demo
+const capaBtn=document.getElementById('capa-btn'), capa=document.getElementById('capa-demo-inf');
+capaBtn.addEventListener('click',()=>{
+  const fuera=capa.classList.toggle('fuera');
+  capaBtn.textContent=fuera?'Mostrar capa inferior':'Ocultar capa inferior';
+  capaBtn.setAttribute('aria-expanded',String(!fuera));
+});
+
+// Ruleta
+const ideas=[
+  {t:'Portería plegable para jardín, modelo D',m:'Para jugar en casa sin saber su talla.',talla:'no',s:'sym-cono'},
+  {t:'Balón firmado de recuerdo, modelo E',m:'Para quien colecciona cosas de su equipo.',talla:'edad',s:'sym-balon'},
+  {t:'Espinilleras personalizadas con su nombre, modelo F',m:'Le hará ilusión verlas con su nombre.',talla:'saber',s:'sym-espinillera'},
+  {t:'Juego de conos y escalera de agilidad, modelo G',m:'Para entrenar solo en el parque.',talla:'no',s:'sym-cono'},
+  {t:'Camiseta de su club, modelo H',m:'Mira antes qué talla usa.',talla:'saber',s:'sym-camiseta'},
+  {t:'Silbato y tarjetas de árbitro, modelo I',m:'Para el que siempre quiere pitar.',talla:'no',s:'sym-silbato'},
+  {t:'Bolsa para las botas, modelo J',m:'Práctica para ir al entrenamiento.',talla:'no',s:'sym-regalo'}
+];
+const etqTalla={no:['etq--talla-no','No necesita talla'],edad:['etq--talla-edad','Elige según su edad'],saber:['etq--talla-saber','Hay que saber su talla']};
+let anterior=-1, giro=0;
+const rueda=document.getElementById('rueda'), res=document.getElementById('ruleta-resultado');
+function girar(){
+  if(ideas.length<=6) return; // regla: solo con más de 6 ideas
+  let i; do{i=Math.floor(Math.random()*ideas.length)}while(i===anterior); anterior=i;
+  const idea=ideas[i];
+  const pintar=()=>{
+    document.getElementById('ruleta-idea-t').textContent='Ejemplo · '+idea.t;
+    document.getElementById('ruleta-motivo').textContent=idea.m;
+    const [c,txt]=etqTalla[idea.talla];
+    document.getElementById('ruleta-etq').innerHTML='<span class="etq '+c+'">'+txt+'</span>';
+    document.getElementById('ruleta-img').innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#'+idea.s+'"/></svg>';
+    res.hidden=false; res.classList.remove('oculto-anim');
+    document.getElementById('ruleta-estado').textContent='Idea: '+idea.t+'. '+txt+'.';
+    document.getElementById('ruleta-idea-t').focus();
+  };
+  if(reducir()){ pintar(); return; }
+  giro+=540+Math.floor(Math.random()*180);
+  rueda.style.transform='rotate('+giro+'deg)';
+  res.classList.add('oculto-anim');
+  setTimeout(pintar,900);
+}
+document.getElementById('girar').addEventListener('click',girar);
+document.getElementById('otra').addEventListener('click',girar);
+</script>
+</body>
+</html>

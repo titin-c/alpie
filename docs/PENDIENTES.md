@@ -4,8 +4,8 @@
 "pendiente" se apunta aquí en el momento en que se decide, con su origen. Ningún agente puede
 aplazar algo sin añadirlo a este archivo. Al hacerlo, se marca con `[x]` y la fecha.
 
-Última actualización: 05-12-2026 (añadida la sección 9 desde QA temprano, paso 5; anotados dos puntos
-de las secciones 1 y 8).
+Última actualización: 05-12-2026 (añadida la sección 11 desde el design system, paso 6; antes, sección 9
+desde QA temprano, paso 5).
 
 ## 1. Equipo: acciones fuera del código
 
@@ -195,3 +195,21 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Revisión legal (Àlex): "carta a los Reyes" y edad mínima de la newsletter. Origen: QA Q8.
 - [ ] Nombre definitivo de la marca: decidir antes de comprar el dominio y pedir el alta en las
       redes de afiliación. Origen: QA Q3.
+
+## 11. Design system (paso 6, docs/pipeline/06-design-system.md)
+
+- [ ] Equipo: decidir quién dibuja las ilustraciones definitivas (unos 12 iconos de tipo, 4-6
+      cabeceras, 5 estados vacíos y dibujos de guías), con cesión de derechos y revisión de
+      originalidad (sin copiar ni imitar obras de terceros). Origen: design system, pregunta Q4.
+- [ ] Equipo: logo definitivo cuando el nombre sea definitivo; hasta entonces, logo tipográfico
+      provisional desde la configuración de marca. Origen: design system Q7, R-MARCA.
+- [ ] Modo oscuro: fuera del lanzamiento (otra paleta, contrastes y adaptación de ilustraciones).
+      Origen: design system Q6 (propuesta).
+- [ ] Comprobar las fuentes elegidas con textos reales en catalán (punto volado "l·l"), gallego y
+      euskera antes de abrir esos idiomas. Origen: design system 3.2.
+- [ ] Componentes propios del panel interno (colas, estados de revisión, cambios con deshacer) cuando
+      ux-agent entregue su especificación corta. Origen: design system 5.13, QA-12.
+- [ ] testing-agent (paso 12): catálogo interno de componentes (`noindex`), script de contrastes que
+      recalcula los pares desde los tokens, lint que prohíbe valores fuera de tokens, capturas con
+      nombre de marca corto y largo y con "reducir movimiento". Origen: design system 10.
+
