@@ -545,10 +545,12 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [x] ~~Si U4 = A: atributos "línea" y "competición oficial"~~: U4 no fue A. Sustituido por la tabla
       `product_models` (filtro "Modelo" no indexable y guías de modelo con consulta), 09-architecture
       v1.3. Origen: 03 U4 y segunda vuelta.
-- [ ] Usuario: responder la pregunta T1 de URLs ("Preguntas (URLs, tercera vuelta)", al final de
-      docs/pipeline/03-seo-strategy.md): qué cuenta como "oferta" (precio anterior del feed, historial
-      propio de 30 días o los dos) y descuento mínimo. Hasta entonces `/ofertas/` no tiene listado.
-      Origen: seo-agent, 06-12-2026.
+- [x] ~~Usuario: responder la pregunta T1 de URLs~~: respondida "t1 b" (06-12-2026). Aplicada en
+      `supabase/migrations/20261206000500_deal_rule.sql` (vista `offer_deal_status`), con test
+      `supabase/tests/04_deal_status.sql`. Mínimo 10 % y ventana de 30 días en `settings`. Origen: 03 T1.
+- [ ] Confirmar con el usuario y la revisión legal la interpretación prudente de T1 B aplicada: precio de
+      referencia = el más bajo de los 30 días anteriores a la bajada; hace falta historial de los 30 días
+      enteros; el descuento se calcula sobre esa referencia, no sobre el "antes" del feed. Origen: 11-dev.
 - [ ] Revisión legal: si como afiliados nos aplica la regla europea de anunciar rebajas con el precio
       más bajo de los 30 días anteriores, y qué texto acompaña al "precio anterior". Origen: 03 T1.
 - [ ] dev-agent: guardar el historial de precios (`offer_price_history`) desde la primera importación,
