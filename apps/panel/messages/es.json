@@ -1,0 +1,9 @@
+{
+  "Panel": {
+    "title": "Panel",
+    "loginTitle": "Entrar al panel",
+    "loginPending": "El acceso todavía no está conectado: falta el proyecto de Supabase (paso 11, PENDIENTES §16).",
+    "homeTitle": "Cola de revisión",
+    "homePending": "Esqueleto del panel. Las pantallas se programan en un paso posterior."
+  }
+}

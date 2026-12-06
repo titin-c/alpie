@@ -1,0 +1,212 @@
+/* Design system v3.0 (docs/pipeline/06-design-system.md §2-§4 y §9.2-§9.3): tokens funcionales.
+   Tailwind v4 con los valores de serie VACIADOS: solo existen las clases que salen de aquí
+   (ARCHITECTURE.md §5.2). Los componentes usan estos tokens, nunca --brand-* ni valores sueltos.
+   Los valores de marca vienen de @repo/brand (brand.css), que se importa antes. */
+@import 'tailwindcss';
+
+@theme {
+  --color-*: initial;
+  --spacing-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --font-weight-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+  --blur-*: initial;
+  --perspective-*: initial;
+  --aspect-*: initial;
+  --container-*: initial;
+  --breakpoint-*: initial;
+
+  /* Color (§2.2) */
+  --color-background: var(--brand-paper);
+  --color-surface-subtle: #f2f2f2;
+  --color-text: var(--brand-ink);
+  --color-text-meta: var(--color-text);
+  --color-text-secondary: #595959;
+  --color-text-on-subtle: #595959;
+  --color-surface-dark: var(--brand-ink);
+  --color-text-on-dark: var(--brand-paper);
+  --color-text-secondary-on-dark: #bdbdbd;
+  --color-border-control: #767676;
+  --color-divider: #d6d6d6;
+  --color-divider-strong: var(--brand-ink);
+  --color-divider-on-dark: #4d4d4d;
+  --color-disabled-on-dark: #8c8c8c;
+  --color-hover-on-dark: rgb(255 255 255 / 0.12);
+  --color-action: var(--brand-ink);
+  --color-action-hover: #333333;
+  --color-on-action: var(--brand-paper);
+  --color-accent-on-dark: var(--brand-accent);
+  --color-accent-ui: var(--brand-accent-ui);
+  --color-alert-icon: var(--brand-alert);
+  --color-alert-text: var(--brand-alert-text);
+  /* Avisos sobre negro (CLAUDE.md, 06-12-2026): icono y texto naranja vivo sobre --color-surface-dark. */
+  --color-alert-on-dark: var(--brand-alert-on-dark);
+  --color-saved: var(--brand-alert);
+  --color-error: #b42318;
+  --color-error-subtle: #fbf3f2;
+  --color-focus: var(--brand-ink);
+  --color-focus-on-dark: var(--brand-paper);
+  --color-overlay: rgb(0 0 0 / 0.6);
+  --color-photo-placeholder: #262626;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Tipografía (§3) */
+  --font-sans: var(--brand-font), system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600; /* sin bold: máximo 600 */
+
+  --text-display-lg: 4.125rem;
+  --text-display-lg--line-height: 0.92;
+  --text-display: 2.5rem;
+  --text-display--line-height: 0.92;
+  --text-page-title-lg: 3.5rem;
+  --text-page-title-lg--line-height: 1.05;
+  --text-page-title: 1.75rem;
+  --text-page-title--line-height: 1.05;
+  --text-title-lg: 2rem;
+  --text-title-lg--line-height: 1.05;
+  --text-section-title-lg: 1.75rem;
+  --text-section-title-lg--line-height: 1.05;
+  --text-title-md: 1.5rem;
+  --text-title-md--line-height: 1.2;
+  --text-section-title: 1.375rem;
+  --text-section-title--line-height: 1.05;
+  --text-title-sm: 1.25rem;
+  --text-title-sm--line-height: 1.1;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.25;
+  --text-md: 1rem;
+  --text-md--line-height: 1.55;
+  --text-product: 0.9375rem;
+  --text-product--line-height: 1.35;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.45;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.55;
+  --text-2xs: 0.75rem;
+  --text-2xs--line-height: 1.35;
+
+  --tracking-display: -0.02em;
+  --tracking-title: -0.01em;
+  --tracking-logo: -0.03em;
+  --tracking-menu: 0.02em;
+  --tracking-meta: 0.04em;
+  --tracking-overline: 0.08em;
+  --tracking-kicker: 0.1em;
+  --tracking-none: 0;
+
+  /* Espacio (§4.1; base 4 px, sin otros valores) y tamaños de control (§4.3) */
+  --spacing-0: 0px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-24: 96px;
+  --spacing-touch: 44px;
+  --spacing-control: 48px;
+  --spacing-button-sm: 32px;
+  --spacing-button-md: 40px;
+  --spacing-button-lg: 48px;
+  --spacing-icon-sm: 16px;
+  --spacing-icon-md: 20px;
+  --spacing-icon-lg: 24px;
+  --spacing-icon-shift: 14px; /* el texto del botón se desplaza medio hueco de icono (28 px, §7.2) */
+  /* Medidas de componente que el design system fija en §6-§7 (sin token propio allí): */
+  --spacing-drawer: min(
+    440px,
+    calc(100% - 48px)
+  ); /* ancho del drawer: min(ancho-panel, 100% − 48 px) (§7.4) */
+  --spacing-carousel-item: 72%; /* elemento de carrusel en móvil (§7.4) */
+  --spacing-progress: 2px; /* barra de progreso del carrusel (§7.4) */
+  --spacing-tag: 24px;
+  --spacing-info-hit: 6px; /* zona de 36 px del botón de información de 24 px (§4.3) */ /* alto de Etiqueta y objetivo de las migas */
+  --spacing-thumb: 56px; /* foto de Acceso y de Opción del asistente */
+  --spacing-row-image: 72px; /* imagen de FilaProducto en móvil */
+  --spacing-row-image-lg: 96px; /* imagen de FilaProducto en escritorio */
+  --spacing-button-min: 240px; /* ancho mínimo del botón que es la acción del bloque (escritorio) */
+  --spacing-hero: 560px; /* Héroe de portada con cabecera transparente, móvil (boceto, ronda 8) */
+  --spacing-hero-lg: 680px; /* ídem en escritorio */
+  --spacing-hero-text: 180px; /* aire sobre el texto del héroe para la cabecera transparente */
+  --spacing-header-fade: 220px; /* alto del oscurecido bajo la cabecera transparente */
+
+  --container-panel: 440px;
+  --container-dialog: 480px;
+  --container-page: 1280px;
+  --container-hero-text: 820px; /* medida del texto del héroe en escritorio */
+  --container-measure: 70ch; /* medida máxima de párrafo (§3.3) */
+  --container-tooltip: 260px;
+  --container-search: 340px; /* buscador de la cabecera en escritorio (boceto) */
+
+  /* Proporciones de foto (§6-§7: 1:1 producto, 4:3 colección y héroe compacto, 16:9 acceso) */
+  --aspect-square: 1 / 1;
+  --aspect-photo: 4 / 3;
+  --aspect-wide: 16 / 9;
+
+  /* Formas (§4.4): todo recto */
+  --radius-button: 0;
+  --radius-field: 0;
+  --radius-tag: 0;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.2, 1);
+
+  /* Puntos de corte (§4.2) */
+  --breakpoint-md: 40rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+/* Variables sin espacio de nombres en Tailwind (§9.2): las leen los componentes y base.css */
+:root {
+  --photo-scrim: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.78) 0%,
+    rgb(0 0 0 / 0.62) 45%,
+    rgb(0 0 0 / 0.55) 100%
+  );
+  /* Oscurecido bajo la cabecera transparente de la portada (boceto aprobado, ronda tras el paso 10). */
+  --header-scrim: linear-gradient(rgb(0 0 0 / 0.65), rgb(0 0 0 / 0));
+  --border-control: 1px;
+  --border-line: 1px;
+  --border-rule: 3px;
+  --focus-width: 4px;
+  --focus-offset: 2px;
+  --z-bottom-sheet: 20;
+  --z-dropdown: 30;
+  --z-overlay: 40;
+  --z-dialog: 41;
+  --z-tooltip: 60;
+  --z-header: 5;
+  --duration-instant: 80ms;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --duration-roulette: 900ms;
+  --carousel-interval: 5s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-instant: 0ms;
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+    --duration-roulette: 0ms;
+  }
+}

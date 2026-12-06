@@ -1,0 +1,40 @@
+import type {
+  CatalogPageData,
+  HomePageData,
+  Locale,
+  NavigationData,
+  ProductPageData,
+  RedirectResult,
+} from './catalog-types';
+import { exampleCatalogSource } from './example-catalog-source';
+import { supabaseCatalogSource } from './supabase-catalog-source';
+
+/**
+ * Lecturas de la web pública. Dos implementaciones con la misma interfaz:
+ * - supabaseCatalogSource: la base de datos (cuando existan NEXT_PUBLIC_SUPABASE_URL y la clave pública).
+ * - exampleCatalogSource: datos de ejemplo marcados como tales, para trabajar sin cuentas (paso 11).
+ */
+export type CatalogSource = {
+  getNavigation(locale: Locale): Promise<NavigationData>;
+  getHomePage(locale: Locale): Promise<HomePageData>;
+  /** Resuelve una ruta de catálogo (`/botas-de-futbol/ninos/` → ['botas-de-futbol', 'ninos']). */
+  getCatalogPage(locale: Locale, path: string[]): Promise<CatalogPageData | null>;
+  /** Rutas de catálogo que se compilan por adelantado (portada, hubs y servicio; ARCHITECTURE.md §4.9). */
+  listPrebuiltCatalogPaths(locale: Locale): Promise<string[][]>;
+  getProductPage(locale: Locale, slug: string): Promise<ProductPageData | null>;
+  /** Redirección de una ruta que no existe (solo antes de dar 404; ARCHITECTURE.md §4.9). */
+  findRedirect(locale: Locale, path: string): Promise<RedirectResult | null>;
+};
+
+export type CatalogSourceName = 'supabase' | 'example';
+
+/** Elige la fuente: la base de datos si está configurada; si no, los datos de ejemplo. */
+export function getCatalogSourceName(): CatalogSourceName {
+  return process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+    ? 'supabase'
+    : 'example';
+}
+
+export function getCatalogSource(): CatalogSource {
+  return getCatalogSourceName() === 'supabase' ? supabaseCatalogSource : exampleCatalogSource;
+}

@@ -1,0 +1,14 @@
+/* R-MARCA: colores y fuente de la marca (06-design-system.md §2.1 y §9.2). Único sitio con estos valores.
+   Los componentes nunca usan --brand-*: usan los tokens funcionales de @repo/ui (theme.css). */
+:root {
+  --brand-ink: #111111;
+  --brand-paper: #ffffff;
+  --brand-accent: #22b35b;
+  --brand-accent-ui: #198443;
+  --brand-alert: #c84a00;
+  --brand-alert-text: #a63a00;
+  /* Naranja vivo de los avisos sobre negro (usuario, 06-12-2026: "fondo negro con icono y letras
+     naranjas"; boceto, ronda tras el paso 10). #FF6A13 sobre #111111 = 6,6:1. */
+  --brand-alert-on-dark: #ff6a13;
+  /* --brand-font la define next/font (fonts.ts) con la familia autoalojada. */
+}

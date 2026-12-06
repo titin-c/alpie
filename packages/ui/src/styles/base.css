@@ -1,0 +1,180 @@
+/* Reglas globales del design system (06-design-system.md §3, §4.5, §5 y §2.2 "contexto oscuro").
+   Solo foco, placeholder, reducir movimiento, contexto oscuro y utilidades que no se pueden
+   escribir con clases de tokens. Ningún componente define aquí su aspecto. */
+
+/* Contexto oscuro: la cabecera transparente de la portada (boceto aprobado, ronda tras el paso 10).
+   La página que lleva una foto bajo la cabecera marca su contenedor con data-header-over-photo. */
+@custom-variant over-photo (&:where(body:has([data-header-over-photo]) *));
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-weight: var(--font-weight-light);
+    color: var(--color-text);
+    background: var(--color-background);
+    font-size: var(--text-md);
+    line-height: var(--text-md--line-height);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  b,
+  strong,
+  th,
+  dt,
+  legend {
+    font-weight: var(--font-weight-semibold);
+  }
+  h1,
+  h2,
+  h3,
+  .display {
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+  /* Desplegables nativos con su propio +/− (06 §7.3 Desplegable). */
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  ::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 1;
+  }
+  /* Foco por defecto (§5): contorno de 2 px separado 2 px, solo con teclado. */
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+  :focus:not(:focus-visible) {
+    outline: 2px solid transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Contexto oscuro (§2.2): bloque negro, bloque con foto, héroe, pie, modal. Los componentes no
+   cambian de clase; el contenedor redefine los tokens. */
+@utility dark-context {
+  color: var(--color-text-on-dark);
+  --color-text: var(--color-text-on-dark);
+  --color-text-meta: var(--color-text-on-dark);
+  --color-text-secondary: var(--color-text-secondary-on-dark);
+  --color-divider: var(--color-divider-on-dark);
+  --color-divider-strong: var(--color-text-on-dark);
+  --color-focus: var(--color-focus-on-dark);
+  --color-action: var(--color-background);
+  --color-on-action: var(--brand-ink);
+  --color-action-hover: var(--color-surface-subtle);
+  --color-border-control: var(--color-text-on-dark);
+}
+/* Sobre foto, solo blanco (§2.3). */
+@utility photo-context {
+  --color-text-secondary: var(--color-text-on-dark);
+  --color-divider: var(--color-text-on-dark);
+}
+
+/* Velo de foto (§2.2 velo-foto): siempre que hay texto encima de una foto. */
+@utility photo-scrim {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--photo-scrim);
+  }
+}
+/* Oscurecido bajo la cabecera transparente de la portada. */
+@utility header-scrim {
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: var(--spacing-header-fade);
+    z-index: 1;
+    background: var(--header-scrim);
+    pointer-events: none;
+  }
+}
+
+/* Foco (§5). focus-control: borde de 1 px que pasa a 4 px pegado (contorno). focus-filled: anillo
+   de 2 px separado 2 px (relleno de negro o elegido). focus-inset: botón de icono sin borde. */
+@utility focus-control {
+  &:focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: 0;
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 calc(var(--focus-width) - var(--border-control)) var(--color-focus);
+  }
+}
+@utility focus-filled {
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+    box-shadow: none;
+  }
+}
+@utility focus-inset {
+  &:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+}
+/* Campo con foco dentro (buscador): mismo foco que un control de contorno. */
+@utility focus-within-control {
+  &:focus-within {
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 calc(var(--focus-width) - var(--border-control)) var(--color-focus);
+  }
+}
+
+/* Cifras tabulares en precios (§3.1). */
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+/* Pista de carrusel: se desplaza con el dedo o con las flechas, sin barra visible. */
+@utility scrollbar-hidden {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+/* Subrayado de enlaces (§7.2 Enlace): 1 px separado 0,2 em; 2 px al pasar el ratón. */
+@utility link-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: var(--border-line);
+  text-underline-offset: 0.2em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+/* Subrayado del menú actual y al pasar el ratón (§7.4 Cabecera). */
+@utility menu-underline {
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+/* Duraciones de movimiento (§4.5); con reducir movimiento valen 0. */
+@utility motion-fast {
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-out);
+}
+@utility motion-base {
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-out);
+}
+@utility motion-slow {
+  transition-duration: var(--duration-slow);
+  transition-timing-function: var(--ease-out);
+}

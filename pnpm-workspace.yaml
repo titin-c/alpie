@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Scripts de instalación que no hacen falta (extractor de mensajes de next-intl y vigilante de archivos).
+ignoredBuiltDependencies:
+  - '@parcel/watcher'
+  - '@swc/core'

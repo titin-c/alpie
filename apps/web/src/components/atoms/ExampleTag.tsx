@@ -1,0 +1,14 @@
+import { getTranslations } from 'next-intl/server';
+
+/**
+ * Etiqueta "Ejemplo" (boceto aprobado, clase .ejemplo): marca todo dato de ejemplo mientras no hay
+ * datos reales (paso 11). Contorno de 1 px, 12 px 600. Componente nuevo: ARCHITECTURE.md §3.1.
+ */
+export async function ExampleTag() {
+  const t = await getTranslations('Common');
+  return (
+    <span className="mr-2 inline-block border border-text px-1 align-baseline text-2xs font-normal normal-case tracking-none text-text">
+      {t('example')}
+    </span>
+  );
+}

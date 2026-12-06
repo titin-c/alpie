@@ -1,0 +1,156 @@
+{
+  "Common": {
+    "example": "Ejemplo",
+    "close": "Cerrar",
+    "home": "Inicio",
+    "opensInNewTab": "(se abre en otra pestaña)",
+    "photoCredit": "Foto:",
+    "plannedPhoto": "Foto prevista: {description}",
+    "skipToContent": "Saltar al contenido"
+  },
+  "Logo": {
+    "homeSuffix": ", inicio"
+  },
+  "SiteHeader": {
+    "searchLabel": "Buscar en {brand}",
+    "searchPlaceholder": "Busca botas, balones…",
+    "search": "Buscar",
+    "menu": "Menú",
+    "mainNav": "Principal",
+    "mainNavDrawer": "Principal (menú)"
+  },
+  "SiteFooter": {
+    "affiliate": "Si compras desde nuestros enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.",
+    "cookieSettings": "Configurar cookies"
+  },
+  "Breadcrumbs": {
+    "label": "Migas de pan"
+  },
+  "Carousel": {
+    "roleDescription": "carrusel",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "status": "Mostrando {from} a {to} de {total}"
+  },
+  "Price": {
+    "from": "Desde {price}",
+    "examplePrice": "00,00 €",
+    "amazonNoFigure": "Precio: consúltalo en Amazon",
+    "inStores": "en {count, plural, one {# tienda} other {# tiendas}}",
+    "checkedToday": "Precio comprobado hoy a las {time}",
+    "checkedAgo": "Precio comprobado {ago}: puede haber cambiado. Confírmalo en la tienda.",
+    "checkedOn": "Precio comprobado el {date}"
+  },
+  "SizeKind": {
+    "mustKnow": "Hay que saber su talla",
+    "byAge": "Elige según su edad"
+  },
+  "SaveButton": {
+    "save": "Guardar en mi lista: {product}",
+    "saveShort": "Guardar en mi lista",
+    "saved": "Guardado en tu lista.",
+    "removed": "Quitado de tu lista.",
+    "undo": "Deshacer"
+  },
+  "SharePanel": {
+    "share": "Compartir",
+    "intro": "En el móvil se abre el menú de compartir del teléfono. Si no lo tiene, copia el enlace.",
+    "linkLabel": "Enlace de esta página",
+    "sendBy": "Enviar por",
+    "whatsapp": "WhatsApp",
+    "email": "Correo",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado en el portapapeles"
+  },
+  "Listing": {
+    "toolsLabel": "Filtrar y ordenar",
+    "allProducts": "Todas las {plural}",
+    "filter": "Filtrar",
+    "sort": "Ordenar",
+    "count": "{count, plural, one {# {singular}} other {# {plural}}} · {order}",
+    "orderEditorial": "nuestro orden",
+    "orderPriceAsc": "precio de menor a mayor",
+    "orderPriceDesc": "precio de mayor a menor",
+    "activeFilters": "Filtros activos",
+    "removeFilter": "Quitar filtro: {label}",
+    "removeAll": "Quitar todos",
+    "seeResults": "Ver {count, plural, one {# {singular}} other {# {plural}}}",
+    "exampleCounts": "Grupos y recuentos de ejemplo.",
+    "filtersStatus": "{count, plural, one {# {singular}} other {# {plural}}} con estos filtros",
+    "priceFilterNote": "Las {plural} sin precio en nuestra web (por ejemplo, las de Amazon) no aparecen al filtrar por precio.",
+    "sortLabel": "Orden de la lista",
+    "sortEditorial": "Nuestro orden (primero las que más recomendamos)",
+    "sortPriceAsc": "Precio: de menor a mayor",
+    "sortPriceDesc": "Precio: de mayor a menor",
+    "sortNote": "Al ordenar por precio, las {plural} sin precio en nuestra web van al final.",
+    "apply": "Aplicar",
+    "emptyTitle": "No hay {plural} con estos filtros.",
+    "emptyText": "Quita uno para ver más:",
+    "emptyRemove": "Quitar «{label}»",
+    "clearFilters": "Quitar filtros",
+    "finderTitle": "¿No sabes cuál elegir?",
+    "finderText": "Responde 4 preguntas y te decimos cuáles le van bien.",
+    "finderCta": "Encuentra su bota",
+    "relatedTitle": "También te puede servir",
+    "faqTitle": "Preguntas frecuentes"
+  },
+  "ShortAnswer": {
+    "title": "Respuesta corta",
+    "whatToLookAt": "Qué mirar"
+  },
+  "Byline": {
+    "updated": "Actualizado el <time>{date}</time>"
+  },
+  "Product": {
+    "photos": "Fotos del producto",
+    "noPhotos": "{type}: sin foto del producto todavía",
+    "pricesTitle": "Precios en tiendas",
+    "allSizes": "Todas las tallas",
+    "groupChecked": "Precios comprobados",
+    "groupStale": "Precios sin comprobar recientemente",
+    "groupStaleNote": "No cuentan para el \"desde\" ni para las listas por precio.",
+    "groupNoPrice": "Sin precio en nuestra web",
+    "groupNoPriceNote": "Amazon no nos deja mostrar su precio actualizado todavía.",
+    "groupOutOfStock": "Agotado",
+    "moreStores": "Ver {count, plural, one {# tienda más} other {# tiendas más}}",
+    "available": "Disponible",
+    "availableUnknown": "Disponible según la tienda",
+    "outOfStock": "Agotado",
+    "goToStore": "Ver en la tienda",
+    "goToAmazon": "Ver en Amazon",
+    "storeSr": ": {store}",
+    "exampleLink": "Enlace de ejemplo: todavía no hay tiendas de verdad.",
+    "affiliate": "Si compras desde estos enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.",
+    "deliveryTitle": "Plazos y cambios",
+    "deliveryText": "Los plazos de entrega y los cambios los pone cada tienda: míralos allí antes de pagar.",
+    "forWhomTitle": "¿Para quién es?",
+    "forWhomYes": "Sí, si…",
+    "forWhomNo": "Mejor otra, si…",
+    "factsTitle": "Datos y fuentes",
+    "factsSource": "Fuente",
+    "factsNote": "Si un dato no tiene fuente, no lo mostramos.",
+    "versionsTitle": "Otras versiones",
+    "alternativesTitle": "Alternativas parecidas",
+    "alsoInTitle": "También está en",
+    "noOffersTitle": "Ahora no está disponible",
+    "noOffersText": "No lo encontramos disponible en las tiendas que seguimos."
+  },
+  "Home": {
+    "productTypesTitle": "Por tipo de producto",
+    "ideasTitle": "Ideas por edad y para quién",
+    "selectionTitle": "Nuestra selección",
+    "budgetTitle": "Por presupuesto",
+    "howWeChooseLink": "Cómo elegimos"
+  },
+  "NotFound": {
+    "title": "No encontramos esta página",
+    "text": "Puede que la dirección haya cambiado. Busca lo que necesitas o empieza por aquí:"
+  },
+  "Error": {
+    "title": "Algo ha fallado",
+    "text": "No hemos podido cargar esta página. Inténtalo de nuevo.",
+    "retry": "Reintentar"
+  }
+}

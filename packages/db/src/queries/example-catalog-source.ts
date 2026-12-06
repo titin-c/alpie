@@ -1,0 +1,690 @@
+// DATOS DE EJEMPLO (paso 11). Copian el boceto aprobado (docs/pipeline/08-ui-pantallas.html):
+// productos y tiendas inventados con nombres genéricos ("modelo A", "Tienda Ejemplo A"), todos con
+// isExample = true, que la web marca con la etiqueta "Ejemplo" y sin cifras (00,00 €). Ningún
+// precio ni dato técnico real. El estado de cada precio viene ya dado (como lo daría la vista
+// `offer_price_status`): aquí no se calcula la regla de precio válido.
+import type { CatalogSource } from './catalog-source';
+import type {
+  CatalogPageData,
+  CollectionLinkData,
+  FilterGroup,
+  Href,
+  NavLink,
+  OfferView,
+  ProductPageData,
+  ProductSummary,
+  SummaryPrice,
+} from './catalog-types';
+import type { SizeKind } from '@repo/core/types/product';
+
+const HOUR = 3_600_000;
+const ago = (hours: number) => new Date(Date.now() - hours * HOUR).toISOString();
+
+const catalog = (...path: string[]): Href => ({ kind: 'path', path });
+const content = (slug: string): Href => ({ kind: 'content', slug });
+
+// --- Productos -------------------------------------------------------------------------------
+
+type ExampleProduct = {
+  slug: string;
+  name: string;
+  reason: string;
+  typeLabel: string;
+  sizeKind: SizeKind;
+  tags: string[];
+  price: 'checked' | 'may_have_changed' | 'amazon';
+  filterValues?: Record<string, string[]>;
+};
+
+const products: Record<string, ExampleProduct> = {
+  a: {
+    slug: 'ejemplo-bota-multitacos-nino-modelo-a',
+    name: 'Bota multitacos de niño, modelo A',
+    reason: 'Para césped artificial y sin cordones: se pone sola.',
+    typeLabel: 'Botas',
+    sizeKind: 'must_know',
+    tags: ['Césped artificial (AG)'],
+    price: 'checked',
+    filterValues: { surface: ['ag'], closure: ['laceless'], audience: ['girl', 'boy'] },
+  },
+  b: {
+    slug: 'ejemplo-bota-tacos-nina-nino-modelo-b',
+    name: 'Bota de tacos de niña y niño, modelo B',
+    reason: 'Suela para hierba natural, con cordones.',
+    typeLabel: 'Botas',
+    sizeKind: 'must_know',
+    tags: ['Hierba natural (FG)'],
+    price: 'may_have_changed',
+    filterValues: { surface: ['fg'], closure: ['laces'], audience: ['girl', 'boy'] },
+  },
+  c: {
+    slug: 'ejemplo-bota-velcro-modelo-c',
+    name: 'Bota con velcro, modelo C',
+    reason: 'Velcro: no hace falta atar cordones.',
+    typeLabel: 'Botas',
+    sizeKind: 'must_know',
+    tags: ['Césped artificial (AG)'],
+    price: 'amazon',
+    filterValues: { surface: ['ag'], closure: ['velcro'], audience: ['girl', 'boy'] },
+  },
+  d: {
+    slug: 'ejemplo-bota-multitacos-modelo-d',
+    name: 'Bota multitacos, modelo D',
+    reason: 'Multitacos para tierra y moqueta.',
+    typeLabel: 'Botas',
+    sizeKind: 'must_know',
+    tags: ['Tierra (TF)'],
+    price: 'checked',
+    filterValues: { surface: ['tf'], closure: ['laces'], audience: ['girl', 'boy'] },
+  },
+  e: {
+    slug: 'ejemplo-bota-ligera-nina-nino-modelo-e',
+    name: 'Bota ligera de niña y niño, modelo E',
+    reason: 'Ligera para quien empieza.',
+    typeLabel: 'Botas',
+    sizeKind: 'must_know',
+    tags: ['Césped artificial (AG)'],
+    price: 'checked',
+    filterValues: { surface: ['ag'], closure: ['laces'], audience: ['girl', 'boy'] },
+  },
+  va: {
+    slug: 'ejemplo-bota-multitacos-adulto-modelo-a',
+    name: 'Bota multitacos de adulto, modelo A',
+    reason: 'La misma bota en tallas de adulto.',
+    typeLabel: 'Botas',
+    sizeKind: 'must_know',
+    tags: ['Césped artificial (AG)'],
+    price: 'checked',
+  },
+  vb: {
+    slug: 'ejemplo-bota-tacos-modelo-a-fg',
+    name: 'Bota de tacos, modelo A (FG)',
+    reason: 'Versión para hierba natural.',
+    typeLabel: 'Botas',
+    sizeKind: 'must_know',
+    tags: ['Hierba natural (FG)'],
+    price: 'checked',
+  },
+  vc: {
+    slug: 'ejemplo-zapatilla-futbol-sala-modelo-a',
+    name: 'Zapatilla de fútbol sala, modelo A',
+    reason: 'Versión para pista o pabellón.',
+    typeLabel: 'Fútbol sala',
+    sizeKind: 'must_know',
+    tags: ['Pista o pabellón (IC)'],
+    price: 'amazon',
+  },
+  bal: {
+    slug: 'ejemplo-balon-entrenamiento-modelo-b',
+    name: 'Balón de entrenamiento, modelo B',
+    reason: 'Aguanta campos duros.',
+    typeLabel: 'Balón',
+    sizeKind: 'by_age',
+    tags: [],
+    price: 'amazon',
+  },
+  cono: {
+    slug: 'ejemplo-juego-conos-entrenamiento-modelo-c',
+    name: 'Juego de conos de entrenamiento, modelo C',
+    reason: 'Para entrenar en casa o en el parque.',
+    typeLabel: 'Conos',
+    sizeKind: 'not_needed',
+    tags: [],
+    price: 'may_have_changed',
+  },
+  gu: {
+    slug: 'ejemplo-guantes-portero-nino-modelo-g',
+    name: 'Guantes de portero de niño, modelo G',
+    reason: 'Agarre para entrenar.',
+    typeLabel: 'Guantes',
+    sizeKind: 'must_know',
+    tags: [],
+    price: 'checked',
+  },
+  esp: {
+    slug: 'ejemplo-espinilleras-pequenas-modelo-h',
+    name: 'Espinilleras pequeñas, modelo H',
+    reason: 'Caben bajo la media.',
+    typeLabel: 'Espinilleras',
+    sizeKind: 'must_know',
+    tags: [],
+    price: 'checked',
+  },
+};
+
+function summaryPrice(kind: ExampleProduct['price']): SummaryPrice {
+  if (kind === 'amazon') return { kind: 'amazon' };
+  return {
+    kind: 'from',
+    fromCents: 0,
+    status: kind,
+    checkedAt: kind === 'checked' ? ago(2) : ago(72),
+  };
+}
+
+function summary(key: string): ProductSummary {
+  const p = products[key];
+  if (!p) throw new Error(`Producto de ejemplo desconocido: ${key}`);
+  return {
+    id: `example-${key}`,
+    slug: p.slug,
+    name: p.name,
+    reason: p.reason,
+    typeLabel: p.typeLabel,
+    sizeKind: p.sizeKind,
+    tags: p.tags,
+    image: null,
+    price: summaryPrice(p.price),
+    filterValues: p.filterValues ?? {},
+    isExample: true,
+  };
+}
+
+// --- Navegación (en la base de datos: navigation_items) ------------------------------------
+
+const menu: NavLink[] = [
+  { label: 'Regalos', href: content('regalos-de-futbol') },
+  { label: 'Botas', href: catalog('botas-de-futbol') },
+  { label: 'Fútbol sala', href: catalog('zapatillas-futbol-sala') },
+  { label: 'Balones', href: catalog('balones-de-futbol') },
+  { label: 'Guantes de portero', href: catalog('guantes-de-portero') },
+  { label: 'Espinilleras', href: catalog('espinilleras') },
+  { label: 'Camisetas', href: catalog('camisetas-de-futbol') },
+  // Provisional: un solo enlace para "Entrenador y árbitro" (hay dos hubs; docs/PENDIENTES.md §16).
+  { label: 'Entrenador y árbitro', href: catalog('material-de-entrenamiento') },
+  { label: 'Guías', href: { kind: 'contentIndex' } },
+];
+
+const footerColumns = [
+  {
+    title: 'Regalos',
+    links: [
+      {
+        label: 'Para niños de 11 y 12 años',
+        href: content('regalos-de-futbol-ninos-11-y-12-anos'),
+      },
+      { label: 'Regalos de fútbol baratos', href: content('regalos-de-futbol-baratos') },
+      { label: 'Para su entrenador', href: content('regalos-para-entrenadores-de-futbol') },
+    ],
+  },
+  {
+    title: 'Productos',
+    links: [
+      { label: 'Botas para niños y niñas', href: catalog('botas-de-futbol', 'ninos') },
+      { label: 'Balones de fútbol', href: catalog('balones-de-futbol') },
+      { label: 'Guantes de portero', href: catalog('guantes-de-portero') },
+    ],
+  },
+  {
+    title: 'Guías',
+    links: [
+      { label: 'Talla de balón', href: content('talla-de-balon') },
+      { label: 'Tipos de tacos', href: content('tacos-fg-ag-mg-tf') },
+      { label: 'Talla de botas', href: content('talla-de-botas-de-futbol') },
+    ],
+  },
+  {
+    title: 'Sobre nosotros',
+    links: [
+      { label: 'Cómo elegimos', href: catalog('como-elegimos') },
+      { label: 'Afiliación', href: catalog('afiliacion') },
+      { label: 'Autenticidad de camisetas', href: catalog('autenticidad-camisetas') },
+      { label: 'Aviso legal y privacidad', href: catalog('aviso-legal') },
+    ],
+  },
+];
+
+// --- Colecciones y accesos -----------------------------------------------------------------
+
+const col = (
+  title: string,
+  description: string,
+  href: Href,
+  photoDescription: string | null,
+): CollectionLinkData => ({
+  title,
+  description,
+  href,
+  photoDescription,
+});
+
+const productTypes: CollectionLinkData[] = [
+  col(
+    'Botas de fútbol',
+    'Por campo, edad y presupuesto',
+    catalog('botas-de-futbol'),
+    'botas golpeando el balón en césped, plano bajo',
+  ),
+  col(
+    'Fútbol sala',
+    'Zapatillas para pista',
+    catalog('zapatillas-futbol-sala'),
+    'partido de fútbol sala en un pabellón',
+  ),
+  col(
+    'Balones',
+    'Por talla y uso',
+    catalog('balones-de-futbol'),
+    'balón en movimiento sobre césped',
+  ),
+  col(
+    'Guantes de portero',
+    'Por talla de mano',
+    catalog('guantes-de-portero'),
+    'portera atrapando el balón',
+  ),
+  col(
+    'Espinilleras',
+    'Pequeñas y personalizadas',
+    catalog('espinilleras'),
+    'espinilleras y medias en plena jugada, plano bajo',
+  ),
+  col(
+    'Camisetas',
+    'De club y de selección',
+    catalog('camisetas-de-futbol'),
+    'jugadoras con la camiseta de su equipo en un partido',
+  ),
+  col(
+    'Para entrenadores',
+    'Material de entrenamiento',
+    catalog('material-de-entrenamiento'),
+    'entrenamiento con conos en el campo',
+  ),
+  col(
+    'Para árbitros',
+    'Silbatos y tarjetas',
+    catalog('material-de-arbitro'),
+    'árbitra pitando durante un partido',
+  ),
+];
+
+const ideas: CollectionLinkData[] = [
+  col('Para 5 a 7 años', 'Ideas por edad', content('regalos-de-futbol-ninos-5-a-7-anos'), null),
+  col('Para 8 a 10 años', 'Ideas por edad', content('regalos-de-futbol-ninos-8-a-10-anos'), null),
+  col('Para 11 y 12 años', 'Ideas por edad', content('regalos-de-futbol-ninos-11-y-12-anos'), null),
+  col('Para adolescentes', 'Ideas por edad', content('regalos-para-adolescentes-futboleros'), null),
+  col('Para niñas futboleras', 'Ideas para ella', content('regalos-para-ninas-futboleras'), null),
+  col(
+    'Para su entrenador',
+    'Ideas por precio',
+    content('regalos-para-entrenadores-de-futbol'),
+    null,
+  ),
+  col('Para un árbitro', 'Ideas por precio', content('regalos-para-arbitros-de-futbol'), null),
+  col(
+    'Regalos de fútbol baratos',
+    'Hasta 10, entre 10 y 20 y entre 20 y 40 €',
+    content('regalos-de-futbol-baratos'),
+    null,
+  ),
+];
+
+const budget: CollectionLinkData[] = [
+  col(
+    'Botas por menos de 30 €',
+    'Selección con precio comprobado',
+    content('botas-de-futbol-por-menos-de-30-euros'),
+    'botas golpeando el balón en césped, plano bajo',
+  ),
+  col(
+    'Botas por menos de 50 €',
+    'Selección con precio comprobado',
+    content('botas-de-futbol-por-menos-de-50-euros'),
+    'botas golpeando el balón en césped, plano bajo',
+  ),
+  col(
+    'Botas por menos de 100 €',
+    'Selección con precio comprobado',
+    content('botas-de-futbol-por-menos-de-100-euros'),
+    'botas golpeando el balón en césped, plano bajo',
+  ),
+  col(
+    'Regalos de fútbol baratos',
+    'Por tramos de precio',
+    content('regalos-de-futbol-baratos'),
+    'niñas y niños jugando un partido',
+  ),
+];
+
+// --- Páginas de catálogo -------------------------------------------------------------------
+
+function countOptions(
+  keys: string[],
+  filterKey: string,
+  options: { value: string; label: string }[],
+) {
+  return options.map((o) => ({
+    ...o,
+    count: keys.filter((k) => products[k]?.filterValues?.[filterKey]?.includes(o.value)).length,
+  }));
+}
+
+const kidsBoots = ['a', 'b', 'c', 'd', 'e'];
+
+const bootFilters = (keys: string[]): FilterGroup[] => [
+  {
+    key: 'surface',
+    label: 'Tipo de campo',
+    control: 'checkbox',
+    options: countOptions(keys, 'surface', [
+      { value: 'ag', label: 'Césped artificial (AG)' },
+      { value: 'fg', label: 'Hierba natural (FG)' },
+      { value: 'tf', label: 'Tierra (TF)' },
+      { value: 'ic', label: 'Pista o pabellón (IC)' },
+    ]),
+    note: '¿No sabes qué campo es?',
+    noteLink: { label: 'Guía de tipos de tacos', href: content('tacos-fg-ag-mg-tf') },
+  },
+  {
+    key: 'closure',
+    label: 'Cierre',
+    control: 'checkbox',
+    options: countOptions(keys, 'closure', [
+      { value: 'laces', label: 'Con cordones' },
+      { value: 'velcro', label: 'Velcro' },
+      { value: 'laceless', label: 'Sin cordones' },
+    ]),
+  },
+  {
+    key: 'audience',
+    label: 'Para quién',
+    control: 'checkbox',
+    options: countOptions(keys, 'audience', [
+      { value: 'girl', label: 'Niña (incluye unisex)' },
+      { value: 'boy', label: 'Niño (incluye unisex)' },
+    ]),
+  },
+];
+
+const bootsShortAnswer = {
+  text: 'Elige primero por el campo donde juega y después por cómo se calza. La talla, en la ficha de cada bota.',
+  whatToLookAt: ['El campo donde juega.', 'Si se ata los cordones solo.', 'La talla, en la ficha.'],
+};
+
+const bootsFaq = [
+  {
+    question: '¿Qué botas necesita para césped artificial?',
+    answer: 'Respuesta aprobada por el equipo, con enlace a la guía de tipos de tacos.',
+  },
+  { question: '¿Con velcro o con cordones?', answer: 'Respuesta aprobada por el equipo.' },
+];
+
+const bootsRelated: CollectionLinkData[] = [
+  col(
+    'Botas sin cordones',
+    'Por cierre',
+    catalog('botas-de-futbol', 'sin-cordones'),
+    'botas golpeando el balón en césped, plano bajo',
+  ),
+  col(
+    'Para césped artificial',
+    'Por campo',
+    catalog('botas-de-futbol', 'cesped-artificial'),
+    'césped artificial con bolitas de goma, plano bajo',
+  ),
+  col(
+    'Por menos de 30 €',
+    'Por presupuesto',
+    content('botas-de-futbol-por-menos-de-30-euros'),
+    'botas golpeando el balón en césped, plano bajo',
+  ),
+  col(
+    'Regalos para 8 a 10 años',
+    'Regalos de esa edad',
+    content('regalos-de-futbol-ninos-8-a-10-anos'),
+    'niñas y niños jugando un partido',
+  ),
+  col(
+    'Talla de botas',
+    'Guía',
+    content('talla-de-botas-de-futbol'),
+    'botas golpeando el balón en césped, plano bajo',
+  ),
+];
+
+const bootsHubCrumb = { label: 'Botas de fútbol', href: catalog('botas-de-futbol') };
+const home = { label: 'Inicio', href: { kind: 'home' } as Href };
+
+const catalogPages: Record<string, CatalogPageData> = {
+  'botas-de-futbol': {
+    pageId: 'example-page-boots',
+    kind: 'hub',
+    path: ['botas-de-futbol'],
+    // Plantilla de 03 §7.4 (hub). El hub aún no tiene pantalla propia en el boceto: se pinta con la
+    // plantilla del listado (provisional, docs/pipeline/11-dev.md).
+    seo: {
+      title: 'Botas de fútbol: cómo elegirlas y dónde comprarlas',
+      description:
+        'Botas de fútbol por campo, edad y presupuesto. Te explicamos qué mirar y comparamos precios en varias tiendas, con fecha.',
+      noindex: true,
+    },
+    h1: 'Botas de fútbol',
+    breadcrumbs: [home, bootsHubCrumb],
+    productNoun: { singular: 'bota', plural: 'botas' },
+    products: kidsBoots.map(summary),
+    filters: bootFilters(kidsBoots),
+    finderCta: true,
+    shortAnswer: bootsShortAnswer,
+    shortAnswerIsExample: true,
+    dateModified: '2026-12-05',
+    related: bootsRelated,
+    faq: bootsFaq,
+    faqIsExample: true,
+  },
+  'botas-de-futbol/ninos': {
+    pageId: 'example-page-boots-kids',
+    kind: 'subcategory',
+    path: ['botas-de-futbol', 'ninos'],
+    seo: {
+      // 03 §3.2 / §7.4 (subcategoría). noindex mientras sean datos de ejemplo.
+      title: 'Botas de fútbol para niños y niñas: qué mirar',
+      description:
+        'Botas de fútbol para niños y niñas por tipo de campo y cierre. Te explicamos qué mirar y comparamos precios en varias tiendas.',
+      noindex: true,
+    },
+    h1: 'Botas de fútbol para niños y niñas',
+    breadcrumbs: [
+      home,
+      bootsHubCrumb,
+      { label: 'Para niños y niñas', href: catalog('botas-de-futbol', 'ninos') },
+    ],
+    productNoun: { singular: 'bota', plural: 'botas' },
+    products: kidsBoots.map(summary),
+    filters: bootFilters(kidsBoots),
+    finderCta: true,
+    shortAnswer: bootsShortAnswer,
+    shortAnswerIsExample: true,
+    dateModified: '2026-12-05',
+    related: bootsRelated,
+    faq: bootsFaq,
+    faqIsExample: true,
+  },
+};
+
+// --- Fichas --------------------------------------------------------------------------------
+
+function exampleOffers(): OfferView[] {
+  const base = { priceCents: 0, isAmazon: false, isExample: true } as const;
+  return [
+    {
+      ...base,
+      id: 'example-offer-a',
+      storeName: 'Tienda Ejemplo A',
+      status: 'checked',
+      availability: 'in_stock',
+      checkedAt: ago(2),
+    },
+    {
+      ...base,
+      id: 'example-offer-b',
+      storeName: 'Tienda Ejemplo B',
+      status: 'may_have_changed',
+      availability: 'in_stock',
+      checkedAt: ago(48),
+    },
+    {
+      ...base,
+      id: 'example-offer-c',
+      storeName: 'Tienda Ejemplo C',
+      status: 'not_counted',
+      availability: 'unknown',
+      checkedAt: ago(9 * 24),
+    },
+    {
+      ...base,
+      id: 'example-offer-amazon',
+      storeName: 'Amazon',
+      isAmazon: true,
+      priceCents: null,
+      status: 'no_price',
+      availability: 'unknown',
+      checkedAt: null,
+    },
+    {
+      ...base,
+      id: 'example-offer-d',
+      storeName: 'Tienda Ejemplo D',
+      status: 'checked',
+      availability: 'out_of_stock',
+      checkedAt: ago(4),
+    },
+  ];
+}
+
+function productPage(key: string): ProductPageData | null {
+  const p = products[key];
+  if (!p) return null;
+  const offers = exampleOffers();
+  const counted = offers.filter(
+    (o) =>
+      o.availability !== 'out_of_stock' &&
+      (o.status === 'checked' || o.status === 'may_have_changed'),
+  );
+  return {
+    pageId: `example-page-product-${key}`,
+    slug: p.slug,
+    name: p.name,
+    brandName: null,
+    isExample: true,
+    typeLabel: p.typeLabel,
+    sizeKind: p.sizeKind,
+    tags: p.tags,
+    seo: {
+      // 03 §7.4 (ficha): "{Marca} {Modelo} {versión}: precios y análisis". Ficha básica de ejemplo: noindex.
+      title: `${p.name}: precios y análisis`,
+      description: `${p.reason} Compara el precio en varias tiendas, con fecha y hora de comprobación.`,
+      noindex: true,
+    },
+    breadcrumbs: [
+      home,
+      bootsHubCrumb,
+      { label: 'Para niños y niñas', href: catalog('botas-de-futbol', 'ninos') },
+    ],
+    images: [],
+    shortAnswer:
+      'Buena bota de entrada para césped artificial, sin cordones para que se la ponga solo.',
+    fromCents: counted.length > 0 ? 0 : null,
+    countedStores: counted.length,
+    offers,
+    forWhom: {
+      yes: ['Juega en césped artificial casi siempre.', 'Todavía no se ata los cordones.'],
+      no: ['Juega en hierba natural: mira la versión FG.'],
+    },
+    facts: [
+      { label: 'Tipo de campo', value: 'Césped artificial (AG)', sourceUrl: null },
+      { label: 'Cierre', value: 'Sin cordones', sourceUrl: null },
+      { label: 'Para quién', value: 'Niño o niña', sourceUrl: null },
+    ],
+    versions: ['va', 'vb', 'vc'].map(summary),
+    alternatives: ['b', 'c', 'd', 'e'].map(summary),
+    alsoIn: [
+      { label: 'Botas de fútbol para niños y niñas', href: catalog('botas-de-futbol', 'ninos') },
+      { label: 'Botas de fútbol sin cordones', href: catalog('botas-de-futbol', 'sin-cordones') },
+      {
+        label: 'Regalos de fútbol para niños de 8 a 10 años',
+        href: content('regalos-de-futbol-ninos-8-a-10-anos'),
+      },
+    ],
+    dateModified: '2026-12-05',
+  };
+}
+
+const productBySlug = new Map(Object.entries(products).map(([key, p]) => [p.slug, key]));
+
+// --- Fuente ----------------------------------------------------------------------------------
+
+export const exampleCatalogSource: CatalogSource = {
+  async getNavigation() {
+    return { menu, footerColumns };
+  },
+  async getHomePage() {
+    return {
+      pageId: 'example-page-home',
+      seo: {
+        // 03 §7.4 (portada), con el nombre de la marca puesto por la web desde @repo/brand.
+        title: 'material de fútbol con criterio',
+        description:
+          'Botas, balones, guantes y regalos de fútbol elegidos con criterio para familias y jugadores. Precios de varias tiendas con fecha.',
+        noindex: true,
+      },
+      h1: 'Botas, balones y regalos de fútbol, elegidos con criterio',
+      commercialTitle: 'Fútbol sin rodeos.',
+      intro:
+        'Te decimos qué mirar y comparamos precios de varias tiendas, con la fecha en que los comprobamos.',
+      heroPhoto: 'unsplash-101',
+      entryLinks: [
+        col(
+          'Para mi hijo o hija',
+          'Botas, espinilleras y guantes por edad',
+          catalog('para-ninos-y-ninas'),
+          'niña o niño conduciendo el balón en un partido',
+        ),
+        col(
+          'Para regalar',
+          'Ideas por edad y presupuesto, sin saber de fútbol',
+          catalog('para-regalar'),
+          'niñas y niños celebrando un gol en el campo',
+        ),
+        col(
+          'Para mí',
+          'Compara precios del modelo que buscas',
+          catalog('para-mi'),
+          'jugadora adulta disparando a puerta',
+        ),
+      ],
+      season: {
+        title: 'Regalos de Navidad y Reyes',
+        text: 'Ideas por edad y por presupuesto.',
+        ctaLabel: 'Ver regalos',
+        href: content('regalos-de-futbol'),
+        photo: 'unsplash-120',
+      },
+      productTypes,
+      ideas,
+      selection: ['a', 'bal', 'cono', 'gu', 'esp'].map(summary),
+      budget,
+      howWeChoose: {
+        title: 'Cómo elegimos',
+        text: 'Recomendamos lo que encaja con cada jugador, no lo que más comisión deja.',
+        textIsExample: true,
+        linkLabel: 'Cómo elegimos y cómo nos financiamos',
+        href: catalog('como-elegimos'),
+        photo: 'unsplash-125',
+      },
+    };
+  },
+  async getCatalogPage(_locale, path) {
+    return catalogPages[path.join('/')] ?? null;
+  },
+  async listPrebuiltCatalogPaths() {
+    return Object.values(catalogPages).map((p) => p.path);
+  },
+  async getProductPage(_locale, slug) {
+    const key = productBySlug.get(slug);
+    return key ? productPage(key) : null;
+  },
+  async findRedirect() {
+    return null;
+  },
+};

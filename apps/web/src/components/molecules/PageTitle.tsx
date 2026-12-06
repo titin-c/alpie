@@ -1,0 +1,31 @@
+import type { ReactNode } from 'react';
+import { cx } from '@repo/ui/cx';
+
+type PageTitleProps = {
+  children: ReactNode;
+  /** compact: 20/32 px en páginas con productos en la primera vista; page: 28/56 px (06 §3.3). */
+  size?: 'page' | 'compact';
+  id?: string;
+  className?: string;
+};
+
+/**
+ * Título de página (06 §3.4 y §7.3): el H1 de SEO es el único título en las páginas interiores,
+ * en mayúsculas 600 (por CSS), −0,02 em.
+ */
+export function PageTitle({ children, size = 'page', id, className }: PageTitleProps) {
+  return (
+    <h1
+      id={id}
+      className={cx(
+        'm-0 font-semibold uppercase tracking-display',
+        size === 'page'
+          ? 'text-page-title lg:text-page-title-lg'
+          : 'text-page-title lg:text-title-lg',
+        className,
+      )}
+    >
+      {children}
+    </h1>
+  );
+}

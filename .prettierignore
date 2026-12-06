@@ -1,0 +1,5 @@
+docs/
+.claude/
+pnpm-lock.yaml
+*.md
+supabase/

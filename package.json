@@ -1,0 +1,31 @@
+{
+  "name": "monorepo",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.12 <25"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @repo/web dev",
+    "dev:panel": "pnpm --filter @repo/panel dev",
+    "build": "pnpm -r --filter \"./apps/**\" build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "eslint . && node scripts/check-tokens.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:brand": "node scripts/check-brand.mjs",
+    "check:budgets": "node scripts/check-budgets.mjs",
+    "check:static": "node scripts/check-static-routes.mjs",
+    "db:new": "supabase migration new",
+    "db:reset": "supabase db reset",
+    "db:types": "supabase gen types typescript --local > packages/db/src/database.types.ts",
+    "db:check": "node scripts/check-db.mjs"
+  },
+  "devDependencies": {
+    "@repo/config": "workspace:*",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "~6.0.3"
+  }
+}

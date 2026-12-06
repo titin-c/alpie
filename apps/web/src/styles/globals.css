@@ -1,0 +1,7 @@
+/* Entrada de Tailwind de la web: tokens de marca, tema y base del design system (ARCHITECTURE.md §2). */
+@import '@repo/brand/brand.css';
+@import '@repo/ui/theme.css';
+@import '@repo/ui/base.css';
+
+/* Tailwind lee también las clases de los componentes compartidos (ARCHITECTURE.md §6.4). */
+@source '../../../../packages/ui/src';

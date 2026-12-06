@@ -1,0 +1,193 @@
+// Forma de los datos que la web pública pide para pintar sus páginas. La implementan dos fuentes
+// con la misma interfaz (catalog-source.ts): la base de datos (Supabase) y los datos de ejemplo.
+// Los textos visibles de contenido (títulos, motivos, preguntas) vienen de aquí; los de interfaz
+// ("Filtrar", "Ver en la tienda"), de messages/*.json de cada app.
+import type { OfferAvailability, PriceStatus } from '@repo/core/types/offer';
+import type { PageKind } from '@repo/core/types/page';
+import type { SizeKind } from '@repo/core/types/product';
+
+export type Locale = 'es';
+
+/** Destino interno de un enlace. La URL pública la calcula el enrutado de la web (i18n/routing.ts). */
+export type Href =
+  | { kind: 'home' }
+  /** Ruta que resuelve [...path]: catálogo (hubs, filtros fijos, secciones) y páginas de servicio. */
+  | { kind: 'path'; path: string[] }
+  | { kind: 'content'; slug: string }
+  | { kind: 'contentIndex' }
+  | { kind: 'product'; slug: string }
+  | { kind: 'bootFinder' };
+
+export type NavLink = { label: string; href: Href };
+
+export type Crumb = { label: string; href: Href };
+
+/** Foto de banco (apps/web/src/assets/photos), por su clave. */
+export type PhotoKey =
+  'unsplash-101' | 'unsplash-102' | 'unsplash-103' | 'unsplash-120' | 'unsplash-125';
+
+export type ProductImage = { src: string; alt: string; width: number; height: number };
+
+/** Precio de un producto en listas (de `product_price_summary`, ya con la regla aplicada). */
+export type SummaryPrice =
+  | {
+      kind: 'from';
+      fromCents: number;
+      /** Estado del precio "desde": solo `checked` o `may_have_changed` cuentan. */
+      status: Extract<PriceStatus, 'checked' | 'may_have_changed'>;
+      checkedAt: string;
+    }
+  /** Sin cifra (Amazon sin API): "Precio: consúltalo en Amazon". Fuera de filtros y orden por precio. */
+  | { kind: 'amazon' }
+  /** Ninguna oferta que cuente. */
+  | { kind: 'none' };
+
+export type ProductSummary = {
+  id: string;
+  slug: string;
+  name: string;
+  /** Motivo editorial corto ("Para césped artificial y sin cordones: se pone sola."). */
+  reason: string | null;
+  /** Tipo en mayúsculas pequeñas para el hueco sin foto ("Botas"). */
+  typeLabel: string;
+  sizeKind: SizeKind;
+  /** Etiquetas de atributo que se muestran ("Césped artificial (AG)"). */
+  tags: string[];
+  image: ProductImage | null;
+  price: SummaryPrice;
+  /** Valores de atributo por clave de filtro (para filtrar en el listado). */
+  filterValues: Record<string, string[]>;
+  /** Datos de ejemplo: se marcan con la etiqueta "Ejemplo" y nunca muestran una cifra. */
+  isExample: boolean;
+};
+
+export type CollectionLinkData = {
+  title: string;
+  description: string;
+  href: Href;
+  /** Foto prevista mientras no hay foto ("Foto prevista: …"). */
+  photoDescription: string | null;
+};
+
+export type FilterOption = { value: string; label: string; count: number };
+
+export type FilterGroup = {
+  key: string;
+  label: string;
+  /** Texto entre paréntesis junto al nombre del grupo ("solo si la tienda nos la da"). */
+  labelNote?: string;
+  /** checkbox: varias a la vez; radio: una (precio máximo). */
+  control: 'checkbox' | 'radio';
+  options: FilterOption[];
+  /** Nota bajo el grupo ("Las botas sin precio…"). */
+  note?: string;
+  noteLink?: NavLink;
+};
+
+export type FaqItem = { question: string; answer: string };
+
+export type ShortAnswerData = { text: string; whatToLookAt: string[] };
+
+export type SeoData = {
+  title: string;
+  description: string;
+  /** noindex calculado por `page_indexability` (03 §7.3); aquí ya resuelto. */
+  noindex: boolean;
+};
+
+export type NavigationData = {
+  menu: NavLink[];
+  footerColumns: { title: string; links: NavLink[] }[];
+};
+
+export type HomePageData = {
+  pageId: string;
+  seo: SeoData;
+  /** H1 de SEO, como antetítulo (03 §3.1). */
+  h1: string;
+  /** Título comercial (06 §3.4), en un <p class="display">. */
+  commercialTitle: string;
+  intro: string;
+  heroPhoto: PhotoKey;
+  entryLinks: CollectionLinkData[];
+  season: {
+    title: string;
+    text: string;
+    ctaLabel: string;
+    href: Href;
+    photo: PhotoKey;
+  } | null;
+  productTypes: CollectionLinkData[];
+  ideas: CollectionLinkData[];
+  selection: ProductSummary[];
+  budget: CollectionLinkData[];
+  howWeChoose: {
+    title: string;
+    text: string;
+    textIsExample: boolean;
+    linkLabel: string;
+    href: Href;
+    photo: PhotoKey;
+  };
+};
+
+export type CatalogPageData = {
+  pageId: string;
+  kind: Extract<PageKind, 'hub' | 'subcategory'>;
+  path: string[];
+  seo: SeoData;
+  h1: string;
+  breadcrumbs: Crumb[];
+  /** Nombre del tipo para los textos del listado ("24 botas", "Ver más botas"). */
+  productNoun: { singular: string; plural: string };
+  products: ProductSummary[];
+  filters: FilterGroup[];
+  /** Muestra el bloque "¿No sabes cuál elegir?" hacia el asistente (solo botas). */
+  finderCta: boolean;
+  shortAnswer: ShortAnswerData | null;
+  shortAnswerIsExample: boolean;
+  dateModified: string;
+  related: CollectionLinkData[];
+  faq: FaqItem[];
+  faqIsExample: boolean;
+};
+
+export type OfferView = {
+  id: string;
+  storeName: string;
+  isAmazon: boolean;
+  priceCents: number | null;
+  status: PriceStatus;
+  availability: OfferAvailability;
+  checkedAt: string | null;
+  isExample: boolean;
+};
+
+export type ProductFact = { label: string; value: string; sourceUrl: string | null };
+
+export type ProductPageData = {
+  pageId: string;
+  slug: string;
+  name: string;
+  brandName: string | null;
+  isExample: boolean;
+  typeLabel: string;
+  sizeKind: SizeKind;
+  tags: string[];
+  seo: SeoData;
+  breadcrumbs: Crumb[];
+  images: ProductImage[];
+  shortAnswer: string | null;
+  /** Precio "desde" y número de tiendas que cuentan (vista `offer_price_status`, en vivo). */
+  fromCents: number | null;
+  countedStores: number;
+  offers: OfferView[];
+  forWhom: { yes: string[]; no: string[] } | null;
+  facts: ProductFact[];
+  versions: ProductSummary[];
+  alternatives: ProductSummary[];
+  alsoIn: NavLink[];
+  dateModified: string;
+};
+
+export type RedirectResult = { toPath: string; statusCode: 301 | 308 | 410 };
