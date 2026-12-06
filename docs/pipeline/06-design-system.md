@@ -223,8 +223,9 @@ variable, normal y, si hiciera falta, cursiva). Una sola familia sustituye a dos
 | `texto-2xs` **nuevo** | 12 px / 1,35 | 600-700, MAYÚSCULAS, +0,08 em (rótulos); 600 en caja normal (etiquetas) | Rótulos, marca, migas (+0,04 em, peso 400), etiquetas |
 | `texto-menu` **nuevo** | 15 px | 700, MAYÚSCULAS, +0,02 em | Menú principal, como la referencia. Medido: las 9 entradas caben en una línea a 1280 px (1075 px de 1086 disponibles dentro del marco de la muestra; en la web hay 1216), en una segunda fila bajo el logo |
 
-Reglas: H1 de SEO y nombres de producto **nunca** en mayúsculas (se leen peor y el H1 debe verse como
-se escribe); la transformación a mayúsculas es siempre CSS (`text-transform`), el texto se escribe
+Reglas: títulos de página (H1 y título comercial) en mayúsculas 700 −0,02 em, como bouncewear
+(usuario, 06-12-2026, v4.2 del paso 8: "como bounce wear todo, grosores, tamaños y mayúsculas");
+nombres de producto **nunca** en mayúsculas; botones 400; menú 14 px 700; la transformación a mayúsculas es siempre CSS (`text-transform`), el texto se escribe
 normal (lectores de pantalla y buscadores leen la frase, no las letras); cifras tabulares en precios;
 mínimo de texto público 12 px y solo en rótulos y etiquetas (todos cumplen AA: #595959 o #111111);
 interlineado ≥ 1,5 en párrafos; todo en rem en código. El orden H1 (antetítulo) → título comercial

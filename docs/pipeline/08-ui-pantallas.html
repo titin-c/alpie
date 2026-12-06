@@ -1196,44 +1196,36 @@ svg.icono,svg.btn-ico,svg.acceso-flecha{fill:currentColor}
 :is(.bloque-negro,.bloque-foto) .foto:not(:has(> img)){background-color:var(--color-hueco-foto)}
 :is(.bloque-negro,.bloque-foto) .foto:not(:has(> img)) .foto-desc{color:var(--color-texto-sobre-oscuro)}
 
-/* v4.1: opciones pendientes para probar sobre el diseño (solo boceto) */
 :root{--peso-titulo:700;--peso-antetitulo:700}
 /* v4.1 (usuario, 06-12-2026): portada con Regalos sobre foto, "Por tipo de producto" sobre blanco y "Ideas por edad" en negro.
    Tipografía con la escala y los grosores medidos en bouncewear.es ("tanta negrita queda basto"; "usa los tamaños y grosores de bouncewear"):
-   titulares 700 en mayúsculas con espaciado negativo; antetítulo SEO pequeño en mayúsculas espaciadas; nombres y precios 600; texto 400; botones 500. */
+   titulares 700 en mayúsculas con espaciado negativo; antetítulo SEO pequeño en mayúsculas espaciadas; nombres y precios 600; texto 400; botones 400; menú 14 px 700.
+   v4.2 (usuario, 06-12-2026): "como bouncewear todo, grosores, tamaños y mayúsculas": títulos de página también en mayúsculas; colecciones sin imagen. */
 .display{font-size:2.5rem;line-height:.92;letter-spacing:-.02em}
 :is(.seccion-t,.temporada-t,.ruleta-t,.asis-res-t,.aviso-t){font-size:1.375rem;line-height:1.05;letter-spacing:-.01em}
 :is(.drawer-t){font-size:1.25rem;letter-spacing:-.01em}
-:is(.titulo-pag,.asis-pregunta){font-size:1.75rem;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+:is(.titulo-pag,.asis-pregunta,.vacio-t,.h1-seo:not(.antetitulo)){line-height:1.05;font-weight:700;letter-spacing:-.02em;text-transform:uppercase}
+:is(.titulo-pag,.asis-pregunta){font-size:1.75rem}
 .h1-seo.antetitulo{font-size:.8125rem;line-height:1.35;text-transform:uppercase;letter-spacing:.1em}
 .h1-seo:not(.antetitulo){font-weight:700}
 :is(.fila-nombre,.tesela-nombre,.ficha-titulo){font-weight:600}
 .fila-nombre,.tesela-nombre{font-size:.9375rem}
 .precio{font-weight:600}
 .rotulo{font-weight:600;letter-spacing:.12em}
-.btn{font-weight:500}
+.btn{font-weight:400}
+.nav a{font-size:.875rem;font-weight:700}
 :is(.coleccion-t,.acceso-t){font-weight:700;letter-spacing:-.005em}
 .logo-nombre{font-weight:700}
 @container (min-width: 900px){
   .display{font-size:4.16rem}
   :is(.seccion-t,.temporada-t,.ruleta-t,.asis-res-t){font-size:1.75rem}
-  :is(.titulo-pag,.asis-pregunta){font-size:2.5rem}
+  :is(.titulo-pag,.asis-pregunta){font-size:3.5rem}
   .h1-seo.antetitulo{font-size:1rem}
   .temporada-t{font-size:3.5rem}
 }
-.opc{border:1px solid var(--color-texto);padding:var(--esp-4);margin:var(--esp-4) 0;max-width:900px}
-.opc-t{font-weight:800;text-transform:uppercase;font-size:var(--titulo-sm,20px);margin:0 0 var(--esp-2)}
-.opc-q{border:0;border-top:1px solid var(--color-separador-fuerte);margin:var(--esp-3) 0 0;padding:var(--esp-3) 0 0}
-.opc-q legend{font-weight:700;padding:0}.opc-q legend a{font-weight:400;font-size:var(--texto-sm);margin-left:var(--esp-2)}
-.opc-q label{display:flex;gap:var(--esp-2);align-items:flex-start;padding:var(--esp-1) 0;cursor:pointer}
-.opc-q input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:#111}
 .bloque.sin-foto{background:transparent;margin-top:var(--esp-8)}
 .bloque.sin-foto > .foto,.bloque.sin-foto > .foto-pie{display:none}
 .bloque.sin-foto .bloque-foto-cont{padding:0 var(--esp-4)}
-.v2-b :is(.h1-seo:not(.antetitulo),.titulo-pag,.asis-pregunta,.vacio-t){text-transform:uppercase}
-.v3-b :is(.bloque-negro,.bloque-foto) .coleccion-foto{display:block}
-.col-mini{width:100%;height:100%;object-fit:cover;display:block}
-.coleccion-foto:has(.col-mini) .foto-desc{display:none}
 /* v4.1 (usuario, 06-12-2026): el naranja también en los corazones de Guardar */
 .icono-corazon{color:#C84A00}
 </style>
@@ -1290,18 +1282,6 @@ svg.icono,svg.btn-ico,svg.acceso-flecha{fill:currentColor}
       <button class="btn btn--secundario" type="button" id="toggle-rm" aria-pressed="false"><span class="btn-t">Simular "reducir movimiento"</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-ajustes"/></svg></button>
       <span class="doc-nota" id="marca-actual" aria-live="polite"></span>
     </div>
-    <section class="opc" aria-labelledby="opc-t">
-      <h2 id="opc-t" class="opc-t">Prueba las opciones pendientes</h2>
-      <p class="doc-nota">Elige y mira el cambio en las pantallas. La A es la recomendada. Responde en el chat con los números y letras (por ejemplo "1 A, 2 B").</p>
-      <fieldset class="opc-q"><legend>1. Títulos principales de página (H1) y preguntas del asistente <a href="#p2">Ver listado</a> · <a href="#p5">Ver asistente</a></legend>
-        <label><input type="radio" name="v2" value="a" checked> <strong>A)</strong> Minúsculas normales ("Botas de fútbol para niños y niñas")</label>
-        <label><input type="radio" name="v2" value="b"> <strong>B)</strong> MAYÚSCULAS, como el resto de titulares</label>
-      </fieldset>
-      <fieldset class="opc-q"><legend>2. Colecciones dentro de un bloque con foto o negro <a href="#p1">Ver portada</a> · <a href="#p6">Ver guía</a></legend>
-        <label><input type="radio" name="v3" value="a" checked> <strong>A)</strong> Solo texto y flecha</label>
-        <label><input type="radio" name="v3" value="b"> <strong>B)</strong> Cada colección con su foto pequeña (en el boceto se repiten las 5 fotos que tenemos)</label>
-      </fieldset>
-    </section>
     <nav class="doc-indice" aria-label="Pantallas del boceto"><ol>
       <li><a href="#p1">1. Portada</a></li><li><a href="#p2">2. Listado con filtros</a></li><li><a href="#p3">3. Ficha de producto</a></li><li><a href="#p4">4. Regalos con ruleta</a></li><li><a href="#p5">5. Asistente</a></li><li><a href="#p6">6. Guía</a></li><li><a href="#pendiente">Pendiente</a></li>
     </ol></nav>
@@ -2690,19 +2670,6 @@ const nombres=['Cortita y al pie','CyP','Nombre de marca bastante más largo de 
 document.getElementById('cambiar-marca').addEventListener('click',()=>{iMarca=(iMarca+1)%nombres.length;document.querySelectorAll('[data-marca]').forEach(e=>e.textContent=nombres[iMarca]);document.getElementById('marca-actual').textContent='Nombre de marca probado: '+nombres[iMarca];});
 const rmBtn=document.getElementById('toggle-rm');
 rmBtn.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('reducir-mov');rmBtn.setAttribute('aria-pressed',String(on));});
-</script>
-<script>
-{ /* v4.1: opciones pendientes */
-  const FOTOS=['101','103','120','125','102'];
-  const val=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||'a';
-  function aplicar(){
-    const v2=val('v2'),v3=val('v3'),b=document.body.classList;
-    ['a','b','c'].forEach(x=>{b.toggle('v2-'+x,v2===x);b.toggle('v3-'+x,v3===x)});
-    if(v3==='b') document.querySelectorAll(':is(.bloque-negro,.bloque-foto) .coleccion-foto').forEach((c,i)=>{if(!c.querySelector('.col-mini')){const im=new Image();im.className='col-mini';im.alt='';im.src='fotos/unsplash-'+FOTOS[i%FOTOS.length]+'.jpg';im.loading='lazy';c.prepend(im);}});
-  }
-  document.querySelector('.opc').addEventListener('change',aplicar);
-  aplicar();
-}
 </script>
 </body>
 </html>

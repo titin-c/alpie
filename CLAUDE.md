@@ -160,6 +160,8 @@ accesibilidad (WCAG 2.2 AA, foco visible). Cambia la estética:
   Tipografía con la escala y los grosores de bouncewear (titulares 700, no 800; "tanta negrita
   queda basto"). Corazones de Guardar en naranja. Portada: Regalos sobre foto, "Por tipo de
   producto" sobre blanco, "Ideas por edad" en negro.
+  v4.2: "como bouncewear todo, grosores, tamaños y mayúsculas": títulos de página y preguntas del
+  asistente en MAYÚSCULAS 700; botones 400; menú 14 px 700. Colecciones en bloques oscuros sin imagen.
 - Las reglas de la sección siguiente sobre colores de fondo, Fredoka/Atkinson, ilustraciones, logo
   dibujado, píldoras, tritono y bloques verde/naranja quedan en revisión hasta que el usuario
   valide el design system v2.
