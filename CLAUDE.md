@@ -133,6 +133,27 @@ el campo queda vacío).
   ClaudeBot, Google-Extended, CCBot…).
 - Sin camisetas "réplicas"; guía de camisetas baratas y fiables.
 
+## Rediseño "sport" (usuario, 06-12-2026) — PREVALECE sobre la sección siguiente
+
+El usuario ve el diseño actual "muy pop" para el público, que espera algo más sport. Se mantienen
+la estructura de las páginas, los flujos, los componentes (qué hay y cómo funcionan) y la
+accesibilidad (WCAG 2.2 AA, foco visible). Cambia la estética:
+- Referencia principal: bouncewear.es (lo más parecido posible). Para algunas piezas, Nike,
+  Decathlon y Puma: imágenes de fondo muy dinámicas en secciones de categorías o de texto, y
+  productos muy limpios sobre blanco.
+- Tipografía: una sans serif gratuita lo más parecida a Gilroy (Google Fonts); el usuario elige
+  entre 3 candidatas. Sustituye a Fredoka + Atkinson.
+- Color: negro y blanco con el verde como único acento; nada de fondos de color salvo casos muy
+  excepcionales (adiós a los bloques verdes y naranjas).
+- Fotos: de bancos gratuitos con licencia comercial (Unsplash, Pexels), sin marcas visibles; pueden
+  ser algo artísticas, pero las más deportivas posibles.
+- Logo: solo el nombre, "Cortita y al pie" (sin el balón con patitas). Sin ilustraciones.
+- Formas (botones, campos, etiquetas, iconos, tarjetas): las propone design-system-agent lo más
+  parecidas a bouncewear, y el usuario elige viendo la versión actual y la nueva lado a lado.
+- Las reglas de la sección siguiente sobre colores de fondo, Fredoka/Atkinson, ilustraciones, logo
+  dibujado, píldoras, tritono y bloques verde/naranja quedan en revisión hasta que el usuario
+  valide el design system v2.
+
 ## Design system (paso 6, aprobado el 05-12-2026)
 
 - Detalle en docs/pipeline/06-design-system.md. Blanco y negro; verde #22B35B y naranja #FF6A13

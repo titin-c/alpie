@@ -318,3 +318,9 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       Vercel cuando exista la web en Next.js (a partir del paso 9/11). Hasta entonces, los bocetos
       se publican como página privada en claude.ai (opción A). Origen: pregunta "¿puedo visualizar
       la web en la nube?".
+- [ ] Design system v1.5 (estética pop) aparcado a medias en la rama `ds-v1.5-pop-sin-terminar`
+      (traslado del paso 8 interrumpido por el límite de uso). Reaprovechar su inventario de
+      componentes en el design system v2 "sport". Origen: rediseño pedido por el usuario el 06-12-2026.
+- [ ] Fotos reales para las secciones con imagen de fondo (Unsplash/Pexels, licencia comercial, sin
+      marcas): sus webs bloquean la descarga automática; hace falta una clave gratuita de su API o
+      que el usuario las descargue. Mientras tanto, huecos marcados "Foto". Origen: rediseño sport.
