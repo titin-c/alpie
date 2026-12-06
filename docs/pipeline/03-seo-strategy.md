@@ -1270,3 +1270,15 @@ con la selección del año anterior sin precios.
 | U3 | "creo que seria una categoria propia ofertas, donde puedas filtrar por categorias, etc." | Ofertas = sección propia del catálogo, `/ofertas/`, con filtro por categorías y demás filtros. "Más vendidas": sin respuesta, se vuelve a preguntar. |
 | U4 | "lo mismo una categoria que sea nike y que filtres por categorias etc... eso si cada tipo de categoria tiene unos subfiltros distintos. si seleccionas balones que sea tamaño color deporte, y si seleccionas otra cosa que muestre los filtros de su caracteristicas" | Marcas = sección propia del catálogo (`/nike/`…) con filtro por categorías; al elegir una categoría aparecen sus filtros propios (balones: talla, color, deporte; cada tipo, los de sus atributos). Pendiente: dónde vive "botas de fútbol nike" y las líneas/balones de competición. |
 | U5, U6 | Sin respuesta | Se vuelven a preguntar. |
+
+### Respuestas del usuario (06-12-2026, segunda vuelta)
+
+| Pregunta | Respuesta literal | Decisión |
+| --- | --- | --- |
+| Dónde vive "botas de fútbol nike" | "podrian llegar por las dos sitios con canonicos? o es mejor que no?" | Se llega desde los dos sitios, pero con **una sola URL**: `/botas-de-futbol/nike/`. El filtro "Botas" en `/nike/` (y en `/ofertas/`) enlaza a esa URL; cualquier variante con parámetros lleva canonical a ella. Motivo: el canonical es una sugerencia que Google puede ignorar; dos URL con el mismo listado reparten enlaces y rastreo. |
+| Modelos (Predator) y balones oficiales | "las adidas predator son unas zapatillas no dan para una categoria. seria una ficha no?" | No es categoría. Cada versión (Club, League, Pro, Elite…) es una ficha; la búsqueda "adidas predator" la cubre una **guía con consulta** (`/guias/adidas-predator/`: qué versión elegir + listado automático de todas las versiones), que enlaza a las fichas. Igual para balones oficiales. "Modelo" queda como filtro no indexable del catálogo. |
+| Más vendidas | "podemos crear una página de lo mas vendido y otra de ofertas con filtros, pero si la url ha de ser /botas-de-futbol-mas-vendidas/ se hace una guia con una query" | Secciones de catálogo `/ofertas/` y `/mas-vendidos/` con filtros (más vendidos solo con fuente válida). Búsquedas concretas ("botas de fútbol más vendidas", "ofertas botas de fútbol"): guía con consulta en `/guias/…`, si no la cubre ya la combinación del catálogo (ver revisión de canibalización). |
+| U5 | "a" | Guías de jugador en `/guias/botas-{jugador}/`, índice `/guias/botas-de-jugadores/`. |
+| U6 | "b" | `/guias/calendarios-de-adviento-de-futbol/`, padre Regalos. |
+
+Encargo del usuario: "revisar seo y canibalizacion en estos casos donde hay catalogo paginas y guias sobre lo mismo".
