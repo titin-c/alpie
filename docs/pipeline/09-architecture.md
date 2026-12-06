@@ -444,3 +444,14 @@ candado se verían en el editor con un candado y el motivo.
 - C) Con candado todas las secciones fijas (como lo planteaba ux-agent al principio); solo se
   añaden y quitan los bloques opcionales.
 
+
+### Respuestas a la segunda ronda (06-12-2026)
+
+Usuario: "a" a las tres → 1 A (banner de cookies propio), 2 A (acceso propio y protegido del agente
+en el panel, tipo servidor MCP, con código personal revocable), 3 A (candado en título/H1, aviso de
+afiliación donde haya enlaces a tiendas, listado principal en hubs, subcategorías, colecciones y
+regalos, y firma con fecha en guías y colecciones; el resto se puede apagar con aviso).
+
+Abierto en la misma respuesta: el usuario pide separar **catálogo** (categorías y productos) de
+**contenido** (publicaciones y landings) y pregunta si clasificar el contenido en carpetas es mejor
+para SEO. Pregunta de URL planteada el 06-12-2026; pendiente de respuesta (PENDIENTES §14).
