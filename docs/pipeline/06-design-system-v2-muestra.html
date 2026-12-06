@@ -10,7 +10,7 @@
 <!-- Solo para esta muestra: en la app la fuente se autoaloja con next/font. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 /* =========================================================================
    Tokens del design system v3.0 (docs/pipeline/06-design-system.md). Nombres de diseño, iguales que
@@ -310,6 +310,8 @@ p{margin:0 0 var(--esp-3)}
   .doc{padding-inline:var(--esp-8)}
   .titulo-pagina.doc-ej{font-size:var(--titulo-pagina-lg)}
 }
+/* Grosor máximo 600 (usuario, 06-12-2026) */
+:is(b,strong,th,dt,legend,h1,h2,h3,h4,h5,h6){font-weight:600}
 </style>
 </head>
 <body>
