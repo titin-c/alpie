@@ -477,6 +477,23 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .a-bloque-n { background: #C84A00; color: #FFF; padding: var(--esp-6) var(--esp-4); }
 .a-resp { border-left: 6px solid var(--a-verde); padding-left: var(--esp-4); }
 </style>
+<style>
+/* Hoja de decisiones (solo para revisar la muestra; no es un componente de la web) */
+.pq{border:1px solid var(--color-texto);padding:var(--esp-4);margin-top:var(--esp-4)}
+.pq legend{font-weight:700;padding:0 var(--esp-2)}
+.pq-ctx{margin:0 0 var(--esp-3)}
+.pq-op{display:flex;gap:var(--esp-2);align-items:flex-start;padding:var(--esp-2) 0;cursor:pointer}
+.pq-op input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#111}
+.pq-op:has(input:focus-visible){outline:3px solid #111;outline-offset:2px}
+.pq-rec{font-size:var(--texto-xs);font-weight:700;margin-left:var(--esp-1)}
+.pq-ver{display:inline-block;margin-top:var(--esp-2);font-weight:600}
+.pq-fin{position:sticky;bottom:0;background:#fff;border-top:1px solid #111;padding:var(--esp-3) 0;margin-top:var(--esp-4);display:flex;flex-wrap:wrap;gap:var(--esp-3);align-items:center;z-index:5}
+.pq-fin output{font-weight:600}
+.pq-btn{font:inherit;font-weight:700;background:#111;color:#fff;border:0;padding:12px 20px;cursor:pointer}
+.pq-btn:focus-visible{outline:2px solid #111;outline-offset:2px}
+.pq-volver{position:fixed;right:16px;bottom:16px;z-index:20;background:#111;color:#fff;font-weight:700;padding:10px 16px;text-decoration:none}
+.pq-volver:focus-visible{outline:2px solid #111;outline-offset:2px}
+</style>
 </head>
 <body>
 <svg class="sr" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
@@ -540,6 +557,18 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </div>
     </div>
   </header>
+
+  <!-- ================= 0. PREGUNTAS (hoja de decisiones) ================= -->
+  <section class="doc-sec" id="preguntas" aria-labelledby="preguntas-t">
+    <h2 id="preguntas-t">Tus decisiones: 13 preguntas</h2>
+    <p class="u-mt3">Cada pregunta tiene un enlace "Ver ejemplo" que te lleva a su parte de la muestra; el botón negro de abajo a la derecha te devuelve aquí. Elige una opción en cada una y pulsa "Copiar respuestas" para pegarlas en el chat. La opción A es la recomendada. Se recuerda lo que marcas en este navegador.</p>
+    <form id="pq-form" onsubmit="return false"><div id="pq-lista"></div>
+      <div class="pq-fin"><output id="pq-cuenta" aria-live="polite">0 de 13 respondidas</output><button class="pq-btn" type="button" id="pq-copiar">Copiar respuestas</button><output id="pq-copiado" aria-live="polite"></output></div>
+      <label class="u-mt3" for="pq-texto" style="display:block">Respuestas en texto (por si no se copian solas)</label>
+      <textarea id="pq-texto" rows="3" readonly style="width:100%;font:inherit;border:1px solid #111;padding:8px"></textarea>
+    </form>
+  </section>
+  <a class="pq-volver" href="#preguntas">Preguntas</a>
 
   <!-- ================= A. TIPOGRAFÍAS ================= -->
   <section class="doc-sec" id="tipos" aria-labelledby="tipos-t">
@@ -637,7 +666,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       <div class="muestra-color" style="--c:#B42318"><i></i><div><b>#B42318</b>Error (solo errores)</div></div>
       <div class="muestra-color" style="--c:#FBF3F2"><i></i><div><b>#FBF3F2</b>Campo con error enfocado</div></div>
     </div>
-    <h3 class="doc-sub">Contrastes de los pares que se usan (fórmula WCAG)</h3>
+    <h3 class="doc-sub" id="c-contrastes-de-los-pares-que-se">Contrastes de los pares que se usan (fórmula WCAG)</h3>
     <div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla de contrastes">
     <table>
       <thead><tr><th scope="col">Par (texto o elemento / fondo)</th><th scope="col">Ratio</th><th scope="col">Texto normal (4,5)</th><th scope="col">Texto grande y UI (3)</th><th scope="col">Uso</th></tr></thead>
@@ -664,7 +693,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </tbody>
     </table>
     </div>
-    <h3 class="doc-sub">Velo de foto: el peor caso</h3>
+    <h3 class="doc-sub" id="c-velo-de-foto-el-peor-caso">Velo de foto: el peor caso</h3>
     <div class="comparar">
       <div class="velo-demo" data-fondo-peor="#737373"><p>Texto blanco sobre un píxel blanco con el velo mínimo (55 % de negro): 4,76:1. Cumple AA para cualquier tamaño.</p></div>
       <p class="nota-demo">El velo de las fotos nunca baja del 55 % de negro donde hay texto y llega al 78 % abajo, donde van los títulos. Así el texto blanco cumple 4,5:1 aunque la foto tenga zonas blancas. Con un 45 % solo llegaría a 3,35:1 (vale únicamente para texto grande), así que no se usa: una sola regla para todos los tamaños. Verde sobre foto: no (sobre el peor caso da 1,7:1).</p>
@@ -676,7 +705,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
     <h2 id="lado-t">C. Lo actual (v1.4) y lo nuevo (v2.0), lado a lado</h2>
     <p class="u-mt3">Mismo componente, mismo comportamiento; cambia la forma. Los estados de foco se muestran fijos (marcados "foco") para poder compararlos; en la web aparecen al usar el teclado.</p>
 
-    <h3 class="doc-sub">Botones</h3>
+    <h3 class="doc-sub" id="c-botones">Botones</h3>
     <div class="comparar">
       <figure class="lado a"><figcaption class="rotulo">Actual · píldora, borde 2 px</figcaption>
         <div class="fila-demo"><button class="a-btn a-btn--p" type="button">Ver en la tienda</button><button class="a-btn" type="button">Comparar</button></div>
@@ -691,7 +720,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </figure>
     </div>
 
-    <h3 class="doc-sub">Campos</h3>
+    <h3 class="doc-sub" id="c-campos">Campos</h3>
     <div class="comparar">
       <figure class="lado a"><figcaption class="rotulo">Actual · píldora, fondo verde al enfocar</figcaption>
         <label class="campo"><span class="campo-l">Buscar en <span data-marca>Cortita y al pie</span></span><input class="a-campo-i" type="text" placeholder="Botas, balones, regalos…"></label>
@@ -704,7 +733,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </figure>
     </div>
 
-    <h3 class="doc-sub">Filtros (listado)</h3>
+    <h3 class="doc-sub" id="c-filtros-listado">Filtros (listado)</h3>
     <div class="comparar">
       <figure class="lado a"><figcaption class="rotulo">Actual · segmentado y chips en píldora</figcaption>
         <div class="a-seg"><button class="a-btn a-btn--m" type="button">Filtrar</button><button class="a-btn a-btn--m" type="button">Ordenar</button><button class="a-btn a-btn--m" type="button">Comparar</button></div>
@@ -717,7 +746,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </figure>
     </div>
 
-    <h3 class="doc-sub">Etiquetas</h3>
+    <h3 class="doc-sub" id="c-etiquetas">Etiquetas</h3>
     <div class="comparar">
       <figure class="lado a"><figcaption class="rotulo">Actual · píldora con tinte de color</figcaption>
         <div class="fila-demo"><span class="a-etq a-etq--n">Hay que saber su talla</span><span class="a-etq a-etq--v">Elige según su edad</span><span class="a-etq">Césped artificial</span></div>
@@ -728,7 +757,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </figure>
     </div>
 
-    <h3 class="doc-sub">Tarjeta de producto</h3>
+    <h3 class="doc-sub" id="c-tarjeta-de-producto">Tarjeta de producto</h3>
     <div class="comparar">
       <figure class="lado a"><figcaption class="rotulo">Actual</figcaption>
         <div class="comparar">
@@ -742,7 +771,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </figure>
     </div>
 
-    <h3 class="doc-sub">Drawer (acciones por la derecha; filtros y "Tus respuestas" por la izquierda)</h3>
+    <h3 class="doc-sub" id="c-drawer-acciones-por-la-derecha">Drawer (acciones por la derecha; filtros y "Tus respuestas" por la izquierda)</h3>
     <div class="comparar">
       <figure class="lado a"><figcaption class="rotulo">Actual</figcaption>
         <div class="mini-pantalla" aria-hidden="true"><p class="mini-fondo">Página</p><div class="mini-velo"></div>
@@ -761,7 +790,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </figure>
     </div>
 
-    <h3 class="doc-sub">Modal de aviso (fondo oscuro)</h3>
+    <h3 class="doc-sub" id="c-modal-de-aviso-fondo-oscuro">Modal de aviso (fondo oscuro)</h3>
     <div class="comparar">
       <figure class="lado a"><figcaption class="rotulo">Actual</figcaption>
         <div class="mini-pantalla" aria-hidden="true"><p class="mini-fondo">Página</p><div class="mini-velo"></div>
@@ -775,7 +804,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </figure>
     </div>
 
-    <h3 class="doc-sub">Migas (única navegación hacia atrás)</h3>
+    <h3 class="doc-sub" id="c-migas-unica-navegacion-hacia-a">Migas (única navegación hacia atrás)</h3>
     <div class="comparar">
       <figure class="lado a"><figcaption class="rotulo">Actual · 13 px, minúscula</figcaption>
         <p class="a-migas"><a href="#lado">Inicio</a> / <a href="#lado">Botas de fútbol</a> / <span>Para niños y niñas</span></p>
@@ -785,7 +814,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </figure>
     </div>
 
-    <h3 class="doc-sub">Carrusel (un solo componente)</h3>
+    <h3 class="doc-sub" id="c-carrusel-un-solo-componente">Carrusel (un solo componente)</h3>
     <div class="comparar">
       <figure class="lado a"><figcaption class="rotulo">Actual · flechas en círculo, posición en texto</figcaption>
         <ul class="a-carr" aria-hidden="true"><li><p class="a-titulo">Para 5 a 7 años</p><p class="nota-demo">Ideas por edad</p></li><li><p class="a-titulo">Para 8 a 10 años</p><p class="nota-demo">Ideas por edad</p></li><li><p class="a-titulo">Para 11 y 12 años</p><p class="nota-demo">Ideas por edad</p></li></ul>
@@ -833,7 +862,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </figure>
     </div>
 
-    <h3 class="doc-sub">Cabecera y logo</h3>
+    <h3 class="doc-sub" id="c-cabecera-y-logo">Cabecera y logo</h3>
     <div class="comparar">
       <figure class="lado a"><figcaption class="rotulo">Actual · cabecera verde, dibujo + nombre</figcaption>
         <div class="a-cab"><svg class="a-logo-peq" viewBox="0 0 40 48" aria-hidden="true"><use href="#sym-logo-peq"/></svg><span class="a-titulo" data-marca>Cortita y al pie</span></div>
@@ -846,7 +875,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </figure>
     </div>
 
-    <h3 class="doc-sub">Bloques destacados (antes verde y naranja)</h3>
+    <h3 class="doc-sub" id="c-bloques-destacados-antes-verde">Bloques destacados (antes verde y naranja)</h3>
     <div class="comparar">
       <figure class="lado a"><figcaption class="rotulo">Actual</figcaption>
         <div class="a-bloque-n"><p class="a-titulo">Regalos de Navidad y Reyes</p><p>Ideas por edad y por presupuesto.</p></div>
@@ -858,7 +887,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </figure>
     </div>
 
-    <h3 class="doc-sub">Respuesta corta</h3>
+    <h3 class="doc-sub" id="c-respuesta-corta">Respuesta corta</h3>
     <div class="comparar">
       <figure class="lado a"><figcaption class="rotulo">Actual · regla verde viva de 6 px</figcaption>
         <div class="a-resp"><p class="a-titulo">Respuesta corta</p><p>Elige la suela según el campo en el que juega.</p></div>
@@ -868,7 +897,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
       </figure>
     </div>
 
-    <h3 class="doc-sub">Iconos: Phosphor, tritono actual y negro sin tritono</h3>
+    <h3 class="doc-sub" id="c-iconos-phosphor-tritono-actual">Iconos: Phosphor, tritono actual y negro sin tritono</h3>
     <div class="tabla-scroll" tabindex="0" role="region" aria-label="Comparativa de iconos">
 <table class="iconos-tabla"><thead><tr><th scope="col">Versión</th><th scope="col">Flecha</th><th scope="col">Carrito</th><th scope="col">Ajustes</th><th scope="col">Regalo</th><th scope="col">Guardar</th><th scope="col">Compartir</th><th scope="col">Buscar</th><th scope="col">Balón</th><th scope="col">Camiseta</th><th scope="col">Zapatilla</th><th scope="col">Talla</th><th scope="col">Otra pestaña</th></tr></thead><tbody><tr><th scope="row">Actual: tritono (36 px)</th><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M190.0 217.8 L185.5 217.8 L181.0 215.8 L175.8 210.5 L173.8 206.0 L173.8 201.5 L175.2 197.5 L181.0 191.8 L185.5 189.8 L190.0 189.8 L194.5 191.8 L200.2 197.5 L201.8 201.5 L201.8 206.0 L199.8 210.5 L194.5 215.8 L190.0 217.8Z" fill="#FF6A13"/><path d="M94.0 217.8 L89.5 217.8 L85.0 215.8 L79.8 210.5 L77.8 206.0 L77.8 201.5 L79.2 197.5 L85.0 191.8 L89.5 189.8 L94.0 189.8 L98.5 191.8 L104.2 197.5 L105.8 201.5 L105.8 206.0 L103.8 210.5 L98.5 215.8 L94.0 217.8Z" fill="#22B35B"/><path d="M230.14,58.87A8,8,0,0,0,224,56H62.68L56.6,22.57A8,8,0,0,0,48.73,16H24a8,8,0,0,0,0,16h18L67.56,172.29a24,24,0,0,0,5.33,11.27,28,28,0,1,0,44.4,8.44h45.42A27.75,27.75,0,0,0,160,204a28,28,0,1,0,28-28H91.17a8,8,0,0,1-7.87-6.57L80.13,152h116a24,24,0,0,0,23.61-19.71l12.16-66.86A8,8,0,0,0,230.14,58.87ZM104,204a12,12,0,1,1-12-12A12,12,0,0,1,104,204Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,200,204Zm4-74.57A8,8,0,0,1,196.1,136H77.22L65.59,72H214.41Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M131.5 161.8 L124.0 161.8 L119.0 160.8 L112.0 157.8 L107.0 154.2 L100.8 148.0 L97.8 143.5 L95.2 138.0 L93.8 131.5 L93.8 124.0 L95.2 117.5 L100.8 107.5 L111.0 98.2 L116.0 95.8 L124.0 93.8 L131.5 93.8 L136.5 94.8 L144.5 98.2 L148.0 100.8 L154.2 107.0 L157.8 112.0 L160.2 117.5 L161.8 124.0 L161.8 131.0 L160.2 138.0 L154.8 148.0 L148.5 154.2 L143.5 157.8 L139.5 159.8 L131.5 161.8Z" fill="#FF6A13"/><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.21,107.21,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.71,107.71,0,0,0-26.25-10.87,8,8,0,0,0-7.06,1.49L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.21,107.21,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06Zm-16.1-6.5a73.93,73.93,0,0,1,0,8.68,8,8,0,0,0,1.74,5.48l14.19,17.73a91.57,91.57,0,0,1-6.23,15L187,173.11a8,8,0,0,0-5.1,2.64,74.11,74.11,0,0,1-6.14,6.14,8,8,0,0,0-2.64,5.1l-2.51,22.58a91.32,91.32,0,0,1-15,6.23l-17.74-14.19a8,8,0,0,0-5-1.75h-.48a73.93,73.93,0,0,1-8.68,0,8,8,0,0,0-5.48,1.74L100.45,215.8a91.57,91.57,0,0,1-15-6.23L82.89,187a8,8,0,0,0-2.64-5.1,74.11,74.11,0,0,1-6.14-6.14,8,8,0,0,0-5.1-2.64L46.43,170.6a91.32,91.32,0,0,1-6.23-15l14.19-17.74a8,8,0,0,0,1.74-5.48,73.93,73.93,0,0,1,0-8.68,8,8,0,0,0-1.74-5.48L40.2,100.45a91.57,91.57,0,0,1,6.23-15L69,82.89a8,8,0,0,0,5.1-2.64,74.11,74.11,0,0,1,6.14-6.14A8,8,0,0,0,82.89,69L85.4,46.43a91.32,91.32,0,0,1,15-6.23l17.74,14.19a8,8,0,0,0,5.48,1.74,73.93,73.93,0,0,1,8.68,0,8,8,0,0,0,5.48-1.74L155.55,40.2a91.57,91.57,0,0,1,15,6.23L173.11,69a8,8,0,0,0,2.64,5.1,74.11,74.11,0,0,1,6.14,6.14,8,8,0,0,0,5.1,2.64l22.58,2.51a91.32,91.32,0,0,1,6.23,15l-14.19,17.74A8,8,0,0,0,199.87,123.66Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M119.5 201.8 L56.0 201.8 L53.8 199.5 L53.8 136.0 L56.0 133.8 L119.5 133.8 L121.8 136.0 L121.8 199.5 L119.5 201.8Z" fill="#FF6A13"/><path d="M215.5 121.8 L136.0 121.8 L133.8 119.5 L133.8 88.0 L136.0 85.8 L215.5 85.8 L217.8 88.0 L217.8 119.5 L215.5 121.8Z" fill="#22B35B"/><path d="M119.5 121.8 L40.0 121.8 L37.8 119.5 L37.8 88.0 L40.0 85.8 L119.5 85.8 L121.8 88.0 L121.8 119.5 L119.5 121.8Z" fill="#FF6A13"/><path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M66.5 153.8 L61.0 153.8 L56.5 152.8 L49.5 149.2 L41.2 140.5 L37.8 131.0 L38.2 122.0 L42.2 113.5 L51.0 105.2 L55.0 103.2 L61.0 101.8 L69.5 102.2 L78.5 106.8 L86.2 115.0 L88.2 119.0 L89.8 125.0 L89.2 133.5 L84.8 142.5 L76.5 150.2 L72.5 152.2 L66.5 153.8Z" fill="#FF6A13"/><path d="M178.5 81.8 L173.0 81.8 L168.5 80.8 L161.5 77.2 L153.2 68.5 L149.8 59.0 L150.2 50.0 L154.2 41.5 L163.0 33.2 L167.0 31.2 L173.0 29.8 L181.5 30.2 L190.5 34.8 L198.2 43.0 L200.2 47.0 L201.8 53.0 L201.2 61.5 L196.8 70.5 L188.5 78.2 L184.5 80.2 L178.5 81.8Z" fill="#22B35B"/><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M146.5 153.8 L109.0 153.8 L106.2 151.0 L95.2 118.5 L101.5 113.2 L127.5 95.8 L154.0 113.2 L160.2 118.5 L149.2 151.0 L146.5 153.8Z" fill="#FF6A13"/><path d="M170.0 108.2 L168.5 108.2 L136.5 86.2 L133.8 83.5 L133.8 68.0 L136.5 65.2 L164.5 46.2 L171.5 49.2 L178.5 53.8 L185.5 59.2 L195.8 69.5 L186.2 101.0 L182.5 104.2 L170.0 108.2Z" fill="#22B35B"/><path d="M87.0 108.2 L73.0 104.2 L69.2 101.0 L59.8 69.5 L70.0 59.2 L77.0 53.8 L84.0 49.2 L91.0 46.2 L119.0 65.2 L121.8 68.0 L121.8 83.5 L119.0 86.2 L87.0 108.2Z" fill="#FF6A13"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm76.52,147.42H170.9l-9.26-12.76,12.63-36.78,15-4.89,26.24,20.13A87.38,87.38,0,0,1,204.52,171.42Zm-164-34.3L66.71,117l15,4.89,12.63,36.78L85.1,171.42H51.48A87.38,87.38,0,0,1,40.47,137.12Zm10-50.64,5.51,18.6L40.71,116.77A87.33,87.33,0,0,1,50.43,86.48ZM109,152,97.54,118.65,128,97.71l30.46,20.94L147,152Zm91.07-46.92,5.51-18.6a87.33,87.33,0,0,1,9.72,30.29Zm-6.2-35.38-9.51,32.08-15.07,4.89L136,83.79V68.21l29.09-20A88.58,88.58,0,0,1,193.86,69.7ZM146.07,41.87,128,54.29,109.93,41.87a88.24,88.24,0,0,1,36.14,0ZM90.91,48.21l29.09,20V83.79L86.72,106.67l-15.07-4.89L62.14,69.7A88.58,88.58,0,0,1,90.91,48.21ZM63.15,187.42H83.52l7.17,20.27A88.4,88.4,0,0,1,63.15,187.42ZM110,214.13,98.12,180.71,107.35,168h41.3l9.23,12.71-11.83,33.42a88,88,0,0,1-36.1,0Zm55.36-6.44,7.17-20.27h20.37A88.4,88.4,0,0,1,165.31,207.69Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M220.5 113.8 L200.0 113.8 L197.8 111.5 L197.8 53.5 L200.0 51.2 L239.5 72.8 L241.8 75.0 L222.8 111.5 L220.5 113.8Z" fill="#FF6A13"/><path d="M55.5 113.8 L35.0 113.8 L32.8 111.5 L13.8 75.0 L16.0 72.8 L55.5 51.2 L57.8 53.5 L57.8 111.5 L55.5 113.8Z" fill="#22B35B"/><path d="M247.59,61.22,195.83,33A8,8,0,0,0,192,32H160a8,8,0,0,0-8,8,24,24,0,0,1-48,0,8,8,0,0,0-8-8H64a8,8,0,0,0-3.84,1L8.41,61.22A15.76,15.76,0,0,0,1.82,82.48l19.27,36.81A16.37,16.37,0,0,0,35.67,128H56v80a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V128h20.34a16.37,16.37,0,0,0,14.58-8.71l19.27-36.81A15.76,15.76,0,0,0,247.59,61.22ZM35.67,112a.62.62,0,0,1-.41-.13L16.09,75.26,56,53.48V112ZM184,208H72V48h16.8a40,40,0,0,0,78.38,0H184Zm36.75-96.14a.55.55,0,0,1-.41.14H200V53.48l39.92,21.78Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M239.5 193.8 L40.0 193.8 L37.8 191.5 L37.8 176.0 L40.0 173.8 L239.5 173.8 L241.8 176.0 L241.8 191.5 L239.5 193.8Z" fill="#FF6A13"/><path d="M228.65,129.11l-60.73-20.24a24,24,0,0,1-14.32-13L130.39,41.6s0-.07,0-.1A16,16,0,0,0,110.25,33L34.53,60.49A16.05,16.05,0,0,0,24,75.53V192a16,16,0,0,0,16,16H240a16,16,0,0,0,16-16V167.06A40,40,0,0,0,228.65,129.11ZM115.72,48l7.11,16.63-21.56,7.85A8,8,0,0,0,104,88a7.91,7.91,0,0,0,2.73-.49l22.4-8.14,4.74,11.07-16.6,6A8,8,0,0,0,120,112a7.91,7.91,0,0,0,2.73-.49l17.6-6.4a40.24,40.24,0,0,0,7.68,10l-14.74,5.36A8,8,0,0,0,136,136a8.14,8.14,0,0,0,2.73-.48l28-10.18,56.87,18.95A24,24,0,0,1,238.93,160H40V75.53ZM40,192h0V176H240v16Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></svg></td></tr>
 <tr><th scope="row">Nuevo: regular negro (36 px)</th><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-shopping-cart"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-gear"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-gift"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-heart"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-share-network"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-magnifying-glass"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-soccer-ball"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-t-shirt"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-sneaker"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-ruler"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-arrow-square-out"/></svg></td></tr>
@@ -1009,6 +1038,33 @@ document.querySelectorAll('[data-carrusel]').forEach(c => {
     if (reducir) parar(); else arrancar();
   }
 });
+</script>
+<script>
+{
+const Q=[
+ ['Tipografía','La referencia usa Gilroy, que es de pago; buscamos la gratuita más parecida. Con el selector de arriba de la página ves toda la muestra con cada una.','#tipos',[['Plus Jakarta Sans','la que mejor se lee en textos largos; cifras de precio que no cambian de ancho; algo menos parecida a Gilroy'],['Outfit','la más parecida a Gilroy en titulares; en texto largo se ve más pequeña'],['Urbanist','parecida, pero sus cifras cambian de ancho y los precios no se alinean']]],
+ ['Formas nuevas','Esquinas rectas, bordes de 1 px, botones en minúscula y mayúsculas solo en titulares, menú, rótulos, marca y migas. La sección C pone lo actual al lado de lo nuevo.','#lado',[['Todo lo nuevo',''],['Lo nuevo salvo algunos componentes','dime cuáles se quedan como ahora en el chat'],['Mantener las formas actuales','cambiar solo colores y letra']]],
+ ['Grosor de los iconos','Phosphor en negro (o blanco sobre negro), sin los colores del tritono. La tabla los enseña a 36, 24, 20 y 16 px.','#c-iconos-phosphor-tritono-actual',[['Regular (fino)','casa con los bordes de 1 px y con la referencia'],['Bold (grueso)','como ahora; pesa más que los bordes nuevos']]],
+ ['Foco del teclado en el botón negro','Al navegar con teclado se marca el elemento activo. El naranja de antes desaparece. Mira "Foco A" y "Foco B" en Botones.','#c-botones',[['Foco A','línea negra fina separada 2 px del botón'],['Foco B','línea verde gruesa pegada al botón; se ve más, pero puede parecer "elegido"']]],
+ ['Aviso de precio antiguo','Cuando un precio se comprobó hace más de 24 h sale un triángulo con "Hace 3 días · puede haber cambiado". Antes iba en naranja oscuro. Se ve en la tarjeta de producto.','#c-tarjeta-de-producto',[['En negro con el triángulo','el icono y el texto ya avisan'],['Naranja oscuro solo para este aviso','como excepción a la paleta']]],
+ ['Qué sustituye a los bloques verdes y naranjas','Con "nada de fondos de color", los bloques destacados pasan a foto oscurecida o a negro.','#c-bloques-destacados-antes-verde',[['Foto en temporada, categorías y "Cómo elegimos"; negro en el resto','"Ideas por edad", ruleta, "¿Para quién es?", ayudas de talla y de elección, "Balones por talla" y "Te han compartido". Nunca dos oscuros seguidos'],['Todos negros','sin fotos de fondo hasta tener las fotos elegidas'],['Otro reparto','dímelo en el chat']]],
+ ['Cabecera','En el paso 8 aprobaste la verde oscuro; con la paleta nueva el verde ya no va de fondo. La referencia la tiene blanca.','#c-cabecera-y-logo',[['Blanca','logo a la izquierda y menú en mayúsculas, como bouncewear'],['Negra','logo y menú en blanco']]],
+ ['Negro de la web','La referencia usa un negro algo suave. Propuesta: #111111 para texto, botones y fondos negros; contraste 18,9:1.','#color',[['#111111','cansa menos la vista; casi no se nota'],['Negro puro #000000','']]],
+ ['Qué va donde había ilustraciones','Había dibujos en productos sin foto, estados vacíos, opciones del asistente (césped, tierra, pista), la ruleta, las guías y la imagen para compartir en redes. No hay ejemplo visual: se describe aquí.',null,[['Sin dibujos','productos sin foto: hueco gris con el tipo ("BOTAS"); estados vacíos: solo texto; asistente: opciones solo texto; ruleta: bloque negro donde cambian las ideas; guías: esquemas de línea negra solo donde haga falta; imagen para redes: título sobre negro'],['Fotos de banco en todo','también una por tipo de producto y por opción del asistente; más trabajo de selección']]],
+ ['Listado de productos','En el paso 8 aprobaste el listado en filas (foto a la izquierda, datos a la derecha) para ver 2-3 productos en la primera pantalla del móvil. La referencia usa rejilla. La portada D enseña la rejilla.','#c-tarjeta-de-producto',[['Filas, con la estética nueva','se mantiene la estructura aprobada'],['Rejilla de 2 columnas en móvil y 4 en escritorio','como la referencia; cambia la estructura y hay que volver a medir la primera pantalla']]],
+ ['Logo y favicon','El logo es solo el nombre en la letra de la web, en negrita. El icono de la pestaña del navegador necesita algo que quepa en 16 px.','#c-cabecera-y-logo',[['"Cortita y al pie" en caja normal','favicon "CyP" en blanco sobre negro'],['"CORTITA Y AL PIE" en mayúsculas','favicon igual'],['Otra idea para el favicon','dímela en el chat']]],
+ ['Texto "Disponible" en las ofertas','Sobre blanco solo vale el verde oscuro #0A6A30 como texto pequeño (6,7:1). Es el único texto verde sobre blanco.','#color',[['Verde oscuro con un check',''],['En negro','el verde solo sobre negro, en reglas y barras']]],
+ ['Carrusel que avanza solo ("Ideas por edad")','Es el único que se mueve solo (cada 5 s) y tiene pausa. La referencia usa pestañas numeradas "01 NOMBRE" con una barra que se llena.','#c-carrusel-un-solo-componente',[['Como los demás','posición "01 / 08", barra verde que avanza y pausa; sin controles nuevos'],['Pestañas numeradas como la referencia','más parecido; añade un botón por idea']]]
+];
+const L='ABC',lista=document.getElementById('pq-lista');
+let guardado={};try{guardado=JSON.parse(localStorage.getItem('pq-v2')||'{}')}catch(e){}
+lista.innerHTML=Q.map(([t,c,h,ops],i)=>`<fieldset class="pq"><legend>${i+1}. ${t}</legend><p class="pq-ctx">${c}</p>${ops.map(([o,d],j)=>`<label class="pq-op"><input type="radio" name="q${i+1}" value="${L[j]}"${guardado['q'+(i+1)]===L[j]?' checked':''}><span><strong>${L[j]})</strong> ${o}${j===0?'<span class="pq-rec">(recomendada)</span>':''}${d?` — ${d}`:''}</span></label>`).join('')}${h?`<a class="pq-ver" href="${h}">Ver ejemplo</a>`:''}</fieldset>`).join('');
+const form=document.getElementById('pq-form'),cuenta=document.getElementById('pq-cuenta'),txt=document.getElementById('pq-texto');
+function leer(){const r={};Q.forEach((_,i)=>{const x=form.querySelector(`input[name="q${i+1}"]:checked`);if(x)r['q'+(i+1)]=x.value});return r}
+function pintar(){const r=leer();cuenta.textContent=`${Object.keys(r).length} de ${Q.length} respondidas`;txt.value=Q.map((_,i)=>`${i+1} ${r['q'+(i+1)]||'?'}`).join(', ');try{localStorage.setItem('pq-v2',JSON.stringify(r))}catch(e){}}
+form.addEventListener('change',pintar);pintar();
+document.getElementById('pq-copiar').addEventListener('click',()=>{const o=document.getElementById('pq-copiado');const ok=()=>o.textContent='Copiadas. Pégalas en el chat.';const ko=()=>{txt.select();o.textContent='No se pudieron copiar solas: cópialas del recuadro.'};try{navigator.clipboard.writeText(txt.value).then(ok,ko)}catch(e){ko()}});
+}
 </script>
 </body>
 </html>
