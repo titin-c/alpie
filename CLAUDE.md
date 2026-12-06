@@ -181,6 +181,11 @@ el campo queda vacío).
   sin iconos ni logo dentro de círculos blancos; líneas del mismo grosor que el trazo de las
   flechas de los iconos; sin líneas bajo los títulos ni en el menú principal; en carruseles, línea
   vertical a la izquierda de cada item.
+- Logo: un solo SVG con variantes por fondo (colores con variables CSS; sin invertir ni poner
+  círculo): sobre verde, contorno negro con rellenos blanco y naranja; sobre blanco o naranja,
+  contorno negro con adornos verdes; sobre negro, sin contorno, cara y piernas blancas, ojos y
+  boca negros, zapatos verdes.
+- En escritorio, botones con el ancho de su texto (nada de botones a todo el ancho).
 - Palabras sustituibles por icono ("Cerrar" → X) se sustituyen, con nombre accesible y tooltip.
   Etiquetas que no aportan, fuera o como icono + tooltip; textos informativos largos, acortados o
   icono + tooltip (que también se abra con el dedo y con el teclado).
