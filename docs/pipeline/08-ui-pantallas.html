@@ -803,6 +803,76 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
 .drawer-pie{flex-wrap:wrap}
 .drawer-pie .btn{flex:1 0 auto}
 @media (max-width:407px){.lienzos > .lienzo-movil{width:calc(100% + 2 * var(--esp-4));max-width:none}}
+
+/* =========================================================================
+   v2, segunda ronda (06-12-2026): color de verdad con letra blanca, tamaños de botón,
+   carrusel único y controles pequeños.
+   ========================================================================= */
+:root{
+  /* PROPUESTOS: fondos de bloque destacados. Reutilizan los tonos oscuros de marca del design system. */
+  --color-bloque-verde:var(--color-foco-verde);     /* #198443: blanco 4,75:1, negro 4,42:1 */
+  --color-bloque-naranja:var(--color-foco-naranja); /* #C84A00: blanco 4,73:1, negro 4,44:1 */
+  /* PROPUESTOS: tamaños de botón (alto visible). La zona táctil de S y M se amplía 4 px por lado sin tapar nada. */
+  --boton-alto-s:32px;
+  --boton-alto-m:40px;
+  --boton-alto-l:48px; /* = --control-alto */
+}
+
+/* 1. Sin tintes en bloques: los "-suave" ya no se usan como fondo de sección */
+.fondo-verde-suave,.fondo-naranja-suave{background:none}
+.temporada,.banda{background:var(--color-bloque-verde)}
+.fondo-verde{background:var(--color-bloque-verde)}
+.fondo-naranja,.temporada.fondo-naranja,.banda.fondo-naranja{background:var(--color-bloque-naranja)}
+/* Letra, iconos, líneas y enlaces blancos sobre el bloque; el foco sigue siendo negro (4,4:1 sobre los dos) */
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda){color:var(--color-sobre-accion);
+  --color-texto-secundario:var(--color-sobre-accion);--color-aviso-texto:var(--color-sobre-accion);
+  --color-separador-fuerte:var(--color-sobre-accion);--color-separador:var(--color-sobre-accion);border-color:var(--color-sobre-accion)}
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda) :focus-visible{outline-color:var(--color-texto)}
+/* Botones dentro de un bloque de color: blanco (principal) o contorno blanco (secundario). Foco negro. */
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda) .btn--primario{background:var(--color-fondo);color:var(--color-texto);border-color:var(--color-fondo)}
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda) .btn--primario:hover{background:var(--color-fondo-sutil);border-color:var(--color-fondo-sutil)}
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda) .btn--secundario{background:transparent;color:var(--color-sobre-accion);border-color:var(--color-sobre-accion)}
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda) .btn--secundario:hover{background:var(--color-accion);border-color:var(--color-accion)}
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda) .btn:focus-visible{border-color:var(--color-texto);box-shadow:0 0 0 2px var(--color-texto)}
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda) .btn-icono{border-color:var(--color-sobre-accion);background:transparent;color:var(--color-sobre-accion)}
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda) .btn-icono:hover{background:var(--color-accion);border-color:var(--color-accion)}
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda) .btn-icono[aria-disabled="true"]{border-color:var(--color-sobre-accion);color:var(--color-sobre-accion);opacity:1;border-style:dashed}
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda) .btn-icono:focus-visible{border-color:var(--color-texto);box-shadow:0 0 0 2px var(--color-texto)}
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda) .etq{color:var(--color-texto)} /* las etiquetas conservan su relleno claro y su texto negro */
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda) .ejemplo{color:var(--color-sobre-accion)}
+/* Ilustraciones dentro de bloques de color: sobre un círculo blanco, para que se vean sus colores */
+:is(.fondo-verde,.fondo-naranja,.temporada,.banda) :is(.coleccion-ilus,.temporada-ilus,.vacio-ilus,.asis-lado > svg,.guia-ilus,.rueda){background:var(--color-fondo);border-radius:var(--radio-pastilla);padding:6%}
+.ruleta.fondo-naranja .ruleta-img{background:var(--color-fondo)}
+.ruleta.fondo-naranja .ruleta-resultado.en-espera .ruleta-idea-t{color:var(--color-sobre-accion)}
+
+/* 2. Cabecera verde: #198443 con logo, texto e iconos blancos */
+html:not(.cab-blanca) .cab{background:var(--color-bloque-verde);color:var(--color-sobre-accion)}
+html:not(.cab-blanca) .cab .logo-simbolo{background:var(--color-fondo);border-radius:var(--radio-pastilla);padding:3px;width:44px;height:44px}
+html:not(.cab-blanca) .cab .nav{border-top-color:var(--color-sobre-accion)}
+html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-accion)}
+html:not(.cab-blanca) .cab .buscador{color:var(--color-texto)}
+html:not(.cab-blanca) .cab :focus-visible{outline-color:var(--color-texto)}
+
+/* 3. Tamaños de botón */
+.btn--s,.btn--m,.btn--compacto{padding:var(--esp-1) var(--esp-4);font-size:var(--texto-sm)}
+.btn--s{min-height:var(--boton-alto-s);padding:2px var(--esp-3)}
+.btn--m,.btn--compacto{min-height:var(--boton-alto-m)}
+.btn--s::before,.btn--m::before,.btn--compacto::before{content:"";position:absolute;inset:-4px}
+.segmentado > .btn::before{inset:-4px 0}
+.btn--s .btn-ico{width:16px;height:16px;margin-left:var(--esp-1)}
+.tramo{min-height:var(--boton-alto-m)}
+.chip{min-height:var(--boton-alto-m)}
+
+/* 4. Carrusel único: controles pequeños (32 px visibles, 40 px de zona táctil) y siempre en el pie */
+.carrusel .btn-icono{position:relative;width:var(--boton-alto-s);height:var(--boton-alto-s)}
+.carrusel .btn-icono::before{content:"";position:absolute;inset:-4px}
+.carrusel .btn-icono .icono{width:16px;height:16px}
+.carrusel-ctl{gap:var(--esp-2)}
+.carrusel-pie{min-height:var(--boton-alto-m)}
+.carrusel-cab{display:block;border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)}
+/* Aviso del boceto al pulsar un enlace de ejemplo (no es parte de la web) */
+.aviso-enlace{position:absolute;left:var(--esp-4);right:var(--esp-4);top:var(--esp-4);z-index:45;margin:0;padding:var(--esp-2) var(--esp-3);background:var(--color-accion);color:var(--color-sobre-accion);font-size:var(--texto-xs);text-align:center}
+.aviso-enlace[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -969,6 +1039,7 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
 </template>
 
 <template id="inc-capas">
+  <p class="aviso-enlace" role="status" data-aviso-enlace hidden></p>
   <div class="velo" hidden data-velo></div>
   <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="bus-t" data-capa="buscar" hidden>
     <div class="drawer-cab"><h2 class="drawer-t" id="bus-t" tabindex="-1">Buscar</h2><button class="enlace-accion" type="button" data-cierra>Cerrar</button></div>
@@ -1027,7 +1098,7 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
         <a class="btn btn--primario" href="#p4"><span class="btn-t">Ver regalos</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
       </section>
 
-      <div class="bloque fondo-verde-suave" data-estados="normal previa sintemporada"><div data-gen="carr:po-ideas"></div></div>
+      <div class="bloque fondo-verde" data-estados="normal previa sintemporada"><div data-gen="carr:po-ideas"></div></div>
       <div class="bloque"><div data-gen="carr:po-prod"></div></div>
       <div class="bloque" data-estados="normal sintemporada"><div data-gen="carr:po-sel"></div></div>
       <div class="bloque" data-estados="previa"><div data-gen="carr:po-sel-previa"></div></div>
@@ -1036,7 +1107,7 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
         <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
         <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
       </div>
-      <div class="bloque fondo-naranja-suave" data-estados="normal sintemporada"><div data-gen="carr:po-precio"></div></div>
+      <div class="bloque" data-estados="normal sintemporada"><div data-gen="carr:po-precio"></div></div>
 
       <section class="bloque fondo-verde aparece" aria-labelledby="po-conf-t">
         <h2 class="seccion-t" id="po-conf-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">Cómo elegimos</h2>
@@ -1119,7 +1190,7 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
         <p class="firma">Actualizado el <time datetime="2026-12-05">05/12/2026</time> · Equipo <span data-marca>Cortita y al pie</span></p>
       </section>
 
-<div class="bloque fondo-naranja-suave"><div data-gen="carr:li-lat"></div></div>
+<div class="bloque"><div data-gen="carr:li-lat"></div></div>
 
       <section class="bloque" aria-labelledby="li-mas-t">
         <h2 class="seccion-t" id="li-mas-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">Antes de comprar</h2>
@@ -1335,7 +1406,7 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
         </div>
 
         <div class="ficha-texto">
-          <section class="fondo-naranja-suave" aria-labelledby="fi-quien-t" style="margin:var(--esp-6) calc(-1 * var(--esp-4)) 0;padding:var(--esp-6) var(--esp-4)">
+          <section class="fondo-naranja" aria-labelledby="fi-quien-t" style="margin:var(--esp-6) calc(-1 * var(--esp-4)) 0;padding:var(--esp-6) var(--esp-4)">
             <h2 class="seccion-t seccion-t--sm" id="fi-quien-t" style="margin-bottom:var(--esp-3)">¿Para quién es?</h2>
             <div class="si-no">
               <div><h3>Sí, si…</h3><ul><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-si"/></svg><span><span class="ejemplo">Ejemplo</span> Juega en césped artificial casi siempre.</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-si"/></svg><span>Todavía no se ata los cordones.</span></li></ul></div>
@@ -1370,7 +1441,7 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
       </div>
 
       <div class="bloque" data-estados="normal cargando error talla e5 sintalla regalo previa"><div data-gen="carr:fi-ver"></div></div>
-      <div class="bloque fondo-verde-suave"><div data-gen="carr:fi-alt"></div></div>
+      <div class="bloque"><div data-gen="carr:fi-alt"></div></div>
       <section class="bloque" aria-labelledby="fi-tam-t">
         <h2 class="seccion-t" id="fi-tam-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">También está en</h2>
         <ul class="accesos" style="border-top:0">
@@ -1486,7 +1557,7 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
       </section>
       <div class="bloque" data-estados="normal tramo sinruleta compartida" style="padding-top:var(--esp-6)"><div data-gen="carr:re-casa"></div></div>
 
-      <section class="ruleta bloque fondo-naranja-suave" aria-labelledby="re-ru-t" data-ruleta data-estados="normal tramo compartida" >
+      <section class="ruleta bloque fondo-naranja" aria-labelledby="re-ru-t" data-ruleta data-estados="normal tramo compartida" >
           <div class="ruleta-cab">
             <svg class="rueda" viewBox="0 0 120 120" aria-hidden="true" data-rueda><use href="#sym-rueda"/></svg>
             <div>
@@ -1528,7 +1599,7 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
 
       <div data-estados="normal tramo sinruleta compartida">
         <div class="bloque"><div data-gen="carr:re-equipo"></div></div>
-        <div class="bloque fondo-verde-suave"><div data-gen="carr:re-perso"></div><p class="linea-reloj"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg><span>Los personalizados suelen tardar más: compruébalo en la tienda.</span></p></div>
+        <div class="bloque"><div data-gen="carr:re-perso"></div><p class="linea-reloj"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg><span>Los personalizados suelen tardar más: compruébalo en la tienda.</span></p></div>
         <div class="bloque"><div data-gen="carr:re-entrenar"></div></div>
       </div>
 
@@ -1620,12 +1691,12 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
             <details><summary><span><span class="ejemplo">Ejemplo</span> ¿Qué balón compro para un niño de 5 años?</span></summary><p>Respuesta con fuente, aprobada por el equipo.</p></details>
           </div>
         </article>
-        <aside class="guia-lado fondo-verde-suave" aria-label="Balones" style="padding:var(--esp-6);display:grid;gap:var(--esp-4);justify-items:start">
+        <aside class="guia-lado fondo-verde" aria-label="Balones" style="padding:var(--esp-6);display:grid;gap:var(--esp-4);justify-items:start">
           <svg class="guia-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-balon"/></svg>
           <a class="btn btn--primario" href="#pendiente"><span class="btn-t">Ver balones</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
         </aside>
       </div>
-      <div class="bloque fondo-naranja-suave"><div data-gen="carr:gu-tallas"></div></div>
+      <div class="bloque"><div data-gen="carr:gu-tallas"></div></div>
       <div class="bloque" data-estados="normal sinfuente"><div data-gen="carr:gu-prod"></div></div>
     </main>
     <div data-incluir="pie"></div>
@@ -1894,21 +1965,21 @@ function fila(k,i,o={}){
     <button class="boton-icono btn-guardar" type="button" aria-pressed="false" aria-label="Guardar en mi lista: ${p.n}"><svg class="icono icono-corazon" viewBox="0 0 24 24" style="width:24px;height:24px" aria-hidden="true"><use href="#i24-corazon"/></svg></button>
   </li>`;
 }
-const tesela=(k,i,pr)=>{const p=P[k];return `<div class="tesela aparece" style="--i:${i}"><div class="tesela-img"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${p.s}"/></svg></div><p class="tesela-nombre"><a href="#p3">${EJ} ${p.n}</a></p><p class="tesela-motivo">${p.m}</p><div class="etqs">${etqs(p.e.filter(([t])=>t!=='m'))}</div>${precio(pr||p.p)}</div>`;};
-const coleccion=([s,t,d,h],i)=>`<a class="coleccion aparece" href="${h}" style="--i:${i}"><svg class="coleccion-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#${s}"/></svg><span class="coleccion-t">${t}</span><span class="coleccion-d">${d}</span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a>`;
+const tesela=(k,i,pr)=>{const p=P[k];return `<div class="tesela"><div class="tesela-img"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${p.s}"/></svg></div><p class="tesela-nombre"><a href="#p3">${EJ} ${p.n}</a></p><p class="tesela-motivo">${p.m}</p><div class="etqs">${etqs(p.e.filter(([t])=>t!=='m'))}</div>${precio(pr||p.p)}</div>`;};
+const coleccion=([s,t,d,h],i)=>`<a class="coleccion" href="${h}"><svg class="coleccion-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#${s}"/></svg><span class="coleccion-t">${t}</span><span class="coleccion-d">${d}</span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a>`;
 function carr(id,c){
   let items;
-  if(c.tipo==='tes') items=c.items.map((k,i)=>`<li>${tesela(k,i,c.precio)}</li>`);
-  else if(c.tipo==='col') items=c.items.map((x,i)=>`<li>${coleccion(x,i)}</li>`);
-  else items=[1,2,3].map(n=>`<li><figure class="galeria-img"><svg viewBox="0 0 120 120" role="img" aria-label="Ejemplo: foto ${n} del producto (en la web, la imagen del feed o de Amazon con su texto alternativo)"><use href="#sym-bota"/></svg></figure></li>`);
-  const pausa=c.auto?`<button class="btn btn--secundario btn--compacto carrusel-pausa" type="button"><span class="btn-t btn-dos"><span data-t-pausar>Pausar</span><span data-t-reanudar data-oculto>Reanudar</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-pausa"/></svg></button>`:'';
+  if(c.tipo==='tes') items=c.items.map((k,i)=>`<li class="aparece" style="--i:${i}">${tesela(k,i,c.precio)}</li>`);
+  else if(c.tipo==='col') items=c.items.map((x,i)=>`<li class="aparece" style="--i:${i}">${coleccion(x,i)}</li>`);
+  else items=[1,2,3].map((n,i)=>`<li class="aparece" style="--i:${i}"><figure class="galeria-img"><svg viewBox="0 0 120 120" role="img" aria-label="Ejemplo: foto ${n} del producto (en la web, la imagen del feed o de Amazon con su texto alternativo)"><use href="#sym-bota"/></svg></figure></li>`);
+  const pausa=c.auto?`<button class="btn btn--secundario btn--s carrusel-pausa" type="button"><span class="btn-t btn-dos"><span data-t-pausar>Pausar</span><span data-t-reanudar data-oculto>Reanudar</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-pausa"/></svg></button>`:'';
   const ctl=`<div class="carrusel-ctl">${pausa}<button class="btn-icono carrusel-ant" type="button" aria-label="Anterior" aria-controls="${id}-p">${ico('izq')}</button><button class="btn-icono carrusel-sig" type="button" aria-label="Siguiente" aria-controls="${id}-p">${ico('der')}</button></div>`;
   const nombre=c.sinTitulo?`aria-label="${c.t}"`:`aria-labelledby="${id}-t"`;
   const tit=c.sinTitulo?'':`<h2 class="seccion-t" id="${id}-t">${c.t}</h2>`;
   return `<section class="carrusel ${c.clase||''}" aria-roledescription="carrusel" ${nombre} data-carrusel ${c.auto?`data-auto="${c.auto}"`:''}>
-    ${c.abajo?tit:`<div class="carrusel-cab">${tit}${ctl}</div>`}
+    ${tit?`<div class="carrusel-cab">${tit}</div>`:''}
     <ul class="carrusel-pista" id="${id}-p">${items.join('')}</ul>
-    <div class="carrusel-pie"><p class="carrusel-pos" aria-hidden="true"></p>${c.abajo?ctl:(c.pie||'')}</div>
+    <div class="carrusel-pie"><p class="carrusel-pos" aria-hidden="true"></p>${ctl}</div>${c.pie?`<p style="margin:0">${c.pie}</p>`:''}
     <p class="sr carrusel-estado" role="status"></p>
   </section>`;
 }
@@ -1979,7 +2050,7 @@ function abrir(capa,disp){
   void capa.offsetWidth;
   velo.classList.add('abierto');capa.classList.add('abierto');
   const ini=capa.querySelector('[data-foco-inicial]:not([hidden])')||visibles(capa)[0];
-  if(ini) ini.focus();
+  if(ini) ini.focus({preventScroll:true});
 }
 function cerrar(capa,{sinFoco=false}={}){
   const d=capa.closest('.dispositivo'), velo=d.querySelector('[data-velo]');
@@ -1988,7 +2059,7 @@ function cerrar(capa,{sinFoco=false}={}){
   d.querySelectorAll('.pantalla,.capa-inferior').forEach(e=>e.inert=false);
   const t=reducir()?0:320;
   setTimeout(()=>{if(!capa.classList.contains('abierto')) capa.hidden=true;if(!d.querySelector('.drawer.abierto,.aviso.abierto')) velo.hidden=true;},t);
-  if(!sinFoco&&capa._disp&&capa._disp.isConnected) capa._disp.focus();
+  if(!sinFoco&&capa._disp&&capa._disp.isConnected) capa._disp.focus({preventScroll:true});
 }
 const capaDe=(el,nombre)=>el.closest('.dispositivo').querySelector(`[data-capa="${nombre}"]`);
 document.addEventListener('click',e=>{
@@ -2005,8 +2076,8 @@ document.addEventListener('keydown',e=>{
   if(e.key==='Tab'){
     const f=visibles(c);if(!f.length) return;
     const primero=f[0],ultimo=f[f.length-1];
-    if(e.shiftKey&&(document.activeElement===primero||!f.includes(document.activeElement))){e.preventDefault();ultimo.focus();}
-    else if(!e.shiftKey&&document.activeElement===ultimo){e.preventDefault();primero.focus();}
+    if(e.shiftKey&&(document.activeElement===primero||!f.includes(document.activeElement))){e.preventDefault();ultimo.focus({preventScroll:true});}
+    else if(!e.shiftKey&&document.activeElement===ultimo){e.preventDefault();primero.focus({preventScroll:true});}
   }
 });
 
@@ -2062,7 +2133,7 @@ document.addEventListener('click',e=>{
     return;
   }
   const dh=e.target.closest('[data-deshacer]');
-  if(dh){const z=dh.closest('.ficha-compra,.ruleta-oculto');const b=z.querySelector('[data-guardar-ficha]');b.setAttribute('aria-pressed','false');z.querySelector('[data-msg-guardar]').textContent='Quitado de tu lista.';b.focus();return;}
+  if(dh){const z=dh.closest('.ficha-compra,.ruleta-oculto');const b=z.querySelector('[data-guardar-ficha]');b.setAttribute('aria-pressed','false');z.querySelector('[data-msg-guardar]').textContent='Quitado de tu lista.';b.focus({preventScroll:true});return;}
   const cp=e.target.closest('[data-copiar]');
   if(cp){const z=cp.closest('.drawer');const ok=()=>z.querySelector('[data-copiado]').textContent='Enlace copiado';
     try{navigator.clipboard.writeText(z.querySelector('input').value).then(ok,ok);}catch(err){ok();}return;}
@@ -2095,8 +2166,8 @@ function initListado(d){
   chips.addEventListener('click',e=>{
     const b=e.target.closest('[data-quitar]');
     if(b){const li=b.parentElement;const sigu=li.nextElementSibling;form.querySelectorAll('input').forEach(i=>{if(i.value===b.dataset.quitar) i.checked=false;});pintarChips();
-      const destino=chips.querySelector('.chip')||d.querySelector('[data-abre="filtros"]');destino.focus();return;}
-    if(e.target.closest('[data-quitar-todos-chips]')){form.querySelectorAll('input[type=checkbox]').forEach(i=>i.checked=false);pintarChips();d.querySelector('[data-abre="filtros"]').focus();}
+      const destino=chips.querySelector('.chip')||d.querySelector('[data-abre="filtros"]');destino.focus({preventScroll:true});return;}
+    if(e.target.closest('[data-quitar-todos-chips]')){form.querySelectorAll('input[type=checkbox]').forEach(i=>i.checked=false);pintarChips();d.querySelector('[data-abre="filtros"]').focus({preventScroll:true});}
   });
   pintarChips();
   const vm=d.querySelector('[data-ver-mas]'),vme=d.querySelector('[data-ver-mas-estado]');
@@ -2134,8 +2205,8 @@ function initFicha(d){
   const vistaT=dr.querySelector('[data-vista="tallas"]'),vistaG=dr.querySelector('[data-vista="guia"]');
   const textos={talla:'Ofertas en talla 32',e5:'Talla 33: sin ofertas',sintalla:'Todas las tallas'};
   d.addEventListener('estado',e=>{est.textContent=textos[e.detail]||'Todas las tallas';});
-  dr.querySelector('[data-ver-guia]').addEventListener('click',()=>{vistaT.hidden=true;vistaG.hidden=false;dr.querySelector('[data-guia-t]').focus();});
-  dr.querySelector('[data-ver-tallas]').addEventListener('click',()=>{vistaG.hidden=true;vistaT.hidden=false;dr.querySelector('[data-ver-guia]').focus();});
+  dr.querySelector('[data-ver-guia]').addEventListener('click',()=>{vistaT.hidden=true;vistaG.hidden=false;dr.querySelector('[data-guia-t]').focus({preventScroll:true});});
+  dr.querySelector('[data-ver-tallas]').addEventListener('click',()=>{vistaG.hidden=true;vistaT.hidden=false;dr.querySelector('[data-ver-guia]').focus({preventScroll:true});});
   dr.querySelector('[data-sin-talla]').addEventListener('click',()=>{dr.querySelectorAll('input[name=talla]').forEach(i=>i.checked=false);est.textContent='Todas las tallas';cerrar(dr);});
   dr.querySelector('[data-aplicar-talla]').addEventListener('click',()=>{
     const t=dr.querySelector('input[name=talla]:checked');
@@ -2150,7 +2221,7 @@ function initFicha(d){
   const pr=d.querySelector('[data-capa="precio"]'),err=pr.querySelector('[data-err]'),grupo=pr.querySelector('[data-grupo-tienda]');
   pr.querySelector('[data-enviar-precio]').addEventListener('click',()=>{
     const t=pr.querySelector('input[name=tienda]:checked');
-    if(!t){err.innerHTML=`${i24('error')}Elige la tienda donde has visto otro precio.`;pr.querySelectorAll('input[name=tienda]').forEach(i=>i.setAttribute('aria-invalid','true'));pr.querySelector('input[name=tienda]').focus();return;}
+    if(!t){err.innerHTML=`${i24('error')}Elige la tienda donde has visto otro precio.`;pr.querySelectorAll('input[name=tienda]').forEach(i=>i.setAttribute('aria-invalid','true'));pr.querySelector('input[name=tienda]').focus({preventScroll:true});return;}
     err.textContent='';pr.querySelectorAll('input[name=tienda]').forEach(i=>i.removeAttribute('aria-invalid'));
     const gracias=d.querySelector('[data-capa="gracias"]');
     const vuelta=pr._disp;cerrar(pr,{sinFoco:true});abrir(gracias,vuelta);
@@ -2183,7 +2254,7 @@ function initRegalos(d){
       R.querySelector('[data-ru-etq]').innerHTML=`<span class="etq ${ETQ[k][0]}">${ETQ[k][1]}</span>`;
       R.querySelector('[data-ru-img]').innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${p.s}"/></svg>`;
       res.classList.remove('en-espera','girando');
-      if(primera){estR.textContent='';nom.focus();} else estR.textContent=`Idea: ${p.n}. ${ETQ[k][1]}.`;
+      if(primera){estR.textContent='';nom.focus({preventScroll:true});} else estR.textContent=`Idea: ${p.n}. ${ETQ[k][1]}.`;
     };
     if(reducir()){pintar();return;}
     giro+=540+Math.floor(Math.random()*180);rueda.style.transform=`rotate(${giro}deg)`;
@@ -2208,7 +2279,7 @@ function initAsistente(d){
   let r={},paso='p1';
   const orden=()=>['p1','p2','p3',r.p1&&r.p1!=='nino'?'p4a':'p4n'];
   const texto=(k,v)=>{const q=PREG[k==='p4'?(r.p1&&r.p1!=='nino'?'p4a':'p4n'):k];const o=q.o.find(x=>x[0]===v);return o?o[1]:'';};
-  function foco(sel,mover){const h=cuerpo.querySelector(sel);if(mover&&h) h.focus();}
+  function foco(sel,mover){const h=cuerpo.querySelector(sel);if(mover&&h) h.focus({preventScroll:true});}
   function pregunta(k,mover=true){
     paso=k;const q=PREG[k];const n=q.n;
     volver.toggleAttribute('data-oculto',n===1);
@@ -2312,6 +2383,22 @@ document.addEventListener('keydown',e=>{
 function ajustarMigas(){document.querySelectorAll('.migas').forEach(m=>{if(!m.offsetParent) return;m.classList.remove('migas--corta');const ol=m.querySelector('ol');if(ol.scrollWidth>ol.clientWidth+1) m.classList.add('migas--corta');});}
 ajustarMigas();window.addEventListener('resize',ajustarMigas);document.fonts&&document.fonts.ready.then(ajustarMigas);
 document.addEventListener('click',e=>{if(e.target.closest('.estados-ctl')) setTimeout(ajustarMigas,0);});
+
+/* ---------- Enlaces dentro de los marcos: no mueven la página del boceto ni cambian la dirección ----------
+   Los anclas de la propia pantalla (índice de la guía) desplazan solo la pantalla del marco.
+   Los demás enlaces avisan de adónde llevarían en la web. Solo el índice de arriba del documento mueve la página. */
+const DESTINO={p1:'la portada',p2:'el listado',p3:'la ficha',p4:'los regalos',p5:'el asistente',p6:'la guía',pendiente:'una página de la siguiente tanda'};
+document.addEventListener('click',e=>{
+  const a=e.target.closest('.dispositivo a[href^="#"]');if(!a) return;
+  e.preventDefault();
+  const id=a.getAttribute('href').slice(1),d=a.closest('.dispositivo'),pan=d.querySelector('.pantalla');
+  const local=id&&d.querySelector('#'+CSS.escape(id));
+  if(local){pan.scrollTo({top:local.getBoundingClientRect().top-pan.getBoundingClientRect().top+pan.scrollTop-8,behavior:reducir()?'auto':'smooth'});if(!local.hasAttribute('tabindex')) local.setAttribute('tabindex','-1');local.focus({preventScroll:true});return;}
+  if(a.classList.contains('btn-salida')) return;
+  const t=d.querySelector('[data-aviso-enlace]');
+  t.textContent=`Enlace de ejemplo: en la web abriría ${DESTINO[id]||'otra página'}.`;t.hidden=false;
+  clearTimeout(t._t);t._t=setTimeout(()=>{t.hidden=true;t.textContent='';},2500);
+},true);
 
 /* ---------- Controles del documento ---------- */
 const cabBtn=document.getElementById('toggle-cab');
