@@ -1,7 +1,12 @@
 # Paso 9 · Arquitectura: estructura del proyecto
 
-Versión 1.3 (06-12-2026). Autor: architecture-agent; la 1.2 y la 1.3 las aplica seo-agent por encargo del usuario. Estado: **validado por el usuario** (respuestas al
-final de este documento y de `09b-panel-ux.md`), salvo las tres preguntas de la segunda ronda (al final).
+Versión 1.4 (06-12-2026). Autor: architecture-agent; la 1.2 y la 1.3 las aplica seo-agent por encargo del usuario. Estado: **validado por el usuario** (respuestas al
+final de este documento, incluida la segunda ronda, y de `09b-panel-ux.md`).
+
+Cambios de la 1.4: lo que pide el paso 10 (`10-wpo-architecture.md`, con las respuestas del usuario):
+recuento guardado de las consultas, tabla `product_price_summary`, tarea horaria de umbrales,
+continuación del importador, redirecciones antes del 404 y presupuesto de CSS (§4 decisión 9 y §6,
+marcados **(1.4)**; detalle en §13).
 
 Cambios de la 1.3: secciones de catálogo por marca, ofertas y más vendidos; filtros propios de cada tipo
 de producto; modelo de producto como tabla (§6, marcados **(1.3)**; detalle en §12). Fuente:
@@ -144,7 +149,7 @@ La tabla completa de nombres de componentes (diseño en castellano → código e
 | 6 | Componentes en la app que los usa; a `@repo/ui` solo si los usan las dos | Todo el design system en `@repo/ui` | No mover a compartido lo que solo usa la web. Arrancan en `ui` los que el design system (06 §5.13) dice que usa el panel: controles de formulario, botones, iconos, foco, Drawer y Modal |
 | 7 | Carpetas por nivel atómico (`atoms/`, `molecules/`, `organisms/`, `templates/`) | Por funcionalidad (`features/gifts/`…) | Diseño atómico pedido por el usuario; el inventario ya está clasificado así y casi todo se comparte entre plantillas. Reconsiderar si una funcionalidad acumula muchas piezas propias |
 | 8 | Sin archivos barril; entradas declaradas en `exports` de cada paquete | `index.ts` que reexporta todo | Evita arrastrar JavaScript de cliente a páginas de servidor y las importaciones circulares |
-| 9 | Tailwind CSS v4 limitado a tokens, **con presupuesto: ≤ 12 KB comprimido y ≤ 50 KB sin comprimir por página en la web** (panel ≤ 25 KB comprimido) | CSS Modules | Decisión del usuario, condicionada al peso. Referencia medida: el CSS del boceto de las 6 pantallas pesa 86 KB sin comprimir y 18 KB con gzip. **wpo-agent [architecture] lo verifica en el paso 10**; si no cumple, CSS Modules con los mismos tokens |
+| 9 | Tailwind CSS v4 limitado a tokens, **con presupuesto: ≤ 12 KB comprimido y ≤ 50 KB sin comprimir por página en la web** (panel ≤ 25 KB comprimido) | CSS Modules | Decisión del usuario, condicionada al peso. Referencia medida: el CSS del boceto de las 6 pantallas pesa 86 KB sin comprimir y 18 KB con gzip. **wpo-agent [architecture] lo verifica en el paso 10**; si no cumple, CSS Modules con los mismos tokens. **(1.4)** Verificado: la web completa quedaría en 8,4-10,5 KB gzip. Decisión del usuario (paso 10, pregunta 3 = A): **manda el límite comprimido (12 KB)**; los 50 KB sin comprimir son solo un aviso para revisar clases sobrantes. Tailwind se queda; lo comprueba `scripts/check-budgets.mjs` en la CI |
 | 10 | Carpetas de rutas en inglés y URL en castellano declaradas en un solo archivo (`i18n/routing.ts`) | Carpetas con el nombre en castellano (`buscar/`) | Cumple "nombres de código en inglés" y permite traducir la URL por idioma sin mover carpetas |
 | 11 | next-intl, castellano sin prefijo y `[locale]` en todas las páginas | Solución propia; añadir `[locale]` más adelante | Abrir catalán, gallego o euskera no mueve ninguna carpeta (decisión de idiomas de CLAUDE.md) |
 | 12 | Un resolutor `[...path]` para todo el contenido editorial, con slugs por idioma en la base de datos | Una carpeta por hub (`botas-de-futbol/`…) | Los slugs son datos que se traducen; añadir un tipo de producto no debe exigir programar (R-MODELO) **(1.2)** Sustituida: tres resolutores (catálogo, contenido en `/guias/`, fichas); ver §11. |
@@ -181,8 +186,8 @@ esqueleto (§6).
 
 `docs/PENDIENTES.md` §9 encargaba a este paso el esquema genérico. Esto es el **esquema lógico**
 (tablas, columnas clave y relaciones); los tipos exactos, índices y permisos por fila los escribe
-dev-agent como migraciones en `supabase/migrations/`, y wpo-agent revisa índices y consultas en el
-paso 10. Nombres en inglés (decisión del usuario).
+dev-agent como migraciones en `supabase/migrations/`, con los índices de `10-wpo-architecture.md`
+§2.3 (revisados por wpo-agent en el paso 10). Nombres en inglés (decisión del usuario).
 
 Versión 1.1: incorpora los cambios de `09b-panel-ux.md` §10.1 (validados con las respuestas del
 usuario). Lo nuevo o cambiado respecto a la 1.0 va marcado con **(1.1)**.
@@ -203,7 +208,7 @@ usuario). Lo nuevo o cambiado respecto a la 1.0 va marcado con **(1.1)**.
 | `variants` | `id`, `product_id`, `size`, `color`, `gtin`, `asin`, `mpn`, **(1.1)** `sku` (nullable, referencia propia) | GTIN por talla y color (QA-04). `sku`: preparado para una tienda propia futura (09b §7) |
 | `categories` | `id`, `parent_id`, `type_id` (nullable), `kind` (`hub` / `subcategory`), **(1.3)** `query_id` (nullable → `product_queries`) | Árbol estable; la categoría principal da miga y canonical (D3). Una marca (`/botas-de-futbol/nike/`) es una subcategoría. **(1.3)** Una subcategoría definida por datos (marca, ofertas `/botas-de-futbol/ofertas/`, superficie) se rellena sola con su consulta guardada; sin `query_id`, por `product_categories`. Las secciones transversales (`/nike/`, `/ofertas/`, `/mas-vendidos/`) **no** son categorías: son páginas (`pages.kind`) con su propia consulta |
 | `product_categories` | `product_id`, `category_id` | Categorías secundarias |
-| **(1.1)** `product_queries` | `id`, `name`, `type_id`, `filters` (JSON validado por `@repo/core/product-query`), `include_ids[]`, `exclude_ids[]`, `sort`, `max_items` | Consultas guardadas ("Selecciones", 09b §6.3). Solo cuentan productos con **precio válido** (usa la vista `offer_price_status`); Amazon sin cifra no entra en filtros de precio |
+| **(1.1)** `product_queries` | `id`, `name`, `type_id`, `filters` (JSON validado por `@repo/core/product-query`), `include_ids[]`, `exclude_ids[]`, `sort`, `max_items`, **(1.4)** `last_count`, `last_counted_at` | Consultas guardadas ("Selecciones", 09b §6.3). Solo cuentan productos con **precio válido** (usa la vista `offer_price_status`, a través de `product_price_summary`); Amazon sin cifra no entra en filtros de precio. **(1.4)** `last_count` es el número de productos guardado: lo leen `page_indexability`, sitemaps y panel (Páginas, Selecciones, Hoy) en vez de ejecutar cada consulta. Se recalcula (a) al guardar la consulta, (b) al acabar cada feed, solo las afectadas (mismo tipo o antepasado de un producto cuyo resumen cambió, y las que no tienen tipo), y (c) en la tarea horaria `price-thresholds`, todas. Solo el editor de la consulta la ejecuta en vivo |
 | `collections` | `id`, `kind` (`rule` / `curated`), **(1.1)** `query_id` (sustituye a `rule` JSON; solo en las de reglas), `min_publish` (3), `min_index` (5), `below_threshold_since` | Por reglas y curadas (R-MODELO 4); histéresis de 30 días (QA-16). Una colección es una página cuyo listado principal es una consulta (por reglas) o una lista manual (curada) |
 | `collection_items` | `collection_id`, `product_id`, `position`, `reason` | Solo curadas: "Nuestra selección", ideas seguras de regalo, "Si no sabes cuál elegir" |
 | `gift_ideas` | `id`, `product_id` o `category_id`, `age_band`, `price_band`, `approved_by`, `approved_at` | Ruleta solo con más de 6 por edad y tramo (CLAUDE.md) |
@@ -219,8 +224,9 @@ usuario). Lo nuevo o cambiado respecto a la 1.0 va marcado con **(1.1)**.
 | **(1.3)** vista `offer_deal_status` | `offer_id`, `is_deal`, `reference_price_cents`, `discount_pct` | **Única** regla de "oferta" (como `offer_price_status` para el precio válido): la usan `/ofertas/`, `/{hub}/ofertas/`, filtros y fichas. Solo ofertas con precio válido; Amazon sin API nunca. La regla exacta depende de la pregunta T1 de 03 |
 | **(1.3)** `bestseller_rankings` | `id`, `source` (nombre y URL de la fuente), `type_id`, `product_id`, `position`, `captured_at` | `/mas-vendidos/` y `/guias/botas-de-futbol-mas-vendidas/`. Solo se rellena con una fuente válida (CLAUDE.md); fuente y fecha visibles en la página |
 | `settings` | `key`, `value` | Umbrales del precio válido (24 h, 7 días), límite diario de publicación de fichas, umbral de pausa por alertas. **(1.1)** Del agente: límite semanal de páginas nuevas (10 al empezar, 09b P2), límite diario de publicaciones, pausa del agente, número de rechazos seguidos que lo pausa |
-| vista `offer_price_status` | `offer_id`, `price_status` (`checked` / `may_have_changed` / `not_counted` / `no_price`) | **Única** regla de precio válido (QA-08): la usan listas, filtros, orden, "desde", asistente, tabla de ofertas, consultas guardadas y JSON-LD |
-| `import_runs` | `id`, `feed_id`, `started_at`, `finished_at`, **(1.1)** `status` (`running` / `done` / `failed` / `paused`), `stats` (JSON), `paused_reason` | Resumen diario y pausa automática. `status = running` impide que la tarea programada arranque otra importación a la vez |
+| vista `offer_price_status` | `offer_id`, `price_status` (`checked` / `may_have_changed` / `not_counted` / `no_price`) | **Única** regla de precio válido (QA-08): la usan listas, filtros, orden, "desde", asistente, tabla de ofertas, consultas guardadas y JSON-LD. **(1.4)** Listas, filtros, orden, "desde", consultas guardadas y sitemaps la leen a través de `product_price_summary`; la tabla de ofertas de la ficha, en vivo |
+| **(1.4)** `product_price_summary` | `product_id` (clave), `from_price_cents` (nullable), `counted_offers`, `worst_status`, `is_deal`, `discount_pct`, `next_status_change_at`, `refreshed_at` | Copia por producto del resultado de las vistas `offer_price_status` y `offer_deal_status`; **no** es otra regla. La rellena solo la función SQL `refresh_product_price_summary(product_ids)`: al acabar cada feed (productos afectados), en la tarea horaria `price-thresholds` (los que tienen `next_status_change_at` ya pasado) y al cambiar en el panel algo que altera el precio válido (todos si cambian los umbrales). Índices: `(from_price_cents)`, `(is_deal, discount_pct DESC)`, `(next_status_change_at)` (10-wpo §2.3) |
+| `import_runs` | `id`, `feed_id`, `started_at`, `finished_at`, **(1.1)** `status` (`running` / `done` / `failed` / `paused`), `stats` (JSON), `paused_reason` | Resumen diario y pausa automática. `status = running` impide que la tarea programada arranque otra importación a la vez; **(1.4)** también un índice único parcial `(feed_id) WHERE status = 'running'`. **(1.4)** Continuación: `paused` con `paused_reason = time_limit` = feed a medias que la siguiente ejecución continúa sola; `stats` guarda la fila por la que iba, el `ETag` y el inicio de la **primera** ejecución de la serie (el que cuenta para marcar desaparecidas). Cualquier otro `paused_reason` (alertas) espera a una persona |
 | `match_candidates` | `id`, `import_run_id`, `raw` (JSON), `suggested_product_id`, `match_key` (`gtin` / `asin` / `mpn` / `store_ref`), `status` | Cruce en cascada; solo lo dudoso va a revisión (R-MODELO 3) |
 
 ### 6.3 Páginas, revisiones, SEO e idiomas
@@ -229,13 +235,13 @@ usuario). Lo nuevo o cambiado respecto a la 1.0 va marcado con **(1.1)**.
 | --- | --- | --- |
 | `pages` | `id`, `kind` (`home` / `hub` / `subcategory` / `collection` / `gift` / `player` / `guide` / `static` / `product`; **(1.3)** `brand`, `deals`, `bestsellers`), `entity_id`, `parent_page_id`, **(1.1)** `retired_at`, **(1.2)** `section` (generada desde `kind`: `catalog` = `hub`, `subcategory`, **(1.3)** `brand`, `deals`, `bestsellers`; `content` = `guide`, `collection`, `gift`, `player`; `product`; `static` = `home`, `static`), `about_person_id` → `people`, `about_brand_id` → `brands`, `about_product_id` → `products`, **(1.3)** `about_model_id` → `product_models` (nullable; como máximo uno) | Identificador común por página (03 §7.5). Los "posts" son `guide` (09b P5); no hay tipo `post` ni `blog`. Retirar = redirección o 410, nunca borrar (09b D-P14). **(1.2)** `section` decide la ruta (`/{categoria}/…`, `/guias/{slug}/`, `/producto/{slug}/`), el sitemap y el parámetro de analítica. `parent_page_id` es **obligatorio en contenido**: da la miga temática y el bloque automático de enlaces del padre (03 §7.1.2, §7.7); sin ciclos; en catálogo coincide con la categoría padre. `about_*` alimenta `about` del JSON-LD (jugador, marca, producto; en la guía de modelo, `about` → `Brand` de su marca). **(1.3)** `about_model_id` permite a cada ficha enlazar a la guía de su modelo ("Todas las versiones de…") |
 | `page_translations` | `page_id`, `locale`, `path`, `canonical`, `date_modified`, **(1.2)** `date_published` (primera publicación; `datePublished` del JSON-LD), **(1.1)** `published_revision_id`, `index_override` (`none` / `force_noindex` / `indexable_by_text`), `override_reason`. **(1.1)** Ya no lleva `title`, `description`, `h1`, `commercial_title`, `body`, `review_status` ni `robots` | Fila por idioma; de aquí salen URL, hreflang y sitemap. `path` único por idioma. **(1.2)** Forma del `path` según `pages.section`: catálogo `{hub}/` o `{hub}/{filtro}/`, **(1.3)** o un segmento en la raíz para `brand` (`{brands.slug}/`), `deals` (`ofertas/`) y `bestsellers` (`mas-vendidos/`); contenido `{prefijo}/{slug}/` con el prefijo del idioma (`guias`, `guies`, `gidak`), slug único en contenido por idioma; fichas `{prefijo}/{slug}/` (`producto`…). Una comprobación en la base de datos impide un `path` que no case con su sección. Los textos viven en las revisiones; la indexación se calcula |
-| **(1.1)** `content_revisions` | `id`, `page_translation_id`, `number`, `seo` (JSON: title, description, H1, título comercial, imagen para compartir, **(1.2)** nombre corto para la miga), `blocks` (JSON validado por `@repo/core/content`: tipo, orden, `enabled` en las secciones fijas, propiedades, `query_id`, motivos por producto), `status` (`draft` / `in_review` / `changes_requested` / `approved` / `published` / `superseded` / `discarded`), `author_kind` (`person` / `agent`), `author_id`, `reviewed_by`, `reviewed_at`, `publish_at`, `agent_run_id` | Como máximo una publicada y una en curso por página e idioma (09b §5.1); deshacer = restaurar una anterior. Una sección fija apagada se guarda con `enabled: false`; las que llevan candado no se pueden apagar (pregunta 3, 2.ª ronda) |
+| **(1.1)** `content_revisions` | `id`, `page_translation_id`, `number`, `seo` (JSON: title, description, H1, título comercial, imagen para compartir, **(1.2)** nombre corto para la miga), `blocks` (JSON validado por `@repo/core/content`: tipo, orden, `enabled` en las secciones fijas, propiedades, `query_id`, motivos por producto), `status` (`draft` / `in_review` / `changes_requested` / `approved` / `published` / `superseded` / `discarded`), `author_kind` (`person` / `agent`), `author_id`, `reviewed_by`, `reviewed_at`, `publish_at`, `agent_run_id` | Como máximo una publicada y una en curso por página e idioma (09b §5.1); deshacer = restaurar una anterior. Una sección fija apagada se guarda con `enabled: false`; las que llevan candado no se pueden apagar (2.ª ronda, P3 = A: H1, aviso de afiliación, listado principal en hubs, subcategorías, colecciones y regalos, firma con fecha en guías y colecciones) |
 | **(1.1)** `preview_tokens` | `token_hash`, `revision_id`, `created_by`, `expires_at`, `used_at` | Vista previa de una revisión sin publicar servida por la web sin clave de servicio (ARCHITECTURE.md §4.4) |
-| **(1.1)** vista `page_indexability` | `page_id`, `locale`, `indexable`, `reason` | Indexación calculada con motivo (03 §7.3, 09b §5.2). Sustituye a `products.indexable` y al `robots` editable. Tiene en cuenta `index_override` |
+| **(1.1)** vista `page_indexability` | `page_id`, `locale`, `indexable`, `reason` | Indexación calculada con motivo (03 §7.3, 09b §5.2). Sustituye a `products.indexable` y al `robots` editable. Tiene en cuenta `index_override`. **(1.4)** El número de productos sale de `product_queries.last_count` (o del recuento directo en curadas y categorías sin consulta), nunca ejecutando la consulta |
 | **(1.1)** `seo_keywords` | `id`, `locale`, `phrase`, `volume_range`, `source`, `source_date`, `intent`, `page_id`, `role` (`primary` / `secondary`), `status` (`proposed` / `assigned` / `waiting_products` / `discarded`), `reason`. Único (`locale`, `phrase`) | Registro de frases clave (03 §6). Una sola principal por frase e idioma: bloquea principales duplicadas. Regla del usuario (09b P2): el agente solo propone páginas con `volume_range` y `source` rellenos y sin choque con otra página |
 | **(1.1)** `page_links` | `from_page_id`, `to_page_id`, `locale`, `anchor`, `kind` (`text` / `auto_block` / `nav`) | Se rellena al publicar. Huérfanas (< 3 enlaces entrantes), enlaces a páginas no indexables o retiradas, enlazado al publicar (09b §6.4) |
 | `reserved_slugs` | `locale`, `scope` (hub o raíz), `slug` | 03 §7.1 + rutas fijas de la app (`buscar`, `comparar`, `producto`, `ir`, `encuentra-tu-bota`, `mi-lista`, `seleccion`, `mi-cuenta`) + **(1.1)** los de una tienda propia futura (`carrito`, `pedido`) + **(1.2)** `guias` (y su forma por idioma) en la raíz; bajo los hubs ya no se reservan `jugadores`, `mejores` ni `por-menos-de-*` (son contenido) + **(1.3)** en la raíz `ofertas`, `mas-vendidos`, `marcas` y los slugs de las marcas con sección; bajo los hubs, `ofertas`; ya no `mas-vendidas`, `baratas` ni los de modelo |
-| `redirects` | `from_path`, `to_path`, `status_code` (301 / 308 / 410), `created_by`, **(1.1)** `source` (`manual` / `slug_change` / `retirement`) | Tabla editable en el panel (03 §7.9). Redirección automática al cambiar un slug o retirar una página |
+| `redirects` | `from_path`, `to_path`, `status_code` (301 / 308 / 410), `created_by`, **(1.1)** `source` (`manual` / `slug_change` / `retirement`) | Tabla editable en el panel (03 §7.9). Redirección automática al cambiar un slug o retirar una página. **(1.4)** La web la consulta solo cuando un resolutor no encuentra su página, antes del 404 (consulta cacheada con la etiqueta `redirects`); nunca en `proxy.ts` |
 | `search_synonyms` | `locale`, `term`, `synonyms[]` | "bambas", "pelota", "canilleras"… (02 §3.5). Se edita en Ajustes |
 | `navigation_items` | `locale`, `menu`, `label`, `page_id`, `position` | Menú y accesos como datos (QA-05). Se edita en Ajustes |
 
@@ -249,13 +255,13 @@ usuario). Lo nuevo o cambiado respecto a la 1.0 va marcado con **(1.1)**.
 | **(1.1)** `agent_runs` | `id`, `kind` (`keywords` / `draft` / `refresh`), `trigger` (`manual` / `scheduled`; hoy solo `manual`, 09b P3 = B), `launched_by` (persona que abrió la sesión), `started_at`, `finished_at`, `stats` (JSON), `status`, `paused_reason` | Límites, pausa y deshacer por lote. `trigger` deja preparado el paso a tarea programada sin cambiar la tabla |
 | `change_log` | `id`, `entity`, `entity_id`, `before` (JSON), `after` (JSON), `actor`, `created_at`, `undone_at`, **(1.1)** `actor_kind` (`person` / `agent` / `importer`), `batch_id` (una publicación, una importación o una ejecución del agente), `undo_of` | Registro de cada cambio con deshacer (CLAUDE.md), también por lote y deshacer de un deshacer |
 | **(1.1)** `edit_locks` | `entity`, `entity_id`, `held_by`, `since`, `expires_at` | Aviso de edición simultánea (09b D-P10); los caducados los limpia la tarea de mantenimiento |
-| `outbound_clicks` | `offer_id`, `page_path`, `created_at` | Clic de salida por `/ir/`, sin datos personales ni cookies. **(1.1)** El mismo clic se envía a GA4 como evento `outbound_click` para cruzarlo con el origen de la visita (ARCHITECTURE.md §4.6) |
+| `outbound_clicks` | `offer_id`, `page_path`, `created_at` | Clic de salida por `/ir/`, sin datos personales ni cookies. **(1.4)** Se escribe después de responder con la redirección (`after()`), para que el clic no espere. **(1.1)** El mismo clic se envía a GA4 como evento `outbound_click` para cruzarlo con el origen de la visita (ARCHITECTURE.md §4.6) |
 | `page_feedback` | `page_path`, `helpful` (sí/no), `created_at` | "¿Te ha ayudado esta página?" (02 §9.1) |
 | `price_reports` | `offer_id`, `created_at` | "¿El precio no coincide?" → cola de revisión (02 E8) |
 | newsletter | según el proveedor que se elija (pendiente) | Doble confirmación (02 §9.1) |
 
 Sin tabla, a propósito: el consentimiento de cookies (se guarda en la cookie `consent` del propio
-navegador; si la revisión legal pide guardar prueba del consentimiento en el servidor, se añade
+navegador y **(1.4)** solo lo lee el navegador: ningún componente de servidor de la web pública la lee, para no dejar las páginas sin caché; si la revisión legal pide guardar prueba del consentimiento en el servidor, se añade
 entonces) y la analítica (vive en GA4).
 
 Sin cambios respecto a la 1.0 en el resto del catálogo, las ofertas y la importación salvo lo marcado.
@@ -266,7 +272,7 @@ Sin cambios respecto a la 1.0 en el resto del catálogo, las ofertas y la import
 
 | Criterio | Resultado |
 | --- | --- |
-| Alguien nuevo ubica cualquier archivo nuevo leyendo solo `ARCHITECTURE.md` | Sí para web, panel (pantallas de 09b), paquetes, bloques, tareas programadas, analítica, base de datos y pruebas. Abierto solo cómo entra el agente al panel (pregunta 2, 2.ª ronda), que no se crea con el esqueleto |
+| Alguien nuevo ubica cualquier archivo nuevo leyendo solo `ARCHITECTURE.md` | Sí para web, panel (pantallas de 09b), paquetes, bloques, tareas programadas, analítica, base de datos y pruebas. El acceso del agente al panel (2.ª ronda, P2 = A) no se crea con el esqueleto. **(1.4)** También dónde va lo de rendimiento (`ARCHITECTURE.md` §4.9) |
 | La estructura encaja con el tipo real (monorepo de dos apps) y no con una plantilla | Sí: dos apps, paquetes con reglas de dependencia, carpetas de rutas pensadas para URL traducibles y contenido desde base de datos |
 | Cada decisión tiene motivo | Sí (§4 y `ARCHITECTURE.md` §5) |
 | Ninguna carpeta "por si acaso" | Sí: `mi-cuenta` no se crea (fase 2); `packages/agent/` y `api/agent/` esperan a que se monte el agente; no hay carpeta de blog ni de tienda |
@@ -516,3 +522,31 @@ Aplica las respuestas del usuario a las preguntas U1-U6 de `03-seo-strategy.md` 
 | Marcas con sección: `brands.has_section`; slugs de marca reservados en la raíz | §6.1, §6.3 |
 | Slugs reservados: `ofertas`, `mas-vendidos`, `marcas` en la raíz; `ofertas` bajo los hubs | §6.3; `ARCHITECTURE.md` §5.3 |
 
+---
+
+## 13. Cambios de la versión 1.4 (06-12-2026): rendimiento (paso 10)
+
+Aplica `10-wpo-architecture.md` (wpo-agent, modo [architecture]) y las respuestas del usuario a sus tres
+preguntas: fotos **solo en WebP**; GA4 **tras la primera interacción y nunca antes de que la página haya
+terminado de cargar**; **manda el límite de CSS comprimido (12 KB)**. No reabre ninguna otra decisión.
+Integra también, en `ARCHITECTURE.md`, las respuestas ya dadas a la segunda ronda (banner propio,
+acceso del agente tipo MCP, secciones con candado), que seguían marcadas como pendientes.
+
+| Qué cambia | Dónde |
+| --- | --- |
+| `product_queries.last_count` y `last_counted_at`; cuándo se recalculan y quién los lee | §6.1; `ARCHITECTURE.md` §4.3 y §4.9 |
+| Tabla `product_price_summary`, rellenada solo desde las vistas de precio válido y oferta (la regla sigue en un sitio) | §6.2; `ARCHITECTURE.md` §4.3 y §4.9 |
+| Tarea programada horaria `api/cron/price-thresholds/` (umbrales de 24 h y 7 días, resumen, recuentos, revalidación) | `ARCHITECTURE.md` §2 y §4.5 |
+| Etiquetas de caché como lista cerrada (`listing`, `product:{id}`, `page:{id}`, `query:{id}`, `sitemap`, `redirects`) | `ARCHITECTURE.md` §3 y §4.9 |
+| Redirecciones buscadas por el resolutor que no encuentra su página, antes del 404 (`lib/data/find-redirect.ts`); `proxy.ts` sin base de datos | §6.3 `redirects`; `ARCHITECTURE.md` §2, §4.3 y §4.9 |
+| `/ir/` redirige al momento y guarda el clic con `after()` | §6.4 `outbound_clicks`; `ARCHITECTURE.md` §2 y §4.9 |
+| Consentimiento decidido solo en el navegador: banner en el HTML oculto por CSS, script en línea en el `<head>`, botones como isla de cliente; ninguna ruta pública lee cookies ni cabeceras en el servidor | §6.4; `ARCHITECTURE.md` §2, §4.6 y §4.9 |
+| Carga de GA4: tras la primera interacción y nunca antes de terminar la carga (en modo básico, además, solo tras "Aceptar") | `ARCHITECTURE.md` §4.6 |
+| Importador en flujo, por lotes de 500, con continuación entre ejecuciones (`paused_reason = time_limit`) e índice único de una ejecución a la vez | §6.2 `import_runs`; `ARCHITECTURE.md` §2, §4.5 y §4.9 |
+| Región común en la UE para Supabase y las funciones de los dos proyectos de Vercel, fijada en el `vercel.json` de cada app | `ARCHITECTURE.md` §2 y §4.9 |
+| Imágenes solo en WebP (`next.config.ts` de la web), caché de 31 días, anchos del diseño | `ARCHITECTURE.md` §2, §4.8 y §4.9 |
+| Fuente variable, solo `latin`, un archivo | `ARCHITECTURE.md` §2 y §4.9 |
+| Presupuesto de CSS: manda el comprimido (12 KB); 50 KB sin comprimir solo como aviso. Presupuesto de JS por página. `scripts/check-budgets.mjs` en la CI | §4 decisión 9; `ARCHITECTURE.md` §2, §4.9 y §5.2 |
+| Comprobaciones nuevas al montar el esqueleto (forma de caché, rutas públicas estáticas, sin detección de idioma, 410 desde una página, región) | `ARCHITECTURE.md` §6 (11-15) |
+
+Preguntas abiertas de la versión 1.4: ninguna.

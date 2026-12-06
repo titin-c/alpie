@@ -417,7 +417,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [x] Usuario: responder las preguntas 1-5 del paso 9 (nombres de tokens en inglés, dónde corre el
       importador, dirección del panel, analítica y cookies, cuándo se especifica el panel).
       Origen: paso 9, sección 9. Respondidas el 06-12-2026 e integradas en la versión 1.1.
-- [ ] Usuario: responder las 3 preguntas de la segunda ronda del paso 9 (herramienta del banner de
+- [x] (06-12-2026: respondidas "a" a las tres, en 09-architecture.md; integradas en ARCHITECTURE.md §4.4, §4.6 y §4.7 con la v1.4) Usuario: responder las 3 preguntas de la segunda ronda del paso 9 (herramienta del banner de
       cookies, cómo entra el agente al panel en las sesiones manuales, qué secciones fijas llevan
       candado). Origen: docs/pipeline/09-architecture.md, "Preguntas (segunda ronda)".
 - [x] (06-12-2026: medido en docs/pipeline/10-wpo-architecture.md §3.1; cumple el límite comprimido, el de 50 KB sin comprimir depende de la pregunta 3 del paso 10) wpo-agent [architecture] (paso 10): verificar el presupuesto de CSS de Tailwind v4 (web ≤ 12 KB
@@ -458,12 +458,14 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [x] (06-12-2026: 10-wpo-architecture.md §4; peso de gtag.js por comprobar en el paso 16) wpo-agent (paso 10): incluir GA4 y el banner de cookies en el presupuesto de peso y comprobar
       que se cargan sin retrasar el pintado. Origen: paso 9 v1.1, ARCHITECTURE.md §4.6.
 - [ ] dev-agent (paso 11): medir cuánto tarda en importarse el feed más grande; si pasa de 800 s
-      (máximo del plan Pro), partirlo entre ejecuciones de la tarea programada. Origen: paso 9 v1.1,
+      (máximo del plan Pro), partirlo entre ejecuciones de la tarea programada. (06-12-2026: la
+      continuación entre ejecuciones ya está diseñada en ARCHITECTURE.md §4.9; queda medir cuántas
+      ejecuciones necesita y, si pasa de 4, revisar filtros y tamaño de lote.) Origen: paso 9 v1.1,
       ARCHITECTURE.md §4.5.
 
-- [ ] Usuario: responder las 3 preguntas del paso 10 (formato de imagen AVIF/WebP, cuándo se carga
+- [x] (06-12-2026: solo WebP; GA4 tras la primera interacción y nunca antes de terminar la carga; manda el CSS comprimido de 12 KB. Integradas en ARCHITECTURE.md §4.6, §4.9 y §5.2) Usuario: responder las 3 preguntas del paso 10 (formato de imagen AVIF/WebP, cuándo se carga
       GA4, qué límite de CSS manda para Tailwind). Origen: docs/pipeline/10-wpo-architecture.md, final.
-- [ ] architecture-agent: añadir al esquema (09-architecture.md §6) y a ARCHITECTURE.md lo del paso 10:
+- [x] (06-12-2026: 09-architecture.md v1.4, §6 y §13; ARCHITECTURE.md §2, §3, §4.3-§4.6, §4.9, §5.2, §5.8 y §6; incluye también `/ir/` con `after()`, consentimiento en el navegador, importador con continuación, región UE, WebP, GA4 y presupuestos) architecture-agent: añadir al esquema (09-architecture.md §6) y a ARCHITECTURE.md lo del paso 10:
       `product_queries.last_count` y `last_counted_at`, tabla `product_price_summary` (alimentada desde
       las vistas de precio válido y oferta), tarea programada horaria `api/cron/price-thresholds/`,
       redirecciones resueltas antes del 404 y no en `proxy.ts`. Origen: 10-wpo-architecture.md §2.
@@ -519,7 +521,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       agente. Origen: paso 9b, pregunta 2.
 - [ ] Agente de contenido: pasar de sesiones lanzadas a mano a tarea programada cuando el flujo
       funcione y se conozca el coste de la API de Claude. Origen: 09b-panel-ux, pregunta 3.
-- [ ] Usuario: confirmar qué secciones fijas de las plantillas llevan candado (no se pueden apagar) por
+- [x] (06-12-2026: respuesta A de la segunda ronda del paso 9; integrada en ARCHITECTURE.md §4.4) Usuario: confirmar qué secciones fijas de las plantillas llevan candado (no se pueden apagar) por
       reglas SEO o legales. Planteado como pregunta 3 de la segunda ronda de
       docs/pipeline/09-architecture.md. Origen: 09b-panel-ux, respuesta a la pregunta 4.
 - [x] URLs (decidido 06-12-2026: catálogo en /{categoria}/… y /producto/{slug}/; todo el contenido en
