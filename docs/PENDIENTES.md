@@ -350,3 +350,15 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       selección de fotos del 06-12-2026.
 - [ ] Favicon: el balón de Phosphor; a 16 px el grosor Light no se lee. Provisional en Bold solo
       para el favicon hasta que el usuario elija (Light, Regular o Bold). Origen: design system v2.
+- [ ] Usuario (paso 8 v4, 06-12-2026): bloques oscuros seguidos en la portada (temporada con foto →
+      "Por tipo de producto" con foto → "Ideas por edad" en negro, y "Cómo elegimos" antes del pie
+      negro). Hoy los separa un hueco blanco. A) Dejarlo así (recomendada); B) "Por tipo de
+      producto" sobre blanco; C) reordenar la portada. Origen: paso 8 v4, 08-ui.md, sección v4.
+- [ ] Usuario (paso 8 v4): H1 sin título comercial y pregunta del asistente, ¿caja normal (A,
+      recomendada: cumple "el H1 nunca en mayúsculas") o mayúsculas como los titulares (B)? Origen:
+      paso 8 v4; contradicción interna de 06-design-system.md v2.0.
+- [ ] Usuario (paso 8 v4): colecciones dentro de un bloque con foto o negro, ¿solo texto y flecha
+      (A, recomendada) o cada una con su foto pequeña (B)? Origen: paso 8 v4.
+- [ ] Fotos que faltan (paso 8 v4): accesos de la portada, colecciones, opciones del asistente y guía
+      de talla de balón llevan un hueco "Foto prevista: …" (lista en 08-ui.md, sección v4). Origen:
+      paso 8 v4.
