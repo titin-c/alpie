@@ -162,7 +162,13 @@ el campo queda vacío).
   (hueco del icono reservado). Es solo para botones: NO es una regla general de "nada se mueve".
 - Animaciones y carruseles: bienvenidos, sobre todo en móvil (con pausa si se mueven solos más de
   5 s y respetando "reducir movimiento").
-- Acciones en drawer (panel que sale desde abajo en móvil); avisos en modal con fondo oscuro.
+- Acciones en drawer que entra de derecha a izquierda (también en móvil); avisos en modal con
+  fondo oscuro.
+- Pantallas (feedback del 06-12-2026): menos sosas (probar cabecera verde; fondo negro para algo
+  especial como los modales); alternar fondos de bloque (blanco lo principal, algunos en verde y
+  otros en naranja); botones siempre en una línea (más pequeños o texto más corto); grupos sí/no
+  pegados; los productos deben verse en la primera pantalla del móvil; menos información a
+  primera vista (el resto tras una interacción); migas, etiquetas y metadatos más pequeños.
 
 ## Calidad y legal
 
