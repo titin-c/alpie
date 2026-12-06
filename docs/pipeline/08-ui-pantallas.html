@@ -1227,7 +1227,8 @@ svg.icono,svg.btn-ico,svg.acceso-flecha{fill:currentColor}
 .bloque.sin-foto > .foto,.bloque.sin-foto > .foto-pie{display:none}
 .bloque.sin-foto .bloque-foto-cont{padding:0 var(--esp-4)}
 /* v4.1 (usuario, 06-12-2026): el naranja también en los corazones de Guardar */
-.icono-corazon{color:#C84A00}
+.icono-corazon{color:var(--color-texto)}
+[aria-pressed="true"] .icono-corazon{color:#C84A00;--corazon-relleno:#C84A00} /* usuario: "borde negro y se colorée al clickarlo" */
 /* Tipografía elegida por el usuario en el probador (06-12-2026): Plus Jakarta Sans; títulos seminegrita 600,
    menú 500, texto 300 ("plus jakarta sans / seminegrita titulos / media menu / texto fina") */
 :root{--peso-titulo:600}
@@ -1248,6 +1249,33 @@ body{font-weight:300}
 :is(b,strong,th,dt,legend,h1,h2,h3,h4,h5,h6){font-weight:600}
 :root{--peso-antetitulo:600}
 .h1-seo.antetitulo{font-weight:600}
+/* Ronda del 06-12-2026 (usuario, tras el paso 10) */
+/* 6. Avisos destacados: "en un fondo negro con icono y letras naranjas". Naranja vivo #FF6A13 sobre #111111 = 6,6:1 (AA). */
+:root{--color-aviso-sobre-negro:#FF6A13}
+.aviso-linea,.estado-error,.vacio[data-estados="agotado"],.vacio[data-estados="descatalogado"]{background:var(--color-superficie-oscura);color:var(--color-aviso-sobre-negro);padding:var(--esp-3) var(--esp-4);border:0}
+.aviso-linea .icono,.estado-error .icono{color:var(--color-aviso-sobre-negro)}
+.aviso-linea a,.estado-error a,.vacio[data-estados="agotado"] a,.vacio[data-estados="descatalogado"] a{color:#fff}
+.vacio[data-estados="agotado"] :is(.vacio-t,p),.vacio[data-estados="descatalogado"] :is(.vacio-t,p){color:var(--color-aviso-sobre-negro)}
+.vacio[data-estados="agotado"] .vacio-hueco,.vacio[data-estados="descatalogado"] .vacio-hueco{display:none}
+.estado-error .btn{background:#fff;color:#111;border-color:#fff}
+.estado-error .btn:hover{background:#e6e6e6}
+.comprob--aviso{display:inline-flex;align-items:center;gap:var(--esp-1);background:var(--color-superficie-oscura);color:var(--color-aviso-sobre-negro);padding:2px var(--esp-2)}
+.comprob--aviso .icono{color:var(--color-aviso-sobre-negro)}
+/* 7. Antetítulos SEO "más finos y sutiles" */
+.h1-seo.antetitulo{font-weight:300;letter-spacing:.08em}
+/* 8. Portada: cabecera transparente sobre la foto, en claro. Al hacer scroll (web real) vuelve a blanca. */
+.pantalla--cab-foto{position:relative}
+.pantalla--cab-foto .cab{position:absolute;inset:0 0 auto 0;z-index:5;background:transparent;color:#fff;border-bottom:0}
+.pantalla--cab-foto .cab :is(.logo,.logo-nombre,.nav a,.boton-icono){color:#fff}
+.pantalla--cab-foto .cab .buscador{border-color:#fff;background:transparent;color:#fff}
+.pantalla--cab-foto .cab .buscador input{color:#fff}
+.pantalla--cab-foto .cab .buscador input::placeholder{color:#fff;opacity:.85}
+.pantalla--cab-foto .heroe--foto::before{content:"";position:absolute;inset:0 0 auto 0;height:220px;z-index:1;background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,0));pointer-events:none}
+.pantalla--cab-foto .heroe--foto{min-height:560px}
+.pantalla--cab-foto .heroe--foto .heroe-texto{padding-top:180px}
+.pantalla--cab-foto .cab :focus-visible{outline-color:#fff}
+@container (min-width: 900px){.pantalla--cab-foto .heroe--foto{min-height:680px}}
+.pantalla--cab-foto .heroe--foto .foto-pie--sobre{top:auto;bottom:var(--esp-2)}
 </style>
 </head>
 <body>
@@ -1288,8 +1316,8 @@ body{font-weight:300}
     <symbol id="i24-error" viewBox="0 0 256 256"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218Zm-6-82V80a6,6,0,0,1,12,0v56a6,6,0,0,1-12,0Zm16,36a10,10,0,1,1-10-10A10,10,0,0,1,138,172Z"/></symbol>
     <symbol id="i24-si" viewBox="0 0 256 256"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"/></symbol>
     <symbol id="i24-no" viewBox="0 0 256 256"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></symbol>
-    <symbol id="i-corazon" viewBox="0 0 256 256"><path d="M178,42c-21,0-39.26,9.47-50,25.34C117.26,51.47,99,42,78,42a60.07,60.07,0,0,0-60,60c0,29.2,18.2,59.59,54.1,90.31a334.68,334.68,0,0,0,53.06,37,6,6,0,0,0,5.68,0,334.68,334.68,0,0,0,53.06-37C219.8,161.59,238,131.2,238,102A60.07,60.07,0,0,0,178,42ZM128,217.11C111.59,207.64,30,157.72,30,102A48.05,48.05,0,0,1,78,54c20.28,0,37.31,10.83,44.45,28.27a6,6,0,0,0,11.1,0C140.69,64.83,157.72,54,178,54a48.05,48.05,0,0,1,48,48C226,157.72,144.41,207.64,128,217.11Z"/><path class="cor-lleno" d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></symbol>
-    <symbol id="i24-corazon" viewBox="0 0 256 256"><path d="M178,42c-21,0-39.26,9.47-50,25.34C117.26,51.47,99,42,78,42a60.07,60.07,0,0,0-60,60c0,29.2,18.2,59.59,54.1,90.31a334.68,334.68,0,0,0,53.06,37,6,6,0,0,0,5.68,0,334.68,334.68,0,0,0,53.06-37C219.8,161.59,238,131.2,238,102A60.07,60.07,0,0,0,178,42ZM128,217.11C111.59,207.64,30,157.72,30,102A48.05,48.05,0,0,1,78,54c20.28,0,37.31,10.83,44.45,28.27a6,6,0,0,0,11.1,0C140.69,64.83,157.72,54,178,54a48.05,48.05,0,0,1,48,48C226,157.72,144.41,207.64,128,217.11Z"/><path class="cor-lleno" d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></symbol>
+    <symbol id="i-corazon" viewBox="0 0 256 256"><path style="fill:var(--corazon-relleno,transparent)" d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/><path d="M178,42c-21,0-39.26,9.47-50,25.34C117.26,51.47,99,42,78,42a60.07,60.07,0,0,0-60,60c0,29.2,18.2,59.59,54.1,90.31a334.68,334.68,0,0,0,53.06,37,6,6,0,0,0,5.68,0,334.68,334.68,0,0,0,53.06-37C219.8,161.59,238,131.2,238,102A60.07,60.07,0,0,0,178,42ZM128,217.11C111.59,207.64,30,157.72,30,102A48.05,48.05,0,0,1,78,54c20.28,0,37.31,10.83,44.45,28.27a6,6,0,0,0,11.1,0C140.69,64.83,157.72,54,178,54a48.05,48.05,0,0,1,48,48C226,157.72,144.41,207.64,128,217.11Z"/><path class="cor-lleno" d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></symbol>
+    <symbol id="i24-corazon" viewBox="0 0 256 256"><path style="fill:var(--corazon-relleno,transparent)" d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/><path d="M178,42c-21,0-39.26,9.47-50,25.34C117.26,51.47,99,42,78,42a60.07,60.07,0,0,0-60,60c0,29.2,18.2,59.59,54.1,90.31a334.68,334.68,0,0,0,53.06,37,6,6,0,0,0,5.68,0,334.68,334.68,0,0,0,53.06-37C219.8,161.59,238,131.2,238,102A60.07,60.07,0,0,0,178,42ZM128,217.11C111.59,207.64,30,157.72,30,102A48.05,48.05,0,0,1,78,54c20.28,0,37.31,10.83,44.45,28.27a6,6,0,0,0,11.1,0C140.69,64.83,157.72,54,178,54a48.05,48.05,0,0,1,48,48C226,157.72,144.41,207.64,128,217.11Z"/><path class="cor-lleno" d="M240,102c0,70-103.79,126.66-108.21,129a8,8,0,0,1-7.58,0C119.79,228.66,16,172,16,102A62.07,62.07,0,0,1,78,40c20.65,0,38.73,8.88,50,23.89C139.27,48.88,157.35,40,178,40A62.07,62.07,0,0,1,240,102Z"/></symbol>
   </defs>
 </svg>
 
@@ -1440,7 +1468,7 @@ body{font-weight:300}
      1. PORTADA
      ===================================================================== -->
 <template id="tpl-portada">
-  <div class="pantalla marco">
+  <div class="pantalla marco pantalla--cab-foto">
     <div data-incluir="cabecera" data-buscador="si"></div>
     <main>
       <div class="heroe heroe--foto">

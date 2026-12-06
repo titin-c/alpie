@@ -562,3 +562,8 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Revisar con el usuario el grosor de lo que no es título (antetítulo, rótulos, énfasis, precios del
       resumen): hoy todo a 600 como máximo; "600 me gusta para titulo el resto no lo se". Origen: design
       system v3.0, pregunta 1 (06-12-2026).
+- [ ] Revisar con el usuario el texto de los antetítulos SEO (H1) página a página: "muchos no son
+      bonitos". Origen: usuario, 06-12-2026.
+- [ ] design-system-agent: llevar al 06-design-system.md la ronda del 06-12-2026 de 08-ui.md (token de
+      aviso sobre negro #FF6A13, corazón con contorno negro y relleno naranja al pulsar, antetítulo 300,
+      cabecera transparente en portada). Origen: 08-ui.md.

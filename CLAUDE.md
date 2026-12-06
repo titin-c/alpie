@@ -176,9 +176,11 @@ accesibilidad (WCAG 2.2 AA, foco visible). Cambia la estética:
   asistente, menú, rótulos y migas en MAYÚSCULAS (siempre con CSS); logo, nombres de producto,
   botones y párrafos en caja normal.
 - Color: negro #111111 y blanco. Verde como único acento (regla de "Respuesta corta", progreso,
-  barra del carrusel automático, rótulos del pie sobre negro). Naranja solo para alerta (aviso de
-  precio: icono #C84A00, texto #A63A00) y corazones de Guardar. Rojo #B42318 solo para errores.
+  barra del carrusel automático, rótulos del pie sobre negro). Naranja solo para alerta y corazones de Guardar (ver abajo). Rojo #B42318 solo para errores.
   Texto pequeño (12-13 px: migas, metadatos) en negro, no en gris ("si no da para aa hacerlo negro").
+  Avisos (error, falta de precio, talla agotada, fallo del feed, agotado): fondo negro con icono y
+  texto naranja vivo #FF6A13. Corazón de Guardar: contorno negro; naranja relleno al pulsarlo.
+  Antetítulos SEO a 300. Portada: cabecera transparente en blanco sobre la foto. Fotos en WebP.
 - Formas: esquinas rectas, líneas de 1 px, sin sombras. Foco de una sola línea: borde de 4 px en
   controles de contorno; anillo separado 2 px en lo relleno de negro; blanco sobre negro o foto.
 - Iconos Phosphor Light (negro, o blanco sobre negro). Favicon: balón (soccer-ball) Light. Logo: solo

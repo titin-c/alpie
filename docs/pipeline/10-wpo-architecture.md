@@ -593,3 +593,11 @@ web: la misma hoja escrita a mano ya pesa más.
   50 KB sin comprimir quedan como aviso para revisar clases que sobran, no como motivo para cambiar
   de sistema.
 - B) Los dos límites son estrictos: si pasa de 50 KB sin comprimir, se cambia a CSS Modules.
+
+## Validación del usuario (06-12-2026)
+
+| Pregunta | Respuesta literal | Decisión |
+| --- | --- | --- |
+| 1. Formato de fotos | "webp" | B: solo WebP (lo que hace Next.js por defecto). AVIF descartado por ahora. |
+| 2. Cuándo carga GA4 | "despues de la primera interaccion y despues de lo que tarde en cargar la pagina" | GA4 se carga tras la primera interacción (toque, scroll, tecla) y nunca antes de que la página haya terminado de cargar. Consecuencia: las visitas que se van sin interactuar no se cuentan en GA4 (los clics a tienda siguen contándose en el servidor). |
+| 3. Límite de CSS | "a" | A: manda el límite comprimido (12 KB); los 50 KB sin comprimir son un aviso para revisar clases sobrantes. |
