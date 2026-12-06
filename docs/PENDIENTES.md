@@ -280,15 +280,29 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Asistente "Juega en varios": la sección "Para varios campos" espera la tabla campo → suela
       (QA-13). Origen: paso 8, pantalla 5.
 - [ ] design-system-agent: incorporar lo de la v2 del paso 8 (06-12-2026): cabecera #198443 con letra
-      blanca y logo pequeño en círculo blanco; bloques de color C-09 (#198443 y #C84A00 con letra
+      blanca (v3: logo sin círculo, variante "sobre verde"); bloques de color C-09 (#198443 y #C84A00 con letra
       blanca, sin tintes de sección) con alias propuestos --color-bloque-verde y --color-bloque-naranja;
       tamaños de botón C-08 (--boton-alto-s/-m/-l: 32/40/48 px, zona táctil ampliada); segmentado C-06;
       desplegable y nota emergente C-07; migas en una línea con "‹ nivel anterior"; drawer desde la
       derecha también en móvil; modales negros; carrusel único con controles de 32 px. Origen: paso 8
       v2, 08-ui.md §0 y §4.
-- [ ] Usuario: si elige la opción B de la pregunta 16 del paso 8, dibujar una versión del logo pequeño
-      en blanco para la cabecera verde. Origen: paso 8 v2.
+- [x] ~~Usuario: si elige la opción B de la pregunta 16 del paso 8, dibujar una versión del logo pequeño
+      en blanco para la cabecera verde. Origen: paso 8 v2.~~ Sustituido en la v3 (06-12-2026): el
+      usuario pidió variantes del mismo logo por fondo, ya dibujadas en el boceto.
 - [ ] Paso 10 (accessibility-agent [interface]): revisar con lectores de pantalla y en móvil real la
       franja de velo de 48 px que cierra los drawers, las notas emergentes ("¿Es para Reyes?",
       "Plazos y cambios"), las migas cortas ("‹ nivel anterior"), el modo "Comparar" del listado y las
       zonas táctiles ampliadas de los botones S y M. Origen: paso 8 v2.
+- [ ] design-system-agent: incorporar lo de la v3 del paso 8 (06-12-2026): bloques de color siempre a
+      sangre con el contenido en la rejilla (16/32 px) y nunca naranja junto a verde; pie negro con foco
+      naranja; token --borde-linea (2 px) para todas las líneas y sin líneas bajo los títulos ni en el
+      menú; carrusel con línea vertical a la izquierda de cada elemento; logo pequeño con variantes por
+      fondo (variables --logo-*, clases .logo--sobre-blanco/-naranja/-verde/-negro, trazo 3,9 unidades);
+      nota C-10 (tooltip accesible) y botón de información; C-11 (lo aplicado en una línea); botones con
+      el ancho de su texto en escritorio; X en lugar de "Cerrar". Origen: paso 8 v3, 08-ui.md §0 y §4.
+- [ ] Logo pequeño: preparar una versión simplificada para tamaños por debajo de 16 px (favicon de
+      16 × 16 y 32 × 32). A 16 px de alto se lee; más pequeño no está comprobado. Origen: paso 8 v3.
+- [ ] Paso 10 (accessibility-agent [interface]): revisar con lectores de pantalla y en móvil real la
+      nota C-10 (botones de icono e iconos de información de precio), el doble Escape (nota y luego
+      drawer), la fila de chips y la línea de respuestas desplazables, y el drawer "Tus respuestas".
+      Origen: paso 8 v3.
