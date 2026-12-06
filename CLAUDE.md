@@ -176,6 +176,14 @@ el campo queda vacío).
   naranja #C84A00 (blanco 4,75:1 y 4,73:1, cumplen AA); los vivos solo en ilustración y detalles.
 - Botones en varios tamaños; los controles de carrusel (flechas, pausa) pequeños.
 - Todos los carruseles usan el mismo componente y la misma animación de entrada.
+- Composición (06-12-2026): un único criterio de márgenes para todos los bloques; nunca un bloque
+  naranja junto a uno verde (siempre uno blanco entre medias; ante la duda, blanco); footer negro;
+  sin iconos ni logo dentro de círculos blancos; líneas del mismo grosor que el trazo de las
+  flechas de los iconos; sin líneas bajo los títulos ni en el menú principal; en carruseles, línea
+  vertical a la izquierda de cada item.
+- Palabras sustituibles por icono ("Cerrar" → X) se sustituyen, con nombre accesible y tooltip.
+  Etiquetas que no aportan, fuera o como icono + tooltip; textos informativos largos, acortados o
+  icono + tooltip (que también se abra con el dedo y con el teclado).
 - Un solo elemento de navegación hacia atrás: las migas de pan (pequeñas, una línea; en móvil,
   si no caben, solo "‹ nivel anterior"). Sin enlace "Volver a…" aparte.
 
