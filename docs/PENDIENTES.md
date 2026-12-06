@@ -4,7 +4,7 @@
 "pendiente" se apunta aquí en el momento en que se decide, con su origen. Ningún agente puede
 aplazar algo sin añadirlo a este archivo. Al hacerlo, se marca con `[x]` y la fecha.
 
-Última actualización: 06-12-2026 (paso 9, arquitectura: sección 14 y notas en la sección 9). Antes, 05-12-2026 (design system v1.2: cerrados los puntos de las secciones 11 y 12 que
+Última actualización: 06-12-2026 (paso 9b, panel interno: sección 15). Antes, 06-12-2026 (paso 9, arquitectura: sección 14 y notas en la sección 9). Antes, 05-12-2026 (design system v1.2: cerrados los puntos de las secciones 11 y 12 que
 resuelven las correcciones del paso 7; antes, sección 11 desde el design system, paso 6, y sección 9
 desde QA temprano, paso 5).
 
@@ -188,7 +188,8 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       de respuesta del usuario).
 - [ ] ux-agent o architecture-agent (según la respuesta a Q9): especificación del panel interno
       (roles, colas, estados, auditoría). Antes del paso 9. Origen: QA-12. Nota del paso 9 (06-12-2026): no se hizo antes del paso 9; cuándo
-      hacerla es la pregunta 5 de docs/pipeline/09-architecture.md.
+      hacerla es la pregunta 5 de docs/pipeline/09-architecture.md. Nota del 06-12-2026: el usuario
+      respondió A; propuesta hecha en docs/pipeline/09b-panel-ux.md (se marca al decidir el usuario).
 - [ ] testing-agent (paso 12): comprobación automática de que la marca no aparece escrita fuera de la
       configuración. Origen: QA-02 (R-MARCA punto 3).
 
@@ -197,7 +198,8 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] "Criterio de vestuario": venía del documento de traspaso, pero el equipo no sabe qué era.
       Quitado de las funcionalidades. Recuperarlo si alguien recuerda la idea. Origen: QA Q10.
 - [ ] Especificación corta del panel interno (pantallas, roles, permisos) por ux-agent antes del
-      paso 9. Origen: QA Q9.
+      paso 9. Origen: QA Q9. Propuesta en docs/pipeline/09b-panel-ux.md (06-12-2026), pendiente de las
+      respuestas del usuario (sección 15).
 - [ ] Páginas "más vendidas": no se publican hasta tener una fuente válida. Origen: QA Q7.
 - [ ] Revisión legal (Àlex): "carta a los Reyes" y edad mínima de la newsletter. Origen: QA Q8.
 - [ ] Nombre definitivo de la marca: decidir antes de comprar el dominio y pedir el alta en las
@@ -216,7 +218,8 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Comprobar las fuentes elegidas con textos reales en catalán (punto volado "l·l"), gallego y
       euskera antes de abrir esos idiomas. Origen: design system 3.2.
 - [ ] Componentes propios del panel interno (colas, estados de revisión, cambios con deshacer) cuando
-      ux-agent entregue su especificación corta. Origen: design system 5.13, QA-12.
+      ux-agent entregue su especificación corta. Origen: design system 5.13, QA-12. Especificación
+      entregada (06-12-2026, docs/pipeline/09b-panel-ux.md, secciones 4 y 6); pendiente de decisión.
 - [ ] testing-agent (paso 12): catálogo interno de componentes (`noindex`), script de contrastes que
       recalcula los pares desde los tokens, lint que prohíbe valores fuera de tokens, capturas con
       nombre de marca corto y largo y con "reducir movimiento". Origen: design system 10.
@@ -401,3 +404,31 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       (Términos de servicio de Vercel, comprobado el 06-12-2026). Comprobar precio actual. Origen: paso 9, P2.
 - [ ] Revisión legal: ¿puede GA4 enviar sus avisos sin cookies (modo de consentimiento avanzado) a quien
       no acepta, según la AEPD? Si no, modo básico (sin datos de quien rechaza). Origen: paso 9, P4.
+
+## 15. Panel interno, páginas por bloques y automatización (paso 9b, docs/pipeline/09b-panel-ux.md)
+
+- [ ] Usuario: responder las preguntas 1-7 del paso 9b (autonomía del agente, páginas por semana que
+      se pueden aprobar, cómo trabaja el agente, libertad de edición de las landings, dónde viven los
+      posts, roles del equipo, landing de silbatos frente a la de árbitro). Origen: paso 9b, sección 12.
+- [ ] architecture-agent: aplicar a 09-architecture.md §6 y a ARCHITECTURE.md los cambios propuestos
+      (revisiones de contenido, consultas guardadas, indexación calculada con motivo, registro de frases
+      clave, enlaces entre páginas, cola única, ejecuciones del agente, bloqueos de edición, tipo de
+      tienda, SKU, slugs reservados de tienda, paquete packages/agent) según las respuestas. Origen:
+      paso 9b, sección 10.
+- [ ] Comprobar en la documentación oficial de Google Search Central (políticas de spam, contenido
+      generado a gran escala y uso de IA generativa) antes de activar la publicación de contenido
+      escrito por el agente. No se pudo consultar en el paso 9b: developers.google.com no estaba
+      permitido en la red de la sesión. Origen: paso 9b, 8.3.
+- [ ] Comprobar el precio de la API de Claude y estimar el coste mensual del agente antes de pasarlo a
+      tarea programada (si la pregunta 3 es A o C). Origen: paso 9b, pregunta 3.
+- [ ] Comprobar qué fuentes de palabras clave se pueden leer de forma automática (autocompletar, Trends,
+      Search Console) y cuáles exigen exportación manual del equipo (Keyword Planner). Origen: paso 9b,
+      supuesto S2.
+- [ ] design-system-agent: componentes del panel (cola, vista de revisión con diferencias, editor de
+      bloques, editor de consultas con recuento en vivo, registro con deshacer, aviso de edición
+      simultánea), con accesibilidad AA (A-16). Origen: paso 9b, secciones 4 y 6.
+- [ ] Tienda propia (cuando se decida): carrito, pedidos, pagos, envíos, devoluciones, stock y textos
+      legales de venta como módulo aparte; revisar entonces D8 de 02-ux.md (el botón no se llama
+      "Comprar" porque no vendemos) y el texto de afiliación. Origen: paso 9b, sección 7.
+- [ ] Medir cuánto se tarda en aprobar una página con la revisión rápida y ajustar el límite semanal del
+      agente. Origen: paso 9b, pregunta 2.
