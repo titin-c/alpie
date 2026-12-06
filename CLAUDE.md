@@ -174,7 +174,7 @@ accesibilidad (WCAG 2.2 AA, foco visible). Cambia la estética:
 - Títulos: H1 de SEO arriba como antetítulo y título comercial debajo, en grande, sin etiqueta de
   encabezado. Ambos los aprueba el usuario.
 - Ilustraciones: bocetos pulidos con agentes y revisión humana de originalidad.
-- Logo provisional por probar: el dibujo de la portada "Fútbol sin rodeos.": en grande con el fondo naranja, en pequeño solo el balón con sus patitas (docs/pipeline/06-logo-provisional.svg).
+- Logo provisional por probar: el dibujo de la portada "Fútbol sin rodeos.": en grande con el fondo naranja, en pequeño solo el balón con sus patitas (descartado con el rediseño sport; el archivo se borró el 06-12-2026 y queda en el historial de git).
 - Sin modo oscuro en el lanzamiento.
 - Botones redondeados (con borde o fondo negro); etiquetas redondeadas sin borde, solo relleno.
 - Iconos: Phosphor (MIT), en tritono por piezas: la pieza mayor (o la única) en blanco, solo las

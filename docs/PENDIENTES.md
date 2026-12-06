@@ -239,9 +239,11 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       Origen: design system v2.0, I.3.2.
 - [ ] Si se responde A a la pregunta 9 de la v2.0: esquemas de línea negra para las guías (medir el pie,
       tallas de balón). Origen: design system v2.0, I.11.
-- [ ] Al validar la v2.0: retirar o marcar como históricos el logo dibujado (06-logo-provisional*.svg),
-      la comparativa de iconos en tritono y la muestra v1.4; los pendientes de ilustraciones y logo
-      dibujado de esta sección quedan sin objeto si se confirma. Origen: design system v2.0, I.12.
+- [x] Retirados el 06-12-2026 ("borra todo lo que no sirva ya"): logo dibujado (06-logo-provisional*.svg),
+      comparativa de iconos en tritono (06-iconos-comparativa.html), muestra v1.4
+      (06-design-system-muestra.html), capturas sueltas de la raíz y las de las opciones del paso 8.
+      Siguen en el historial de git. Los pendientes de ilustraciones y logo dibujado quedan sin objeto.
+      Origen: design system v2.0, I.12.
 - [ ] Margen lateral de tableta (16/24/32 px o 16/32 px): sigue sin decidir (pregunta P2 de la rama
       ds-v1.5-pop-sin-terminar). Origen: design system v1.5/v2.0, I.3.3.
 
