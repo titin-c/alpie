@@ -454,4 +454,8 @@ regalos, y firma con fecha en guías y colecciones; el resto se puede apagar con
 
 Abierto en la misma respuesta: el usuario pide separar **catálogo** (categorías y productos) de
 **contenido** (publicaciones y landings) y pregunta si clasificar el contenido en carpetas es mejor
-para SEO. Pregunta de URL planteada el 06-12-2026; pendiente de respuesta (PENDIENTES §14).
+para SEO. Respuesta (tras ver que una carpeta común permite filtrar el contenido en Search
+Console y Analytics por "la URL contiene", y que la carpeta no influye en el posicionamiento):
+**catálogo** en `/{categoria}/…` y `/producto/{slug}/`; **todo el contenido** (guías, listas "las X
+mejores", landings, regalos, páginas sobre una marca o un producto) en una sola carpeta, sin
+subcarpetas: `/guias/{slug}/` ("me gusta más guías", 06-12-2026).

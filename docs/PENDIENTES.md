@@ -457,6 +457,6 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Usuario: confirmar qué secciones fijas de las plantillas llevan candado (no se pueden apagar) por
       reglas SEO o legales. Planteado como pregunta 3 de la segunda ronda de
       docs/pipeline/09-architecture.md. Origen: 09b-panel-ux, respuesta a la pregunta 4.
-- [ ] URLs: separar catálogo (categorías y productos) de contenido (publicaciones y landings) y decidir
-      si el contenido va en la raíz, en una carpeta o en carpetas por tipo. Afecta a 03-seo-strategy y
+- [ ] URLs (decidido 06-12-2026: catálogo en /{categoria}/… y /producto/{slug}/; todo el contenido en
+      /guias/{slug}/): aplicarlo a 03-seo-strategy y ARCHITECTURE.md. Afecta a 03-seo-strategy y
       ARCHITECTURE.md. Origen: usuario, 06-12-2026, tras el paso 9.
