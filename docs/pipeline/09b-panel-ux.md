@@ -616,4 +616,14 @@ búsqueda compiten entre sí en Google. No tenemos volumen medido de "material d
 
 ## Validación del usuario
 
-(Pendiente.)
+Respuestas del usuario (06-12-2026):
+
+| Pregunta | Respuesta literal | Decisión |
+| --- | --- | --- |
+| 1. Autonomía del agente | "a" | A: el agente deja la página lista y una persona la aprueba con un toque. No cambia ninguna regla de CLAUDE.md. |
+| 2. Páginas nuevas por semana | "b pero tiene que ser paginas con busquedas y que no canibalicen" | B: unas 10 por semana, límite ajustable. Regla añadida: el agente solo propone páginas con búsquedas medidas (fuente y volumen a la vista) y que no compitan con otra página por la misma búsqueda; si no se cumple, no se redacta. |
+| 3. Cómo trabaja el agente | "b" (y en la 7: "en un futuro será automático") | B: de momento solo sesiones lanzadas a mano, con las mismas herramientas del panel. Pasar a tarea programada queda aplazado (PENDIENTES). |
+| 4. Libertad de edición | "a si, que funcionen como plantillas y que se activen o no las secciones fijas y otros que se puedan añadir" | A con un cambio: las secciones fijas de cada plantilla se pueden activar o desactivar, y los bloques opcionales se añaden. Propuesta de aplicación (por confirmar con el usuario): las secciones que exigen las reglas SEO o legales (título/H1, listado principal en hubs y colecciones, aviso de afiliación) no se pueden apagar; el panel las muestra con candado y el motivo. |
+| 5. Dónde viven los posts | "a si es mejor para seo" | A: todo artículo es una guía en `/guias/{tema}/`. Matiz: el nombre de la carpeta no hace posicionar mejor ni peor; la ventaja es una sola plantilla con contenido mínimo y enlazado, y no tener una sección de blog con páginas flojas. |
+| 6. Roles | "a" | A: Administración y Edición; Redacción solo si hace falta más adelante. |
+| 7. Landing de silbatos | "era solo un ejemplo, no hay que hacer nada de silbatos si no estaba planeado ya... era para explicar que se pueden hacer posts, guias, paginas de los x más no se que, hablar de un producto o una marca... y que en un futuro sera automatico" | Sin página de silbatos nueva; `/material-de-arbitro/` sigue como estaba en el plan SEO. Los tipos que pide el usuario ya existen: posts → guías; "las X mejores…" → colecciones; hablar de un producto → ficha con análisis; hablar de una marca → subcategoría de marca (p. ej. `/botas-de-futbol/nike/`). |

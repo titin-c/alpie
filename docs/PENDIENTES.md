@@ -432,3 +432,5 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       "Comprar" porque no vendemos) y el texto de afiliación. Origen: paso 9b, sección 7.
 - [ ] Medir cuánto se tarda en aprobar una página con la revisión rápida y ajustar el límite semanal del
       agente. Origen: paso 9b, pregunta 2.
+- [ ] Agente de contenido: pasar de sesiones lanzadas a mano a tarea programada cuando el flujo
+      funcione y se conozca el coste de la API de Claude. Origen: 09b-panel-ux, pregunta 3.
