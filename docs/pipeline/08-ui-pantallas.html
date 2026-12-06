@@ -1234,6 +1234,16 @@ svg.icono,svg.btn-ico,svg.acceso-flecha{fill:currentColor}
 :is(.display,.seccion-t,.temporada-t,.ruleta-t,.asis-res-t,.aviso-t,.drawer-t,.titulo-pag,.asis-pregunta,.vacio-t,.h1-seo,.coleccion-t,.acceso-t,.logo-nombre,.ficha-titulo,.doc-titulo,.doc-h2){font-weight:600}
 :is(.nav a,.menu-lista a){font-weight:500}
 body{font-weight:300}
+/* Texto pequeño (12-13 px: migas, metadatos, recuentos) en negro, con su mismo grosor. En gris #595959 a 300
+   se leía justo. Usuario (06-12-2026): "si no da para aa hacerlo negro ese texto pequeño y avanza".
+   Token color-texto-meta (design system v3.0); en contexto oscuro, blanco. Siguen en gris los estados
+   que lo significan (agotado, valor de filtro sin resultados). */
+:root{--color-texto-meta:var(--color-texto)}
+:is(.bloque-negro,.bloque-foto,.heroe--foto,.pie,.aviso){--color-texto-meta:var(--color-texto-sobre-oscuro)}
+.firma,.nota,.afiliacion,.carrusel-pos,.coleccion-d,.acceso-d,.casilla-n,.ofertas-grupo-motivo,.linea-reloj,.fila-motivo,.tesela-motivo,.oferta-l2,.comprob,.contador,.foto-pie,.migas ol,.migas a,.migas li+li::before,.pie .texto-sec{color:var(--color-texto-meta)}
+.comprob--aviso{color:var(--color-aviso-texto)}
+.foto-pie--sobre{color:var(--color-texto-sobre-oscuro)}
+.casilla--vacia .casilla-n,.oferta--agotada .oferta-l2{color:var(--color-texto-secundario)}
 </style>
 </head>
 <body>

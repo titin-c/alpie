@@ -221,12 +221,14 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 
 ## 11. Design system (paso 6, docs/pipeline/06-design-system.md)
 
-- [ ] Ilustraciones definitivas (unos 12 iconos de tipo, 4-6 cabeceras, 5 estados vacíos y
+- [x] Ilustraciones definitivas (unos 12 iconos de tipo, 4-6 cabeceras, 5 estados vacíos y
       dibujos de guías): decidido pulir los bocetos con agentes; falta hacerlo y que una persona
       revise que son originales (sin copiar ni imitar obras de terceros). Origen: design system Q4.
-- [ ] Logo: el símbolo actual (el dibujo de la portada: balón sonriente con botas sobre fondo naranja) es provisional "por probar". Logo
+      Cerrado en el design system v3.0 (06-12-2026): sin objeto, no hay ilustraciones (v2.0, pregunta 9 = B: fotos de banco).
+- [x] Logo: el símbolo actual (el dibujo de la portada: balón sonriente con botas sobre fondo naranja) es provisional "por probar". Logo
       definitivo cuando el nombre sea definitivo, antes de comprar el dominio. Origen: design system
       Q7, R-MARCA.
+      Cerrado en el design system v3.0 (06-12-2026): el logo es solo texto; el logo definitivo sigue el nombre definitivo (R-MARCA, apartado 1).
 - [ ] Modo oscuro: fuera del lanzamiento (otra paleta, contrastes y adaptación de ilustraciones).
       Origen: design system Q6 (aprobado).
 - [ ] Comprobar las fuentes elegidas con textos reales en catalán (punto volado "l·l"), gallego y
@@ -238,30 +240,34 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       recalcula los pares desde los tokens, lint que prohíbe valores fuera de tokens, capturas con
       nombre de marca corto y largo y con "reducir movimiento". Origen: design system 10.
 
-- [ ] Iconos: Phosphor en tritono por piezas (reglas en CLAUDE.md). El reparto de color se calcula
+- [x] Iconos: Phosphor en tritono por piezas (reglas en CLAUDE.md). El reparto de color se calcula
       automáticamente; revisar a mano los iconos importantes (por ejemplo el regalo) en la fase de
       ilustraciones. Origen: usuario, 05-12-2026.
-- [ ] Comprobar en navegador real que el logo pequeño se lee a 16 px (favicon). Origen: paso 6.
+      Cerrado en el design system v3.0 (06-12-2026): sin objeto, Phosphor Light sin tritono.
+- [x] Comprobar en navegador real que el logo pequeño se lee a 16 px (favicon). Origen: paso 6.
+      Cerrado en el design system v3.0 (06-12-2026): sin objeto; favicon = balón de Phosphor Light.
 - [x] Paso 7 (accesibilidad): comprobar que el foco de una sola línea se ve bien en el botón negro
       (el borde negro crece sobre fondo blanco) y cumple WCAG 2.2 AA. Origen: usuario, 05-12-2026.
       Resuelto en v1.2 (05-12-2026): el paso 7 lo midió y el usuario eligió foco de una sola línea en
       color según contexto (verde #198443 en botones, buscador y filtros; naranja #C84A00 en
       formularios), ≥ 3:1 sobre blanco y sobre negro; aplicado en el documento y en el boceto.
 
-- [ ] Design system v2.0 «sport» (06-12-2026): respuestas del usuario a las preguntas 1-13
+- [x] Design system v2.0 «sport» (06-12-2026): respuestas del usuario a las preguntas 1-13
       (tipografía, formas, iconos, foco del botón negro, aviso de precio, bloques destacados,
       cabecera, negro #111111, sustitutos de ilustración, listado en filas o rejilla, logo y favicon,
       "Disponible" en verde, carrusel automático) y aplicarlas al boceto del paso 8.
       Origen: docs/pipeline/06-design-system.md, parte I, I.11.
+      Cerrado en el design system v3.0 (06-12-2026): respondidas el 06-12-2026 y aplicadas (anexo B de 06-design-system.md).
 - [ ] Elegir las fotos de banco (Unsplash, Pexels) del héroe, categorías y bloques destacados: licencia
       comercial, sin marcas visibles ni menores identificables, lo más deportivas posible; guardar autor
       y licencia de cada una. Nunca fotos de tiendas ni marcas. Origen: design system v2.0, I.5.
 - [ ] Medir el velo de foto con cada foto real (texto ≥ 4,5:1 en su zona; velo mínimo 55 %).
       Origen: design system v2.0, I.3.1.
-- [ ] Si se elige Plus Jakarta Sans: ajustar el espacio del punto final en titulares en mayúsculas.
+- [ ] Plus Jakarta Sans (elegida): ajustar el espacio del punto final en titulares en mayúsculas.
       Origen: design system v2.0, I.3.2.
-- [ ] Si se responde A a la pregunta 9 de la v2.0: esquemas de línea negra para las guías (medir el pie,
+- [x] Si se responde A a la pregunta 9 de la v2.0: esquemas de línea negra para las guías (medir el pie,
       tallas de balón). Origen: design system v2.0, I.11.
+      Cerrado en el design system v3.0 (06-12-2026): sin objeto (respuesta B).
 - [x] Retirados el 06-12-2026 ("borra todo lo que no sirva ya"): logo dibujado (06-logo-provisional*.svg),
       comparativa de iconos en tritono (06-iconos-comparativa.html), muestra v1.4
       (06-design-system-muestra.html), capturas sueltas de la raíz y las de las opciones del paso 8.
@@ -269,6 +275,14 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       Origen: design system v2.0, I.12.
 - [ ] Margen lateral de tableta (16/24/32 px o 16/32 px): sigue sin decidir (pregunta P2 de la rama
       ds-v1.5-pop-sin-terminar). Origen: design system v1.5/v2.0, I.3.3.
+
+- [ ] Usuario, preguntas del design system v3.0 (06-12-2026): 1) grosor máximo 600 o mantener 700
+      en rótulos y énfasis; 2) quitar o mantener la tarjeta editorial y la rejilla de productos.
+      Origen: docs/pipeline/06-design-system.md, sección 12.
+- [ ] ui-agent: alinear el boceto 08-ui-pantallas.html con el design system v3.0 (logo del pie a 600
+      y no 800; corazón con el token color-guardado; campos a 300; tamaños en rem por tokens; quitar
+      tokens sobrantes; aplicar las respuestas a las preguntas 1 y 2 de la v3.0). Origen:
+      06-design-system.md, sección 11.
 
 ## 12. Accesibilidad del design system (paso 7, docs/pipeline/07-accessibility-system.md)
 
@@ -297,40 +311,45 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Paso 10: comprobar con lectores de pantalla el nombre del logo ("{marca}, inicio"); Chrome lo
       calcula con un espacio antes de la coma ("{marca} , inicio") por el texto oculto, sin efecto
       esperado en el control por voz. Origen: design system v1.2 (verificación de B2).
-- [ ] Usuario: decidir el color de la línea de foco en un campo de formulario con error (hoy naranja,
+- [x] Usuario: decidir el color de la línea de foco en un campo de formulario con error (hoy naranja,
       como el resto de formularios; el paso 7, m2, sugería rojo). Origen: design system v1.2.
+      Cerrado en el design system v3.0 (06-12-2026): rojo #B42318 con fondo #FBF3F2 (v1.3).
 
 ## 13. Pantallas (paso 8)
 
 - [ ] Pantallas después de las seis primeras (portada, listado con filtros, ficha, regalos con
       ruleta, asistente, guía): buscador abierto, comparador, páginas legales, 404 y error, banner
       de cookies, newsletter. Origen: PRE del paso 8, 05-12-2026.
-- [ ] design-system-agent: incorporar a 06-design-system.md los componentes nuevos del paso 8
+- [x] design-system-agent: incorporar a 06-design-system.md los componentes nuevos del paso 8
       (C-01 carrusel, C-02 drawer, C-03 modal de aviso, C-04 botón de icono con borde, C-05 entrada
       al hacer scroll) y los tokens propuestos --color-velo (negro al 60 %), --ancho-panel (440 px)
       y --ancho-aviso (480 px), si el usuario los aprueba. Origen: paso 8, docs/pipeline/08-ui.md §4.
-- [ ] design-system-agent: corregir el cuerpo de 06-design-system.md donde aún dice "línea verde" o
+      Cerrado en el design system v3.0 (06-12-2026): incorporados (carrusel, drawer, modal, botón de icono, entrada al hacer scroll y tokens de velo y anchos).
+- [x] design-system-agent: corregir el cuerpo de 06-design-system.md donde aún dice "línea verde" o
       "foco verde" (5.0b botón, 5.5 tramos y chips, 5.6); CLAUDE.md manda foco negro en todo. Revisar
       también 5.5 (filtros en columna fija en escritorio) y 5.7 (pregunta del asistente como H1) según
       lo que decida el usuario. Origen: paso 8, 08-ui.md §6.
+      Cerrado en el design system v3.0 (06-12-2026): foco negro (blanco en oscuro) en todo.
 - [ ] Fase 2: ventana de aviso "el precio ha cambiado" al volver a una ficha guardada (exige guardar el
       precio visto), solo si el usuario lo pide. Origen: paso 8, pregunta 8.
 - [ ] Fase 2: "Guardar" con panel para elegir entre varias listas (hoy, toque directo con "Deshacer").
       Origen: paso 8, pregunta 10.
-- [ ] Usuario: decidir si el panel "Compartir" de ordenador añade WhatsApp y correo además de
+- [x] Usuario: decidir si el panel "Compartir" de ordenador añade WhatsApp y correo además de
       "Copiar enlace". Origen: paso 8, pregunta 5.
+      Cerrado en el design system v3.0 (06-12-2026): WhatsApp, Correo y Copiar enlace (paso 8 v3.2, A).
 - [ ] Guía de talla de balón: la tabla de tallas por categoría queda con celdas "Pendiente" hasta
       aprobar la fuente (RFEF o federación territorial); la etiqueta "Elige según su edad" depende de
       la misma fuente. Origen: paso 8, pantalla 6.
 - [ ] Asistente "Juega en varios": la sección "Para varios campos" espera la tabla campo → suela
       (QA-13). Origen: paso 8, pantalla 5.
-- [ ] design-system-agent: incorporar lo de la v2 del paso 8 (06-12-2026): cabecera #198443 con letra
+- [x] design-system-agent: incorporar lo de la v2 del paso 8 (06-12-2026): cabecera #198443 con letra
       blanca (v3: logo sin círculo, variante "sobre verde"); bloques de color C-09 (#198443 y #C84A00 con letra
       blanca, sin tintes de sección) con alias propuestos --color-bloque-verde y --color-bloque-naranja;
       tamaños de botón C-08 (--boton-alto-s/-m/-l: 32/40/48 px, zona táctil ampliada); segmentado C-06;
       desplegable y nota emergente C-07; migas en una línea con "‹ nivel anterior"; drawer desde la
       derecha también en móvil; modales negros; carrusel único con controles de 32 px. Origen: paso 8
       v2, 08-ui.md §0 y §4.
+      Cerrado en el design system v3.0 (06-12-2026): incorporado lo vigente; la cabecera verde y los bloques verde y naranja quedaron sustituidos por el rediseño sport.
 - [x] ~~Usuario: si elige la opción B de la pregunta 16 del paso 8, dibujar una versión del logo pequeño
       en blanco para la cabecera verde. Origen: paso 8 v2.~~ Sustituido en la v3 (06-12-2026): el
       usuario pidió variantes del mismo logo por fondo, ya dibujadas en el boceto.
@@ -338,15 +357,17 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       franja de velo de 48 px que cierra los drawers, las notas emergentes ("¿Es para Reyes?",
       "Plazos y cambios"), las migas cortas ("‹ nivel anterior"), el modo "Comparar" del listado y las
       zonas táctiles ampliadas de los botones S y M. Origen: paso 8 v2.
-- [ ] design-system-agent: incorporar lo de la v3 del paso 8 (06-12-2026): bloques de color siempre a
+- [x] design-system-agent: incorporar lo de la v3 del paso 8 (06-12-2026): bloques de color siempre a
       sangre con el contenido en la rejilla (16/32 px) y nunca naranja junto a verde; pie negro con foco
       naranja; token --borde-linea (2 px) para todas las líneas y sin líneas bajo los títulos ni en el
       menú; carrusel con línea vertical a la izquierda de cada elemento; logo pequeño con variantes por
       fondo (variables --logo-*, clases .logo--sobre-blanco/-naranja/-verde/-negro, trazo 3,9 unidades);
       nota C-10 (tooltip accesible) y botón de información; C-11 (lo aplicado en una línea); botones con
       el ancho de su texto en escritorio; X en lugar de "Cerrar". Origen: paso 8 v3, 08-ui.md §0 y §4.
-- [ ] Logo pequeño: preparar una versión simplificada para tamaños por debajo de 16 px (favicon de
+      Cerrado en el design system v3.0 (06-12-2026): incorporado lo vigente (a sangre, pie negro con foco blanco, líneas de 1 px, carrusel, C-10, C-11, botones con ancho de texto); el logo dibujado quedó sustituido.
+- [x] Logo pequeño: preparar una versión simplificada para tamaños por debajo de 16 px (favicon de
       16 × 16 y 32 × 32). A 16 px de alto se lee; más pequeño no está comprobado. Origen: paso 8 v3.
+      Cerrado en el design system v3.0 (06-12-2026): sin objeto (logo de texto; favicon balón).
 - [ ] Paso 10 (accessibility-agent [interface]): revisar con lectores de pantalla y en móvil real la
       nota C-10 (botones de icono e iconos de información de precio), el doble Escape (nota y luego
       drawer), la fila de chips y la línea de respuestas desplazables, y el drawer "Tus respuestas".
@@ -363,9 +384,10 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       Vercel cuando exista la web en Next.js (a partir del paso 9/11). Hasta entonces, los bocetos
       se publican como página privada en claude.ai (opción A). Origen: pregunta "¿puedo visualizar
       la web en la nube?".
-- [ ] Design system v1.5 (estética pop) aparcado a medias en la rama `ds-v1.5-pop-sin-terminar`
+- [x] Design system v1.5 (estética pop) aparcado a medias en la rama `ds-v1.5-pop-sin-terminar`
       (traslado del paso 8 interrumpido por el límite de uso). Reaprovechar su inventario de
       componentes en el design system v2 "sport". Origen: rediseño pedido por el usuario el 06-12-2026.
+      Cerrado en el design system v3.0 (06-12-2026): inventario reaprovechado; la rama queda como historial.
 - [ ] Fotos reales para las secciones con imagen de fondo (Unsplash/Pexels, licencia comercial, sin
       marcas): sus webs bloquean la descarga automática; hace falta una clave gratuita de su API o
       que el usuario las descargue. Mientras tanto, huecos marcados "Foto". Origen: rediseño sport.
@@ -374,15 +396,18 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       patrocinador, y 103, nombre del balón). Detalle en docs/pipeline/fotos/LEEME.md. Origen:
       selección de fotos del 06-12-2026.
 - [x] Favicon: el balón de Phosphor en grosor Light, elegido por el usuario (06-12-2026). Origen: design system v2.
-- [ ] Usuario (paso 8 v4, 06-12-2026): bloques oscuros seguidos en la portada (temporada con foto →
+- [x] Usuario (paso 8 v4, 06-12-2026): bloques oscuros seguidos en la portada (temporada con foto →
       "Por tipo de producto" con foto → "Ideas por edad" en negro, y "Cómo elegimos" antes del pie
       negro). Hoy los separa un hueco blanco. A) Dejarlo así (recomendada); B) "Por tipo de
       producto" sobre blanco; C) reordenar la portada. Origen: paso 8 v4, 08-ui.md, sección v4.
-- [ ] Usuario (paso 8 v4): H1 sin título comercial y pregunta del asistente, ¿caja normal (A,
+      Cerrado en el design system v3.0 (06-12-2026): respondido en v4.1: "Por tipo de producto" sobre blanco.
+- [x] Usuario (paso 8 v4): H1 sin título comercial y pregunta del asistente, ¿caja normal (A,
       recomendada: cumple "el H1 nunca en mayúsculas") o mayúsculas como los titulares (B)? Origen:
       paso 8 v4; contradicción interna de 06-design-system.md v2.0.
-- [ ] Usuario (paso 8 v4): colecciones dentro de un bloque con foto o negro, ¿solo texto y flecha
+      Cerrado en el design system v3.0 (06-12-2026): respondido en v4.2: mayúsculas, como bouncewear.
+- [x] Usuario (paso 8 v4): colecciones dentro de un bloque con foto o negro, ¿solo texto y flecha
       (A, recomendada) o cada una con su foto pequeña (B)? Origen: paso 8 v4.
+      Cerrado en el design system v3.0 (06-12-2026): respondido en v4.2: sin imagen.
 - [ ] Fotos que faltan (paso 8 v4): accesos de la portada, colecciones, opciones del asistente y guía
       de talla de balón llevan un hueco "Foto prevista: …" (lista en 08-ui.md, sección v4). Origen:
       paso 8 v4.

@@ -136,7 +136,7 @@ el primer archivo que va dentro, no antes.
 │   │   └── src/
 │   │       ├── brand.ts            nombre, nombre corto, firma "Equipo {marca}", perfiles sociales, datos del titular, frase de Amazon
 │   │       ├── brand.css           tokens --brand-* (tinta, papel, acento, fuente)
-│   │       └── fonts.ts            carga de Outfit con next/font (ver §6, comprobación)
+│   │       └── fonts.ts            carga de Plus Jakarta Sans con next/font (ver §6, comprobación)
 │   ├── ui/                         design system: tokens funcionales y componentes que usan LAS DOS apps
 │   │   └── src/
 │   │       ├── styles/
@@ -218,7 +218,7 @@ castellano (decididas en `docs/pipeline/03-seo-strategy.md` §7.1).
 
 ### 3.1 Componentes: nombre de diseño → nombre de código
 
-El design system (`docs/pipeline/06-design-system.md` I.6) y la UI (`08-ui.md` §7) nombran los
+El design system (`docs/pipeline/06-design-system.md` §7) y la UI (`08-ui.md` §7) nombran los
 componentes en castellano. En código se llaman así (la columna de la derecha es la que se usa):
 
 | Nivel | Diseño → código |
