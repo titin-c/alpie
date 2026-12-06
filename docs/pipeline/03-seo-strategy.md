@@ -1260,3 +1260,13 @@ con la selección del año anterior sin precios.
   producto.
 - C) Las dos: tipo de producto en catálogo (no indexable) y página de contenido indexable. Más trabajo
   sin ventaja clara.
+
+### Respuestas del usuario (06-12-2026, primera vuelta)
+
+| Pregunta | Respuesta literal | Decisión |
+| --- | --- | --- |
+| U1 | "creo que regalos de futbol seria bueno para seo una carpeta con su nombre no? si no a guias. pero estas no me molestarian que si tuviesen una carpeta propia si fuese necesario." | La palabra en la carpeta no aporta posicionamiento apreciable (el slug `/guias/regalos-de-futbol/` ya la lleva) → A: `/guias/regalos-de-futbol/`. |
+| U2 | "b" + (en U3) "tiene muchas busquedas pero es tan anti comercial que no lo meteria como catalogo sino como una guia desenfadada. que se note que se ha puesto ese termino a proposito en vez de algo mas comercial como economicas" | B: `/guias/botas-de-futbol-baratas/` y demás "baratas" como guías de tono desenfadado, que dejan ver que se usa "baratas" a propósito (es lo que busca la gente) en vez de "económicas". |
+| U3 | "creo que seria una categoria propia ofertas, donde puedas filtrar por categorias, etc." | Ofertas = sección propia del catálogo, `/ofertas/`, con filtro por categorías y demás filtros. "Más vendidas": sin respuesta, se vuelve a preguntar. |
+| U4 | "lo mismo una categoria que sea nike y que filtres por categorias etc... eso si cada tipo de categoria tiene unos subfiltros distintos. si seleccionas balones que sea tamaño color deporte, y si seleccionas otra cosa que muestre los filtros de su caracteristicas" | Marcas = sección propia del catálogo (`/nike/`…) con filtro por categorías; al elegir una categoría aparecen sus filtros propios (balones: talla, color, deporte; cada tipo, los de sus atributos). Pendiente: dónde vive "botas de fútbol nike" y las líneas/balones de competición. |
+| U5, U6 | Sin respuesta | Se vuelven a preguntar. |
