@@ -372,7 +372,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       nota C-10 (botones de icono e iconos de información de precio), el doble Escape (nota y luego
       drawer), la fila de chips y la línea de respuestas desplazables, y el drawer "Tus respuestas".
       Origen: paso 8 v3.
-- [ ] Formato de imagen (pregunta del usuario, 06-12-2026: "¿AVIF es mejor que WebP? Lo usa
+- [x] (06-12-2026: medido en 10-wpo-architecture.md §5; decisión en su pregunta 1) Formato de imagen (pregunta del usuario, 06-12-2026: "¿AVIF es mejor que WebP? Lo usa
       Decathlon"): decidir en el paso 10 (wpo-agent [architecture]) si las imágenes de los feeds se
       sirven optimizadas en AVIF con WebP/JPEG de respaldo (next/image) y qué cuesta en Vercel; las de
       Amazon se sirven desde Amazon tal cual (no se reconvierten). Origen: prueba de fotos del paso 8.
@@ -420,11 +420,11 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Usuario: responder las 3 preguntas de la segunda ronda del paso 9 (herramienta del banner de
       cookies, cómo entra el agente al panel en las sesiones manuales, qué secciones fijas llevan
       candado). Origen: docs/pipeline/09-architecture.md, "Preguntas (segunda ronda)".
-- [ ] wpo-agent [architecture] (paso 10): verificar el presupuesto de CSS de Tailwind v4 (web ≤ 12 KB
+- [x] (06-12-2026: medido en docs/pipeline/10-wpo-architecture.md §3.1; cumple el límite comprimido, el de 50 KB sin comprimir depende de la pregunta 3 del paso 10) wpo-agent [architecture] (paso 10): verificar el presupuesto de CSS de Tailwind v4 (web ≤ 12 KB
       comprimido y ≤ 50 KB sin comprimir por página; panel ≤ 25 KB comprimido) con una prueba de peso;
       si no cumple, CSS Modules con los mismos tokens. Confirmarlo con páginas reales en el paso 16.
       Origen: PRE del paso 9 (respuesta 4 del usuario), ARCHITECTURE.md §5.2.
-- [ ] wpo-agent [architecture] (paso 10): revisar índices y consultas del esquema (09-architecture.md
+- [x] (06-12-2026: 10-wpo-architecture.md §2, §2.2 y §2.3: índices, tabla resumen de precio, tarea horaria de umbrales y revalidación por etiquetas) wpo-agent [architecture] (paso 10): revisar índices y consultas del esquema (09-architecture.md
       §6) y cada cuánto se regeneran las páginas en caché para que "puede haber cambiado" (24 h) y el
       JSON-LD no se queden atrás. Origen: paso 9.
 - [ ] design-system-agent: añadir a 06-design-system.md la tabla de equivalencias castellano ↔ inglés
@@ -455,11 +455,39 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       vista previa (`preview_tokens` y función SQL que los comprueba), la cookie de sesión del panel
       limitada a su subdominio y la política de seguridad de contenidos con los dominios de Google
       Analytics. Origen: paso 9 v1.1, ARCHITECTURE.md §4.4-§4.6.
-- [ ] wpo-agent (paso 10): incluir GA4 y el banner de cookies en el presupuesto de peso y comprobar
+- [x] (06-12-2026: 10-wpo-architecture.md §4; peso de gtag.js por comprobar en el paso 16) wpo-agent (paso 10): incluir GA4 y el banner de cookies en el presupuesto de peso y comprobar
       que se cargan sin retrasar el pintado. Origen: paso 9 v1.1, ARCHITECTURE.md §4.6.
 - [ ] dev-agent (paso 11): medir cuánto tarda en importarse el feed más grande; si pasa de 800 s
       (máximo del plan Pro), partirlo entre ejecuciones de la tarea programada. Origen: paso 9 v1.1,
       ARCHITECTURE.md §4.5.
+
+- [ ] Usuario: responder las 3 preguntas del paso 10 (formato de imagen AVIF/WebP, cuándo se carga
+      GA4, qué límite de CSS manda para Tailwind). Origen: docs/pipeline/10-wpo-architecture.md, final.
+- [ ] architecture-agent: añadir al esquema (09-architecture.md §6) y a ARCHITECTURE.md lo del paso 10:
+      `product_queries.last_count` y `last_counted_at`, tabla `product_price_summary` (alimentada desde
+      las vistas de precio válido y oferta), tarea programada horaria `api/cron/price-thresholds/`,
+      redirecciones resueltas antes del 404 y no en `proxy.ts`. Origen: 10-wpo-architecture.md §2.
+- [ ] dev-agent (paso 11): importador en flujo, por lotes, con continuación entre ejecuciones; índices
+      de 10-wpo-architecture.md §2.3; configuración de `next/image` y `next/font` de §4; `/ir/` con
+      `after()`; comprobación en CI de los presupuestos de CSS (12 KB gzip) y JS (175 KB gzip por página
+      pública). Origen: 10-wpo-architecture.md §6.
+- [ ] Equipo / dev-agent: crear Supabase en una región de la UE y fijar la región de las funciones de
+      los dos proyectos de Vercel en la misma ciudad (nombres exactos de región por comprobar al
+      crearlos). Origen: paso 10, §2.
+- [ ] wpo-agent [audit] (paso 16): medir con páginas reales CSS, JS por página, peso de gtag.js,
+      LCP/INP/CLS/TTFB en móvil y AVIF frente a WebP con fotos reales de feeds y con el servicio de
+      imágenes de Vercel. Origen: paso 10 (no medible sin el proyecto ni sin acceso a esos dominios).
+- [ ] Equipo: comprobar los precios de Vercel de optimización de imágenes y regeneración de páginas
+      tras el primer mes (panel de uso). Origen: paso 10, pregunta 1.
+- [ ] Comprobar en el acuerdo de Amazon Afiliados si se puede pedir un tamaño concreto de imagen en
+      la URL (para no descargar fotos grandes en las filas). Origen: paso 10, §4.
+- [ ] security-agent / dev-agent (paso 13): comprobar en la documentación vigente de Supabase la
+      recomendación de envolver `auth.uid()` en una subconsulta en los permisos por fila. Origen: paso
+      10, §2.3.
+- [ ] accessibility-agent [interface] y dev-agent: decidir Radix Dialog (15 KB gzip medidos en todas
+      las páginas, por el menú móvil) o `<dialog>` nativo para los drawers. Origen: paso 10, §4.
+- [ ] Solo si la medición del paso 16 lo pide: columna JSON de filtros con índice GIN (listado con 3
+      filtros > 100 ms) y tolerancia a erratas en la búsqueda (`pg_trgm`). Origen: paso 10, §2.
 
 ## 15. Panel interno, páginas por bloques y automatización (paso 9b, docs/pipeline/09b-panel-ux.md)
 
