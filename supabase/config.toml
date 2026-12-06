@@ -1,0 +1,31 @@
+# Configuración de Supabase en local (supabase start). Provisional: se revisa al crear el proyecto
+# (región UE, ARCHITECTURE.md §4.9). Sin claves: las de cada entorno van en variables de entorno.
+project_id = "monorepo"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3001"
+# El panel es solo para el equipo: nadie se da de alta solo (09b §3).
+enable_signup = false
+
+[auth.email]
+enable_signup = false
