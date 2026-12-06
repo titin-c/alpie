@@ -983,7 +983,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
 .info-ico:focus-visible{outline:3px solid var(--color-foco);outline-offset:1px}
 .info-ico[data-pista-abierta]{background:var(--color-fondo-sutil)}
 .comprob{display:inline-flex;align-items:center;gap:var(--esp-1);font-size:var(--texto-xs)}
-.comprob--aviso{color:var(--color-aviso-texto);font-weight:500} /* icono y texto en #A63A00: 6,6:1 sobre blanco (≥ 3:1 como icono, ≥ 4,5:1 como texto) */
+.comprob--aviso{color:var(--color-aviso-texto);font-weight:500} /* icono y texto en #A63A00: 6,5:1 sobre blanco (≥ 3:1 como icono, ≥ 4,5:1 como texto) */
 .precio--con-info{display:flex;align-items:center;flex-wrap:wrap;gap:var(--esp-1) var(--esp-2)}
 .oferta .comprob{margin:0}
 .oferta-l1 + .oferta-l2 + .comprob,.oferta-l1 + .comprob{margin-top:calc(-1 * var(--esp-1))}
@@ -1020,6 +1020,29 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
 }
 /* Ruleta: antes de girar, ilustración de espera en lugar de un recuadro vacío (el hueco queda reservado) */
 .ruleta-resultado.en-espera .ruleta-img{background:none}
+
+/* =========================================================================
+   v3, cierre: sin estilos en línea. Lo que antes iba en style="" es ahora una clase de componente
+   o una utilidad de espaciado con tokens (mismo efecto que el estilo en línea, por eso !important).
+   Única excepción: --i (índice de escalonado de C-05), que es un parámetro del componente.
+   ========================================================================= */
+.u-m0{margin:0 !important}
+.u-mt0{margin-top:0 !important}.u-mt1{margin-top:var(--esp-1) !important}.u-mt2{margin-top:var(--esp-2) !important}.u-mt3{margin-top:var(--esp-3) !important}.u-mt4{margin-top:var(--esp-4) !important}.u-mt6{margin-top:var(--esp-6) !important}
+.u-mb2{margin-bottom:var(--esp-2) !important}.u-mb3{margin-bottom:var(--esp-3) !important}.u-mb4{margin-bottom:var(--esp-4) !important}
+.u-my4{margin-top:var(--esp-4) !important;margin-bottom:var(--esp-4) !important}
+.u-pt0{padding-top:0 !important}.u-pt2{padding-top:var(--esp-2) !important}.u-pt4{padding-top:var(--esp-4) !important}.u-pt6{padding-top:var(--esp-6) !important}
+.u-centrado{align-items:center !important}
+.u-titulo-sm{font-size:var(--titulo-sm) !important}
+.u-peso-normal{font-weight:400 !important}
+.icono--24{width:24px !important;height:24px !important}
+.icono--26{width:26px !important;height:26px !important}
+.lista-sangria{padding-left:var(--esp-5) !important}
+.acceso--enlace{grid-template-columns:1fr auto !important;min-height:var(--control-alto) !important}
+.accesos--sin-linea{border-top:0 !important}
+.ruleta-sub{margin:var(--esp-1) 0 0;font-size:var(--texto-sm);color:var(--color-texto-secundario)}
+.fila-acciones--notas{gap:var(--esp-1) var(--esp-4) !important}
+.iconos-titulo{flex-wrap:nowrap !important;gap:0 !important}
+.lateral-apilado{display:grid !important;gap:var(--esp-4) !important;justify-items:start !important}
 </style>
 </head>
 <body>
@@ -1092,7 +1115,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
 
   <section class="p-sec" id="p1" aria-labelledby="p1-t">
     <h2 class="doc-h2" id="p1-t">1. Portada</h2>
-    <p class="doc-sub">H1 de SEO como antetítulo y título comercial debajo. Tres accesos en orden fijo, bloque de temporada (diciembre: Navidad y Reyes), carrusel de ideas por edad que avanza solo cada 5 s con botón "Pausar" visible, carruseles de producto y de presupuesto, bloque de confianza. Sin ningún modal al llegar (Google penaliza en móvil las ventanas que tapan el contenido al entrar desde el buscador). Entradas al hacer scroll: fundido y subida de 16 px; con "reducir movimiento", sin desplazamiento.</p>
+    <p class="doc-sub">H1 de SEO como antetítulo y título comercial debajo. Tres accesos en orden fijo, bloque de temporada (diciembre: Navidad y Reyes), carrusel de ideas por edad que avanza solo cada 5 s con botón de icono "Pausar" visible (nota al pasar el ratón o con el teclado), carruseles de producto y de presupuesto, bloque de confianza. Sin ningún modal al llegar (Google penaliza en móvil las ventanas que tapan el contenido al entrar desde el buscador). Entradas al hacer scroll: fundido y subida de 16 px; con "reducir movimiento", sin desplazamiento.</p>
     <div class="estados-ctl" role="group" aria-label="Estado de la portada"><p class="estados-ctl-t">Estado</p>
       <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Normal</button><button class="tramo" type="button" data-estado="cargando" aria-pressed="false">Cargando</button><button class="tramo" type="button" data-estado="sintemporada" aria-pressed="false">Sin bloque de temporada</button><button class="tramo" type="button" data-estado="previa" aria-pressed="false">Vista previa sin precios</button>
     </div>
@@ -1102,7 +1125,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
 
   <section class="p-sec" id="p2" aria-labelledby="p2-t">
     <h2 class="doc-h2" id="p2-t">2. Listado de categoría con filtros</h2>
-    <p class="doc-sub">"Botas de fútbol para niños y niñas". Los productos se ven en la primera pantalla del móvil. "Filtrar | Ordenar" (pegados) abren un drawer que entra desde la derecha, con el pie fuera de la zona que se desplaza. Chips al filtrar, contador, filas con Guardar y Comparar (bandeja inferior). Debajo de la lista: asistente en bloque verde, "Respuesta corta" y desplegables. Prueba con el teclado: Escape cierra y el foco vuelve al botón.</p>
+    <p class="doc-sub">"Botas de fútbol para niños y niñas". Los productos se ven en la primera pantalla del móvil. "Filtrar | Ordenar" (pegados) abren un drawer que entra desde la derecha, con el pie fuera de la zona que se desplaza. Chips al filtrar, contador, filas con Guardar y Comparar (bandeja inferior). Debajo de la lista: asistente en bloque verde a sangre, "Respuesta corta" con "Qué mirar" y "Preguntas frecuentes". Con filtros, los chips van en una sola fila que se desliza. Prueba con el teclado: Escape cierra y el foco vuelve al botón.</p>
     <div class="estados-ctl" role="group" aria-label="Estado del listado"><p class="estados-ctl-t">Estado</p>
       <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Normal</button><button class="tramo" type="button" data-estado="cargando" aria-pressed="false">Cargando</button><button class="tramo" type="button" data-estado="error" aria-pressed="false">Error al cargar</button><button class="tramo" type="button" data-estado="vacio" aria-pressed="false">Sin resultados (E3)</button><button class="tramo" type="button" data-estado="pocos" aria-pressed="false">Pocos productos (E11)</button><button class="tramo" type="button" data-estado="previa" aria-pressed="false">Vista previa sin precios</button>
     </div>
@@ -1164,7 +1187,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
     <div class="cab-fila">
       <a class="logo" href="#p1"><svg class="logo-simbolo logo--cab" viewBox="0 0 40 48" aria-hidden="true"><use href="#sym-logo-peq"/></svg><span class="logo-nombre"><span data-marca>Cortita y al pie</span><span class="sr">, inicio</span></span></a>
       <form class="buscador buscador-escritorio" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-e">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-e" type="search" placeholder="Busca botas, balones…"></form>
-      <div class="cab-acciones"><button class="boton-icono boton-buscar" type="button" aria-label="Buscar" aria-haspopup="dialog" data-abre="buscar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><use href="#i24-buscar"/></svg></button><button class="boton-icono boton-menu" type="button" aria-label="Menú" aria-haspopup="dialog" data-abre="menu"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px"><use href="#i24-menu"/></svg></button></div>
+      <div class="cab-acciones"><button class="boton-icono boton-buscar" type="button" aria-label="Buscar" aria-haspopup="dialog" data-abre="buscar"><svg class="icono icono--24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg></button><button class="boton-icono boton-menu" type="button" aria-label="Menú" aria-haspopup="dialog" data-abre="menu"><svg class="icono icono--26" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-menu"/></svg></button></div>
     </div>
     <form class="buscador buscador-movil" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-m">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-m" type="search" placeholder="Busca botas, balones…"></form>
     <nav class="nav" aria-label="Principal"><ul>
@@ -1194,7 +1217,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
   <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="bus-t" data-capa="buscar" hidden>
     <div class="drawer-cab"><h2 class="drawer-t" id="bus-t" tabindex="-1">Buscar</h2><button class="boton-icono boton-cerrar" type="button" aria-label="Cerrar" data-cierra><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
     <form class="drawer-cuerpo" role="search" onsubmit="return false">
-      <div class="buscador" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-d">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-d" type="search" placeholder="Busca botas, balones…" data-foco-inicial></div>
+      <div class="buscador u-m0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-d">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-d" type="search" placeholder="Busca botas, balones…" data-foco-inicial></div>
       <p class="nota">Sugerencias y resultados: se diseñan con el buscador abierto (siguiente tanda).</p>
     </form>
   </div>
@@ -1207,7 +1230,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
   <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="comp-t" data-capa="compartir" hidden>
     <div class="drawer-cab"><h2 class="drawer-t" id="comp-t" tabindex="-1">Compartir</h2><button class="boton-icono boton-cerrar" type="button" aria-label="Cerrar" data-cierra><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
     <div class="drawer-cuerpo">
-      <p class="nota" style="margin:0 0 var(--esp-4)">En el móvil se abre el menú de compartir del teléfono. Si no lo tiene, copia el enlace.</p>
+      <p class="nota u-m0 u-mb4">En el móvil se abre el menú de compartir del teléfono. Si no lo tiene, copia el enlace.</p>
       <div class="campo campo--verde"><label for="comp-url">Enlace de esta página</label><input id="comp-url" type="text" readonly value="https://cortitayalpie.com/…" data-foco-inicial></div>
       <p class="mensaje-estado" role="status" data-copiado></p>
     </div>
@@ -1226,9 +1249,9 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
         <div class="heroe-texto">
           <hgroup>
             <h1 class="h1-seo antetitulo">Botas, balones y regalos de fútbol, elegidos con criterio</h1>
-            <p class="display" style="margin-top:var(--esp-3)">Fútbol sin rodeos.</p>
+            <p class="display u-mt3">Fútbol sin rodeos.</p>
           </hgroup>
-          <p style="margin-top:var(--esp-3)">Te decimos qué mirar y comparamos precios de varias tiendas, con la fecha en que los comprobamos.</p>
+          <p class="u-mt3">Te decimos qué mirar y comparamos precios de varias tiendas, con la fecha en que los comprobamos.</p>
         </div>
         <svg class="heroe-ilus" viewBox="0 0 320 260" aria-hidden="true"><use href="#sym-heroe"/></svg>
       </div>
@@ -1243,7 +1266,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
         <svg class="temporada-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-regalo"/></svg>
         <div>
           <h2 class="temporada-t" id="po-temp-t">Regalos de Navidad y Reyes</h2>
-          <p style="margin:var(--esp-2) 0 0">Ideas por edad y por presupuesto.</p>
+          <p class="u-m0 u-mt2">Ideas por edad y por presupuesto.</p>
         </div>
         <a class="btn btn--primario" href="#p4"><span class="btn-t">Ver regalos</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
       </section>
@@ -1261,7 +1284,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
 
       <section class="bloque fondo-naranja aparece" aria-labelledby="po-conf-t">
         <h2 class="seccion-t" id="po-conf-t">Cómo elegimos</h2>
-        <p class="medida" style="margin-top:var(--esp-3)"><span class="ejemplo">Ejemplo</span> Recomendamos lo que encaja con cada jugador, no lo que más comisión deja.</p>
+        <p class="medida u-mt3"><span class="ejemplo">Ejemplo</span> Recomendamos lo que encaja con cada jugador, no lo que más comisión deja.</p>
         <a class="enlace-suelto" href="#pendiente">Cómo elegimos y cómo nos financiamos</a>
       </section>
     </main>
@@ -1283,7 +1306,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
         <h1 class="titulo-pag">Botas de fútbol para niños y niñas</h1>
       </div>
 
-      <section class="bloque" aria-labelledby="li-todas-t" style="padding-top:0">
+      <section class="bloque u-pt0" aria-labelledby="li-todas-t">
         <h2 class="sr" id="li-todas-t">Todas las botas para niños y niñas</h2>
         <div class="herramientas">
           <div class="segmentado segmentado--ancho" role="group" aria-label="Filtrar, ordenar y comparar" data-estados="normal cargando error vacio pocos previa">
@@ -1292,7 +1315,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
             <button class="btn btn--secundario btn--compacto" type="button" aria-pressed="false" data-modo-comparar><span class="btn-t">Comparar</span></button>
           </div>
         </div>
-        <div class="titulo-acciones" style="align-items:center"><p class="contador nota" role="status" data-contador style="margin:0"><span class="ejemplo">Ejemplo</span> 24 botas · nuestro orden</p><button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="width:24px;height:24px"><use href="#i-compartir"/></svg></button></div>
+        <div class="titulo-acciones u-centrado"><p class="contador nota u-m0" role="status" data-contador><span class="ejemplo">Ejemplo</span> 24 botas · nuestro orden</p><button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono icono--24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#i-compartir"/></svg></button></div>
         <ul class="chips chips--fila" aria-label="Filtros activos" data-chips></ul>
         <p class="coincide nota" data-coincide hidden>Ver la selección: <a href="#pendiente">Botas de fútbol para césped artificial</a></p>
 
@@ -1322,7 +1345,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
           <p class="aviso-linea"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Hay pocas con estos filtros. Mira también <a href="#pendiente">botas sin cordones</a>.</span></p>
         </div>
 
-        <div class="fila-acciones" style="margin-top:var(--esp-4)" data-estados="normal previa">
+        <div class="fila-acciones u-mt4" data-estados="normal previa">
           <button class="btn btn--secundario" type="button" data-ver-mas><span class="btn-t">Ver más botas</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-abajo"/></svg></button>
           <nav aria-label="Páginas" class="nota"><a href="#p2" aria-current="page">Página 1</a> · <a href="#p2">Página 2</a></nav>
         </div>
@@ -1331,12 +1354,12 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
 
       <section class="bloque fondo-verde" aria-labelledby="li-asis-t">
         <h2 class="seccion-t" id="li-asis-t">¿No sabes cuál elegir?</h2>
-        <p style="margin:var(--esp-2) 0 var(--esp-4)">Responde 4 preguntas y te decimos cuáles le van bien.</p>
+        <p class="u-m0 u-mt2 u-mb4">Responde 4 preguntas y te decimos cuáles le van bien.</p>
         <a class="btn btn--primario" href="#p5"><span class="btn-t">Encuentra su bota</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
       </section>
 
       <section class="bloque" aria-labelledby="li-rc">
-        <div class="respuesta-corta medida" style="margin-top:0"><h2 id="li-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Elige primero por el campo donde juega y después por cómo se calza. La talla, en la ficha de cada bota.</p>
+        <div class="respuesta-corta medida u-mt0"><h2 id="li-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Elige primero por el campo donde juega y después por cómo se calza. La talla, en la ficha de cada bota.</p>
           <h3 class="que-mirar-t">Qué mirar</h3><ul class="que-mirar"><li><span class="ejemplo">Ejemplo</span> El campo donde juega.</li><li>Si se ata los cordones solo.</li><li>La talla, en la ficha.</li></ul></div>
         <p class="firma">Actualizado el <time datetime="2026-12-05">05/12/2026</time> · Equipo <span data-marca>Cortita y al pie</span></p>
       </section>
@@ -1358,7 +1381,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
     <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="fil-t" data-capa="filtros" hidden>
       <div class="drawer-cab"><h2 class="drawer-t" id="fil-t" tabindex="-1" data-foco-inicial>Filtrar</h2><button class="boton-icono boton-cerrar" type="button" aria-label="Cerrar" data-cierra><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
       <form class="drawer-cuerpo" onsubmit="return false" data-filtros>
-        <p class="nota" style="margin:0 0 var(--esp-4)"><span class="ejemplo">Ejemplo</span> Grupos y recuentos de ejemplo.</p>
+        <p class="nota u-m0 u-mb4"><span class="ejemplo">Ejemplo</span> Grupos y recuentos de ejemplo.</p>
         <fieldset class="filtro"><legend>Tipo de campo</legend><ul class="casillas">
           <li><label class="casilla"><input type="checkbox" value="Césped artificial (AG)"> Césped artificial (AG) <span class="casilla-n">(12)</span></label></li>
           <li><label class="casilla"><input type="checkbox" value="Hierba natural (FG)"> Hierba natural (FG) <span class="casilla-n">(8)</span></label></li>
@@ -1380,7 +1403,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
           <li><label class="casilla"><input type="checkbox" value="Niña"> Niña (incluye unisex) <span class="casilla-n">(10)</span></label></li>
           <li><label class="casilla"><input type="checkbox" value="Niño"> Niño (incluye unisex) <span class="casilla-n">(11)</span></label></li>
         </ul></fieldset>
-        <fieldset class="filtro"><legend>Talla <span class="texto-sec" style="font-weight:400">(solo si la tienda nos la da)</span></legend><div class="tallas">
+        <fieldset class="filtro"><legend>Talla <span class="texto-sec u-peso-normal">(solo si la tienda nos la da)</span></legend><div class="tallas">
           <label class="talla"><input type="checkbox" value="Talla 30"><span>30</span></label><label class="talla"><input type="checkbox" value="Talla 31"><span>31</span></label><label class="talla"><input type="checkbox" value="Talla 32"><span>32</span></label><label class="talla"><input type="checkbox" value="Talla 33"><span>33</span></label><label class="talla"><input type="checkbox" value="Talla 34"><span>34</span></label><label class="talla"><input type="checkbox" value="Talla 35"><span>35</span></label>
         </div></fieldset>
         <p class="sr" role="status" data-filtros-estado></p>
@@ -1425,41 +1448,41 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
         <div class="ficha-compra">
           <div class="titulo-acciones">
             <h1 class="titulo-pag titulo-pag--ficha"><span class="ejemplo">Ejemplo</span> Bota multitacos de niño, modelo A</h1>
-            <div class="fila-acciones" style="flex-wrap:nowrap;gap:0">
-              <button class="boton-icono btn-guardar-ficha" type="button" aria-pressed="false" aria-label="Guardar en mi lista" data-guardar-ficha><svg class="icono icono-corazon" viewBox="0 0 24 24" style="width:24px;height:24px" aria-hidden="true"><use href="#i24-corazon"/></svg></button>
-              <button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="width:24px;height:24px"><use href="#i-compartir"/></svg></button>
+            <div class="fila-acciones iconos-titulo">
+              <button class="boton-icono btn-guardar-ficha" type="button" aria-pressed="false" aria-label="Guardar en mi lista" data-guardar-ficha><svg class="icono icono-corazon icono--24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-corazon"/></svg></button>
+              <button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono icono--24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#i-compartir"/></svg></button>
             </div>
           </div>
           <div class="etqs"><span class="etq etq--talla-saber">Hay que saber su talla</span><span class="etq etq--motivo">Césped artificial (AG)</span></div>
           <div class="mensaje-guardar" role="status" data-msg-guardar></div>
 
-          <section class="respuesta-corta" aria-labelledby="fi-rc" style="margin:var(--esp-4) 0"><h2 id="fi-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Buena bota de entrada para césped artificial, sin cordones para que se la ponga solo.</p></section>
+          <section class="respuesta-corta u-my4" aria-labelledby="fi-rc"><h2 id="fi-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Buena bota de entrada para césped artificial, sin cordones para que se la ponga solo.</p></section>
 
-          <section class="regalo-bloque" aria-labelledby="fi-reg-t" data-estados="regalo" style="margin-bottom:var(--esp-4)">
+          <section class="regalo-bloque u-mb4" aria-labelledby="fi-reg-t" data-estados="regalo">
             <h2 id="fi-reg-t">Por qué es buen regalo a esta edad</h2>
-            <p style="margin:0"><span class="ejemplo">Ejemplo</span> Texto aprobado por el equipo para 11 y 12 años.</p>
+            <p class="u-m0"><span class="ejemplo">Ejemplo</span> Texto aprobado por el equipo para 11 y 12 años.</p>
             <p class="aviso-linea"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Si no sabes su talla, elige uno sin talla. <a href="#p4">Ver ideas sin talla</a></span></p>
           </section>
 
           <section aria-labelledby="fi-of-t">
             <h2 class="sr" id="fi-of-t">Precios en tiendas</h2>
             <div class="ofertas-resumen" data-estados="normal cargando error talla e5 sintalla regalo previa">
-              <p class="precio" style="margin:0" data-estados="normal cargando error talla e5 sintalla regalo">Desde 00,00 € <small>en 3 tiendas</small></p>
-              <p class="precio precio--sin-cifra" style="margin:0" data-estados="previa">Precio: consúltalo en cada tienda</p>
-              <p class="comprob" style="margin:var(--esp-1) 0 var(--esp-3)"><span role="status" data-talla-estado>Todas las tallas</span></p>
+              <p class="precio u-m0" data-estados="normal cargando error talla e5 sintalla regalo">Desde 00,00 € <small>en 3 tiendas</small></p>
+              <p class="precio precio--sin-cifra u-m0" data-estados="previa">Precio: consúltalo en cada tienda</p>
+              <p class="comprob u-m0 u-mt1 u-mb3"><span role="status" data-talla-estado>Todas las tallas</span></p>
               <button class="btn btn--secundario btn--ancho" type="button" data-abre="talla" aria-haspopup="dialog" data-estados="normal cargando error talla e5 regalo previa"><span class="btn-t">Elegir talla</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-regla"/></svg></button>
             </div>
 
             <p class="aviso-linea" data-estados="sintalla"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Comprueba la talla en la tienda: no nos dicen qué tallas quedan.</span></p>
 
-            <div data-estados="e5" style="margin-top:var(--esp-4)">
+            <div class="u-mt4" data-estados="e5">
               <p class="aviso-linea"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>La talla 33 no aparece disponible en las tiendas que seguimos.</span></p>
-              <p class="nota" style="margin:0 0 var(--esp-2)">Tallas cercanas: 32 y 34 (no son equivalentes: compruébalo antes).</p>
+              <p class="nota u-m0 u-mb2">Tallas cercanas: 32 y 34 (no son equivalentes: compruébalo antes).</p>
               <button class="enlace-accion" type="button" data-ver-todas>Ver todas las tallas</button>
             </div>
 
             <div data-estados="normal talla sintalla regalo">
-              <div class="ofertas-grupo" style="margin-top:var(--esp-3)">
+              <div class="ofertas-grupo u-mt3">
                 <h3 class="ofertas-grupo-t">Precios comprobados</h3>
                 <ul class="ofertas">
                   <li class="oferta">
@@ -1476,10 +1499,10 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
                   </li>
                 </ul>
               </div>
-              <details class="desplegable" style="margin-top:var(--esp-2)">
+              <details class="desplegable u-mt2">
                 <summary>Ver 3 tiendas más</summary>
                 <div class="desplegable-cuerpo">
-                  <div class="ofertas-grupo" style="margin-top:0">
+                  <div class="ofertas-grupo u-mt0">
                     <h3 class="ofertas-grupo-t">Precios sin comprobar recientemente</h3>
                     <p class="ofertas-grupo-motivo">No cuentan para el "desde" ni para las listas por precio.</p>
                     <ul class="ofertas">
@@ -1515,7 +1538,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
             </div>
 
             <div data-estados="previa">
-              <div class="ofertas-grupo" style="margin-top:var(--esp-3)">
+              <div class="ofertas-grupo u-mt3">
                 <h3 class="ofertas-grupo-t">Dónde comprarla</h3>
                 <p class="ofertas-grupo-motivo">Todavía no mostramos precios: míralos en cada tienda.</p>
                 <ul class="ofertas">
@@ -1532,13 +1555,13 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
               <button class="btn btn--secundario" type="button" data-reintentar><span class="btn-t">Reintentar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button>
             </div>
 
-            <div class="vacio" data-estados="agotado" style="padding-top:var(--esp-4)">
+            <div class="vacio u-pt4" data-estados="agotado">
               <svg class="vacio-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg>
               <p class="vacio-t">Ahora no está disponible</p>
               <p>No lo encontramos disponible en las tiendas que seguimos (comprobado <time datetime="2026-12-06T09:40">hoy a las 9:40</time>).</p>
               <p class="nota">Abajo tienes alternativas parecidas.</p>
             </div>
-            <div class="vacio" data-estados="descatalogado" style="padding-top:var(--esp-4)">
+            <div class="vacio u-pt4" data-estados="descatalogado">
               <svg class="vacio-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg>
               <p class="vacio-t">Ya no se vende</p>
               <p>Este modelo ya no se vende en las tiendas que seguimos.</p>
@@ -1547,7 +1570,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
 
             <p class="sr" role="status" data-ofertas-estado></p>
             <p class="afiliacion">Si compras desde estos enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.</p>
-            <div class="fila-acciones" style="gap:var(--esp-1) var(--esp-4)">
+            <div class="fila-acciones fila-acciones--notas">
               <span class="info"><button class="info-btn" type="button" aria-expanded="false" aria-controls="fi-plazos" data-desplegar><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg>Plazos y cambios</button><p class="info-pop" id="fi-plazos" hidden>Los plazos de entrega y los cambios los pone cada tienda: míralos allí antes de pagar.</p></span>
               <button class="info-btn" type="button" data-abre="precio" aria-haspopup="dialog" data-estados="normal talla sintalla regalo e5">¿El precio no coincide?</button>
             </div>
@@ -1557,7 +1580,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
       </div>
 
       <section class="bloque fondo-naranja" aria-labelledby="fi-quien-t">
-            <h2 class="seccion-t seccion-t--sm" id="fi-quien-t" style="margin-bottom:var(--esp-3)">¿Para quién es?</h2>
+            <h2 class="seccion-t seccion-t--sm u-mb3" id="fi-quien-t">¿Para quién es?</h2>
             <div class="si-no">
               <div><h3>Sí, si…</h3><ul><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-si"/></svg><span><span class="ejemplo">Ejemplo</span> Juega en césped artificial casi siempre.</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-si"/></svg><span>Todavía no se ata los cordones.</span></li></ul></div>
               <div><h3>Mejor otra, si…</h3><ul><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-no"/></svg><span><span class="ejemplo">Ejemplo</span> Juega en hierba natural: mira la versión FG.</span></li></ul></div>
@@ -1580,9 +1603,9 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
           </details>
           <details class="desplegable desplegable--t" data-estados="normal talla sintalla regalo previa e5">
             <summary>Qué más suele hacer falta</summary>
-            <div class="desplegable-cuerpo"><p style="margin:0">Con estas botas: <a href="#pendiente">espinilleras</a> y <a href="#pendiente">medias</a>.</p></div>
+            <div class="desplegable-cuerpo"><p class="u-m0">Con estas botas: <a href="#pendiente">espinilleras</a> y <a href="#pendiente">medias</a>.</p></div>
           </details>
-          <div class="fila-acciones" style="margin-top:var(--esp-4)">
+          <div class="fila-acciones u-mt4">
             <span class="segmentado-t" id="fi-ayuda-t">¿Te ha ayudado?</span>
             <div class="segmentado" role="group" aria-labelledby="fi-ayuda-t">
               <button class="btn btn--secundario btn--compacto" type="button" aria-pressed="false" data-ayuda><span class="btn-t">Sí</span></button>
@@ -1596,10 +1619,10 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
       <div class="bloque"><div data-gen="carr:fi-alt"></div></div>
       <section class="bloque" aria-labelledby="fi-tam-t">
         <h2 class="seccion-t" id="fi-tam-t">También está en</h2>
-        <ul class="accesos" style="border-top:0">
-          <li><a class="acceso" href="#p2" style="grid-template-columns:1fr auto;min-height:var(--control-alto)"><span class="acceso-t" style="font-size:var(--titulo-sm)">Botas de fútbol para niños y niñas</span><svg class="acceso-flecha" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
-          <li><a class="acceso" href="#pendiente" style="grid-template-columns:1fr auto;min-height:var(--control-alto)"><span class="acceso-t" style="font-size:var(--titulo-sm)">Botas de fútbol sin cordones</span><svg class="acceso-flecha" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
-          <li><a class="acceso" href="#p4" style="grid-template-columns:1fr auto;min-height:var(--control-alto)"><span class="acceso-t" style="font-size:var(--titulo-sm)">Regalos de fútbol para niños de 8 a 10 años</span><svg class="acceso-flecha" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
+        <ul class="accesos accesos--sin-linea">
+          <li><a class="acceso acceso--enlace" href="#p2"><span class="acceso-t u-titulo-sm">Botas de fútbol para niños y niñas</span><svg class="acceso-flecha" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
+          <li><a class="acceso acceso--enlace" href="#pendiente"><span class="acceso-t u-titulo-sm">Botas de fútbol sin cordones</span><svg class="acceso-flecha" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
+          <li><a class="acceso acceso--enlace" href="#p4"><span class="acceso-t u-titulo-sm">Regalos de fútbol para niños de 8 a 10 años</span><svg class="acceso-flecha" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
         </ul>
       </section>
     </main>
@@ -1618,8 +1641,8 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
           <button class="enlace-accion" type="button" data-ver-guia>No sé su talla</button>
         </div>
         <div data-vista="guia" hidden>
-          <h3 class="seccion-t seccion-t--sm" tabindex="-1" data-guia-t style="margin:0 0 var(--esp-3)">Cómo acertar con la talla</h3>
-          <ol class="medida" style="padding-left:var(--esp-5)"><li><span class="ejemplo">Ejemplo</span> Mide su pie de talón a dedo, de pie.</li><li>Busca esa medida en la tabla de tallas de la marca, en la tienda.</li><li>Si dudas entre dos tallas, pregunta en la tienda antes de pagar.</li></ol>
+          <h3 class="seccion-t seccion-t--sm u-m0 u-mb3" tabindex="-1" data-guia-t>Cómo acertar con la talla</h3>
+          <ol class="medida lista-sangria"><li><span class="ejemplo">Ejemplo</span> Mide su pie de talón a dedo, de pie.</li><li>Busca esa medida en la tabla de tallas de la marca, en la tienda.</li><li>Si dudas entre dos tallas, pregunta en la tienda antes de pagar.</li></ol>
           <p><a href="#pendiente">Guía completa: talla de botas de fútbol</a></p>
           <button class="enlace-accion" type="button" data-ver-tallas><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-atras"/></svg>Tallas</button>
         </div>
@@ -1643,7 +1666,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
     </div>
 
     <div class="aviso" role="dialog" aria-modal="true" aria-labelledby="gr-t" aria-describedby="gr-d" data-capa="gracias" hidden>
-      <div class="aviso-cuerpo"><svg class="aviso-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-balon"/></svg><h2 class="aviso-t" id="gr-t">Gracias, lo revisamos</h2><p id="gr-d" style="margin:0">Revisaremos el precio de esa tienda. Mientras tanto, el que vale es el que ves en la tienda.</p></div>
+      <div class="aviso-cuerpo"><svg class="aviso-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-balon"/></svg><h2 class="aviso-t" id="gr-t">Gracias, lo revisamos</h2><p class="u-m0" id="gr-d">Revisaremos el precio de esa tienda. Mientras tanto, el que vale es el que ves en la tienda.</p></div>
       <div class="aviso-pie"><button class="btn btn--primario" type="button" data-cierra data-foco-inicial><span class="btn-t">Entendido</span></button></div>
     </div>
   </div>
@@ -1670,20 +1693,20 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
         <div class="titulo-acciones">
           <hgroup>
             <h1 class="h1-seo antetitulo">Regalos de fútbol para niños de 11 y 12 años</h1>
-            <p class="display display--compacto" style="margin-top:var(--esp-1)">Regalos que aciertan</p>
+            <p class="display display--compacto u-mt1">Regalos que aciertan</p>
           </hgroup>
-          <button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="width:24px;height:24px"><use href="#i-compartir"/></svg></button>
+          <button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono icono--24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#i-compartir"/></svg></button>
         </div>
         <svg class="heroe-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-regalo"/></svg>
       </div>
 
-      <section class="bloque" aria-labelledby="re-tr-t" style="padding-top:0">
-        <div class="titulo-acciones" style="align-items:center">
-          <h2 class="tramos-t" id="re-tr-t" style="margin:0">¿Cuánto quieres gastar?</h2>
+      <section class="bloque u-pt0" aria-labelledby="re-tr-t">
+        <div class="titulo-acciones u-centrado">
+          <h2 class="tramos-t u-m0" id="re-tr-t">¿Cuánto quieres gastar?</h2>
           <span class="info"><button class="info-btn" type="button" aria-expanded="false" aria-controls="re-reyes" data-desplegar><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg>¿Es para Reyes?</button></span>
         </div>
         <p class="info-pop" id="re-reyes" hidden>Mira el plazo de entrega en la tienda antes de pagar.</p>
-        <ul class="tramos tramos--fila" data-tramos style="margin-top:var(--esp-1)">
+        <ul class="tramos tramos--fila u-mt1" data-tramos>
           <li><button class="tramo" type="button" aria-pressed="false">Hasta 10 €</button></li>
           <li><button class="tramo" type="button" aria-pressed="false">Entre 10 y 20 €</button></li>
           <li><button class="tramo" type="button" aria-pressed="false">Entre 20 y 40 €</button></li>
@@ -1694,8 +1717,8 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
         <p class="nota" data-estados="tramo">Las ideas sin precio en nuestra web (como las de Amazon) no salen al elegir un tramo.</p>
       </section>
 
-      <div class="bloque" data-estados="sinideas" style="padding-top:var(--esp-4)">
-        <div class="vacio" style="padding-top:0">
+      <div class="bloque u-pt4" data-estados="sinideas">
+        <div class="vacio u-pt0">
           <svg class="vacio-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-regalo"/></svg>
           <h2 class="vacio-t">Entre 40 y 70 € no tenemos ideas para esta edad todavía</h2>
           <p>Prueba con el tramo de al lado:</p>
@@ -1703,18 +1726,18 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
         </div>
       </div>
 
-      <section class="bloque" aria-labelledby="re-si-t" data-estados="normal tramo sinruleta compartida" style="padding-top:var(--esp-2)">
-        <h2 class="tramos-t" id="re-si-t" style="margin:0">Si no sabes cuál elegir</h2>
+      <section class="bloque u-pt2" aria-labelledby="re-si-t" data-estados="normal tramo sinruleta compartida">
+        <h2 class="tramos-t u-m0" id="re-si-t">Si no sabes cuál elegir</h2>
         <ul class="filas" data-gen="filas:segura"></ul>
       </section>
-      <div class="bloque" data-estados="normal tramo sinruleta compartida" style="padding-top:var(--esp-6)"><div data-gen="carr:re-casa"></div></div>
+      <div class="bloque u-pt6" data-estados="normal tramo sinruleta compartida"><div data-gen="carr:re-casa"></div></div>
 
       <section class="ruleta bloque fondo-naranja" aria-labelledby="re-ru-t" data-ruleta data-estados="normal tramo compartida" >
           <div class="ruleta-cab">
             <svg class="rueda" viewBox="0 0 120 120" aria-hidden="true" data-rueda><use href="#sym-rueda"/></svg>
             <div>
               <h2 class="ruleta-t" id="re-ru-t">¿Sigues sin decidirte?</h2>
-              <p style="margin:var(--esp-1) 0 0;font-size:var(--texto-sm);color:var(--color-texto-secundario)">Te damos una idea al azar entre las que el equipo ha elegido para 11 y 12 años<span data-ru-tramo></span>.</p>
+              <p class="ruleta-sub">Te damos una idea al azar entre las que el equipo ha elegido para 11 y 12 años<span data-ru-tramo></span>.</p>
             </div>
           </div>
           <button class="btn btn--primario btn--ancho" type="button" data-girar><span class="btn-t">Ruleta de regalos</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-regalo"/></svg></button>
@@ -1725,11 +1748,11 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
               <p class="ruleta-motivo" data-ru-m></p>
               <div class="etqs ruleta-etq" data-ru-etq></div>
               <div class="ruleta-oculto">
-                <p class="precio precio--sin-cifra" style="margin:var(--esp-2) 0 0">Precio: consúltalo en la tienda</p>
+                <p class="precio precio--sin-cifra u-m0 u-mt2">Precio: consúltalo en la tienda</p>
                 <div class="ruleta-acciones">
                   <button class="btn btn--secundario" type="button" data-otra><span class="btn-t">Otra idea</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button>
-                  <button class="boton-icono" type="button" aria-pressed="false" aria-label="Guardar en mi lista" data-guardar-ficha><svg class="icono icono-corazon" viewBox="0 0 24 24" style="width:24px;height:24px" aria-hidden="true"><use href="#i24-corazon"/></svg></button>
-                  <button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="width:24px;height:24px"><use href="#i-compartir"/></svg></button>
+                  <button class="boton-icono" type="button" aria-pressed="false" aria-label="Guardar en mi lista" data-guardar-ficha><svg class="icono icono-corazon icono--24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-corazon"/></svg></button>
+                  <button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono icono--24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#i-compartir"/></svg></button>
                 </div>
                 <div class="mensaje-guardar" role="status" data-msg-guardar></div>
               </div>
@@ -1757,7 +1780,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
 
       <section class="bloque fondo-verde aparece" aria-labelledby="re-talla-t">
         <h2 class="seccion-t" id="re-talla-t">Si no sabes su talla</h2>
-        <p class="medida" style="margin-top:var(--esp-3)">Las ideas que piden talla llevan <span class="etq etq--talla-saber">Hay que saber su talla</span>. Si te gusta una, pregunta antes a su familia o mira la <a href="#pendiente">guía de tallas</a>.</p>
+        <p class="medida u-mt3">Las ideas que piden talla llevan <span class="etq etq--talla-saber">Hay que saber su talla</span>. Si te gusta una, pregunta antes a su familia o mira la <a href="#pendiente">guía de tallas</a>.</p>
       </section>
       <div class="bloque"><div data-gen="carr:re-otras"></div></div>
       <section class="bloque faq-sec" aria-labelledby="re-faq-t">
@@ -1790,8 +1813,8 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
       </div>
       <aside class="asis-lado" aria-label="Cómo funciona">
         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg>
-        <p class="seccion-t seccion-t--sm" style="margin:0">4 preguntas, sin jerga</p>
-        <p style="margin:0">La talla la eliges después, en la ficha de cada bota.</p><p class="nota" style="margin:0">Tus respuestas se guardan solo en este navegador.</p>
+        <p class="seccion-t seccion-t--sm u-m0">4 preguntas, sin jerga</p>
+        <p class="u-m0">La talla la eliges después, en la ficha de cada bota.</p><p class="nota u-m0">Tus respuestas se guardan solo en este navegador.</p>
       </aside>
     </main>
     <div data-incluir="pie"></div>
@@ -1802,7 +1825,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
       <div class="drawer-cuerpo" data-respuestas></div>
     </div>
     <div class="aviso" role="alertdialog" aria-modal="true" aria-labelledby="ar-t" aria-describedby="ar-d" data-capa="reinicio" hidden>
-      <div class="aviso-cuerpo"><h2 class="aviso-t" id="ar-t">¿Empezar de nuevo?</h2><p id="ar-d" style="margin:0">Se borran tus respuestas.</p></div>
+      <div class="aviso-cuerpo"><h2 class="aviso-t" id="ar-t">¿Empezar de nuevo?</h2><p class="u-m0" id="ar-d">Se borran tus respuestas.</p></div>
       <div class="aviso-pie"><div class="segmentado segmentado--ancho" role="group" aria-labelledby="ar-t"><button class="btn btn--secundario" type="button" data-cierra data-foco-inicial><span class="btn-t">Cancelar</span></button><button class="btn btn--primario" type="button" data-reiniciar><span class="btn-t">Sí, empezar</span></button></div></div>
     </div>
   </div>
@@ -1819,12 +1842,12 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
         <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://{dominio}/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://{dominio}/guias/"}, {"@type": "ListItem", "position": 3, "name": "Talla de balón", "item": "https://{dominio}/guias/tallas-de-balon-de-futbol/"}]}</script>
         <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li class="anterior"><a href="#pendiente">Guías</a></li><li><a href="#p6" aria-current="page">Talla de balón</a></li></ol></nav>
       </div>
-      <div class="bloque rejilla-7-5 guia" style="padding-top:0">
+      <div class="bloque rejilla-7-5 guia u-pt0">
         <article>
           <h1 class="titulo-pag">Qué talla de balón de fútbol necesitas</h1>
           <p class="firma">Actualizado el <time datetime="2026-12-05">05/12/2026</time> · Equipo <span data-marca>Cortita y al pie</span></p>
-          <section class="respuesta-corta medida" aria-labelledby="gu-rc" style="margin:var(--esp-4) 0"><h2 id="gu-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Depende de la categoría en la que juega. Mira la tabla y, si juega en un club, confírmalo con su entrenador.</p></section>
-          <nav aria-label="En esta guía"><details class="desplegable"><summary>En esta guía</summary><ol class="desplegable-cuerpo" style="margin:0;padding-left:var(--esp-5)"><li><a href="#gu-tabla">Tallas por categoría</a></li><li><a href="#gu-ver">Cómo saber la talla de un balón</a></li><li><a href="#gu-sala">Balón de fútbol sala</a></li><li><a href="#gu-faq">Preguntas frecuentes</a></li></ol></details></nav>
+          <section class="respuesta-corta medida u-my4" aria-labelledby="gu-rc"><h2 id="gu-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Depende de la categoría en la que juega. Mira la tabla y, si juega en un club, confírmalo con su entrenador.</p></section>
+          <nav aria-label="En esta guía"><details class="desplegable"><summary>En esta guía</summary><ol class="desplegable-cuerpo u-m0 lista-sangria"><li><a href="#gu-tabla">Tallas por categoría</a></li><li><a href="#gu-ver">Cómo saber la talla de un balón</a></li><li><a href="#gu-sala">Balón de fútbol sala</a></li><li><a href="#gu-faq">Preguntas frecuentes</a></li></ol></details></nav>
           
           <h2 class="seccion-t" id="gu-tabla">Tallas por categoría</h2>
           <div data-estados="normal sinproductos">
@@ -1856,7 +1879,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
             <details><summary><span><span class="ejemplo">Ejemplo</span> ¿Qué balón compro para un niño de 5 años?</span></summary><p>Respuesta con fuente, aprobada por el equipo.</p></details>
           </div>
         </article>
-        <aside class="guia-lado" aria-label="Balones" style="display:grid;gap:var(--esp-4);justify-items:start">
+        <aside class="guia-lado lateral-apilado" aria-label="Balones">
           <svg class="guia-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-balon"/></svg>
           <a class="btn btn--primario" href="#pendiente"><span class="btn-t">Ver balones</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
         </aside>
@@ -2112,12 +2135,12 @@ const ETQ={no:['etq--talla-no','No necesita talla'],edad:['etq--talla-edad','Eli
 const etqs=e=>e.filter(([k])=>k!=='no').map(([k,t])=>k==='m'?`<span class="etq etq--motivo">${t}</span>`:`<span class="etq ${ETQ[k][0]}">${ETQ[k][1]}</span>`).join(''); /* v3: "No necesita talla" ya no se muestra */
 const infoIco=(n,t)=>`<button class="info-ico" type="button" data-pista="${t}" aria-label="${t}">${i24(n)}</button>`;
 function precio(k){
-  if(k==='amazon') return '<p class="precio precio--sin-cifra" style="margin:0">Precio: consúltalo en Amazon</p>';
-  if(k==='previa') return '<p class="precio precio--sin-cifra" style="margin:0">Precio: consúltalo en la tienda</p>';
+  if(k==='amazon') return '<p class="precio precio--sin-cifra u-m0">Precio: consúltalo en Amazon</p>';
+  if(k==='previa') return '<p class="precio precio--sin-cifra u-m0">Precio: consúltalo en la tienda</p>';
   const comp=k==='antiguo'
     ?`<span class="comprob comprob--aviso">${infoIco('aviso','Precio comprobado hace 3 días: puede haber cambiado. Confírmalo en la tienda.')}<span aria-hidden="true">Hace 3 días</span></span>`
     :`<span class="comprob">${infoIco('reloj','Precio comprobado hoy a las 9:40')}</span>`;
-  return `<p class="precio precio--con-info" style="margin:0"><span>Desde 00,00 €</span>${comp}</p>`;
+  return `<p class="precio precio--con-info u-m0"><span>Desde 00,00 €</span>${comp}</p>`;
 }
 function fila(k,i,o={}){
   const p=P[k];
@@ -2131,7 +2154,7 @@ function fila(k,i,o={}){
       ${o.comparar?`<button class="btn btn--secundario btn--compacto fila-btn" type="button" aria-pressed="false" data-comparar><span class="btn-t">Comparar<span class="sr">: ${p.n}</span></span>${ico('comparar','btn-ico')}</button>`:''}
       ${o.boton?`<a class="btn btn--primario btn--compacto fila-btn" href="#p3"><span class="btn-t">${o.boton}${o.botonSr?`<span class="sr">${o.botonSr}</span>`:''}</span>${ico('flecha','btn-ico')}</a>`:''}</div>
     </div>
-    <button class="boton-icono btn-guardar" type="button" aria-pressed="false" aria-label="Guardar en mi lista: ${p.n}"><svg class="icono icono-corazon" viewBox="0 0 24 24" style="width:24px;height:24px" aria-hidden="true"><use href="#i24-corazon"/></svg></button>
+    <button class="boton-icono btn-guardar" type="button" aria-pressed="false" aria-label="Guardar en mi lista: ${p.n}"><svg class="icono icono-corazon icono--24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-corazon"/></svg></button>
   </li>`;
 }
 const tesela=(k,i,pr)=>{const p=P[k];return `<div class="tesela"><div class="tesela-img"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${p.s}"/></svg></div><p class="tesela-nombre"><a href="#p3">${EJ} ${p.n}</a></p><p class="tesela-motivo">${p.m}</p><div class="etqs">${etqs(p.e.filter(([t])=>t!=='m'))}</div>${precio(pr||p.p)}</div>`;};
@@ -2148,7 +2171,7 @@ function carr(id,c){
   return `<section class="carrusel ${c.clase||''}" aria-roledescription="carrusel" ${nombre} data-carrusel ${c.auto?`data-auto="${c.auto}"`:''}>
     ${tit?`<div class="carrusel-cab">${tit}</div>`:''}
     <ul class="carrusel-pista" id="${id}-p">${items.join('')}</ul>
-    <div class="carrusel-pie"><p class="carrusel-pos" aria-hidden="true"></p>${ctl}</div>${c.pie?`<p style="margin:0">${c.pie}</p>`:''}
+    <div class="carrusel-pie"><p class="carrusel-pos" aria-hidden="true"></p>${ctl}</div>${c.pie?`<p class="u-m0">${c.pie}</p>`:''}
     <p class="sr carrusel-estado" role="status"></p>
   </section>`;
 }
@@ -2465,13 +2488,13 @@ function initAsistente(d){
     /* v3: las respuestas ocupan una sola línea; el botón de icono abre el drawer para cambiarlas */
     const resumen=`<div class="aplicado"><p class="aplicado-lista" tabindex="0" role="region" aria-label="Tus respuestas">${['p1','p2','p3','p4'].map(k=>`<span>${texto(k,r[k])||'—'}</span>`).join('<span aria-hidden="true"> · </span>')}</p><button class="boton-icono" type="button" data-abre="respuestas" aria-haspopup="dialog" aria-label="Cambiar respuestas">${ico('ajustes')}</button></div>`;
     pintarRespuestas();
-    const acciones=(g)=>`<div class="fila-acciones" style="margin-top:var(--esp-6)">${g==='Guardar'?`<button class="boton-icono" type="button" aria-pressed="false" aria-label="Guardar en mi lista" data-guardar-res><svg class="icono icono-corazon" viewBox="0 0 24 24" style="width:24px;height:24px" aria-hidden="true"><use href="#i24-corazon"/></svg></button>`:`<button class="btn btn--secundario btn--m" type="button" aria-pressed="false" data-guardar-res><span class="btn-t">${g}</span>${ico('corazon','btn-ico')}</button>`}<button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir">${ico('compartir')}</button></div>`;
+    const acciones=(g)=>`<div class="fila-acciones u-mt6">${g==='Guardar'?`<button class="boton-icono" type="button" aria-pressed="false" aria-label="Guardar en mi lista" data-guardar-res><svg class="icono icono-corazon icono--24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-corazon"/></svg></button>`:`<button class="btn btn--secundario btn--m" type="button" aria-pressed="false" data-guardar-res><span class="btn-t">${g}</span>${ico('corazon','btn-ico')}</button>`}<button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir">${ico('compartir')}</button></div>`;
     let h='';
     if(modo==='nose'||modo==='varios'){
       const secs=[['Para césped artificial (AG)','para césped artificial','a'],['Para hierba natural (FG)','para hierba natural','b'],['Para tierra (TF)','para tierra','d'],['Para pista o pabellón (IC)','para pista o pabellón','vc']];
       if(modo==='varios') secs.unshift(['Para varios campos','para varios campos','e']);
       h=`<h2 class="asis-res-t" tabindex="-1">Una bota para cada tipo de campo</h2>
-        <details class="desplegable desplegable--aplicado"><summary>Cómo saber en qué campo juega</summary><div class="desplegable-cuerpo"><ul class="medida" style="margin:0 0 var(--esp-3);padding-left:var(--esp-5)"><li>Pregunta al entrenador o mira el grupo del equipo.</li><li>Si el campo es verde y tiene bolitas negras de goma, es césped artificial.</li><li>Si es un pabellón o una pista, son zapatillas de fútbol sala.</li></ul><button class="btn btn--secundario btn--m" type="button" data-ir="p2"><span class="btn-t">Ya lo sé: cambiar</span>${ico('flecha','btn-ico')}</button></div></details>
+        <details class="desplegable desplegable--aplicado"><summary>Cómo saber en qué campo juega</summary><div class="desplegable-cuerpo"><ul class="medida u-m0 u-mb3 lista-sangria"><li>Pregunta al entrenador o mira el grupo del equipo.</li><li>Si el campo es verde y tiene bolitas negras de goma, es césped artificial.</li><li>Si es un pabellón o una pista, son zapatillas de fútbol sala.</li></ul><button class="btn btn--secundario btn--m" type="button" data-ir="p2"><span class="btn-t">Ya lo sé: cambiar</span>${ico('flecha','btn-ico')}</button></div></details>
         ${modo==='varios'?`<p class="nota">${EJ} "Para varios campos" usará la tabla campo → suela que apruebe el equipo (pendiente).</p>`:''}
         ${secs.map(([t,b,k],i)=>`<section class="asis-seccion" aria-label="${t}"><h3 class="seccion-t seccion-t--sm">${t}</h3><ul class="filas">${fila(k,i,{boton:'Ver precios',botonSr:': '+b})}</ul></section>`).join('')}
         ${acciones('Guardar las 4')}`;
@@ -2500,7 +2523,7 @@ function initAsistente(d){
   d.querySelector('[data-respuestas]').addEventListener('click',e=>{const ir=e.target.closest('[data-ir]');if(!ir)return;cerrar(ir.closest('.drawer'),{sinFoco:true});const k=ir.dataset.ir;pregunta(k==='p4'?orden()[3]:k);});
   function retomar(){
     paso='ret';volver.setAttribute('data-oculto','');
-    cuerpo.innerHTML=`<div class="nota-linea" style="margin-top:var(--esp-2)"><h2 class="seccion-t seccion-t--sm asis-res-t" tabindex="-1" style="font-size:var(--titulo-sm)">¿Seguir donde lo dejaste?</h2><p>Respondiste 2 de 4 preguntas en este navegador.</p><div class="segmentado" role="group" aria-label="¿Seguir donde lo dejaste?"><button class="btn btn--primario" type="button" data-seguir><span class="btn-t">Seguir</span></button><button class="btn btn--secundario" type="button" data-abre="reinicio" aria-haspopup="dialog"><span class="btn-t">Empezar de nuevo</span></button></div></div>`;
+    cuerpo.innerHTML=`<div class="nota-linea u-mt2"><h2 class="seccion-t seccion-t--sm asis-res-t u-titulo-sm" tabindex="-1">¿Seguir donde lo dejaste?</h2><p>Respondiste 2 de 4 preguntas en este navegador.</p><div class="segmentado" role="group" aria-label="¿Seguir donde lo dejaste?"><button class="btn btn--primario" type="button" data-seguir><span class="btn-t">Seguir</span></button><button class="btn btn--secundario" type="button" data-abre="reinicio" aria-haspopup="dialog"><span class="btn-t">Empezar de nuevo</span></button></div></div>`;
   }
   cuerpo.addEventListener('click',e=>{
     const o=e.target.closest('.opcion');
