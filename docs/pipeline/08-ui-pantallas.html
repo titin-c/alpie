@@ -977,22 +977,22 @@ html,body,.pantalla{overflow-anchor:none}
       menú, rótulos, marca y migas; el H1 de SEO, los nombres de producto y los botones, en caja normal. */
 body{font-family:var(--fuente)}
 .btn,.chip,.tramo,.info-btn,.enlace-accion,.campo input,.buscador input,.pista-burbuja{font-family:var(--fuente)}
-.display{font-weight:800;font-size:var(--display-sm);line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
+.display{font-weight:var(--peso-titulo);font-size:var(--display-sm);line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
 .display--compacto{font-size:var(--titulo-lg)}
-.seccion-t,.temporada-t,.ruleta-t,.asis-res-t,.drawer-t,.aviso-t,.acceso-t,.coleccion-t,.menu-lista a{font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:1.1}
+.seccion-t,.temporada-t,.ruleta-t,.asis-res-t,.drawer-t,.aviso-t,.acceso-t,.coleccion-t,.menu-lista a{font-weight:var(--peso-titulo);text-transform:uppercase;letter-spacing:-.01em;line-height:1.1}
 .seccion-t{font-size:var(--titulo-sm)}
 .seccion-t--sm{font-size:var(--titulo-sm)}
 .drawer-t{font-size:var(--texto-md);letter-spacing:var(--tracking-menu)}
 .aviso-t{font-size:var(--titulo-sm)}
 .temporada-t{font-size:var(--titulo-lg);margin:0}
 .ruleta-t{font-size:var(--titulo-md)}
-.h1-seo,.titulo-pag,.asis-pregunta,.vacio-t{text-transform:none;font-weight:800;letter-spacing:-.01em}
-.h1-seo.antetitulo{font-weight:700;letter-spacing:0}
+.h1-seo,.titulo-pag,.asis-pregunta,.vacio-t{text-transform:none;font-weight:var(--peso-titulo);letter-spacing:-.01em}
+.h1-seo.antetitulo{font-weight:var(--peso-antetitulo);letter-spacing:0}
 .rotulo,.respuesta-corta h2,.que-mirar-t,.ofertas-grupo-t,.regalo-bloque h2,.indice-guia h2,.pie h2{font-family:var(--fuente);font-size:var(--texto-2xs);font-weight:700;text-transform:uppercase;letter-spacing:var(--tracking-rotulo);line-height:1.35}
 .migas ol{font-size:var(--texto-2xs);text-transform:uppercase;letter-spacing:.04em}
 .migas [aria-current]{color:var(--color-texto)}
 .menu-lista a{font-size:var(--titulo-sm)}
-.desplegable--t > summary{font-weight:800}
+.desplegable--t > summary{font-weight:var(--peso-titulo)}
 @container (min-width: 900px){
   .display{font-size:var(--display-lg)}
   .display--compacto{font-size:var(--display-md)}
@@ -1041,7 +1041,7 @@ svg.icono,svg.btn-ico,svg.acceso-flecha{fill:currentColor}
 /* 6. Cabecera blanca con el logo de texto (sin dibujo); menú en mayúsculas en una segunda fila */
 .cab{background:var(--color-fondo);color:var(--color-texto);border-bottom:0}
 .nav{border-top:0}
-.logo-nombre{font-family:var(--fuente);font-weight:800;font-size:var(--titulo-sm);letter-spacing:-.03em;line-height:1}
+.logo-nombre{font-family:var(--fuente);font-weight:700;font-size:var(--titulo-sm);letter-spacing:-.03em;line-height:1}
 @container (min-width: 900px){
   .logo-nombre{font-size:var(--titulo-md)}
   .nav ul{gap:0 var(--esp-5)}
@@ -1175,7 +1175,7 @@ svg.icono,svg.btn-ico,svg.acceso-flecha{fill:currentColor}
 /* 17. Ruleta en bloque negro: sin rueda dibujada; el "giro" es el cambio rápido de ideas en su hueco */
 .ruleta-cab{grid-template-columns:minmax(0,1fr)}
 .ruleta-sub{color:var(--color-texto-secundario)}
-.ruleta-idea-t{font-size:var(--titulo-md);font-weight:800;line-height:1.15;min-height:calc(3 * 1.15 * var(--titulo-md))}
+.ruleta-idea-t{font-size:var(--titulo-md);font-weight:var(--peso-titulo);line-height:1.15;min-height:calc(3 * 1.15 * var(--titulo-md))}
 .ruleta-resultado.girando .ruleta-idea-t{opacity:1;font-size:var(--titulo-md);font-weight:800;color:var(--color-texto-sobre-oscuro)}
 
 /* 18. Pie negro: logo de texto blanco, rótulos de columna en verde, enlaces blancos, legales en gris claro */
@@ -1195,6 +1195,47 @@ svg.icono,svg.btn-ico,svg.acceso-flecha{fill:currentColor}
 @container (min-width: 900px){.acceso{grid-template-columns:minmax(0,1fr)}} /* escritorio: foto arriba, texto y flecha debajo */
 :is(.bloque-negro,.bloque-foto) .foto:not(:has(> img)){background-color:var(--color-hueco-foto)}
 :is(.bloque-negro,.bloque-foto) .foto:not(:has(> img)) .foto-desc{color:var(--color-texto-sobre-oscuro)}
+
+/* v4.1: opciones pendientes para probar sobre el diseño (solo boceto) */
+:root{--peso-titulo:700;--peso-antetitulo:700}
+/* v4.1 (usuario, 06-12-2026): portada con Regalos sobre foto, "Por tipo de producto" sobre blanco y "Ideas por edad" en negro.
+   Tipografía con la escala y los grosores medidos en bouncewear.es ("tanta negrita queda basto"; "usa los tamaños y grosores de bouncewear"):
+   titulares 700 en mayúsculas con espaciado negativo; antetítulo SEO pequeño en mayúsculas espaciadas; nombres y precios 600; texto 400; botones 500. */
+.display{font-size:2.5rem;line-height:.92;letter-spacing:-.02em}
+:is(.seccion-t,.temporada-t,.ruleta-t,.asis-res-t,.aviso-t){font-size:1.375rem;line-height:1.05;letter-spacing:-.01em}
+:is(.drawer-t){font-size:1.25rem;letter-spacing:-.01em}
+:is(.titulo-pag,.asis-pregunta){font-size:1.75rem;line-height:1.05;font-weight:700;letter-spacing:-.01em}
+.h1-seo.antetitulo{font-size:.8125rem;line-height:1.35;text-transform:uppercase;letter-spacing:.1em}
+.h1-seo:not(.antetitulo){font-weight:700}
+:is(.fila-nombre,.tesela-nombre,.ficha-titulo){font-weight:600}
+.fila-nombre,.tesela-nombre{font-size:.9375rem}
+.precio{font-weight:600}
+.rotulo{font-weight:600;letter-spacing:.12em}
+.btn{font-weight:500}
+:is(.coleccion-t,.acceso-t){font-weight:700;letter-spacing:-.005em}
+.logo-nombre{font-weight:700}
+@container (min-width: 900px){
+  .display{font-size:4.16rem}
+  :is(.seccion-t,.temporada-t,.ruleta-t,.asis-res-t){font-size:1.75rem}
+  :is(.titulo-pag,.asis-pregunta){font-size:2.5rem}
+  .h1-seo.antetitulo{font-size:1rem}
+  .temporada-t{font-size:3.5rem}
+}
+.opc{border:1px solid var(--color-texto);padding:var(--esp-4);margin:var(--esp-4) 0;max-width:900px}
+.opc-t{font-weight:800;text-transform:uppercase;font-size:var(--titulo-sm,20px);margin:0 0 var(--esp-2)}
+.opc-q{border:0;border-top:1px solid var(--color-separador-fuerte);margin:var(--esp-3) 0 0;padding:var(--esp-3) 0 0}
+.opc-q legend{font-weight:700;padding:0}.opc-q legend a{font-weight:400;font-size:var(--texto-sm);margin-left:var(--esp-2)}
+.opc-q label{display:flex;gap:var(--esp-2);align-items:flex-start;padding:var(--esp-1) 0;cursor:pointer}
+.opc-q input{width:18px;height:18px;margin:3px 0 0;flex:none;accent-color:#111}
+.bloque.sin-foto{background:transparent;margin-top:var(--esp-8)}
+.bloque.sin-foto > .foto,.bloque.sin-foto > .foto-pie{display:none}
+.bloque.sin-foto .bloque-foto-cont{padding:0 var(--esp-4)}
+.v2-b :is(.h1-seo:not(.antetitulo),.titulo-pag,.asis-pregunta,.vacio-t){text-transform:uppercase}
+.v3-b :is(.bloque-negro,.bloque-foto) .coleccion-foto{display:block}
+.col-mini{width:100%;height:100%;object-fit:cover;display:block}
+.coleccion-foto:has(.col-mini) .foto-desc{display:none}
+/* v4.1 (usuario, 06-12-2026): el naranja también en los corazones de Guardar */
+.icono-corazon{color:#C84A00}
 </style>
 </head>
 <body>
@@ -1249,6 +1290,18 @@ svg.icono,svg.btn-ico,svg.acceso-flecha{fill:currentColor}
       <button class="btn btn--secundario" type="button" id="toggle-rm" aria-pressed="false"><span class="btn-t">Simular "reducir movimiento"</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-ajustes"/></svg></button>
       <span class="doc-nota" id="marca-actual" aria-live="polite"></span>
     </div>
+    <section class="opc" aria-labelledby="opc-t">
+      <h2 id="opc-t" class="opc-t">Prueba las opciones pendientes</h2>
+      <p class="doc-nota">Elige y mira el cambio en las pantallas. La A es la recomendada. Responde en el chat con los números y letras (por ejemplo "1 A, 2 B").</p>
+      <fieldset class="opc-q"><legend>1. Títulos principales de página (H1) y preguntas del asistente <a href="#p2">Ver listado</a> · <a href="#p5">Ver asistente</a></legend>
+        <label><input type="radio" name="v2" value="a" checked> <strong>A)</strong> Minúsculas normales ("Botas de fútbol para niños y niñas")</label>
+        <label><input type="radio" name="v2" value="b"> <strong>B)</strong> MAYÚSCULAS, como el resto de titulares</label>
+      </fieldset>
+      <fieldset class="opc-q"><legend>2. Colecciones dentro de un bloque con foto o negro <a href="#p1">Ver portada</a> · <a href="#p6">Ver guía</a></legend>
+        <label><input type="radio" name="v3" value="a" checked> <strong>A)</strong> Solo texto y flecha</label>
+        <label><input type="radio" name="v3" value="b"> <strong>B)</strong> Cada colección con su foto pequeña (en el boceto se repiten las 5 fotos que tenemos)</label>
+      </fieldset>
+    </section>
     <nav class="doc-indice" aria-label="Pantallas del boceto"><ol>
       <li><a href="#p1">1. Portada</a></li><li><a href="#p2">2. Listado con filtros</a></li><li><a href="#p3">3. Ficha de producto</a></li><li><a href="#p4">4. Regalos con ruleta</a></li><li><a href="#p5">5. Asistente</a></li><li><a href="#p6">6. Guía</a></li><li><a href="#pendiente">Pendiente</a></li>
     </ol></nav>
@@ -1408,7 +1461,7 @@ svg.icono,svg.btn-ico,svg.acceso-flecha{fill:currentColor}
         <li class="aparece" style="--i:2"><a class="acceso" href="#p3"><span class="foto acceso-foto" aria-hidden="true"><span class="foto-desc">Foto prevista: jugadora adulta disparando a puerta</span></span><span class="acceso-t">Para mí<span class="acceso-d">Compara precios del modelo que buscas</span></span><svg class="acceso-flecha" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
       </ul>
 
-      <section class="bloque bloque-foto aparece" aria-labelledby="po-temp-t" data-estados="normal cargando previa">
+      <section class="bloque bloque-foto aparece b-temp" aria-labelledby="po-temp-t" data-estados="normal cargando previa">
         <div class="foto foto--velo" aria-hidden="true"><img class="foto-120" src="fotos/unsplash-120.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="bloque-foto-cont bloque-foto-cont--alto">
           <h2 class="temporada-t" id="po-temp-t">Regalos de Navidad y Reyes</h2>
@@ -1418,22 +1471,22 @@ svg.icono,svg.btn-ico,svg.acceso-flecha{fill:currentColor}
         <p class="foto-pie foto-pie--sobre">Foto: <a href="https://unsplash.com/@lbnielsen" target="_blank" rel="noopener">Lars Bo Nielsen</a> / <a href="https://unsplash.com/photos/group-of-people-playing-soccer-on-green-grass-field-during-daytime-zXn5qinCDKg" target="_blank" rel="noopener">Unsplash</a></p>
       </section>
 
-      <div class="bloque bloque-foto">
+      <div class="bloque sin-foto b-cat">
         <div class="foto foto--velo" aria-hidden="true"><img class="foto-103" src="fotos/unsplash-103.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="bloque-foto-cont"><div data-gen="carr:po-prod"></div></div>
         <p class="foto-pie foto-pie--sobre">Foto: <a href="https://unsplash.com/@lucidistortephoto" target="_blank" rel="noopener">Alfonso Scarpa</a> / <a href="https://unsplash.com/photos/a-person-kicking-a-soccer-ball-on-a-field-wcNU1-OY-BA" target="_blank" rel="noopener">Unsplash</a></p>
       </div>
-      <div class="bloque bloque-negro" data-estados="normal previa sintemporada"><div data-gen="carr:po-ideas"></div></div>
-      <div class="bloque" data-estados="normal sintemporada"><div data-gen="carr:po-sel"></div></div>
-      <div class="bloque" data-estados="previa"><div data-gen="carr:po-sel-previa"></div></div>
-      <div class="bloque" data-estados="cargando" aria-busy="true">
+      <div class="bloque bloque-negro b-ideas" data-estados="normal previa sintemporada"><div data-gen="carr:po-ideas"></div></div>
+      <div class="bloque b-sel" data-estados="normal sintemporada"><div data-gen="carr:po-sel"></div></div>
+      <div class="bloque b-sel" data-estados="previa"><div data-gen="carr:po-sel-previa"></div></div>
+      <div class="bloque b-sel" data-estados="cargando" aria-busy="true">
         <h2 class="seccion-t">Nuestra selección</h2>
         <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
         <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
       </div>
-      <div class="bloque" data-estados="normal sintemporada"><div data-gen="carr:po-precio"></div></div>
+      <div class="bloque b-precio" data-estados="normal sintemporada"><div data-gen="carr:po-precio"></div></div>
 
-      <section class="bloque bloque-foto aparece" aria-labelledby="po-conf-t">
+      <section class="bloque bloque-foto aparece b-conf" aria-labelledby="po-conf-t">
         <div class="foto foto--velo" aria-hidden="true"><img class="foto-125" src="fotos/unsplash-125.jpg" alt="" loading="lazy" decoding="async"></div>
         <div class="bloque-foto-cont bloque-foto-cont--alto">
           <h2 class="seccion-t" id="po-conf-t">Cómo elegimos</h2>
@@ -2637,6 +2690,19 @@ const nombres=['Cortita y al pie','CyP','Nombre de marca bastante más largo de 
 document.getElementById('cambiar-marca').addEventListener('click',()=>{iMarca=(iMarca+1)%nombres.length;document.querySelectorAll('[data-marca]').forEach(e=>e.textContent=nombres[iMarca]);document.getElementById('marca-actual').textContent='Nombre de marca probado: '+nombres[iMarca];});
 const rmBtn=document.getElementById('toggle-rm');
 rmBtn.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('reducir-mov');rmBtn.setAttribute('aria-pressed',String(on));});
+</script>
+<script>
+{ /* v4.1: opciones pendientes */
+  const FOTOS=['101','103','120','125','102'];
+  const val=n=>(document.querySelector(`input[name="${n}"]:checked`)||{}).value||'a';
+  function aplicar(){
+    const v2=val('v2'),v3=val('v3'),b=document.body.classList;
+    ['a','b','c'].forEach(x=>{b.toggle('v2-'+x,v2===x);b.toggle('v3-'+x,v3===x)});
+    if(v3==='b') document.querySelectorAll(':is(.bloque-negro,.bloque-foto) .coleccion-foto').forEach((c,i)=>{if(!c.querySelector('.col-mini')){const im=new Image();im.className='col-mini';im.alt='';im.src='fotos/unsplash-'+FOTOS[i%FOTOS.length]+'.jpg';im.loading='lazy';c.prepend(im);}});
+  }
+  document.querySelector('.opc').addEventListener('change',aplicar);
+  aplicar();
+}
 </script>
 </body>
 </html>

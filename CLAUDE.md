@@ -157,6 +157,9 @@ accesibilidad (WCAG 2.2 AA, foco visible). Cambia la estética:
   #111111; fotos de banco también donde había ilustraciones; listado en filas; "Disponible" en
   negro. Iconos: Phosphor Light (06-12-2026). Favicon: el icono del balón (soccer-ball).
   Fotos: de acción en el campo, con jugadoras y niñas; nada de estadios vacíos ni posados.
+  Tipografía con la escala y los grosores de bouncewear (titulares 700, no 800; "tanta negrita
+  queda basto"). Corazones de Guardar en naranja. Portada: Regalos sobre foto, "Por tipo de
+  producto" sobre blanco, "Ideas por edad" en negro.
 - Las reglas de la sección siguiente sobre colores de fondo, Fredoka/Atkinson, ilustraciones, logo
   dibujado, píldoras, tritono y bloques verde/naranja quedan en revisión hasta que el usuario
   valide el design system v2.
