@@ -194,8 +194,10 @@ accesibilidad (WCAG 2.2 AA, foco visible). Cambia la estética:
 - Drawers por la derecha; filtros y "Cambiar respuestas" por la izquierda. Avisos en modal negro.
   Un botón nunca crece ni empuja a sus vecinos; en escritorio, con el ancho de su texto. Migas como
   único "volver". Un solo carrusel, con pausa solo en el que avanza solo. Sin modo oscuro al lanzar.
-- Títulos: el H1 de SEO arriba como antetítulo y el título comercial debajo, en grande, sin
-  etiqueta de encabezado; los dos los aprueba el usuario.
+- Títulos: en las páginas interiores el H1 de SEO es el único título, en grande ("la gente espera
+  leer justo el texto seo", 06-12-2026). Solo la portada lleva antetítulo SEO + título comercial.
+- Menos ruido (06-12-2026): "hay demasiada info y ruido visual"; quitar de las páginas lo obvio
+  (p. ej. "¿Cuánto quieres gastar?" sobre los tramos de precio).
 - Componentización (usuario, 06-12-2026): diseño atómico; todo lo que se repite 2 o más veces es
   componente y ningún estilo va suelto; cambiar un componente o token lo cambia en todas partes.
 

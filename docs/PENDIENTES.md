@@ -567,3 +567,6 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] design-system-agent: llevar al 06-design-system.md la ronda del 06-12-2026 de 08-ui.md (token de
       aviso sobre negro #FF6A13, corazón con contorno negro y relleno naranja al pulsar, antetítulo 300,
       cabecera transparente en portada). Origen: 08-ui.md.
+- [ ] Repasar todas las pantallas quitando textos obvios y ruido visual ("hay demasiada info"), con el
+      usuario. Decidir dónde va el aviso de plazos de entrega ("¿Es para Reyes?", quitado de regalos):
+      quizá en la tabla de ofertas en temporada. Origen: usuario, 06-12-2026.
