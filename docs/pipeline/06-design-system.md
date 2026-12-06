@@ -16,7 +16,7 @@ usuario** (tabla "Validación del usuario v2.0", al final de la parte I).
 - La rama `ds-v1.5-pop-sin-terminar` (traslado sin terminar del paso 8 a la estética "pop") no se
   aprobó; de ella se reaprovecha el inventario atómico (sección I.6), ya con la apariencia nueva.
 
-Muestra visual obligatoria para elegir: `docs/pipeline/06-design-system-v2-muestra.html` (abrir en el
+Muestra visual obligatoria para elegir: `docs/pipeline/06-design-system-v2-muestra.html` (copia privada en la nube: https://claude.ai/artifact/77RzkkN8v246os8jVHc77k) (abrir en el
 navegador). Tiene: (A) las 3 tipografías candidatas en 375 y 1280 px, con un selector que cambia toda
 la muestra; (B) paleta y contrastes; (C) cada componente actual y nuevo lado a lado; (D) un trozo de
 portada (cabecera con logotipo de texto, héroe con hueco de foto, categorías con imagen de fondo,
