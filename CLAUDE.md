@@ -171,6 +171,8 @@ el campo queda vacío).
   primera vista (el resto tras una interacción); migas, etiquetas y metadatos más pequeños.
   Textos secundarios (migas, etiquetas, metadatos): 12-13 px, peso ligero, gris #595959; siguen
   cumpliendo AA (decisión A del usuario, 06-12-2026: todo el texto cumple AA).
+- Un solo elemento de navegación hacia atrás: las migas de pan (pequeñas, una línea; en móvil,
+  si no caben, solo "‹ nivel anterior"). Sin enlace "Volver a…" aparte.
 
 ## Calidad y legal
 

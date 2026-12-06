@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Boceto de pantallas (paso 8, v1.0) · solo para revisión</title>
+<title>Boceto de pantallas (paso 8, v2.0) · solo para revisión</title>
 <!-- Solo para este boceto: en la app las fuentes se autoalojan con next/font. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -481,11 +481,9 @@ html.reducir-mov .heroe-ilus{animation:none}
 .velo{position:absolute;inset:0;z-index:40;background:var(--color-velo);opacity:0;transition:opacity var(--dur-lenta) var(--curva-salida)}
 .velo.abierto{opacity:1}
 .velo[hidden],.drawer[hidden],.aviso[hidden]{display:none}
-.drawer{position:absolute;z-index:41;left:0;right:0;bottom:0;max-height:88%;display:flex;flex-direction:column;background:var(--color-fondo);border-top:var(--borde-grueso) solid var(--color-texto);transform:translateY(100%);transition:transform var(--dur-lenta) var(--curva-entrada-salida)}
+.drawer{position:absolute;z-index:41;top:0;bottom:0;right:0;width:min(var(--ancho-panel),calc(100% - var(--esp-12)));display:flex;flex-direction:column;background:var(--color-fondo);border-left:var(--borde-grueso) solid var(--color-texto);transform:translateX(100%);transition:transform var(--dur-lenta) var(--curva-entrada-salida)} /* v2: entra de derecha a izquierda también en móvil; en móvil queda una franja de velo de 48 px a la izquierda */
 .drawer.abierto{transform:none;transition-timing-function:var(--curva-salida)}
-.drawer--pantalla{top:0;max-height:none;border-top:0}
-.dispositivo--escritorio .drawer{top:0;left:auto;width:var(--ancho-panel);max-width:100%;max-height:none;border-top:0;border-left:var(--borde-grueso) solid var(--color-texto);transform:translateX(100%)}
-.dispositivo--escritorio .drawer.abierto{transform:none}
+.drawer--pantalla{width:100%;border-left:0}
 .drawer-cab{display:flex;align-items:center;justify-content:space-between;gap:var(--esp-3);padding:var(--esp-3) var(--esp-4);border-bottom:var(--borde-fino) solid var(--color-separador-fuerte);flex:none}
 .drawer-t{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-md);line-height:1.1;margin:0}
 .drawer-t:focus{outline:none}
@@ -661,9 +659,133 @@ html.reducir-mov .heroe-ilus{animation:none}
 [data-estados][hidden],[data-vista][hidden]{display:none !important}
 .btn .btn-ico use{pointer-events:none}
 .btn[aria-pressed="true"]{background:var(--color-destacado-2-suave)} /* Guardar activo: fondo naranja suave; el texto "Guardado en tu lista" lo confirma */
-.etq--talla-no,.etq--talla-saber,.etq--talla-edad{font-weight:500}
 .icono-corazon{fill:none;stroke:currentColor;stroke-width:2}
 [aria-pressed="true"] .icono-corazon{fill:var(--color-destacado-2)}
+
+/* =========================================================================
+   v2 (06-12-2026): feedback del usuario. Mismos tokens; sin valores nuevos salvo los ya propuestos.
+   ========================================================================= */
+.dispositivo--movil{height:667px} /* primera vista de un móvil de 375 × 667 */
+
+/* 1. Cabecera verde de marca (texto y logo negros: 7,7:1). El conmutador del boceto añade html.cab-blanca */
+html:not(.cab-blanca) .cab{background:var(--color-destacado-1);border-bottom:var(--borde-grueso) solid var(--color-texto)}
+html:not(.cab-blanca) .cab .nav{border-top-color:var(--color-texto)}
+html:not(.cab-blanca) .cab .buscador{background:var(--color-fondo)}
+html:not(.cab-blanca) .cab .buscador:focus-within{background:var(--color-campo-foco-verde)}
+html:not(.cab-blanca) .cab .boton-icono{border-radius:var(--radio-boton);transition:background-color var(--dur-rapida) var(--curva-salida)}
+html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1-suave)}
+.boton-buscar{display:inline-grid}
+@container (min-width: 900px){.boton-buscar{display:none}}
+
+/* 1b. Negro para lo especial: modales de aviso (texto blanco 21:1; foco naranja como en botón negro) */
+.aviso{background:var(--color-accion);color:var(--color-sobre-accion);border-color:var(--color-accion);--color-foco:var(--color-foco-sobre-negro)}
+.aviso .aviso-ilus{background:var(--color-fondo);border-radius:var(--radio-pastilla);padding:var(--esp-2)}
+.aviso .btn--primario{background:var(--color-fondo);color:var(--color-texto);border-color:var(--color-fondo)}
+.aviso .btn--primario:hover{background:var(--color-fondo-sutil)}
+.aviso .btn--secundario{background:var(--color-accion);color:var(--color-sobre-accion);border-color:var(--color-sobre-accion)}
+.aviso .btn--secundario:hover{background:var(--color-accion-hover)}
+.aviso .btn:focus-visible{border-color:var(--color-foco-sobre-negro);box-shadow:0 0 0 2px var(--color-foco-sobre-negro)}
+
+/* 3. Botones en una sola línea con letra normal: textos cortos y variante compacta.
+   No se fuerza nowrap: con letra ampliada (excepción aprobada) el texto puede partir antes que desbordar. */
+.btn{max-width:100%}
+.btn--compacto{min-height:var(--tactil-min);padding:var(--esp-1) var(--esp-4);font-size:var(--texto-sm)}
+
+/* 4. Segmentado: opciones hermanas pegadas (sí/no, filtrar/ordenar, seguir/empezar) */
+.segmentado{display:inline-flex;flex-wrap:nowrap;max-width:100%}
+.segmentado > .btn{border-radius:0;padding-inline:var(--esp-5)}
+.segmentado > .btn + .btn{margin-left:calc(-1 * var(--borde-grueso))}
+.segmentado > .btn:first-child{border-radius:var(--radio-boton) 0 0 var(--radio-boton)}
+.segmentado > .btn:last-child{border-radius:0 var(--radio-boton) var(--radio-boton) 0}
+.segmentado > .btn:focus-visible{z-index:1}
+.segmentado > .btn[aria-pressed="true"]{background:var(--color-accion);color:var(--color-sobre-accion)}
+.segmentado > .btn[aria-pressed="true"]:focus-visible{border-color:var(--color-foco-sobre-negro);box-shadow:0 0 0 2px var(--color-foco-sobre-negro)}
+.segmentado--ancho{display:flex;width:100%}
+.segmentado--ancho > .btn{flex:1 1 0;min-width:0}
+.segmentado-t{font-size:var(--texto-sm);font-weight:700;margin:0 var(--esp-3) 0 0}
+
+/* 5. Ritmo de color: bloques en verde o naranja vivos (texto negro) o en sus tintes */
+.fondo-verde{background:var(--color-destacado-1)}
+.fondo-naranja{background:var(--color-destacado-2)}
+.fondo-verde-suave{background:var(--color-destacado-1-suave)}
+.fondo-naranja-suave{background:var(--color-destacado-2-suave)}
+/* Sobre color vivo, el gris (#595959) y el texto naranja no llegan a AA: pasan a negro */
+.fondo-verde,.fondo-naranja{--color-texto-secundario:var(--color-texto);--color-aviso-texto:var(--color-texto);--color-separador:var(--color-texto)}
+.bloque:is(.fondo-verde,.fondo-naranja,.fondo-verde-suave,.fondo-naranja-suave){margin-top:var(--esp-8);padding-bottom:var(--esp-8)}
+.temporada.fondo-naranja{border-color:var(--color-texto)}
+
+/* 6. Primera vista: cabecera de página compacta en móvil */
+.cabeza--compacta .titulo-pag{font-size:var(--titulo-md);margin:var(--esp-1) 0 var(--esp-2)}
+.display--compacto{font-size:var(--titulo-lg)}
+.heroe--compacto{padding:var(--esp-2) var(--esp-4) var(--esp-3);gap:var(--esp-2)}
+.heroe--compacto .heroe-ilus{display:none}
+.titulo-acciones{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--esp-3)}
+.titulo-acciones > :first-child{min-width:0}
+.herramientas{border-bottom:0;padding:var(--esp-2) 0}
+.contador{margin-top:var(--esp-1)}
+.tramos--fila{flex-wrap:nowrap;overflow-x:auto;padding:var(--esp-1);margin:0 calc(-1 * var(--esp-1));scrollbar-width:none;overscroll-behavior-x:contain}
+.tramos--fila::-webkit-scrollbar{display:none}
+.tramos--fila .tramo{white-space:nowrap;flex:none}
+.tramo{min-height:var(--tactil-min);padding:var(--esp-1) var(--esp-4);font-size:var(--texto-sm)}
+
+/* 7. Menos a primera vista: desplegables y nota emergente accesible */
+.desplegable{border-bottom:var(--borde-fino) solid var(--color-separador-fuerte)}
+.desplegable > summary{display:flex;justify-content:space-between;align-items:center;gap:var(--esp-3);min-height:var(--tactil-min);font-weight:700;cursor:pointer;list-style:none}
+.desplegable > summary::-webkit-details-marker{display:none}
+.desplegable > summary::after{content:"+";font-size:var(--titulo-sm);font-weight:400;line-height:1}
+.desplegable[open] > summary::after{content:"−"}
+.desplegable > :not(summary){margin-top:0}
+.desplegable-cuerpo{padding:0 0 var(--esp-4)}
+.desplegable--t > summary{font-family:var(--fuente-display);font-size:var(--titulo-sm)}
+.info{position:relative;display:inline-block}
+.info-btn{display:inline-flex;align-items:center;gap:var(--esp-1);min-height:24px;background:none;border:0;padding:0;font:600 var(--texto-xs)/1.3 var(--fuente-texto);color:var(--color-texto);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.info-btn .icono{width:16px;height:16px}
+.info-pop{margin:var(--esp-1) 0 0;padding:var(--esp-2) var(--esp-3);background:var(--color-accion);color:var(--color-sobre-accion);font-size:var(--texto-xs);max-width:34ch}
+.info-pop[hidden]{display:none}
+
+/* 8. Textos secundarios pequeños y discretos (13 px, peso normal, #595959 = 7:1: siguen cumpliendo AA) */
+.migas ol{font-size:var(--texto-xs)}
+.migas a{min-height:24px} /* WCAG 2.5.8: objetivo mínimo de 24 px para enlaces en línea de migas */
+.firma,.nota,.afiliacion,.carrusel-pos,.coleccion-d,.acceso-d,.casilla-n,.ofertas-grupo-motivo,.linea-reloj,.fila-motivo,.tesela-motivo,.comprob,.oferta-l2{font-size:var(--texto-xs)}
+.firma,.nota,.afiliacion,.carrusel-pos,.coleccion-d,.acceso-d,.casilla-n,.ofertas-grupo-motivo,.linea-reloj,.fila-motivo,.tesela-motivo,.oferta-l2{color:var(--color-texto-secundario)}
+.etq{font-size:var(--texto-xs);font-weight:400;padding:2px 8px}
+.etqs{gap:4px}
+.pie{font-size:var(--texto-xs)}
+.fila{gap:var(--esp-3);padding:var(--esp-3) 0}
+.fila-img{width:72px;height:72px}
+.fila-img svg{width:52px;height:52px}
+.fila{grid-template-columns:72px minmax(0,1fr) var(--tactil-min)}
+.fila-motivo{margin:0 0 var(--esp-1)}
+.fila-pie{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--esp-2);margin-top:var(--esp-1)}
+.fila .precio{font-size:var(--texto-md)}
+.respuesta-corta p{font-size:var(--texto-md)}
+@container (min-width: 900px){
+  .cabeza--compacta .titulo-pag{font-size:var(--titulo-lg)}
+  .display--compacto{font-size:var(--display-md)}
+  .heroe--compacto{padding:var(--esp-8) var(--esp-8) var(--esp-6);grid-template-columns:minmax(0,1fr) auto}
+  .heroe--compacto .heroe-ilus{display:block;width:180px}
+  .tramos--fila{flex-wrap:wrap;overflow:visible}
+  .fila{grid-template-columns:96px minmax(0,1fr) 220px var(--tactil-min)}
+  .fila-img{width:96px;height:96px}
+  .bloque:is(.fondo-verde,.fondo-naranja,.fondo-verde-suave,.fondo-naranja-suave){padding-bottom:var(--esp-12)}
+}
+/* v2: ajustes tras medir la primera vista */
+.tramos-t{font-family:var(--fuente-texto);font-size:var(--texto-md);font-weight:700;line-height:1.3}
+.heroe--compacto .titulo-acciones{position:relative;display:block}
+.heroe--compacto .titulo-acciones > .boton-icono{position:absolute;top:0;right:calc(-1 * var(--esp-2))}
+.heroe--compacto .h1-seo{padding-right:var(--esp-12)}
+.heroe:not(.heroe--compacto) .heroe-ilus{max-width:200px}
+.segmentado--ancho > .btn{padding-inline:var(--esp-3)}
+.filas:not(.modo-comparar) [data-comparar]{display:none}
+.fila-pie{display:block}
+@container (min-width: 900px){
+  .heroe:not(.heroe--compacto) .heroe-ilus{max-width:420px}
+  .fila{grid-template-columns:96px minmax(0,1fr) var(--tactil-min)}
+  .btn-guardar{grid-column:3}
+  .fila-pie{display:flex;align-items:flex-end;justify-content:space-between}
+}
+.ficha .galeria-img{aspect-ratio:4/3}
+@container (min-width: 900px){.ficha .galeria-img{aspect-ratio:1}}
 </style>
 </head>
 <body>
@@ -720,10 +842,11 @@ html.reducir-mov .heroe-ilus{animation:none}
 <div class="doc">
   <header class="doc-cabecera">
     <h1 class="doc-titulo">Boceto de pantallas</h1>
-    <p class="doc-nota"><strong>Solo para revisión, no es la web.</strong> Paso 8 del pipeline (ui-agent), v1.0, 05-12-2026. Seis pantallas, cada una en un marco de móvil (375 px, diseñado primero) y otro de escritorio (1280 px). Dentro de cada marco la página se desplaza como en un dispositivo; los drawers y los modales se abren dentro del marco. Todo lo marcado <span class="ejemplo">Ejemplo</span> es inventado para enseñar la forma (productos, tiendas, recuentos, textos de criterio); ningún precio es real ("00,00 €"). Los títulos comerciales y los antetítulos H1 son ejemplos pendientes de aprobación del usuario. CSS, iconos e ilustraciones copiados del boceto del design system (v1.4); especificación completa en <code>docs/pipeline/08-ui.md</code>.</p>
+    <p class="doc-nota"><strong>Solo para revisión, no es la web.</strong> Paso 8 del pipeline (ui-agent), v2.0, 06-12-2026 (v1.0 del 05-12-2026: primera versión, más sobria). Seis pantallas, cada una en un marco de móvil (375 × 667 px: lo que se ve sin desplazar; diseñado primero) y otro de escritorio (1280 px). v2: cabecera verde, bloques con ritmo de color, drawers que entran desde la derecha, botones en una línea, opciones sí/no pegadas, menos información a primera vista y textos secundarios pequeños. Dentro de cada marco la página se desplaza como en un dispositivo; los drawers y los modales se abren dentro del marco. Todo lo marcado <span class="ejemplo">Ejemplo</span> es inventado para enseñar la forma (productos, tiendas, recuentos, textos de criterio); ningún precio es real ("00,00 €"). Los títulos comerciales y los antetítulos H1 son ejemplos pendientes de aprobación del usuario. CSS, iconos e ilustraciones copiados del boceto del design system (v1.4); especificación completa en <code>docs/pipeline/08-ui.md</code>.</p>
     <div class="doc-controles" role="group" aria-label="Controles del boceto">
       <button class="btn btn--secundario" type="button" id="cambiar-marca"><span class="btn-t">Probar otro nombre de marca</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button>
       <button class="btn btn--secundario" type="button" id="toggle-rm" aria-pressed="false"><span class="btn-t">Simular "reducir movimiento"</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-ajustes"/></svg></button>
+      <button class="btn btn--secundario" type="button" id="toggle-cab" aria-pressed="false"><span class="btn-t">Comparar con cabecera blanca</span></button>
       <span class="doc-nota" id="marca-actual" aria-live="polite"></span>
     </div>
     <nav class="doc-indice" aria-label="Pantallas del boceto"><ol>
@@ -737,37 +860,37 @@ html.reducir-mov .heroe-ilus{animation:none}
     <div class="estados-ctl" role="group" aria-label="Estado de la portada"><p class="estados-ctl-t">Estado</p>
       <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Normal</button><button class="tramo" type="button" data-estado="cargando" aria-pressed="false">Cargando</button><button class="tramo" type="button" data-estado="sintemporada" aria-pressed="false">Sin bloque de temporada</button><button class="tramo" type="button" data-estado="previa" aria-pressed="false">Vista previa sin precios</button>
     </div>
-    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 px · Portada/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="portada" role="region" aria-label="Portada en móvil"></div></div></div>
+    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Portada/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="portada" role="region" aria-label="Portada en móvil"></div></div></div>
     <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Portada/Escritorio (desplázate en horizontal si tu pantalla es estrecha)</p><div class="dispositivo dispositivo--escritorio" data-pantalla="portada" role="region" aria-label="Portada en escritorio"></div></div>
   </section>
 
   <section class="p-sec" id="p2" aria-labelledby="p2-t">
     <h2 class="doc-h2" id="p2-t">2. Listado de categoría con filtros</h2>
-    <p class="doc-sub">"Botas de fútbol para niños y niñas". "Filtrar" y "Ordenar" abren un drawer (desde abajo en móvil, lateral en escritorio) con el pie fuera de la zona que se desplaza. Chips de filtros activos, contador en región de estado, coincidencia con colección, filas con Guardar y Comparar (bandeja inferior). Prueba con el teclado: Escape cierra y el foco vuelve al botón.</p>
+    <p class="doc-sub">"Botas de fútbol para niños y niñas". Los productos se ven en la primera pantalla del móvil. "Filtrar | Ordenar" (pegados) abren un drawer que entra desde la derecha, con el pie fuera de la zona que se desplaza. Chips al filtrar, contador, filas con Guardar y Comparar (bandeja inferior). Debajo de la lista: asistente en bloque verde, "Respuesta corta" y desplegables. Prueba con el teclado: Escape cierra y el foco vuelve al botón.</p>
     <div class="estados-ctl" role="group" aria-label="Estado del listado"><p class="estados-ctl-t">Estado</p>
       <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Normal</button><button class="tramo" type="button" data-estado="cargando" aria-pressed="false">Cargando</button><button class="tramo" type="button" data-estado="error" aria-pressed="false">Error al cargar</button><button class="tramo" type="button" data-estado="vacio" aria-pressed="false">Sin resultados (E3)</button><button class="tramo" type="button" data-estado="pocos" aria-pressed="false">Pocos productos (E11)</button><button class="tramo" type="button" data-estado="previa" aria-pressed="false">Vista previa sin precios</button>
     </div>
-    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 px · Listado/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="listado" role="region" aria-label="Listado en móvil"></div></div></div>
+    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Listado/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="listado" role="region" aria-label="Listado en móvil"></div></div></div>
     <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Listado/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="listado" role="region" aria-label="Listado en escritorio"></div></div>
   </section>
 
   <section class="p-sec" id="p3" aria-labelledby="p3-t">
     <h2 class="doc-h2" id="p3-t">3. Ficha de producto con tabla de ofertas</h2>
-    <p class="doc-sub">Galería en carrusel, veredicto ("Respuesta corta"), resumen de precio alto en móvil, "Elegir talla" en drawer (con "No sé su talla" a la vista), complementos y "¿Te ha ayudado?" antes de las ofertas, grupos de ofertas en orden fijo. "¿El precio no coincide? Avísanos" abre un drawer con formulario; al enviar, un modal confirma "Gracias, lo revisamos" y el foco vuelve al enlace.</p>
+    <p class="doc-sub">Galería en carrusel, H1 con Guardar y Compartir como iconos, "Respuesta corta", precio "desde" y "Elegir talla" (drawer desde la derecha, con "No sé su talla" a la vista), dos ofertas a la vista y "Ver 3 tiendas más" desplegable; datos y complementos en desplegables; "¿Te ha ayudado? Sí | No" pegados. "¿El precio no coincide?" abre un drawer con formulario; al enviar, un modal confirma "Gracias, lo revisamos" y el foco vuelve al enlace.</p>
     <div class="estados-ctl" role="group" aria-label="Estado de la ficha"><p class="estados-ctl-t">Estado</p>
       <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Normal</button><button class="tramo" type="button" data-estado="cargando" aria-pressed="false">Cargando precios</button><button class="tramo" type="button" data-estado="error" aria-pressed="false">Error en precios (E1)</button><button class="tramo" type="button" data-estado="talla" aria-pressed="false">Talla elegida</button><button class="tramo" type="button" data-estado="e5" aria-pressed="false">Talla agotada (E5)</button><button class="tramo" type="button" data-estado="sintalla" aria-pressed="false">Feed sin talla</button><button class="tramo" type="button" data-estado="agotado" aria-pressed="false">Todo agotado (E6b)</button><button class="tramo" type="button" data-estado="descatalogado" aria-pressed="false">Descatalogado (E9)</button><button class="tramo" type="button" data-estado="regalo" aria-pressed="false">Modo regalo</button><button class="tramo" type="button" data-estado="previa" aria-pressed="false">Vista previa sin precios</button>
     </div>
-    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 px · Ficha/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="ficha" role="region" aria-label="Ficha en móvil"></div></div></div>
+    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Ficha/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="ficha" role="region" aria-label="Ficha en móvil"></div></div></div>
     <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Ficha/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="ficha" role="region" aria-label="Ficha en escritorio"></div></div>
   </section>
 
   <section class="p-sec" id="p4" aria-labelledby="p4-t">
     <h2 class="doc-h2" id="p4-t">4. Regalos por edad y presupuesto, con ruleta</h2>
-    <p class="doc-sub">"Regalos de fútbol para niños de 11 y 12 años". Tramos de precio como primer control, aviso de plazos de temporada, "Si no sabes cuál elegir" y la ruleta (solo con más de 6 ideas), ideas por tipo en carruseles ordenadas por etiqueta de talla.</p>
+    <p class="doc-sub">"Regalos de fútbol para niños de 11 y 12 años". Productos en la primera pantalla del móvil: título compacto, tramos en una fila que se desliza, aviso de Reyes en nota emergente, "Si no sabes cuál elegir" y la ruleta (solo con más de 6 ideas), ideas por tipo en carruseles ordenadas por etiqueta de talla.</p>
     <div class="estados-ctl" role="group" aria-label="Estado de regalos"><p class="estados-ctl-t">Estado</p>
       <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Normal</button><button class="tramo" type="button" data-estado="tramo" aria-pressed="false">Tramo elegido</button><button class="tramo" type="button" data-estado="sinideas" aria-pressed="false">Tramo sin ideas</button><button class="tramo" type="button" data-estado="sinruleta" aria-pressed="false">6 ideas o menos (sin ruleta)</button><button class="tramo" type="button" data-estado="cargando" aria-pressed="false">Cargando</button><button class="tramo" type="button" data-estado="error" aria-pressed="false">Error al cargar</button><button class="tramo" type="button" data-estado="compartida" aria-pressed="false">Vista compartida</button>
     </div>
-    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 px · Regalos/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="regalos" role="region" aria-label="Regalos en móvil"></div></div></div>
+    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Regalos/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="regalos" role="region" aria-label="Regalos en móvil"></div></div></div>
     <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Regalos/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="regalos" role="region" aria-label="Regalos en escritorio"></div></div>
   </section>
 
@@ -777,7 +900,7 @@ html.reducir-mov .heroe-ilus{animation:none}
     <div class="estados-ctl" role="group" aria-label="Estado del asistente"><p class="estados-ctl-t">Estado</p>
       <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Preguntas</button><button class="tramo" type="button" data-estado="retomar" aria-pressed="false">Retomar</button><button class="tramo" type="button" data-estado="resultado" aria-pressed="false">Resultado</button><button class="tramo" type="button" data-estado="nose" aria-pressed="false">Resultado "No lo sé"</button><button class="tramo" type="button" data-estado="varios" aria-pressed="false">Resultado "Juega en varios"</button><button class="tramo" type="button" data-estado="e7" aria-pressed="false">Sin coincidencias (E7)</button><button class="tramo" type="button" data-estado="error" aria-pressed="false">Error al calcular</button>
     </div>
-    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 px · Asistente/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="asistente" role="region" aria-label="Asistente en móvil"></div></div></div>
+    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Asistente/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="asistente" role="region" aria-label="Asistente en móvil"></div></div></div>
     <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Asistente/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="asistente" role="region" aria-label="Asistente en escritorio"></div></div>
   </section>
 
@@ -787,7 +910,7 @@ html.reducir-mov .heroe-ilus{animation:none}
     <div class="estados-ctl" role="group" aria-label="Estado de la guía"><p class="estados-ctl-t">Estado</p>
       <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Con tabla (fuente pendiente)</button><button class="tramo" type="button" data-estado="sinfuente" aria-pressed="false">Sin fuente todavía</button><button class="tramo" type="button" data-estado="sinproductos" aria-pressed="false">Productos sin cargar</button>
     </div>
-    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 px · Guia/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="guia" role="region" aria-label="Guía en móvil"></div></div></div>
+    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Guia/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="guia" role="region" aria-label="Guía en móvil"></div></div></div>
     <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Guia/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="guia" role="region" aria-label="Guía en escritorio"></div></div>
   </section>
 
@@ -805,7 +928,7 @@ html.reducir-mov .heroe-ilus{animation:none}
     <div class="cab-fila">
       <a class="logo" href="#p1"><svg class="logo-simbolo" viewBox="0 0 40 48" aria-hidden="true"><use href="#sym-logo-peq"/></svg><span class="logo-nombre"><span data-marca>Cortita y al pie</span><span class="sr">, inicio</span></span></a>
       <form class="buscador buscador-escritorio" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-e">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-e" type="search" placeholder="Busca botas, balones…"></form>
-      <div class="cab-acciones"><button class="boton-icono boton-menu" type="button" aria-label="Menú" aria-haspopup="dialog" data-abre="menu"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px"><use href="#i24-menu"/></svg></button></div>
+      <div class="cab-acciones"><button class="boton-icono boton-buscar" type="button" aria-label="Buscar" aria-haspopup="dialog" data-abre="buscar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><use href="#i24-buscar"/></svg></button><button class="boton-icono boton-menu" type="button" aria-label="Menú" aria-haspopup="dialog" data-abre="menu"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px"><use href="#i24-menu"/></svg></button></div>
     </div>
     <form class="buscador buscador-movil" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-m">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-m" type="search" placeholder="Busca botas, balones…"></form>
     <nav class="nav" aria-label="Principal"><ul>
@@ -830,6 +953,13 @@ html.reducir-mov .heroe-ilus{animation:none}
 
 <template id="inc-capas">
   <div class="velo" hidden data-velo></div>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="bus-t" data-capa="buscar" hidden>
+    <div class="drawer-cab"><h2 class="drawer-t" id="bus-t" tabindex="-1">Buscar</h2><button class="enlace-accion" type="button" data-cierra>Cerrar</button></div>
+    <form class="drawer-cuerpo" role="search" onsubmit="return false">
+      <div class="buscador" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-d">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-d" type="search" placeholder="Busca botas, balones…" data-foco-inicial></div>
+      <p class="nota">Sugerencias y resultados: se diseñan con el buscador abierto (siguiente tanda).</p>
+    </form>
+  </div>
   <div class="drawer drawer--pantalla" role="dialog" aria-modal="true" aria-labelledby="menu-t" data-capa="menu" hidden>
     <div class="drawer-cab"><h2 class="drawer-t" id="menu-t" tabindex="-1" data-foco-inicial>Menú</h2><button class="enlace-accion" type="button" data-cierra>Cerrar</button></div>
     <div class="drawer-cuerpo"><nav aria-label="Principal (menú)"><ul class="menu-lista">
@@ -839,7 +969,7 @@ html.reducir-mov .heroe-ilus{animation:none}
   <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="comp-t" data-capa="compartir" hidden>
     <div class="drawer-cab"><h2 class="drawer-t" id="comp-t" tabindex="-1">Compartir</h2><button class="enlace-accion" type="button" data-cierra>Cerrar</button></div>
     <div class="drawer-cuerpo">
-      <p class="medida">En el móvil se abre directamente el menú de compartir del teléfono. Si no está disponible (como en muchos ordenadores), copia el enlace y pégalo donde quieras.</p>
+      <p class="nota" style="margin:0 0 var(--esp-4)">En el móvil se abre el menú de compartir del teléfono. Si no lo tiene, copia el enlace.</p>
       <div class="campo campo--verde"><label for="comp-url">Enlace de esta página</label><input id="comp-url" type="text" readonly value="https://cortitayalpie.com/…" data-foco-inicial></div>
       <p class="mensaje-estado" role="status" data-copiado></p>
     </div>
@@ -852,7 +982,7 @@ html.reducir-mov .heroe-ilus{animation:none}
      ===================================================================== -->
 <template id="tpl-portada">
   <div class="pantalla marco">
-    <div data-incluir="cabecera"></div>
+    <div data-incluir="cabecera" data-buscador="si"></div>
     <main>
       <div class="heroe">
         <div class="heroe-texto">
@@ -871,16 +1001,16 @@ html.reducir-mov .heroe-ilus{animation:none}
         <li class="aparece" style="--i:2"><a class="acceso" href="#p3"><svg class="acceso-ilus" viewBox="0 0 120 120" aria-hidden="true" width="56" height="56"><use href="#sym-camiseta"/></svg><span class="acceso-t">Para mí<span class="acceso-d">Compara precios del modelo que buscas</span></span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a></li>
       </ul>
 
-      <section class="temporada aparece" aria-labelledby="po-temp-t" data-estados="normal cargando previa">
+      <section class="temporada fondo-naranja aparece" aria-labelledby="po-temp-t" data-estados="normal cargando previa">
         <svg class="temporada-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-regalo"/></svg>
         <div>
           <h2 class="temporada-t" id="po-temp-t">Regalos de Navidad y Reyes</h2>
-          <p style="margin:var(--esp-2) 0 0">Ideas por edad y por presupuesto. ¿Es para Reyes? Mira el plazo de entrega en la tienda antes de pagar.</p>
+          <p style="margin:var(--esp-2) 0 0">Ideas por edad y por presupuesto.</p>
         </div>
         <a class="btn btn--primario" href="#p4"><span class="btn-t">Ver regalos</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
       </section>
 
-      <div class="bloque" data-estados="normal previa sintemporada"><div data-gen="carr:po-ideas"></div></div>
+      <div class="bloque fondo-verde-suave" data-estados="normal previa sintemporada"><div data-gen="carr:po-ideas"></div></div>
       <div class="bloque"><div data-gen="carr:po-prod"></div></div>
       <div class="bloque" data-estados="normal sintemporada"><div data-gen="carr:po-sel"></div></div>
       <div class="bloque" data-estados="previa"><div data-gen="carr:po-sel-previa"></div></div>
@@ -889,12 +1019,12 @@ html.reducir-mov .heroe-ilus{animation:none}
         <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
         <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
       </div>
-      <div class="bloque" data-estados="normal sintemporada"><div data-gen="carr:po-precio"></div></div>
+      <div class="bloque fondo-naranja-suave" data-estados="normal sintemporada"><div data-gen="carr:po-precio"></div></div>
 
-      <section class="bloque aparece" aria-labelledby="po-conf-t">
+      <section class="bloque fondo-verde aparece" aria-labelledby="po-conf-t">
         <h2 class="seccion-t" id="po-conf-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">Cómo elegimos</h2>
-        <p class="medida" style="margin-top:var(--esp-3)"><span class="ejemplo">Ejemplo</span> Recomendamos lo que encaja con cada jugador, no lo que más comisión deja. Si compras desde nuestros enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.</p>
-        <a class="enlace-suelto" href="#pendiente">Lee cómo elegimos y cómo nos financiamos</a>
+        <p class="medida" style="margin-top:var(--esp-3)"><span class="ejemplo">Ejemplo</span> Recomendamos lo que encaja con cada jugador, no lo que más comisión deja.</p>
+        <a class="enlace-suelto" href="#pendiente">Cómo elegimos y cómo nos financiamos</a>
       </section>
     </main>
     <div data-incluir="pie"></div>
@@ -909,28 +1039,23 @@ html.reducir-mov .heroe-ilus{animation:none}
   <div class="pantalla marco">
     <div data-incluir="cabecera" data-actual="Botas"></div>
     <main>
-      <div class="cabeza">
+      <div class="cabeza cabeza--compacta">
         <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Botas de fútbol</a></li><li><a href="#p2" aria-current="page">Para niños y niñas</a></li></ol></nav>
-        <h1 class="titulo-pag">Botas de fútbol para niños y niñas</h1>
-        <p class="firma">Actualizado el <time datetime="2026-12-05">05/12/2026</time> · Equipo <span data-marca>Cortita y al pie</span></p>
-        <section class="respuesta-corta medida" aria-labelledby="li-rc"><h2 id="li-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Elige primero por el campo donde juega y después por cómo se calza: si aún no se ata los cordones, mejor velcro o sin cordones. La talla, en la ficha de cada bota.</p></section>
-        <div class="fila-acciones">
-          <button class="btn btn--secundario" type="button" data-abre="compartir" aria-haspopup="dialog"><span class="btn-t">Compartir</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-compartir"/></svg></button>
-          <a class="btn btn--secundario" href="#p5"><span class="btn-t">Encuentra su bota en 4 preguntas</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
-        </div>
+        <div class="titulo-acciones"><h1 class="titulo-pag">Botas de fútbol para niños y niñas</h1><button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="width:24px;height:24px"><use href="#i-compartir"/></svg></button></div>
       </div>
 
-      <div class="bloque" data-estados="normal cargando error vacio pocos"><div data-gen="carr:li-sel"></div></div>
-
-      <section class="bloque" aria-labelledby="li-todas-t">
-        <h2 class="seccion-t" id="li-todas-t">Todas las botas para niños y niñas</h2>
+      <section class="bloque" aria-labelledby="li-todas-t" style="padding-top:0">
+        <h2 class="sr" id="li-todas-t">Todas las botas para niños y niñas</h2>
         <div class="herramientas">
-          <button class="btn btn--secundario" type="button" data-abre="filtros" aria-haspopup="dialog" data-estados="normal cargando error vacio pocos previa"><span class="btn-t">Filtrar <span class="cuenta" data-cuenta>(2)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-ajustes"/></svg></button>
-          <button class="btn btn--secundario" type="button" data-abre="orden" aria-haspopup="dialog" data-estados="normal cargando error vacio pocos"><span class="btn-t">Ordenar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-orden"/></svg></button>
+          <div class="segmentado segmentado--ancho" role="group" aria-label="Filtrar, ordenar y comparar" data-estados="normal cargando error vacio pocos previa">
+            <button class="btn btn--secundario btn--compacto" type="button" data-abre="filtros" aria-haspopup="dialog"><span class="btn-t">Filtrar <span class="cuenta" data-cuenta></span></span></button>
+            <button class="btn btn--secundario btn--compacto" type="button" data-abre="orden" aria-haspopup="dialog"><span class="btn-t">Ordenar</span></button>
+            <button class="btn btn--secundario btn--compacto" type="button" aria-pressed="false" data-modo-comparar><span class="btn-t">Comparar</span></button>
+          </div>
         </div>
-        <p class="contador" role="status" data-contador><span class="ejemplo">Ejemplo</span> 12 botas</p>
+        <p class="contador nota" role="status" data-contador><span class="ejemplo">Ejemplo</span> 24 botas · nuestro orden</p>
         <ul class="chips" aria-label="Filtros activos" data-chips></ul>
-        <p class="coincide" data-estados="normal">Ver la selección: <a href="#pendiente">Botas de fútbol para césped artificial</a></p>
+        <p class="coincide nota" data-coincide hidden>Ver la selección: <a href="#pendiente">Botas de fútbol para césped artificial</a></p>
 
         <ul class="filas" data-gen="filas:ninos" data-estados="normal"></ul>
         <ul class="filas" data-gen="filas:previa" data-estados="previa"></ul>
@@ -948,38 +1073,45 @@ html.reducir-mov .heroe-ilus{animation:none}
           <h3 class="vacio-t">No hay botas con estos filtros.</h3>
           <p>Quita uno para ver más:</p>
           <ul class="quitar-lista">
-            <li><button class="enlace-accion" type="button">Quitar «Velcro» <span class="texto-sec">&nbsp;(<span class="ejemplo">Ejemplo</span> 12 botas)</span></button></li>
-            <li><button class="enlace-accion" type="button">Quitar «Pista o pabellón (IC)» <span class="texto-sec">&nbsp;(<span class="ejemplo">Ejemplo</span> 4 botas)</span></button></li>
+            <li><button class="enlace-accion" type="button">Quitar «Velcro» <span class="nota">&nbsp;(<span class="ejemplo">Ejemplo</span> 12 botas)</span></button></li>
+            <li><button class="enlace-accion" type="button">Quitar «Pista o pabellón (IC)» <span class="nota">&nbsp;(<span class="ejemplo">Ejemplo</span> 4 botas)</span></button></li>
           </ul>
-          <button class="btn btn--secundario" type="button"><span class="btn-t">Quitar todos los filtros</span></button>
+          <button class="btn btn--secundario" type="button"><span class="btn-t">Quitar filtros</span></button>
         </div>
         <div data-estados="pocos">
           <ul class="filas" data-gen="filas:pocos"></ul>
-          <p class="aviso-linea"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Ahora hay pocas opciones con estos filtros. Mira también <a href="#pendiente">botas sin cordones</a> o <a href="#pendiente">botas multitacos</a>.</span></p>
+          <p class="aviso-linea"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Hay pocas con estos filtros. Mira también <a href="#pendiente">botas sin cordones</a>.</span></p>
         </div>
 
-        <div class="fila-acciones" style="margin-top:var(--esp-6)" data-estados="normal previa">
+        <div class="fila-acciones" style="margin-top:var(--esp-4)" data-estados="normal previa">
           <button class="btn btn--secundario" type="button" data-ver-mas><span class="btn-t">Ver más botas</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-abajo"/></svg></button>
-          <nav aria-label="Páginas"><a class="enlace-suelto" href="#p2" aria-current="page">Página 1</a> · <a class="enlace-suelto" href="#p2">Página 2</a></nav>
+          <nav aria-label="Páginas" class="nota"><a href="#p2" aria-current="page">Página 1</a> · <a href="#p2">Página 2</a></nav>
         </div>
         <p class="mensaje-estado" role="status" data-ver-mas-estado></p>
       </section>
 
-      <div class="bloque"><div data-gen="carr:li-lat"></div></div>
+      <section class="bloque fondo-verde" aria-labelledby="li-asis-t">
+        <h2 class="seccion-t" id="li-asis-t">¿No sabes cuál elegir?</h2>
+        <p style="margin:var(--esp-2) 0 var(--esp-4)">Responde 4 preguntas y te decimos cuáles le van bien.</p>
+        <a class="btn btn--primario" href="#p5"><span class="btn-t">Encuentra su bota</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
+      </section>
 
-      <section class="bloque aparece" aria-labelledby="li-mirar-t">
-        <h2 class="seccion-t" id="li-mirar-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">Qué mirar antes de comprar</h2>
-        <ol class="medida" style="padding-left:var(--esp-5)">
+      <section class="bloque" aria-labelledby="li-rc">
+        <div class="respuesta-corta medida" style="margin-top:0"><h2 id="li-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Elige primero por el campo donde juega y después por cómo se calza. La talla, en la ficha de cada bota.</p></div>
+        <p class="firma">Actualizado el <time datetime="2026-12-05">05/12/2026</time> · Equipo <span data-marca>Cortita y al pie</span></p>
+      </section>
+
+<div class="bloque fondo-naranja-suave"><div data-gen="carr:li-lat"></div></div>
+
+      <section class="bloque" aria-labelledby="li-mas-t">
+        <h2 class="seccion-t" id="li-mas-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">Antes de comprar</h2>
+        <details class="desplegable"><summary>Qué mirar antes de comprar</summary><div class="desplegable-cuerpo"><ol class="medida" style="padding-left:var(--esp-5);margin:0">
           <li><span class="ejemplo">Ejemplo</span> El campo donde juega: cada suela es para un tipo de campo.</li>
           <li>Si se ata los cordones sin ayuda.</li>
           <li>La talla: se elige en la ficha, con la tabla de la marca.</li>
-        </ol>
-      </section>
-
-      <section class="bloque faq" aria-labelledby="li-faq-t">
-        <h2 class="seccion-t" id="li-faq-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">Preguntas frecuentes</h2>
-        <details><summary><span><span class="ejemplo">Ejemplo</span> ¿Qué botas necesita para césped artificial?</span></summary><p>Respuesta aprobada por el equipo, con enlace a la guía de tipos de tacos.</p></details>
-        <details><summary><span><span class="ejemplo">Ejemplo</span> ¿Con velcro o con cordones?</span></summary><p>Respuesta aprobada por el equipo.</p></details>
+        </ol></div></details>
+        <details class="desplegable"><summary><span><span class="ejemplo">Ejemplo</span> ¿Qué botas necesita para césped artificial?</span></summary><div class="desplegable-cuerpo"><p style="margin:0">Respuesta aprobada por el equipo, con enlace a la guía de tipos de tacos.</p></div></details>
+        <details class="desplegable"><summary><span><span class="ejemplo">Ejemplo</span> ¿Con velcro o con cordones?</span></summary><div class="desplegable-cuerpo"><p style="margin:0">Respuesta aprobada por el equipo.</p></div></details>
       </section>
     </main>
     <div data-incluir="pie"></div>
@@ -988,16 +1120,16 @@ html.reducir-mov .heroe-ilus{animation:none}
     <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="fil-t" data-capa="filtros" hidden>
       <div class="drawer-cab"><h2 class="drawer-t" id="fil-t" tabindex="-1" data-foco-inicial>Filtrar</h2><button class="enlace-accion" type="button" data-cierra>Cerrar</button></div>
       <form class="drawer-cuerpo" onsubmit="return false" data-filtros>
-        <p class="nota" style="margin:0 0 var(--esp-4)"><span class="ejemplo">Ejemplo</span> Grupos y recuentos de ejemplo: salen de los atributos de cada tipo de producto.</p>
+        <p class="nota" style="margin:0 0 var(--esp-4)"><span class="ejemplo">Ejemplo</span> Grupos y recuentos de ejemplo.</p>
         <fieldset class="filtro"><legend>Tipo de campo</legend><ul class="casillas">
-          <li><label class="casilla"><input type="checkbox" value="Césped artificial (AG)" checked> Césped artificial (AG) <span class="casilla-n">(12)</span></label></li>
+          <li><label class="casilla"><input type="checkbox" value="Césped artificial (AG)"> Césped artificial (AG) <span class="casilla-n">(12)</span></label></li>
           <li><label class="casilla"><input type="checkbox" value="Hierba natural (FG)"> Hierba natural (FG) <span class="casilla-n">(8)</span></label></li>
           <li><label class="casilla"><input type="checkbox" value="Tierra (TF)"> Tierra (TF) <span class="casilla-n">(5)</span></label></li>
           <li><label class="casilla casilla--vacia"><input type="checkbox" value="Pista o pabellón (IC)" disabled> Pista o pabellón (IC) <span class="casilla-n">(0)</span></label></li>
         </ul><p class="nota">¿No sabes qué campo es? <a href="#pendiente">Guía de tipos de tacos</a></p></fieldset>
         <fieldset class="filtro"><legend>Cierre</legend><ul class="casillas">
           <li><label class="casilla"><input type="checkbox" value="Con cordones"> Con cordones <span class="casilla-n">(14)</span></label></li>
-          <li><label class="casilla"><input type="checkbox" value="Velcro" checked> Velcro <span class="casilla-n">(6)</span></label></li>
+          <li><label class="casilla"><input type="checkbox" value="Velcro"> Velcro <span class="casilla-n">(6)</span></label></li>
           <li><label class="casilla"><input type="checkbox" value="Sin cordones"> Sin cordones <span class="casilla-n">(4)</span></label></li>
         </ul></fieldset>
         <fieldset class="filtro"><legend>Precio máximo</legend><ul class="casillas">
@@ -1015,7 +1147,7 @@ html.reducir-mov .heroe-ilus{animation:none}
         </div></fieldset>
         <p class="sr" role="status" data-filtros-estado></p>
       </form>
-      <div class="drawer-pie"><button class="enlace-accion" type="button" data-quitar-todos>Quitar todos</button><button class="btn btn--primario" type="button" data-aplicar-filtros><span class="btn-t">Ver <span data-n>12</span> botas</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button></div>
+      <div class="drawer-pie"><button class="enlace-accion" type="button" data-quitar-todos>Quitar todos</button><button class="btn btn--primario" type="button" data-aplicar-filtros><span class="btn-t">Ver <span data-n>24</span> botas</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button></div>
     </div>
 
     <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="ord-t" data-capa="orden" hidden>
@@ -1027,11 +1159,11 @@ html.reducir-mov .heroe-ilus{animation:none}
           <li><label class="casilla"><input type="radio" name="orden" value="Precio: de mayor a menor"> Precio: de mayor a menor</label></li>
         </ul><p class="nota">Al ordenar por precio, las botas sin precio en nuestra web van al final.</p></fieldset>
       </form>
-      <div class="drawer-pie"><button class="btn btn--primario" type="button" data-aplicar-orden><span class="btn-t">Ver 12 botas</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button></div>
+      <div class="drawer-pie"><button class="btn btn--primario" type="button" data-aplicar-orden><span class="btn-t">Aplicar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button></div>
     </div>
 
     <div class="capa-inferior" role="region" aria-labelledby="ban-t" data-bandeja hidden>
-      <p id="ban-t"><strong>Comparar (<span data-ban-n>1</span> de 3)</strong></p>
+      <p id="ban-t"><strong>Comparar (<span data-ban-n>0</span> de 3)</strong></p>
       <button class="btn btn--primario btn--compacto" type="button" data-comparar-ir aria-disabled="true"><span class="btn-t">Comparar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-comparar"/></svg></button>
       <p class="mensaje-estado" role="status" data-ban-estado></p>
     </div>
@@ -1045,113 +1177,113 @@ html.reducir-mov .heroe-ilus{animation:none}
   <div class="pantalla marco">
     <div data-incluir="cabecera" data-actual="Botas"></div>
     <main>
-      <div class="cabeza">
-        <a class="volver" href="#p2" data-estados="normal cargando error talla e5 sintalla agotado descatalogado previa"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-atras"/></svg>Volver a Botas de fútbol para niños y niñas</a>
-        <a class="volver" href="#p4" data-estados="regalo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-atras"/></svg>Volver a Regalos de fútbol para niños de 11 y 12 años</a>
-        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Botas de fútbol</a></li><li><a href="#p2">Para niños y niñas</a></li></ol></nav>
+      <div class="cabeza cabeza--compacta">
+        <a class="volver" href="#p2" data-estados="normal cargando error talla e5 sintalla agotado descatalogado previa"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-atras"/></svg>Volver a la lista</a>
+        <a class="volver" href="#p4" data-estados="regalo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-atras"/></svg>Volver a los regalos</a>
       </div>
       <div class="ficha">
         <div class="ficha-galeria"><div data-gen="carr:fi-gal"></div></div>
 
         <div class="ficha-compra">
-          <h1 class="titulo-pag titulo-pag--ficha"><span class="ejemplo">Ejemplo</span> Bota multitacos de niño, modelo A</h1>
-          <div class="etqs"><span class="etq etq--talla-saber">Hay que saber su talla</span><span class="etq etq--motivo">Césped artificial (AG)</span><span class="etq etq--motivo">Sin cordones</span></div>
-          <div class="fila-acciones" style="margin-top:var(--esp-4)">
-            <button class="btn btn--secundario" type="button" aria-pressed="false" data-guardar-ficha><span class="btn-t">Guardar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-corazon"/></svg></button>
-            <button class="btn btn--secundario" type="button" data-abre="compartir" aria-haspopup="dialog"><span class="btn-t">Compartir</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-compartir"/></svg></button>
+          <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Botas de fútbol</a></li><li><a href="#p2">Para niños y niñas</a></li></ol></nav>
+          <div class="titulo-acciones">
+            <h1 class="titulo-pag titulo-pag--ficha"><span class="ejemplo">Ejemplo</span> Bota multitacos de niño, modelo A</h1>
+            <div class="fila-acciones" style="flex-wrap:nowrap;gap:0">
+              <button class="boton-icono btn-guardar-ficha" type="button" aria-pressed="false" aria-label="Guardar en mi lista" data-guardar-ficha><svg class="icono icono-corazon" viewBox="0 0 24 24" style="width:24px;height:24px" aria-hidden="true"><use href="#i24-corazon"/></svg></button>
+              <button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="width:24px;height:24px"><use href="#i-compartir"/></svg></button>
+            </div>
           </div>
+          <div class="etqs"><span class="etq etq--talla-saber">Hay que saber su talla</span><span class="etq etq--motivo">Césped artificial (AG)</span></div>
           <div class="mensaje-guardar" role="status" data-msg-guardar></div>
 
-          <section class="respuesta-corta" aria-labelledby="fi-rc"><h2 id="fi-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Buena bota de entrada para césped artificial, sin cordones para que se la ponga solo. Si juega en hierba natural, mira otra versión.</p></section>
+          <section class="respuesta-corta" aria-labelledby="fi-rc" style="margin:var(--esp-4) 0"><h2 id="fi-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Buena bota de entrada para césped artificial, sin cordones para que se la ponga solo.</p></section>
 
-          <section class="regalo-bloque" aria-labelledby="fi-reg-t" data-estados="regalo">
+          <section class="regalo-bloque" aria-labelledby="fi-reg-t" data-estados="regalo" style="margin-bottom:var(--esp-4)">
             <h2 id="fi-reg-t">Por qué es buen regalo a esta edad</h2>
             <p style="margin:0"><span class="ejemplo">Ejemplo</span> Texto aprobado por el equipo para 11 y 12 años.</p>
-            <p class="aviso-linea"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Si no sabes su talla, elige uno sin talla. <a href="#p4">Ver 3 ideas sin talla de este tramo</a></span></p>
+            <p class="aviso-linea"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Si no sabes su talla, elige uno sin talla. <a href="#p4">Ver ideas sin talla</a></span></p>
           </section>
 
-          <section aria-labelledby="fi-of-t" style="margin-top:var(--esp-6)">
-            <h2 class="seccion-t seccion-t--sm" id="fi-of-t">Precios en tiendas</h2>
-
-            <div class="complementos" data-estados="normal talla sintalla regalo previa e5" style="margin-top:var(--esp-3)">
-              <p><strong>Con estas botas suele hacer falta:</strong> <a href="#pendiente">espinilleras</a> y <a href="#pendiente">medias</a>.</p>
-              <div class="fila-acciones"><span id="fi-ayuda-t">¿Te ha ayudado esta ficha?</span><button class="btn btn--secundario btn--compacto" type="button" data-ayuda aria-describedby="fi-ayuda-t"><span class="btn-t">Sí</span></button><button class="btn btn--secundario btn--compacto" type="button" data-ayuda aria-describedby="fi-ayuda-t"><span class="btn-t">No</span></button></div>
-              <p class="mensaje-estado" role="status" data-ayuda-estado></p>
-            </div>
-
+          <section aria-labelledby="fi-of-t">
+            <h2 class="sr" id="fi-of-t">Precios en tiendas</h2>
             <div class="ofertas-resumen" data-estados="normal cargando error talla e5 sintalla regalo previa">
               <p class="precio" style="margin:0" data-estados="normal cargando error talla e5 sintalla regalo">Desde 00,00 € <small>en 3 tiendas</small></p>
               <p class="precio precio--sin-cifra" style="margin:0" data-estados="previa">Precio: consúltalo en cada tienda</p>
-              <p class="comprob" style="margin:var(--esp-1) 0 var(--esp-3)"><span role="status" data-talla-estado>Mostrando todas las tallas</span></p>
-              <button class="btn btn--secundario btn--ancho" type="button" data-abre="talla" aria-haspopup="dialog"><span class="btn-t">Elegir talla</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-regla"/></svg></button>
+              <p class="comprob" style="margin:var(--esp-1) 0 var(--esp-3)"><span role="status" data-talla-estado>Todas las tallas</span></p>
+              <button class="btn btn--secundario btn--ancho" type="button" data-abre="talla" aria-haspopup="dialog" data-estados="normal cargando error talla e5 regalo previa"><span class="btn-t">Elegir talla</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-regla"/></svg></button>
             </div>
 
-            <p class="aviso-linea" data-estados="sintalla"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Comprueba la talla en la tienda: estas tiendas no nos dicen qué tallas les quedan.</span></p>
+            <p class="aviso-linea" data-estados="sintalla"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Comprueba la talla en la tienda: no nos dicen qué tallas quedan.</span></p>
 
             <div data-estados="e5" style="margin-top:var(--esp-4)">
               <p class="aviso-linea"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>La talla 33 no aparece disponible en las tiendas que seguimos.</span></p>
-              <p style="margin:0 0 var(--esp-2)">Tallas cercanas disponibles: 32 y 34 <span class="texto-sec">(no son equivalentes: compruébalo antes)</span>.</p>
-              <button class="enlace-accion" type="button" data-ver-todas>Ver todas las ofertas sin filtrar por talla</button>
+              <p class="nota" style="margin:0 0 var(--esp-2)">Tallas cercanas: 32 y 34 (no son equivalentes: compruébalo antes).</p>
+              <button class="enlace-accion" type="button" data-ver-todas>Ver todas las tallas</button>
             </div>
 
             <div data-estados="normal talla sintalla regalo">
-              <div class="ofertas-grupo">
+              <div class="ofertas-grupo" style="margin-top:var(--esp-3)">
                 <h3 class="ofertas-grupo-t">Precios comprobados</h3>
                 <ul class="ofertas">
                   <li class="oferta">
                     <div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo A</span><span class="precio">00,00 €</span></div>
                     <div class="oferta-l2">Disponible · Envío: míralo en la tienda</div>
-                    <p class="comprob" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg><span>Comprobado <time datetime="2026-12-05T09:40">hoy a las 9:40</time></span></p>
-                    <a class="btn btn--primario btn--ancho btn-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en Tienda Ejemplo A <span class="sr">(se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a>
+                    <p class="comprob" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg><span>Comprobado <time datetime="2026-12-06T09:40">hoy a las 9:40</time></span></p>
+                    <a class="btn btn--primario btn--ancho btn-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en la tienda<span class="sr">: Tienda Ejemplo A (se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a>
                   </li>
                   <li class="oferta">
                     <div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo B</span><span class="precio">00,00 €</span></div>
                     <div class="oferta-l2">Disponible · Envío: míralo en la tienda</div>
-                    <p class="comprob comprob--aviso" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Comprobado <time datetime="2026-12-03T18:10">hace 2 días</time> · puede haber cambiado</span></p>
-                    <a class="btn btn--secundario btn--ancho btn-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en Tienda Ejemplo B <span class="sr">(se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a>
+                    <p class="comprob comprob--aviso" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Comprobado <time datetime="2026-12-04T18:10">hace 2 días</time> · puede haber cambiado</span></p>
+                    <a class="btn btn--secundario btn--ancho btn-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en la tienda<span class="sr">: Tienda Ejemplo B (se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a>
                   </li>
                 </ul>
               </div>
-              <div class="ofertas-grupo">
-                <h3 class="ofertas-grupo-t">Precios sin comprobar recientemente</h3>
-                <p class="ofertas-grupo-motivo">No cuentan para el "desde" ni para las listas por precio.</p>
-                <ul class="ofertas">
-                  <li class="oferta">
+              <details class="desplegable" style="margin-top:var(--esp-2)">
+                <summary>Ver 3 tiendas más</summary>
+                <div class="desplegable-cuerpo">
+                  <div class="ofertas-grupo" style="margin-top:0">
+                    <h3 class="ofertas-grupo-t">Precios sin comprobar recientemente</h3>
+                    <p class="ofertas-grupo-motivo">No cuentan para el "desde" ni para las listas por precio.</p>
+                    <ul class="ofertas">
+                      <li class="oferta">
                     <div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo C</span><span class="precio">00,00 €</span></div>
-                    <div class="oferta-l2">Disponible según la tienda · Envío: míralo en la tienda</div>
-                    <p class="comprob comprob--aviso" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Comprobado <time datetime="2026-11-26T08:00">hace 9 días</time> · puede haber cambiado</span></p>
-                    <a class="btn btn--secundario btn--ancho btn-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en Tienda Ejemplo C <span class="sr">(se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a>
+                    <div class="oferta-l2">Disponible según la tienda</div>
+                    <p class="comprob comprob--aviso" style="margin:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Comprobado <time datetime="2026-11-27T08:00">hace 9 días</time> · puede haber cambiado</span></p>
+                    <a class="btn btn--secundario btn--ancho btn-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en la tienda<span class="sr">: Tienda Ejemplo C (se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a>
                   </li>
-                </ul>
-              </div>
-              <div class="ofertas-grupo">
-                <h3 class="ofertas-grupo-t">Sin precio en nuestra web</h3>
-                <p class="ofertas-grupo-motivo">Amazon no nos deja mostrar su precio actualizado todavía. Míralo en su web.</p>
-                <ul class="ofertas">
-                  <li class="oferta">
-                    <div class="oferta-l1"><span class="oferta-tienda">Amazon</span><span class="precio precio--sin-cifra">Precio: consúltalo en Amazon</span></div>
-                    <a class="btn btn--secundario btn--ancho btn-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver precio y disponibilidad en Amazon <span class="sr">(se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a>
-                  </li>
-                </ul>
-              </div>
-              <div class="ofertas-grupo">
-                <h3 class="ofertas-grupo-t">Agotado</h3>
-                <ul class="ofertas">
-                  <li class="oferta oferta--agotada">
-                    <div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo D</span><span class="oferta-l2">Agotado</span></div>
-                    <p class="comprob" style="margin:0">Comprobado <time datetime="2026-12-05T07:15">hoy a las 7:15</time></p>
-                  </li>
-                </ul>
-              </div>
+                    </ul>
+                  </div>
+                  <div class="ofertas-grupo">
+                    <h3 class="ofertas-grupo-t">Sin precio en nuestra web</h3>
+                    <p class="ofertas-grupo-motivo">Amazon no nos deja mostrar su precio actualizado todavía.</p>
+                    <ul class="ofertas">
+                      <li class="oferta">
+                        <div class="oferta-l1"><span class="oferta-tienda">Amazon</span><span class="precio precio--sin-cifra">Precio: consúltalo en Amazon</span></div>
+                        <a class="btn btn--secundario btn--ancho btn-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en Amazon<span class="sr"> (se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a>
+                      </li>
+                    </ul>
+                  </div>
+                  <div class="ofertas-grupo">
+                    <h3 class="ofertas-grupo-t">Agotado</h3>
+                    <ul class="ofertas">
+                      <li class="oferta oferta--agotada">
+                        <div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo D</span><span class="oferta-l2">Agotado</span></div>
+                        <p class="comprob" style="margin:0">Comprobado <time datetime="2026-12-06T07:15">hoy a las 7:15</time></p>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </details>
             </div>
 
             <div data-estados="previa">
-              <div class="ofertas-grupo">
+              <div class="ofertas-grupo" style="margin-top:var(--esp-3)">
                 <h3 class="ofertas-grupo-t">Dónde comprarla</h3>
                 <p class="ofertas-grupo-motivo">Todavía no mostramos precios: míralos en cada tienda.</p>
                 <ul class="ofertas">
-                  <li class="oferta"><div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo A</span></div><a class="btn btn--primario btn--ancho btn-salida" href="#p3"><span class="btn-t">Ver en Tienda Ejemplo A <span class="sr">(se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a></li>
-                  <li class="oferta"><div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo B</span></div><a class="btn btn--secundario btn--ancho btn-salida" href="#p3"><span class="btn-t">Ver en Tienda Ejemplo B <span class="sr">(se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a></li>
+                  <li class="oferta"><div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo A</span></div><a class="btn btn--primario btn--ancho btn-salida" href="#p3"><span class="btn-t">Ver en la tienda<span class="sr">: Tienda Ejemplo A (se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a></li>
+                  <li class="oferta"><div class="oferta-l1"><span class="oferta-tienda">Tienda Ejemplo B</span></div><a class="btn btn--secundario btn--ancho btn-salida" href="#p3"><span class="btn-t">Ver en la tienda<span class="sr">: Tienda Ejemplo B (se abre en otra pestaña)</span></span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-salida"/></svg></a></li>
                 </ul>
               </div>
             </div>
@@ -1166,46 +1298,62 @@ html.reducir-mov .heroe-ilus{animation:none}
             <div class="vacio" data-estados="agotado" style="padding-top:var(--esp-4)">
               <svg class="vacio-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg>
               <p class="vacio-t">Ahora no está disponible</p>
-              <p>Ahora no lo encontramos disponible en las tiendas que seguimos (comprobado <time datetime="2026-12-05T09:40">hoy a las 9:40</time>). Puede estar en otras.</p>
-              <p class="texto-sec">Abajo tienes alternativas parecidas.</p>
+              <p>No lo encontramos disponible en las tiendas que seguimos (comprobado <time datetime="2026-12-06T09:40">hoy a las 9:40</time>).</p>
+              <p class="nota">Abajo tienes alternativas parecidas.</p>
             </div>
             <div class="vacio" data-estados="descatalogado" style="padding-top:var(--esp-4)">
               <svg class="vacio-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg>
               <p class="vacio-t">Ya no se vende</p>
               <p>Este modelo ya no se vende en las tiendas que seguimos.</p>
-              <a class="btn btn--primario" href="#p3"><span class="btn-t">Ver el modelo que lo sustituye</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
+              <a class="btn btn--primario" href="#p3"><span class="btn-t">Ver el modelo nuevo</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
             </div>
 
             <p class="sr" role="status" data-ofertas-estado></p>
-            <p class="afiliacion">Si compras desde estos enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más. <a href="#pendiente">Cómo elegimos</a></p>
-            <p class="linea-reloj" style="margin-top:0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg><span>Plazos de entrega y cambios: consúltalos en la tienda.</span></p>
-            <button class="enlace-accion" type="button" data-abre="precio" aria-haspopup="dialog" data-estados="normal talla sintalla regalo e5">¿El precio no coincide? Avísanos</button>
+            <p class="afiliacion">Si compras desde estos enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.</p>
+            <div class="fila-acciones" style="gap:var(--esp-1) var(--esp-4)">
+              <span class="info"><button class="info-btn" type="button" aria-expanded="false" aria-controls="fi-plazos" data-desplegar><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg>Plazos y cambios</button><p class="info-pop" id="fi-plazos" hidden>Los plazos de entrega y los cambios los pone cada tienda: míralos allí antes de pagar.</p></span>
+              <button class="info-btn" type="button" data-abre="precio" aria-haspopup="dialog" data-estados="normal talla sintalla regalo e5">¿El precio no coincide?</button>
+            </div>
           </section>
         </div>
 
         <div class="ficha-texto">
-          <section aria-labelledby="fi-quien-t" style="margin-top:var(--esp-8)">
-            <h2 class="seccion-t" id="fi-quien-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2);margin-bottom:var(--esp-4)">¿Para quién es?</h2>
+          <section class="fondo-naranja-suave" aria-labelledby="fi-quien-t" style="margin:var(--esp-6) calc(-1 * var(--esp-4)) 0;padding:var(--esp-6) var(--esp-4)">
+            <h2 class="seccion-t seccion-t--sm" id="fi-quien-t" style="margin-bottom:var(--esp-3)">¿Para quién es?</h2>
             <div class="si-no">
               <div><h3>Sí, si…</h3><ul><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-si"/></svg><span><span class="ejemplo">Ejemplo</span> Juega en césped artificial casi siempre.</span></li><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-si"/></svg><span>Todavía no se ata los cordones.</span></li></ul></div>
               <div><h3>Mejor otra, si…</h3><ul><li><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-no"/></svg><span><span class="ejemplo">Ejemplo</span> Juega en hierba natural: mira la versión FG.</span></li></ul></div>
             </div>
           </section>
-          <section aria-labelledby="fi-datos-t" style="margin-top:var(--esp-8)">
-            <h2 class="seccion-t" id="fi-datos-t" style="margin-bottom:var(--esp-3)">Datos</h2>
-            <dl class="datos">
-              <dt>Tipo de campo</dt><dd><span><span class="ejemplo">Ejemplo</span> Césped artificial (AG)</span><a class="enlace-suelto" href="#pendiente">Fuente</a></dd>
-              <dt>Cierre</dt><dd>Sin cordones</dd>
-              <dt>Para quién</dt><dd>Niño o niña</dd>
-              <dt>Tallas</dt><dd>Las que tenga cada tienda</dd>
-            </dl>
-            <p class="nota">Si un dato no tiene fuente, no lo mostramos.</p>
-          </section>
+          <details class="desplegable desplegable--t" style="margin-top:var(--esp-4)">
+            <summary>Datos y fuentes</summary>
+            <div class="desplegable-cuerpo">
+              <dl class="datos">
+                <dt>Tipo de campo</dt><dd><span><span class="ejemplo">Ejemplo</span> Césped artificial (AG)</span><a class="enlace-suelto" href="#pendiente">Fuente</a></dd>
+                <dt>Cierre</dt><dd>Sin cordones</dd>
+                <dt>Para quién</dt><dd>Niño o niña</dd>
+                <dt>Tallas</dt><dd>Las que tenga cada tienda</dd>
+              </dl>
+              <p class="nota">Si un dato no tiene fuente, no lo mostramos.</p>
+            </div>
+          </details>
+          <details class="desplegable desplegable--t" data-estados="normal talla sintalla regalo previa e5">
+            <summary>Qué más suele hacer falta</summary>
+            <div class="desplegable-cuerpo"><p style="margin:0">Con estas botas: <a href="#pendiente">espinilleras</a> y <a href="#pendiente">medias</a>.</p></div>
+          </details>
+          <div class="fila-acciones" style="margin-top:var(--esp-4)">
+            <span class="segmentado-t" id="fi-ayuda-t">¿Te ha ayudado?</span>
+            <div class="segmentado" role="group" aria-labelledby="fi-ayuda-t">
+              <button class="btn btn--secundario btn--compacto" type="button" aria-pressed="false" data-ayuda><span class="btn-t">Sí</span></button>
+              <button class="btn btn--secundario btn--compacto" type="button" aria-pressed="false" data-ayuda><span class="btn-t">No</span></button>
+            </div>
+          </div>
+          <p class="mensaje-estado" role="status" data-ayuda-estado></p>
         </div>
       </div>
 
       <div class="bloque" data-estados="normal cargando error talla e5 sintalla regalo previa"><div data-gen="carr:fi-ver"></div></div>
-      <div class="bloque"><div data-gen="carr:fi-alt"></div></div>
+      <div class="bloque fondo-verde-suave"><div data-gen="carr:fi-alt"></div></div>
       <section class="bloque" aria-labelledby="fi-tam-t">
         <h2 class="seccion-t" id="fi-tam-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">También está en</h2>
         <ul class="accesos" style="border-top:0">
@@ -1237,7 +1385,7 @@ html.reducir-mov .heroe-ilus{animation:none}
         </div>
         <p class="mensaje-estado" role="status" data-talla-aviso></p>
       </div>
-      <div class="drawer-pie"><button class="enlace-accion" type="button" data-sin-talla>Ver todas las tallas</button><button class="btn btn--primario" type="button" data-aplicar-talla><span class="btn-t">Ver ofertas en esta talla</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button></div>
+      <div class="drawer-pie"><button class="enlace-accion" type="button" data-sin-talla>Ver todas las tallas</button><button class="btn btn--primario" type="button" data-aplicar-talla><span class="btn-t">Ver esta talla</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button></div>
     </div>
 
     <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="pr-t" data-capa="precio" hidden>
@@ -1268,56 +1416,59 @@ html.reducir-mov .heroe-ilus{animation:none}
   <div class="pantalla marco">
     <div data-incluir="cabecera" data-actual="Regalos"></div>
     <main>
-      <section class="banda" aria-labelledby="re-comp-t" data-estados="compartida">
+      <section class="banda fondo-naranja" aria-labelledby="re-comp-t" data-estados="compartida">
         <p class="seccion-t seccion-t--sm" id="re-comp-t">Te han compartido esta selección de 3 regalos</p>
         <p><span data-marca>Cortita y al pie</span> compara precios de material de fútbol en varias tiendas.</p>
-        <p class="texto-sec">Precios actualizados <time datetime="2026-12-05T10:15">hoy a las 10:15</time>. Pueden no coincidir con los que vio quien te lo envió.</p>
+        <p class="nota">Precios de <time datetime="2026-12-06T10:15">hoy a las 10:15</time>: pueden no coincidir con los que vio quien te lo envió.</p>
         <a class="btn btn--secundario" href="#p4"><span class="btn-t">Haz tu propia lista</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
       </section>
-      <div class="cabeza">
+      <div class="cabeza cabeza--compacta">
         <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Regalos de fútbol</a></li><li><a href="#p4" aria-current="page">Para niños de 11 y 12 años</a></li></ol></nav>
       </div>
-      <div class="heroe" style="padding-top:var(--esp-4)">
-        <div class="heroe-texto">
+      <div class="heroe heroe--compacto">
+        <div class="titulo-acciones">
           <hgroup>
             <h1 class="h1-seo antetitulo">Regalos de fútbol para niños de 11 y 12 años</h1>
-            <p class="display" style="margin-top:var(--esp-3)">Regalos que aciertan</p>
+            <p class="display display--compacto" style="margin-top:var(--esp-1)">Regalos que aciertan</p>
           </hgroup>
-          <p style="margin-top:var(--esp-3)"><span class="ejemplo">Ejemplo</span> Ideas elegidas por el equipo para esta edad. Primero van las que no necesitan talla, para que aciertes sin saber de fútbol.</p>
-          <button class="btn btn--secundario" type="button" data-abre="compartir" aria-haspopup="dialog"><span class="btn-t">Compartir</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-compartir"/></svg></button>
+          <button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="width:24px;height:24px"><use href="#i-compartir"/></svg></button>
         </div>
         <svg class="heroe-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-regalo"/></svg>
       </div>
 
       <section class="bloque" aria-labelledby="re-tr-t" style="padding-top:0">
-        <h2 class="tramos-t" id="re-tr-t">¿Cuánto quieres gastar?</h2>
-        <ul class="tramos" data-tramos>
+        <div class="titulo-acciones" style="align-items:center">
+          <h2 class="tramos-t" id="re-tr-t" style="margin:0">¿Cuánto quieres gastar?</h2>
+          <span class="info"><button class="info-btn" type="button" aria-expanded="false" aria-controls="re-reyes" data-desplegar><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg>¿Es para Reyes?</button></span>
+        </div>
+        <p class="info-pop" id="re-reyes" hidden>Mira el plazo de entrega en la tienda antes de pagar.</p>
+        <ul class="tramos tramos--fila" data-tramos style="margin-top:var(--esp-1)">
           <li><button class="tramo" type="button" aria-pressed="false">Hasta 10 €</button></li>
           <li><button class="tramo" type="button" aria-pressed="false">Entre 10 y 20 €</button></li>
           <li><button class="tramo" type="button" aria-pressed="false">Entre 20 y 40 €</button></li>
           <li><button class="tramo" type="button" aria-pressed="false">Entre 40 y 70 €</button></li>
           <li><button class="tramo" type="button" aria-pressed="false">Más de 70 €</button></li>
         </ul>
-        <p class="contador" role="status" data-tramo-estado>Mostrando todas las ideas</p>
-        <p class="nota" data-estados="tramo">Las ideas sin precio en nuestra web (por ejemplo, las de Amazon) no aparecen al elegir un tramo.</p>
-        <p class="linea-reloj"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg><span>¿Es para Reyes? Mira el plazo de entrega en la tienda antes de pagar.</span></p>
+        <p class="sr" role="status" data-tramo-estado>Mostrando todas las ideas</p>
+        <p class="nota" data-estados="tramo">Las ideas sin precio en nuestra web (como las de Amazon) no salen al elegir un tramo.</p>
       </section>
 
-      <div class="bloque" data-estados="sinideas">
+      <div class="bloque" data-estados="sinideas" style="padding-top:var(--esp-4)">
         <div class="vacio" style="padding-top:0">
           <svg class="vacio-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-regalo"/></svg>
           <h2 class="vacio-t">Entre 40 y 70 € no tenemos ideas para esta edad todavía</h2>
           <p>Prueba con el tramo de al lado:</p>
-          <div class="fila-acciones"><button class="btn btn--secundario" type="button" data-tramo-ir="Entre 20 y 40 €"><span class="btn-t">Ver entre 20 y 40 €</span></button><button class="btn btn--secundario" type="button" data-tramo-ir="Más de 70 €"><span class="btn-t">Ver más de 70 €</span></button></div>
+          <div class="fila-acciones"><button class="btn btn--secundario btn--compacto" type="button" data-tramo-ir="Entre 20 y 40 €"><span class="btn-t">Entre 20 y 40 €</span></button><button class="btn btn--secundario btn--compacto" type="button" data-tramo-ir="Más de 70 €"><span class="btn-t">Más de 70 €</span></button></div>
         </div>
       </div>
 
-      <div class="bloque rejilla-7-5" data-estados="normal tramo sinruleta compartida">
-        <section aria-labelledby="re-si-t">
-          <h2 class="seccion-t" id="re-si-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">Si no sabes cuál elegir</h2>
-          <ul class="filas" data-gen="filas:segura"></ul>
-        </section>
-        <section class="ruleta" aria-labelledby="re-ru-t" data-ruleta data-estados="normal tramo compartida" style="padding-inline:0">
+      <section class="bloque" aria-labelledby="re-si-t" data-estados="normal tramo sinruleta compartida" style="padding-top:var(--esp-3)">
+        <h2 class="seccion-t seccion-t--sm" id="re-si-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-1)">Si no sabes cuál elegir</h2>
+        <ul class="filas" data-gen="filas:segura"></ul>
+      </section>
+      <div class="bloque" data-estados="normal tramo sinruleta compartida" style="padding-top:var(--esp-6)"><div data-gen="carr:re-casa"></div></div>
+
+      <section class="ruleta bloque fondo-naranja-suave" aria-labelledby="re-ru-t" data-ruleta data-estados="normal tramo compartida" >
           <div class="ruleta-cab">
             <svg class="rueda" viewBox="0 0 120 120" aria-hidden="true" data-rueda><use href="#sym-rueda"/></svg>
             <div>
@@ -1345,7 +1496,6 @@ html.reducir-mov .heroe-ilus{animation:none}
           </div>
           <p class="sr" role="status" data-ru-estado></p>
         </section>
-      </div>
 
       <div class="bloque" data-estados="cargando" aria-busy="true">
         <div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>
@@ -1359,18 +1509,17 @@ html.reducir-mov .heroe-ilus{animation:none}
       </div>
 
       <div data-estados="normal tramo sinruleta compartida">
-        <div class="bloque"><div data-gen="carr:re-casa"></div></div>
         <div class="bloque"><div data-gen="carr:re-equipo"></div></div>
-        <div class="bloque"><div data-gen="carr:re-perso"></div><p class="linea-reloj"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg><span>Los productos personalizados suelen tardar más: compruébalo en la tienda.</span></p></div>
+        <div class="bloque fondo-verde-suave"><div data-gen="carr:re-perso"></div><p class="linea-reloj"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-reloj"/></svg><span>Los personalizados suelen tardar más: compruébalo en la tienda.</span></p></div>
         <div class="bloque"><div data-gen="carr:re-entrenar"></div></div>
       </div>
 
-      <section class="bloque aparece" aria-labelledby="re-talla-t">
+      <section class="bloque fondo-verde aparece" aria-labelledby="re-talla-t">
         <h2 class="seccion-t" id="re-talla-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-2)">Si no sabes su talla</h2>
         <p class="medida" style="margin-top:var(--esp-3)">Elige una idea con <span class="etq etq--talla-no">No necesita talla</span>. Si te gusta una con talla, pregunta antes a su familia o mira la <a href="#pendiente">guía de tallas</a>.</p>
       </section>
       <div class="bloque"><div data-gen="carr:re-otras"></div></div>
-      <p class="afiliacion bloque">Si compras desde estos enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más. <a href="#pendiente">Cómo elegimos</a></p>
+      <p class="afiliacion bloque">Si compras desde estos enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.</p>
     </main>
     <div data-incluir="pie"></div>
   </div>
@@ -1390,18 +1539,18 @@ html.reducir-mov .heroe-ilus{animation:none}
         <div data-asis-cuerpo></div>
         <p class="mensaje-estado" role="status" data-asis-estado></p>
       </div>
-      <aside class="asis-lado" aria-label="Cómo funciona">
+      <aside class="asis-lado fondo-verde" aria-label="Cómo funciona">
         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg>
         <p class="seccion-t seccion-t--sm" style="margin:0">4 preguntas, sin jerga</p>
-        <p class="texto-sec" style="margin:0">La talla la eliges después, en la ficha de cada bota. Tus respuestas se guardan solo en este navegador.</p>
+        <p style="margin:0">La talla la eliges después, en la ficha de cada bota.</p><p class="nota" style="margin:0">Tus respuestas se guardan solo en este navegador.</p>
       </aside>
     </main>
     <div data-incluir="pie"></div>
   </div>
   <div class="capas">
     <div class="aviso" role="alertdialog" aria-modal="true" aria-labelledby="ar-t" aria-describedby="ar-d" data-capa="reinicio" hidden>
-      <div class="aviso-cuerpo"><h2 class="aviso-t" id="ar-t">¿Empezar de nuevo?</h2><p id="ar-d" style="margin:0">Se borran las respuestas que diste en este navegador.</p></div>
-      <div class="aviso-pie"><button class="btn btn--secundario" type="button" data-cierra data-foco-inicial><span class="btn-t">Cancelar</span></button><button class="btn btn--primario" type="button" data-reiniciar><span class="btn-t">Empezar de nuevo</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button></div>
+      <div class="aviso-cuerpo"><h2 class="aviso-t" id="ar-t">¿Empezar de nuevo?</h2><p id="ar-d" style="margin:0">Se borran tus respuestas.</p></div>
+      <div class="aviso-pie"><div class="segmentado segmentado--ancho" role="group" aria-labelledby="ar-t"><button class="btn btn--secundario" type="button" data-cierra data-foco-inicial><span class="btn-t">Cancelar</span></button><button class="btn btn--primario" type="button" data-reiniciar><span class="btn-t">Sí, empezar</span></button></div></div>
     </div>
   </div>
 </template>
@@ -1413,17 +1562,16 @@ html.reducir-mov .heroe-ilus{animation:none}
   <div class="pantalla marco">
     <div data-incluir="cabecera" data-actual="Guías"></div>
     <main>
-      <div class="cabeza">
+      <div class="cabeza cabeza--compacta">
         <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Guías</a></li><li><a href="#p6" aria-current="page">Talla de balón</a></li></ol></nav>
       </div>
       <div class="bloque rejilla-7-5 guia" style="padding-top:0">
         <article>
           <h1 class="titulo-pag">Qué talla de balón de fútbol necesitas</h1>
           <p class="firma">Actualizado el <time datetime="2026-12-05">05/12/2026</time> · Equipo <span data-marca>Cortita y al pie</span></p>
-          <section class="respuesta-corta medida" aria-labelledby="gu-rc"><h2 id="gu-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Depende de la categoría en la que juega. Mira la tabla y, si juega en un club, confírmalo con su entrenador.</p></section>
-          <nav class="indice-guia" aria-labelledby="gu-ind-t"><h2 id="gu-ind-t">En esta guía</h2><ol><li><a href="#gu-tabla">Tallas por categoría</a></li><li><a href="#gu-ver">Cómo saber la talla de un balón</a></li><li><a href="#gu-sala">Balón de fútbol sala</a></li><li><a href="#gu-faq">Preguntas frecuentes</a></li></ol></nav>
-          <p class="medida">Si ya sabes la talla, mira nuestra selección de <a href="#pendiente">balones de fútbol</a>.</p>
-
+          <section class="respuesta-corta medida" aria-labelledby="gu-rc" style="margin:var(--esp-4) 0"><h2 id="gu-rc">Respuesta corta</h2><p><span class="ejemplo">Ejemplo</span> Depende de la categoría en la que juega. Mira la tabla y, si juega en un club, confírmalo con su entrenador.</p></section>
+          <nav aria-label="En esta guía"><details class="desplegable" style="border-top:var(--borde-fino) solid var(--color-separador-fuerte)"><summary>En esta guía</summary><ol class="desplegable-cuerpo" style="margin:0;padding-left:var(--esp-5)"><li><a href="#gu-tabla">Tallas por categoría</a></li><li><a href="#gu-ver">Cómo saber la talla de un balón</a></li><li><a href="#gu-sala">Balón de fútbol sala</a></li><li><a href="#gu-faq">Preguntas frecuentes</a></li></ol></details></nav>
+          
           <h2 class="seccion-t" id="gu-tabla">Tallas por categoría</h2>
           <div data-estados="normal sinproductos">
             <div class="tabla-scroll" role="region" aria-labelledby="gu-cap" tabindex="0">
@@ -1453,12 +1601,12 @@ html.reducir-mov .heroe-ilus{animation:none}
             <details><summary><span><span class="ejemplo">Ejemplo</span> ¿Qué balón compro para un niño de 5 años?</span></summary><p>Respuesta con fuente, aprobada por el equipo.</p></details>
           </div>
         </article>
-        <aside class="guia-lado" aria-label="Balones">
+        <aside class="guia-lado fondo-verde-suave" aria-label="Balones" style="padding:var(--esp-6);display:grid;gap:var(--esp-4);justify-items:start">
           <svg class="guia-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-balon"/></svg>
-          <a class="btn btn--primario" href="#pendiente"><span class="btn-t">Ver balones de fútbol</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
+          <a class="btn btn--primario" href="#pendiente"><span class="btn-t">Ver balones</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
         </aside>
       </div>
-      <div class="bloque"><div data-gen="carr:gu-tallas"></div></div>
+      <div class="bloque fondo-naranja-suave"><div data-gen="carr:gu-tallas"></div></div>
       <div class="bloque" data-estados="normal sinfuente"><div data-gen="carr:gu-prod"></div></div>
     </main>
     <div data-incluir="pie"></div>
@@ -1705,28 +1853,29 @@ const LISTAS={ninos:['a','b','c','d','e'],previa:['a','b','c'],pocos:['a','c','e
 const ETQ={no:['etq--talla-no','No necesita talla'],edad:['etq--talla-edad','Elige según su edad'],saber:['etq--talla-saber','Hay que saber su talla']};
 const etqs=e=>e.map(([k,t])=>k==='m'?`<span class="etq etq--motivo">${t}</span>`:`<span class="etq ${ETQ[k][0]}">${ETQ[k][1]}</span>`).join('');
 function precio(k){
-  if(k==='amazon') return '<p class="precio precio--sin-cifra" style="margin:var(--esp-2) 0 0">Precio: consúltalo en Amazon</p>';
-  if(k==='previa') return '<p class="precio precio--sin-cifra" style="margin:var(--esp-2) 0 0">Precio: consúltalo en la tienda</p>';
+  if(k==='amazon') return '<p class="precio precio--sin-cifra" style="margin:0">Precio: consúltalo en Amazon</p>';
+  if(k==='previa') return '<p class="precio precio--sin-cifra" style="margin:0">Precio: consúltalo en la tienda</p>';
   const comp=k==='antiguo'
     ?`<p class="comprob comprob--aviso" style="margin:0">${i24('aviso')}<span>Comprobado <time datetime="2026-12-02T09:40">hace 3 días</time> · puede haber cambiado</span></p>`
     :`<p class="comprob" style="margin:0">${i24('reloj')}<span>Comprobado <time datetime="2026-12-05T09:40">hoy a las 9:40</time></span></p>`;
-  return `<p class="precio" style="margin:var(--esp-2) 0 0">Desde 00,00 €</p>${comp}`;
+  return `<p class="precio" style="margin:0">Desde 00,00 €</p>${comp}`;
 }
 function fila(k,i,o={}){
   const p=P[k];
+  const talla=p.e.filter(([t])=>t!=='m');const motivoEtq=p.e.filter(([t])=>t==='m');
   return `<li class="fila aparece" style="--i:${i}">
     <div class="fila-img"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${p.s}"/></svg></div>
     <div><p class="fila-nombre"><a href="#p3">${EJ} ${p.n}</a></p><p class="fila-motivo">${o.motivo||p.m}</p>
+      <div class="etqs">${etqs(talla)}</div>
       ${o.aviso?`<p class="aviso-linea">${i24('aviso')}<span>${o.aviso}</span></p>`:''}
-      <div class="etqs">${etqs(p.e)}</div>
+      <div class="fila-pie"><div>${precio(o.precio||p.p)}</div>
       ${o.comparar?`<button class="btn btn--secundario btn--compacto fila-btn" type="button" aria-pressed="false" data-comparar><span class="btn-t">Comparar<span class="sr">: ${p.n}</span></span>${ico('comparar','btn-ico')}</button>`:''}
-      ${o.boton?`<a class="btn btn--primario fila-btn" href="#p3"><span class="btn-t">${o.boton}</span>${ico('flecha','btn-ico')}</a>`:''}
+      ${o.boton?`<a class="btn btn--primario btn--compacto fila-btn" href="#p3"><span class="btn-t">${o.boton}${o.botonSr?`<span class="sr">${o.botonSr}</span>`:''}</span>${ico('flecha','btn-ico')}</a>`:''}</div>
     </div>
-    <div class="fila-precio">${precio(o.precio||p.p)}</div>
     <button class="boton-icono btn-guardar" type="button" aria-pressed="false" aria-label="Guardar en mi lista: ${p.n}"><svg class="icono icono-corazon" viewBox="0 0 24 24" style="width:24px;height:24px" aria-hidden="true"><use href="#i24-corazon"/></svg></button>
   </li>`;
 }
-const tesela=(k,i,pr)=>{const p=P[k];return `<div class="tesela aparece" style="--i:${i}"><div class="tesela-img"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${p.s}"/></svg></div><p class="tesela-nombre"><a href="#p3">${EJ} ${p.n}</a></p><p class="tesela-motivo">${p.m}</p><div class="etqs">${etqs(p.e)}</div>${precio(pr||p.p)}</div>`;};
+const tesela=(k,i,pr)=>{const p=P[k];return `<div class="tesela aparece" style="--i:${i}"><div class="tesela-img"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#${p.s}"/></svg></div><p class="tesela-nombre"><a href="#p3">${EJ} ${p.n}</a></p><p class="tesela-motivo">${p.m}</p><div class="etqs">${etqs(p.e.filter(([t])=>t!=='m'))}</div>${precio(pr||p.p)}</div>`;};
 const coleccion=([s,t,d,h],i)=>`<a class="coleccion aparece" href="${h}" style="--i:${i}"><svg class="coleccion-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#${s}"/></svg><span class="coleccion-t">${t}</span><span class="coleccion-d">${d}</span><svg class="acceso-flecha" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-flecha"/></svg></a>`;
 function carr(id,c){
   let items;
@@ -1760,6 +1909,7 @@ document.querySelectorAll('.dispositivo[data-pantalla]').forEach((d,n)=>{
   const frag=document.getElementById('tpl-'+d.dataset.pantalla).content.cloneNode(true);
   frag.querySelectorAll('[data-incluir]').forEach(ph=>{
     const inc=document.getElementById('inc-'+ph.dataset.incluir).content.cloneNode(true);
+    if(ph.dataset.incluir==='cabecera'){ if(ph.dataset.buscador) inc.querySelector('.boton-buscar').remove(); else inc.querySelector('.buscador-movil').remove(); }
     if(ph.dataset.actual) inc.querySelectorAll('.nav a').forEach(a=>{if(a.textContent===ph.dataset.actual) a.setAttribute('aria-current','page');});
     ph.replaceWith(inc);
   });
@@ -1911,17 +2061,18 @@ function initListado(d){
   const form=d.querySelector('[data-filtros]'),chips=d.querySelector('[data-chips]'),cont=d.querySelector('[data-contador]');
   const cuenta=d.querySelector('[data-cuenta]'),n=d.querySelector('[data-n]'),festado=d.querySelector('[data-filtros-estado]');
   const marcados=()=>[...form.querySelectorAll('input:checked')].filter(i=>i.value);
-  const total=()=>Math.max(0,24-marcados().length*6);
+  const total=()=>Math.max(0,24-marcados().length*6);let orden='nuestro orden';
   function pintarChips(){
     const m=marcados();
     chips.innerHTML=m.map(i=>`<li><button class="chip" type="button" data-quitar="${i.value}" aria-label="Quitar filtro: ${i.value}">${i.value}${i24('no')}</button></li>`).join('')+(m.length?`<li><button class="enlace-accion" type="button" data-quitar-todos-chips>Quitar todos</button></li>`:'');
     cuenta.textContent=m.length?`(${m.length})`:'';
-    cont.innerHTML=`${EJ} ${total()} botas`;
+    cont.innerHTML=`${EJ} ${total()} botas · ${orden}`;
+    d.querySelector('[data-coincide]').hidden=!m.some(i=>i.value==='Césped artificial (AG)');
   }
   form.addEventListener('change',()=>{n.textContent=total();festado.textContent=`${total()} botas con estos filtros`;});
   d.querySelector('[data-quitar-todos]').addEventListener('click',()=>{form.querySelectorAll('input[type=checkbox]').forEach(i=>i.checked=false);form.querySelector('input[name=precio][value=""]').checked=true;n.textContent=total();festado.textContent=`Filtros quitados. ${total()} botas`;});
   d.querySelector('[data-aplicar-filtros]').addEventListener('click',e=>{pintarChips();cerrar(e.target.closest('.drawer'));});
-  d.querySelector('[data-aplicar-orden]').addEventListener('click',e=>{const v=d.querySelector('input[name=orden]:checked').value;cerrar(e.target.closest('.drawer'));cont.innerHTML=`${EJ} ${total()} botas · ${v}`;});
+  d.querySelector('[data-aplicar-orden]').addEventListener('click',e=>{const v=d.querySelector('input[name=orden]:checked').value;cerrar(e.target.closest('.drawer'));orden=v.toLowerCase();cont.innerHTML=`${EJ} ${total()} botas · ${orden}`;});
   chips.addEventListener('click',e=>{
     const b=e.target.closest('[data-quitar]');
     if(b){const li=b.parentElement;const sigu=li.nextElementSibling;form.querySelectorAll('input').forEach(i=>{if(i.value===b.dataset.quitar) i.checked=false;});pintarChips();
@@ -1933,6 +2084,13 @@ function initListado(d){
   vm.addEventListener('click',()=>{vme.textContent='En la web se añaden 12 botas más debajo y el foco va a la primera nueva.';});
   // Comparar y bandeja (capa inferior)
   const ban=d.querySelector('[data-bandeja]'),bn=d.querySelector('[data-ban-n]'),be=d.querySelector('[data-ban-estado]'),bir=d.querySelector('[data-comparar-ir]'),pan=d.querySelector('.pantalla');
+  const modo=d.querySelector('[data-modo-comparar]');
+  modo.addEventListener('click',()=>{
+    const on=modo.getAttribute('aria-pressed')!=='true';modo.setAttribute('aria-pressed',String(on));
+    d.querySelectorAll('.filas').forEach(l=>l.classList.toggle('modo-comparar',on));
+    if(on){ban.hidden=false;be.textContent='Elige 2 o 3 botas con «Comparar».';requestAnimationFrame(()=>{ban.classList.add('visible');pan.style.setProperty('--alto-capa-inferior',ban.offsetHeight+'px');pan.classList.add('con-capa');});}
+    else{d.querySelectorAll('[data-comparar][aria-pressed="true"]').forEach(b=>b.setAttribute('aria-pressed','false'));bn.textContent='0';ban.classList.remove('visible');ban.hidden=true;pan.classList.remove('con-capa');}
+  });
   d.addEventListener('click',e=>{
     const b=e.target.closest('[data-comparar]');
     if(b){
@@ -1941,10 +2099,10 @@ function initListado(d){
       if(on&&n>=3){be.textContent='Puedes comparar hasta 3. Quita uno para añadir este.';return;}
       b.setAttribute('aria-pressed',String(on));
       const m=d.querySelectorAll('[data-comparar][aria-pressed="true"]').length;
-      bn.textContent=m;ban.hidden=m===0;
+      bn.textContent=m;
       bir.setAttribute('aria-disabled',String(m<2));
-      be.textContent=m===0?'':m<2?'Elige al menos otro producto para comparar.':'Listo para comparar.';
-      requestAnimationFrame(()=>{ban.classList.toggle('visible',m>0);pan.style.setProperty('--alto-capa-inferior',(m?ban.offsetHeight:0)+'px');pan.classList.toggle('con-capa',m>0);});
+      be.textContent=m===0?'Elige 2 o 3 botas con «Comparar».':m<2?'Elige al menos otro producto para comparar.':'Listo para comparar.';
+      
       return;
     }
     if(e.target.closest('[data-comparar-ir]')){be.textContent=bir.getAttribute('aria-disabled')==='true'?'Elige al menos otro producto para comparar.':'El comparador se diseña en la siguiente tanda de pantallas.';}
@@ -1955,20 +2113,20 @@ function initListado(d){
 function initFicha(d){
   const est=d.querySelector('[data-talla-estado]'),dr=d.querySelector('[data-capa="talla"]'),aviso=d.querySelector('[data-talla-aviso]');
   const vistaT=dr.querySelector('[data-vista="tallas"]'),vistaG=dr.querySelector('[data-vista="guia"]');
-  const textos={talla:'Mostrando ofertas en talla 32',e5:'Talla 33: sin ofertas disponibles',sintalla:'Mostrando todas las tallas'};
-  d.addEventListener('estado',e=>{est.textContent=textos[e.detail]||'Mostrando todas las tallas';});
+  const textos={talla:'Ofertas en talla 32',e5:'Talla 33: sin ofertas',sintalla:'Todas las tallas'};
+  d.addEventListener('estado',e=>{est.textContent=textos[e.detail]||'Todas las tallas';});
   dr.querySelector('[data-ver-guia]').addEventListener('click',()=>{vistaT.hidden=true;vistaG.hidden=false;dr.querySelector('[data-guia-t]').focus();});
   dr.querySelector('[data-ver-tallas]').addEventListener('click',()=>{vistaG.hidden=true;vistaT.hidden=false;dr.querySelector('[data-ver-guia]').focus();});
-  dr.querySelector('[data-sin-talla]').addEventListener('click',()=>{dr.querySelectorAll('input[name=talla]').forEach(i=>i.checked=false);est.textContent='Mostrando todas las tallas';cerrar(dr);});
+  dr.querySelector('[data-sin-talla]').addEventListener('click',()=>{dr.querySelectorAll('input[name=talla]').forEach(i=>i.checked=false);est.textContent='Todas las tallas';cerrar(dr);});
   dr.querySelector('[data-aplicar-talla]').addEventListener('click',()=>{
     const t=dr.querySelector('input[name=talla]:checked');
     if(!t){aviso.textContent='Elige una talla o pulsa «Ver todas las tallas».';return;}
     aviso.textContent='';
-    est.textContent=t.dataset.agotada!==undefined?`Talla ${t.value}: sin ofertas disponibles`:`Mostrando ofertas en talla ${t.value}`;
+    est.textContent=t.dataset.agotada!==undefined?`Talla ${t.value}: sin ofertas`:`Ofertas en talla ${t.value}`;
     cerrar(dr);
   });
-  d.querySelector('[data-ver-todas]').addEventListener('click',()=>{est.textContent='Mostrando todas las tallas';});
-  d.querySelectorAll('[data-ayuda]').forEach(b=>b.addEventListener('click',()=>{d.querySelector('[data-ayuda-estado]').textContent='Gracias por decírnoslo.';}));
+  d.querySelector('[data-ver-todas]').addEventListener('click',()=>{est.textContent='Todas las tallas';});
+  d.querySelectorAll('[data-ayuda]').forEach(b=>b.addEventListener('click',()=>{d.querySelectorAll('[data-ayuda]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));d.querySelector('[data-ayuda-estado]').textContent='Gracias por decírnoslo.';}));
   // ¿El precio no coincide?
   const pr=d.querySelector('[data-capa="precio"]'),err=pr.querySelector('[data-err]'),grupo=pr.querySelector('[data-grupo-tienda]');
   pr.querySelector('[data-enviar-precio]').addEventListener('click',()=>{
@@ -2049,15 +2207,15 @@ function initAsistente(d){
     const acciones=(g)=>`<div class="fila-acciones" style="margin-top:var(--esp-6)"><button class="btn btn--secundario" type="button" data-abre="compartir" aria-haspopup="dialog"><span class="btn-t">Compartir</span>${ico('compartir','btn-ico')}</button><button class="btn btn--secundario" type="button" aria-pressed="false" data-guardar-res><span class="btn-t">${g}</span>${ico('corazon','btn-ico')}</button></div>`;
     let h='';
     if(modo==='nose'||modo==='varios'){
-      const secs=[['Para césped artificial (AG)','Para césped artificial: ver precios','a'],['Para hierba natural (FG)','Para hierba natural: ver precios','b'],['Para tierra (TF)','Para tierra: ver precios','d'],['Para pista o pabellón (IC)','Para pista o pabellón: ver precios','vc']];
-      if(modo==='varios') secs.unshift(['Para varios campos','Para varios campos: ver precios','e']);
+      const secs=[['Para césped artificial (AG)','para césped artificial','a'],['Para hierba natural (FG)','para hierba natural','b'],['Para tierra (TF)','para tierra','d'],['Para pista o pabellón (IC)','para pista o pabellón','vc']];
+      if(modo==='varios') secs.unshift(['Para varios campos','para varios campos','e']);
       h=`<h2 class="asis-res-t" tabindex="-1">Una bota para cada tipo de campo</h2>
-        <section class="banda" aria-labelledby="ant-${d.dataset.tipo}" style="margin-top:var(--esp-4)"><h3 class="seccion-t seccion-t--sm" id="ant-${d.dataset.tipo}">Antes de elegir: ¿en qué campo juega?</h3><ul><li>Pregunta al entrenador o mira el grupo del equipo.</li><li>Si el campo es verde y tiene bolitas negras de goma, es césped artificial.</li><li>Si es un pabellón o una pista, son zapatillas de fútbol sala.</li></ul><button class="btn btn--secundario" type="button" data-ir="p2"><span class="btn-t">Ya lo sé: cambiar la respuesta</span>${ico('flecha','btn-ico')}</button></section>
+        <section class="banda" aria-labelledby="ant-${d.dataset.tipo}" style="margin-top:var(--esp-4)"><h3 class="seccion-t seccion-t--sm" id="ant-${d.dataset.tipo}">Antes de elegir: ¿en qué campo juega?</h3><ul><li>Pregunta al entrenador o mira el grupo del equipo.</li><li>Si el campo es verde y tiene bolitas negras de goma, es césped artificial.</li><li>Si es un pabellón o una pista, son zapatillas de fútbol sala.</li></ul><button class="btn btn--secundario" type="button" data-ir="p2"><span class="btn-t">Ya lo sé: cambiar</span>${ico('flecha','btn-ico')}</button></section>
         ${modo==='varios'?`<p class="nota">${EJ} "Para varios campos" usará la tabla campo → suela que apruebe el equipo (pendiente).</p>`:''}
-        ${secs.map(([t,b,k],i)=>`<section class="asis-seccion" aria-label="${t}"><h3 class="seccion-t seccion-t--sm">${t}</h3><ul class="filas">${fila(k,i,{boton:b})}</ul></section>`).join('')}
-        ${acciones('Guardar las 4 y decidir cuando lo sepas')}`;
+        ${secs.map(([t,b,k],i)=>`<section class="asis-seccion" aria-label="${t}"><h3 class="seccion-t seccion-t--sm">${t}</h3><ul class="filas">${fila(k,i,{boton:'Ver precios',botonSr:': '+b})}</ul></section>`).join('')}
+        ${acciones('Guardar las 4')}`;
     } else if(modo==='e7'){
-      h=`<div class="vacio"><svg class="vacio-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg><h2 class="vacio-t asis-res-t" tabindex="-1">No tenemos botas que encajen con todo</h2><p>${EJ} Para pista o pabellón y hasta 30 € en adulto no hay ninguna ahora.</p><button class="btn btn--primario" type="button" data-ir="p3"><span class="btn-t">Cambiar esta respuesta</span>${ico('flecha','btn-ico')}</button><a class="enlace-suelto" href="#p2">Ver la categoría con tu tipo de campo</a></div>`;
+      h=`<div class="vacio"><svg class="vacio-ilus" viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-bota"/></svg><h2 class="vacio-t asis-res-t" tabindex="-1">No tenemos botas que encajen con todo</h2><p>${EJ} Para pista o pabellón y hasta 30 € en adulto no hay ninguna ahora.</p><button class="btn btn--primario" type="button" data-ir="p3"><span class="btn-t">Cambiar respuesta</span>${ico('flecha','btn-ico')}</button><a class="enlace-suelto" href="#p2">Ver la categoría con tu tipo de campo</a></div>`;
     } else if(modo==='error'){
       h=`<h2 class="asis-res-t" tabindex="-1">Tu recomendación</h2><div class="estado-error"><p>${i24('error')}<span>No hemos podido calcular tu recomendación. Tus respuestas siguen guardadas.</span></p><button class="btn btn--secundario" type="button" data-reintentar-asis><span class="btn-t">Reintentar</span>${ico('otra','btn-ico')}</button></div>`;
     } else {
@@ -2069,7 +2227,7 @@ function initAsistente(d){
         <p class="asis-ayuda">${EJ} Elegidas por lo que nos has dicho. La talla, en la ficha de cada una.</p>
         ${resumen}
         ${relaja?`<p class="aviso-linea">${i24('aviso')}<span>Hasta 30 € solo hay 1; te mostramos 2 más hasta 50 €.</span></p>`:''}
-        <ul class="filas">${ks.map((k,i)=>fila(k,i,{boton:'Ver precios y tallas',motivo:mot[i],aviso:(relaja&&i>0)?'Cuesta más de 30 €: hasta 30 € no hemos encontrado más.':(i===2&&!sala&&r.p4==='no'?null:null)})).join('')}</ul>
+        <ul class="filas">${ks.map((k,i)=>fila(k,i,{boton:'Ver precios',motivo:mot[i],aviso:(relaja&&i>0)?'Cuesta más de 30 €: hasta 30 € no hemos encontrado más.':(i===2&&!sala&&r.p4==='no'?null:null)})).join('')}</ul>
         ${acciones('Guardar')}`;
       if(relaja) setTimeout(()=>est.textContent='Hasta 30 € solo hay 1; te mostramos 2 más hasta 50 €.',300);
     }
@@ -2078,7 +2236,7 @@ function initAsistente(d){
   }
   function retomar(){
     paso='ret';volver.setAttribute('data-oculto','');
-    cuerpo.innerHTML=`<div class="banda" style="margin-top:var(--esp-2)"><h2 class="seccion-t seccion-t--sm asis-res-t" tabindex="-1" style="font-size:var(--titulo-sm)">¿Seguir donde lo dejaste?</h2><p>Respondiste 2 de 4 preguntas en este navegador.</p><div class="fila-acciones"><button class="btn btn--primario" type="button" data-seguir><span class="btn-t">Seguir</span>${ico('flecha','btn-ico')}</button><button class="btn btn--secundario" type="button" data-abre="reinicio" aria-haspopup="dialog"><span class="btn-t">Empezar de nuevo</span></button></div></div>`;
+    cuerpo.innerHTML=`<div class="banda" style="margin-top:var(--esp-2)"><h2 class="seccion-t seccion-t--sm asis-res-t" tabindex="-1" style="font-size:var(--titulo-sm)">¿Seguir donde lo dejaste?</h2><p>Respondiste 2 de 4 preguntas en este navegador.</p><div class="segmentado" role="group" aria-label="¿Seguir donde lo dejaste?"><button class="btn btn--primario" type="button" data-seguir><span class="btn-t">Seguir</span></button><button class="btn btn--secundario" type="button" data-abre="reinicio" aria-haspopup="dialog"><span class="btn-t">Empezar de nuevo</span></button></div></div>`;
   }
   cuerpo.addEventListener('click',e=>{
     const o=e.target.closest('.opcion');
@@ -2119,7 +2277,21 @@ document.querySelectorAll('.dispositivo[data-pantalla]').forEach(d=>{
 });
 window.addEventListener('resize',()=>document.querySelectorAll('[data-carrusel]').forEach(c=>c._estado()));
 
+/* ---------- Nota emergente accesible (botón con aria-expanded; Escape la cierra) ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-desplegar]');if(!b) return;
+  const t=b.closest('.dispositivo').querySelector('#'+b.getAttribute('aria-controls'));
+  const abre=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(abre));t.hidden=!abre;
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return;
+  const b=e.target.closest&&e.target.closest('[data-desplegar][aria-expanded="true"]');
+  if(b){b.setAttribute('aria-expanded','false');b.closest('.dispositivo').querySelector('#'+b.getAttribute('aria-controls')).hidden=true;}
+});
+
 /* ---------- Controles del documento ---------- */
+const cabBtn=document.getElementById('toggle-cab');
+cabBtn.addEventListener('click',()=>{const blanca=document.documentElement.classList.toggle('cab-blanca');cabBtn.setAttribute('aria-pressed',String(blanca));});
 const nombres=['Cortita y al pie','CyP','Nombre de marca bastante más largo de prueba'];let iMarca=0;
 document.getElementById('cambiar-marca').addEventListener('click',()=>{iMarca=(iMarca+1)%nombres.length;document.querySelectorAll('[data-marca]').forEach(e=>e.textContent=nombres[iMarca]);document.getElementById('marca-actual').textContent='Nombre de marca probado: '+nombres[iMarca];});
 const rmBtn=document.getElementById('toggle-rm');
