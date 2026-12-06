@@ -18,3 +18,8 @@ Proyecto preparado para Claude Code con un pipeline de agentes UX/UI, skills y c
 
 Abre el repositorio con Claude Code y ejecuta `/create-feature`. El orchestrator
 avanza paso a paso y pide tu aprobación antes de pasar al siguiente agente.
+
+## Estructura del código
+
+La organización del código (monorepo con la web pública y el panel interno, paquetes compartidos,
+convenciones de nombres y dónde va cada cosa) está en [`ARCHITECTURE.md`](ARCHITECTURE.md).

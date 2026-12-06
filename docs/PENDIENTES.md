@@ -4,7 +4,7 @@
 "pendiente" se apunta aquí en el momento en que se decide, con su origen. Ningún agente puede
 aplazar algo sin añadirlo a este archivo. Al hacerlo, se marca con `[x]` y la fecha.
 
-Última actualización: 05-12-2026 (design system v1.2: cerrados los puntos de las secciones 11 y 12 que
+Última actualización: 06-12-2026 (paso 9, arquitectura: sección 14 y notas en la sección 9). Antes, 05-12-2026 (design system v1.2: cerrados los puntos de las secciones 11 y 12 que
 resuelven las correcciones del paso 7; antes, sección 11 desde el design system, paso 6, y sección 9
 desde QA temprano, paso 5).
 
@@ -176,13 +176,19 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] architecture-agent (paso 9): esquema de datos genérico según R-MODELO (tipos con jerarquía y
       atributos, producto → variante → oferta, claves de cruce en cascada, colecciones por reglas y
       curadas, función única de precio válido, configuración de marca). Origen: QA-04, QA-05, QA-08.
+      Propuesto en el paso 9 (06-12-2026): esquema lógico en docs/pipeline/09-architecture.md §6 y
+      marca en packages/brand (ARCHITECTURE.md §4.3). Se marca al validarlo el usuario.
 - [ ] architecture-agent (paso 9): URLs y reglas de vistas compartidas (selección de regalos,
       resultado del asistente, comparador), `/mi-lista/` (fase 1) y `/mi-cuenta/` (fase 2). Origen:
-      QA-18.
+      QA-18. Propuesto en el paso 9 (06-12-2026): ARCHITECTURE.md §5.3 (`/mi-lista/`,
+      `/seleccion/?ids=`, `/encuentra-tu-bota/resultado/?…`, `/comparar/?ids=`, todas noindex). Se marca
+      al validarlo.
 - [ ] architecture-agent (paso 9): herramienta de analítica y gestor de consentimiento de cookies.
-      Origen: QA-22.
+      Origen: QA-22. Paso 9: planteado como pregunta 4 de docs/pipeline/09-architecture.md (pendiente
+      de respuesta del usuario).
 - [ ] ux-agent o architecture-agent (según la respuesta a Q9): especificación del panel interno
-      (roles, colas, estados, auditoría). Antes del paso 9. Origen: QA-12.
+      (roles, colas, estados, auditoría). Antes del paso 9. Origen: QA-12. Nota del paso 9 (06-12-2026): no se hizo antes del paso 9; cuándo
+      hacerla es la pregunta 5 de docs/pipeline/09-architecture.md.
 - [ ] testing-agent (paso 12): comprobación automática de que la marca no aparece escrita fuera de la
       configuración. Origen: QA-02 (R-MARCA punto 3).
 
@@ -363,3 +369,31 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Fotos que faltan (paso 8 v4): accesos de la portada, colecciones, opciones del asistente y guía
       de talla de balón llevan un hueco "Foto prevista: …" (lista en 08-ui.md, sección v4). Origen:
       paso 8 v4.
+
+## 14. Arquitectura (paso 9, docs/pipeline/09-architecture.md y ARCHITECTURE.md)
+
+- [ ] Usuario: responder las preguntas 1-5 del paso 9 (nombres de tokens en inglés, dónde corre el
+      importador, dirección del panel, analítica y cookies, cuándo se especifica el panel).
+      Origen: paso 9, sección 9.
+- [ ] wpo-agent [architecture] (paso 10): verificar el presupuesto de CSS de Tailwind v4 (web ≤ 12 KB
+      comprimido y ≤ 50 KB sin comprimir por página; panel ≤ 25 KB comprimido) con una prueba de peso;
+      si no cumple, CSS Modules con los mismos tokens. Confirmarlo con páginas reales en el paso 16.
+      Origen: PRE del paso 9 (respuesta 4 del usuario), ARCHITECTURE.md §5.2.
+- [ ] wpo-agent [architecture] (paso 10): revisar índices y consultas del esquema (09-architecture.md
+      §6) y cada cuánto se regeneran las páginas en caché para que "puede haber cambiado" (24 h) y el
+      JSON-LD no se queden atrás. Origen: paso 9.
+- [ ] design-system-agent: añadir a 06-design-system.md el nombre de código en inglés de cada token y
+      componente (tabla de componentes ya en ARCHITECTURE.md §3.1), según la respuesta a la pregunta 1
+      del paso 9. Origen: PRE del paso 9 (respuesta 5 del usuario).
+- [ ] Equipo: elegir proveedor de correo para la newsletter (doble confirmación, baja en un clic,
+      RGPD). Antes de programar el formulario de newsletter. Origen: paso 9, esquema §6.4.
+- [ ] Equipo: elegir plan de Vercel antes de crear los dos proyectos (web y panel). Según las
+      condiciones de Vercel, el plan gratuito (Hobby) es para uso personal no comercial; comprobarlo,
+      y también el tiempo máximo de las funciones (afecta al importador). Origen: paso 9, pregunta 2.
+- [ ] dev-agent (paso 11), al montar el esqueleto: comprobar versión LTS de Node admitida por Vercel,
+      versión de Next.js (proxy.ts o middleware.ts), next/font desde packages/brand, @source de Tailwind
+      sobre packages/ui y la regla de lint de solo tokens con Tailwind v4; anotar en ARCHITECTURE.md
+      cualquier cambio. Origen: ARCHITECTURE.md §6.
+- [ ] testing-agent (paso 12): la comprobación de marca (scripts/check-brand.mjs) busca "Cortita",
+      "cortitayalpie" y "ALPIE" en todo el repositorio salvo packages/brand/ y docs/. Origen: R-MARCA,
+      paso 9.
