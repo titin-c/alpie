@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es" data-fuente="jakarta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Design system v2.0 «sport» · muestra · Cortita y al pie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Urbanist:wght@400;500;600;700;800&family=Fredoka:wght@600;700&family=Atkinson+Hyperlegible+Next:wght@400;700&display=swap">
+<style>
+/* =====================================================================
+   Muestra del design system v2.0 «sport». No es la web: es una muestra
+   para que el usuario elija. Todos los valores salen de los tokens de
+   :root (v2.0) o de .a-* (lo actual, v1.4, solo para comparar).
+   ===================================================================== */
+
+/* ---------- 1. Tokens v2.0 ---------- */
+:root {
+  /* Marca (R-MARCA: el único sitio que se toca si cambia la identidad) */
+  --brand-ink: #111111;
+  --brand-paper: #FFFFFF;
+  --brand-acento: #22B35B;          /* verde vivo: solo sobre negro */
+  --brand-acento-ui: #198443;       /* verde para elementos de interfaz sobre blanco (no texto pequeño) */
+  --brand-acento-texto: #0A6A30;    /* verde para texto sobre blanco o gris claro */
+  --brand-fuente: "Plus Jakarta Sans";
+  --fuente-respaldo: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+  /* Funcionales: color */
+  --color-fondo: var(--brand-paper);
+  --color-fondo-sutil: #F2F2F2;
+  --color-texto: var(--brand-ink);
+  --color-texto-secundario: #595959;
+  --color-superficie-oscura: var(--brand-ink);
+  --color-texto-sobre-oscuro: var(--brand-paper);
+  --color-texto-secundario-sobre-oscuro: #BDBDBD;
+  --color-borde-control: #767676;
+  --color-separador: #D6D6D6;
+  --color-separador-fuerte: var(--brand-ink);
+  --color-accion: var(--brand-ink);
+  --color-accion-hover: #333333;
+  --color-sobre-accion: var(--brand-paper);
+  --color-acento-sobre-oscuro: var(--brand-acento);
+  --color-acento-ui: var(--brand-acento-ui);
+  --color-acento-texto: var(--brand-acento-texto);
+  --color-error: #B42318;
+  --color-error-suave: #FBF3F2;
+  --color-foco: var(--brand-ink);
+  --color-foco-sobre-oscuro: var(--brand-paper);
+  --color-velo: rgb(0 0 0 / .6);
+  --color-hueco-foto: #262626;
+  /* Velo de foto: nunca menos de 55 % de negro donde haya texto (4,76:1 con texto blanco
+     aunque debajo haya un píxel blanco); más oscuro abajo, donde va el texto. */
+  --velo-foto: linear-gradient(to top, rgb(0 0 0 / .78) 0%, rgb(0 0 0 / .62) 45%, rgb(0 0 0 / .55) 100%);
+
+  /* Tipografía */
+  --fuente: var(--brand-fuente), var(--fuente-respaldo);
+  --display-lg: 66px; --display-md: 48px; --display-sm: 36px;
+  --display-peso: 800; --display-interlineado: .95; --display-tracking: -.02em;
+  --titulo-lg: 32px; --titulo-md: 24px; --titulo-sm: 20px;
+  --texto-lg: 18px; --texto-md: 16px; --texto-producto: 15px; --texto-sm: 14px; --texto-xs: 13px; --texto-2xs: 12px;
+  --texto-menu: 14px;
+  --tracking-rotulo: .08em; --tracking-menu: .02em;
+
+  /* Espaciado (base 4) */
+  --esp-1: 4px; --esp-2: 8px; --esp-3: 12px; --esp-4: 16px; --esp-5: 20px; --esp-6: 24px;
+  --esp-8: 32px; --esp-12: 48px; --esp-16: 64px; --esp-24: 96px;
+
+  /* Formas: todo recto */
+  --radio-0: 0; --radio-boton: 0; --radio-campo: 0; --radio-pastilla: 0;
+  --borde-control: 1px; --borde-linea: 1px;
+  --foco-ancho: 4px; --foco-separacion: 2px;
+
+  /* Tamaños */
+  --boton-alto-s: 32px; --boton-alto-m: 40px; --boton-alto-l: 48px;
+  --tactil-min: 44px; --control-alto: 48px;
+  --icono-s: 16px; --icono-m: 20px; --icono-l: 24px;
+  --ancho-panel: 440px; --ancho-aviso: 480px; --ancho-max: 1216px;
+
+  /* Movimiento */
+  --dur-instante: 80ms; --dur-rapida: 120ms; --dur-base: 200ms; --dur-lenta: 320ms; --dur-auto: 5000ms;
+  --curva-salida: cubic-bezier(.2,.8,.2,1);
+}
+html[data-fuente="outfit"] { --brand-fuente: "Outfit"; }
+html[data-fuente="urbanist"] { --brand-fuente: "Urbanist"; }
+html[data-fuente="outfit"] body, html[data-fuente="urbanist"] body, html[data-fuente="jakarta"] body { font-family: var(--brand-fuente), var(--fuente-respaldo); }
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-instante: 0ms; --dur-rapida: 0ms; --dur-base: 0ms; --dur-lenta: 0ms; }
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-fondo); color: var(--color-texto); font-family: var(--fuente); font-size: var(--texto-md); line-height: 1.55; overflow-wrap: break-word; }
+img, svg { display: block; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: var(--foco-ancho) solid var(--color-foco); outline-offset: var(--foco-separacion); }
+.ico { width: var(--icono-m); height: var(--icono-m); flex: none; fill: currentColor; }
+.ico--s { width: var(--icono-s); height: var(--icono-s); }
+.ico--l { width: var(--icono-l); height: var(--icono-l); }
+.u-mt2 { margin-top: var(--esp-2); } .u-mt3 { margin-top: var(--esp-3); } .u-mt4 { margin-top: var(--esp-4); } .u-mt6 { margin-top: var(--esp-6); } .u-mt8 { margin-top: var(--esp-8); }
+
+/* ---------- 3. Documento de la muestra (no es la web) ---------- */
+.doc { max-width: var(--ancho-max); margin: 0 auto; padding: var(--esp-6) var(--esp-4) var(--esp-24); }
+@media (min-width: 900px) { .doc { padding-left: var(--esp-8); padding-right: var(--esp-8); } }
+.doc-cab { border-bottom: var(--borde-linea) solid var(--color-separador-fuerte); padding-bottom: var(--esp-6); }
+.doc-t { font-size: var(--titulo-md); font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.1; }
+@media (min-width: 900px) { .doc-t { font-size: var(--titulo-lg); } }
+.doc-nota { font-size: var(--texto-sm); color: var(--color-texto-secundario); max-width: 70ch; }
+.doc-indice { display: flex; flex-wrap: wrap; gap: var(--esp-2) var(--esp-4); font-size: var(--texto-2xs); font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-rotulo); }
+.doc-indice a { display: inline-flex; align-items: center; min-height: var(--tactil-min); }
+.doc-sec { padding-top: var(--esp-12); }
+.doc-sec > h2 { font-size: var(--titulo-sm); font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.15; }
+@media (min-width: 900px) { .doc-sec > h2 { font-size: var(--titulo-md); } }
+.doc-sec > p { max-width: 70ch; }
+.doc-sub { font-size: var(--texto-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-rotulo); margin-top: var(--esp-8); margin-bottom: var(--esp-3); }
+.rotulo { font-size: var(--texto-2xs); font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-rotulo); color: var(--color-texto-secundario); }
+.selector-fuente { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3); margin-top: var(--esp-4); }
+
+/* Lado a lado */
+.comparar { display: grid; gap: var(--esp-4); }
+@media (min-width: 900px) { .comparar { grid-template-columns: 1fr 1fr; } .comparar--3 { grid-template-columns: repeat(3, 1fr); } }
+.lado { border: var(--borde-linea) solid var(--color-separador); padding: var(--esp-4); min-width: 0; }
+.lado > figcaption { margin-bottom: var(--esp-4); }
+.lado--nuevo { border-color: var(--color-separador-fuerte); }
+.fila-demo { display: flex; flex-wrap: wrap; gap: var(--esp-2); align-items: center; }
+.fila-demo + .fila-demo { margin-top: var(--esp-3); }
+.nota-demo { font-size: var(--texto-xs); color: var(--color-texto-secundario); margin-top: var(--esp-3); }
+.marco-oscuro { background: var(--color-superficie-oscura); color: var(--color-texto-sobre-oscuro); padding: var(--esp-4); }
+
+/* ---------- 4. Componentes v2.0 ---------- */
+/* Botón (átomo). El hueco del icono está siempre reservado: no crece ni empuja. */
+.btn { --btn-alto: var(--boton-alto-l); position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--esp-2);
+  min-height: var(--btn-alto); padding: 0 var(--esp-6); border: var(--borde-control) solid var(--color-accion); border-radius: var(--radio-boton);
+  background: var(--color-fondo); color: var(--color-texto); font-size: var(--texto-producto); font-weight: 600; line-height: 1.2; text-decoration: none;
+  white-space: nowrap; cursor: pointer; transition: background-color var(--dur-rapida), color var(--dur-rapida); }
+.btn-t { transition: transform var(--dur-base) var(--curva-salida); transform: translateX(calc((var(--icono-m) + var(--esp-2)) / 2)); }
+.btn .ico { opacity: 0; transform: translateX(-6px); transition: opacity var(--dur-base), transform var(--dur-base) var(--curva-salida); }
+.btn:hover .btn-t, .btn:focus-visible .btn-t, .btn.es-foco .btn-t, .btn.es-foco-b .btn-t, .btn--ico-fijo .btn-t { transform: none; }
+.btn:hover .ico, .btn:focus-visible .ico, .btn.es-foco .ico, .btn.es-foco-b .ico, .btn--ico-fijo .ico { opacity: 1; transform: none; }
+@media (hover: none) { .btn .btn-t { transform: none; } .btn .ico { opacity: 1; transform: none; } }
+.btn--primario { background: var(--color-accion); color: var(--color-sobre-accion); }
+.btn--primario:hover { background: var(--color-accion-hover); border-color: var(--color-accion-hover); }
+.btn--secundario:hover { background: var(--color-fondo-sutil); }
+.btn--m { --btn-alto: var(--boton-alto-m); font-size: var(--texto-sm); padding: 0 var(--esp-4); }
+.btn--s { --btn-alto: var(--boton-alto-s); font-size: var(--texto-xs); padding: 0 var(--esp-3); }
+.btn--m::after, .btn--s::after { content: ""; position: absolute; inset: -4px 0; }
+/* Foco: botón de contorno = el borde pasa a 4 px (una sola línea) */
+.btn:focus-visible, .btn.es-foco { outline: none; box-shadow: 0 0 0 calc(var(--foco-ancho) - var(--borde-control)) var(--color-foco); border-color: var(--color-foco); }
+/* Foco del botón relleno (opción A, recomendada): anillo de 2 px separado 2 px */
+.btn--primario:focus-visible, .btn--primario.es-foco { box-shadow: none; outline: 2px solid var(--color-foco); outline-offset: var(--foco-separacion); }
+/* Opción B (alternativa): línea verde de 4 px pegada */
+.btn--primario.es-foco-b { box-shadow: 0 0 0 calc(var(--foco-ancho) - var(--borde-control)) var(--color-acento-ui); border-color: var(--color-acento-ui); outline: none; }
+/* Sobre oscuro o sobre foto */
+.btn--claro { background: var(--color-fondo); color: var(--color-texto); border-color: var(--color-fondo); }
+.btn--claro:hover { background: var(--color-fondo-sutil); border-color: var(--color-fondo-sutil); }
+.btn--contorno-claro { background: transparent; color: var(--color-texto-sobre-oscuro); border-color: var(--color-texto-sobre-oscuro); }
+.btn--contorno-claro:hover { background: rgb(255 255 255 / .12); }
+.btn--claro:focus-visible, .btn--claro.es-foco { box-shadow: none; outline: 2px solid var(--color-foco-sobre-oscuro); outline-offset: var(--foco-separacion); }
+.btn--contorno-claro:focus-visible, .btn--contorno-claro.es-foco { outline: none; box-shadow: 0 0 0 calc(var(--foco-ancho) - var(--borde-control)) var(--color-foco-sobre-oscuro); border-color: var(--color-foco-sobre-oscuro); }
+.btn[aria-disabled="true"] { border-color: var(--color-borde-control); color: var(--color-texto-secundario); background: var(--color-fondo); cursor: not-allowed; }
+
+/* Botón de icono (átomo) */
+.boton-icono { display: inline-flex; align-items: center; justify-content: center; width: var(--tactil-min); height: var(--tactil-min); padding: 0; border: 0; border-radius: var(--radio-boton); background: transparent; color: inherit; cursor: pointer; text-decoration: none; }
+.boton-icono:hover { background: var(--color-fondo-sutil); }
+.boton-icono:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.boton-icono--borde { position: relative; width: var(--boton-alto-s); height: var(--boton-alto-s); border: var(--borde-control) solid currentColor; }
+.boton-icono--borde::after { content: ""; position: absolute; inset: -4px; }
+.boton-icono--borde:focus-visible { outline: none; box-shadow: 0 0 0 calc(var(--foco-ancho) - var(--borde-control)) currentColor; }
+.boton-icono[aria-disabled="true"] { color: var(--color-borde-control); cursor: not-allowed; }
+.marco-oscuro .boton-icono:hover, .bloque-negro .boton-icono:hover { background: rgb(255 255 255 / .12); }
+.marco-oscuro .boton-icono[aria-disabled="true"], .bloque-negro .boton-icono[aria-disabled="true"] { color: #8C8C8C; border-style: dashed; }
+
+/* Campo (átomo) */
+.campo { display: grid; gap: var(--esp-1); max-width: 360px; }
+.campo-l { font-size: var(--texto-xs); font-weight: 600; }
+.campo-i { width: 100%; min-height: var(--control-alto); padding: 0 var(--esp-4); border: var(--borde-control) solid var(--color-borde-control); border-radius: var(--radio-campo); background: var(--color-fondo); font-size: var(--texto-md); outline: 2px solid transparent; }
+.campo-i::placeholder { color: var(--color-texto-secundario); opacity: 1; }
+.campo-i:focus-visible, .campo-i.es-foco { outline: 2px solid transparent; border-color: var(--color-foco); box-shadow: 0 0 0 calc(var(--foco-ancho) - var(--borde-control)) var(--color-foco); }
+.campo--error .campo-i { border-color: var(--color-error); }
+.campo--error .campo-i:focus-visible, .campo--error .campo-i.es-foco { border-color: var(--color-error); box-shadow: 0 0 0 calc(var(--foco-ancho) - var(--borde-control)) var(--color-error); background: var(--color-error-suave); }
+.campo-err { display: flex; gap: var(--esp-1); align-items: center; color: var(--color-error); font-size: var(--texto-xs); font-weight: 600; }
+.buscador { position: relative; display: flex; max-width: 520px; width: 100%; }
+.buscador .campo-i { padding-right: var(--tactil-min); }
+.buscador .boton-icono { position: absolute; right: 2px; top: 2px; }
+
+/* Filtros: barra (segmentado) + desplegables + chips */
+.segmentado { display: inline-flex; }
+.segmentado .btn { margin-left: calc(var(--borde-control) * -1); }
+.segmentado .btn:first-child { margin-left: 0; }
+.segmentado .btn:focus-visible, .segmentado .btn.es-foco { z-index: 1; }
+.segmentado .btn[aria-pressed="true"] { background: var(--color-accion); color: var(--color-sobre-accion); }
+.filtro { display: inline-flex; align-items: center; gap: var(--esp-2); min-height: var(--boton-alto-m); padding: 0 var(--esp-3) 0 var(--esp-4); border: var(--borde-control) solid var(--color-borde-control); border-radius: var(--radio-boton); background: var(--color-fondo); font-size: var(--texto-sm); font-weight: 500; cursor: pointer; white-space: nowrap; }
+.filtro:hover { border-color: var(--color-accion); }
+.filtro:focus-visible { outline: none; border-color: var(--color-foco); box-shadow: 0 0 0 calc(var(--foco-ancho) - var(--borde-control)) var(--color-foco); }
+.filtro--todos { background: var(--color-accion); color: var(--color-sobre-accion); border-color: var(--color-accion); }
+.filtro--todos:focus-visible { box-shadow: none; outline: 2px solid var(--color-foco); outline-offset: 2px; }
+.chips { display: flex; gap: var(--esp-2); overflow-x: auto; padding: var(--esp-1); margin: calc(var(--esp-1) * -1); }
+.chip { display: inline-flex; align-items: center; gap: var(--esp-2); min-height: var(--boton-alto-s); padding: 0 var(--esp-2) 0 var(--esp-3); border: var(--borde-control) solid var(--color-accion); border-radius: var(--radio-pastilla); background: var(--color-accion); color: var(--color-sobre-accion); font-size: var(--texto-xs); font-weight: 600; white-space: nowrap; cursor: pointer; }
+.chip--contorno { background: var(--color-fondo); color: var(--color-texto); }
+
+/* Etiqueta (átomo) */
+.etq { display: inline-flex; align-items: center; gap: var(--esp-1); min-height: 24px; padding: 0 var(--esp-2); border-radius: var(--radio-pastilla); background: var(--color-fondo-sutil); color: var(--color-texto); font-size: var(--texto-2xs); font-weight: 600; line-height: 1.2; }
+.etq--invertida { background: var(--color-accion); color: var(--color-sobre-accion); }
+
+/* Migas (molécula) */
+.migas ol { display: flex; flex-wrap: nowrap; overflow: hidden; gap: var(--esp-2); font-size: var(--texto-2xs); text-transform: uppercase; letter-spacing: .04em; color: var(--color-texto-secundario); white-space: nowrap; padding: var(--esp-1); margin: calc(var(--esp-1) * -1); }
+.migas li { display: flex; gap: var(--esp-2); align-items: center; min-height: 24px; }
+.migas li + li::before { content: "/"; }
+.migas a { text-decoration-color: var(--color-separador); }
+.migas a:hover { color: var(--color-texto); text-decoration-color: currentColor; }
+.migas [aria-current] { color: var(--color-texto); }
+
+/* Precio y comprobación */
+.precio { font-size: var(--texto-producto); font-weight: 600; font-variant-numeric: tabular-nums; }
+.comprobado { display: inline-flex; align-items: center; gap: var(--esp-1); font-size: var(--texto-xs); color: var(--color-texto-secundario); }
+.aviso-precio { display: inline-flex; align-items: center; gap: var(--esp-1); font-size: var(--texto-xs); font-weight: 600; color: var(--color-texto); }
+.disponible { color: var(--color-acento-texto); font-size: var(--texto-xs); font-weight: 600; display: inline-flex; align-items: center; gap: var(--esp-1); }
+
+/* Tarjeta de producto (Tesela, molécula) */
+.tesela { position: relative; display: flex; flex-direction: column; gap: var(--esp-1); min-width: 0; }
+.tesela-img { position: relative; aspect-ratio: 1; background: var(--color-fondo-sutil); display: grid; place-items: center; margin-bottom: var(--esp-3); }
+.hueco-producto { font-size: var(--texto-2xs); font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-rotulo); color: var(--color-texto-secundario); }
+.tesela-guardar { position: absolute; top: 0; right: 0; z-index: 2; }
+.tesela-marca { font-size: var(--texto-2xs); font-weight: 600; text-transform: uppercase; letter-spacing: var(--tracking-rotulo); color: var(--color-texto-secundario); }
+.tesela-n { font-size: var(--texto-producto); font-weight: 600; line-height: 1.35; }
+.tesela-n a { text-decoration: none; }
+.tesela-n a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.tesela-n a:hover { text-decoration: underline; }
+.tesela-n a:focus-visible { outline: none; }
+.tesela-n a:focus-visible::after { outline: 2px solid var(--color-foco); outline-offset: 2px; }
+.tesela-motivo { font-size: var(--texto-xs); color: var(--color-texto-secundario); }
+.tesela-pie { display: flex; align-items: center; gap: var(--esp-2); flex-wrap: wrap; margin-top: var(--esp-1); position: relative; z-index: 2; }
+
+/* Tarjeta editorial (molécula) */
+.editorial { background: var(--color-superficie-oscura); color: var(--color-texto-sobre-oscuro); padding: var(--esp-6); display: flex; flex-direction: column; gap: var(--esp-3); align-items: flex-start; }
+.editorial-rotulo { font-size: var(--texto-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-rotulo); color: var(--color-acento-sobre-oscuro); }
+.editorial-t { font-size: var(--titulo-md); font-weight: 800; text-transform: uppercase; line-height: 1.05; letter-spacing: -.01em; }
+.editorial p { font-size: var(--texto-sm); }
+.editorial .btn { margin-top: auto; }
+
+/* Drawer y modal (organismos) en miniatura estática */
+.mini-pantalla { position: relative; height: 360px; overflow: hidden; background: var(--color-fondo); border: var(--borde-linea) solid var(--color-separador); }
+.mini-fondo { padding: var(--esp-4); font-size: var(--texto-sm); color: var(--color-texto-secundario); }
+.mini-velo { position: absolute; inset: 0; background: var(--color-velo); }
+.drawer { position: absolute; top: 0; bottom: 0; right: 0; width: min(300px, calc(100% - var(--esp-12))); background: var(--color-fondo); display: flex; flex-direction: column; }
+.drawer--izq { right: auto; left: 0; }
+.drawer-cab { display: flex; align-items: center; justify-content: space-between; padding: var(--esp-2) var(--esp-2) var(--esp-2) var(--esp-4); }
+.drawer-t { font-size: var(--texto-md); font-weight: 800; text-transform: uppercase; letter-spacing: var(--tracking-menu); }
+.drawer-cuerpo { flex: 1; overflow: auto; padding: 0 var(--esp-4); }
+.drawer-pie { border-top: var(--borde-linea) solid var(--color-separador); padding: var(--esp-3) var(--esp-4); display: flex; gap: var(--esp-2); }
+.drawer-pie .btn { flex: 1; }
+.opcion-lista li { display: flex; justify-content: space-between; align-items: center; min-height: var(--tactil-min); border-bottom: var(--borde-linea) solid var(--color-separador); font-size: var(--texto-sm); }
+.modal { position: absolute; left: var(--esp-4); right: var(--esp-4); top: 50%; transform: translateY(-50%); max-width: var(--ancho-aviso); margin: 0 auto; background: var(--color-superficie-oscura); color: var(--color-texto-sobre-oscuro); padding: var(--esp-6); }
+.modal-t { font-size: var(--titulo-sm); font-weight: 800; text-transform: uppercase; line-height: 1.1; }
+.modal p { font-size: var(--texto-sm); margin-top: var(--esp-2); }
+.modal .segmentado { margin-top: var(--esp-4); display: flex; }
+.modal .segmentado .btn { flex: 1; }
+
+/* Carrusel (organismo, un solo componente) */
+.carrusel-cab { display: flex; justify-content: space-between; align-items: baseline; gap: var(--esp-4); margin-bottom: var(--esp-4); }
+.seccion-t { font-size: var(--titulo-sm); font-weight: 800; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.1; }
+@media (min-width: 900px) { .seccion-t { font-size: var(--titulo-md); } }
+.enlace-rotulo { font-size: var(--texto-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-rotulo); display: inline-flex; align-items: center; gap: var(--esp-1); min-height: var(--tactil-min); white-space: nowrap; }
+.carrusel-pista { display: flex; gap: var(--esp-4); overflow-x: auto; scroll-snap-type: x mandatory; align-items: flex-start; padding: var(--esp-1); margin: calc(var(--esp-1) * -1); scrollbar-width: none; }
+.carrusel-pista > li { flex: 0 0 72%; scroll-snap-align: start; border-left: var(--borde-linea) solid currentColor; padding-left: var(--esp-3); }
+@media (min-width: 900px) { .carrusel-pista > li { flex-basis: calc((100% - 3 * var(--esp-4)) / 4); } .lado .carrusel-pista > li { flex-basis: calc((100% - var(--esp-4)) / 2); } }
+.carrusel-pie { display: flex; align-items: center; gap: var(--esp-4); margin-top: var(--esp-4); }
+.carrusel-progreso { flex: 1; height: 2px; background: var(--color-separador); position: relative; overflow: hidden; }
+.carrusel-progreso > span { position: absolute; inset: 0 auto 0 0; width: var(--progreso, 25%); background: currentColor; transition: width var(--dur-lenta) var(--curva-salida); }
+.carrusel-pos { font-size: var(--texto-2xs); font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.carrusel-ctrl { display: flex; gap: var(--esp-2); }
+.bloque-negro .carrusel-progreso { background: #4D4D4D; }
+.bloque-negro .carrusel-progreso > span { background: var(--color-acento-sobre-oscuro); }
+.carrusel--auto .carrusel-progreso > span { transition: none; }
+.coleccion { display: grid; gap: var(--esp-1); text-decoration: none; }
+.coleccion-t { hyphens: auto; font-size: var(--texto-md); font-weight: 800; text-transform: uppercase; line-height: 1.15; display: flex; justify-content: space-between; gap: var(--esp-2); }
+.coleccion-d { font-size: var(--texto-xs); color: var(--color-texto-secundario); }
+.bloque-negro .coleccion-d { color: var(--color-texto-secundario-sobre-oscuro); }
+.pestanas { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--esp-4); }
+.pestana { border-top: 2px solid #4D4D4D; padding-top: var(--esp-2); font-size: var(--texto-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--color-texto-secundario-sobre-oscuro); }
+.pestana b { color: var(--color-texto-sobre-oscuro); margin-right: var(--esp-2); }
+.pestana--activa { border-top-color: var(--color-acento-sobre-oscuro); color: var(--color-texto-sobre-oscuro); }
+
+/* Respuesta corta */
+.respuesta-corta { border-left: 3px solid var(--color-acento-ui); padding-left: var(--esp-4); }
+.respuesta-corta h3 { font-size: var(--texto-sm); font-weight: 800; text-transform: uppercase; letter-spacing: var(--tracking-rotulo); }
+
+/* Logo (átomo): solo el nombre, desde la configuración de marca */
+.logo { display: inline-flex; align-items: center; min-height: var(--tactil-min); font-weight: 800; font-size: var(--titulo-sm); letter-spacing: -.03em; line-height: 1; text-decoration: none; white-space: nowrap; color: inherit; }
+.logo--mayus { text-transform: uppercase; letter-spacing: -.01em; }
+@media (min-width: 900px) { .cab .logo { font-size: var(--titulo-md); } }
+
+/* Cabecera (organismo) */
+.cab { background: var(--color-fondo); color: var(--color-texto); padding: 0 var(--esp-4); }
+@media (min-width: 900px) { .cab { padding: 0 var(--esp-8); } }
+.cab-fila { display: flex; align-items: center; gap: var(--esp-4); min-height: 64px; }
+.cab-fila .buscador { display: none; }
+.cab-iconos { margin-left: auto; display: flex; }
+.cab-buscador-movil { padding-bottom: var(--esp-3); }
+.nav { display: none; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 0 var(--esp-5); }
+.nav a { display: inline-flex; align-items: center; min-height: var(--tactil-min); font-size: var(--texto-menu); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-menu); text-decoration: none; white-space: nowrap; }
+.nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+@media (min-width: 900px) {
+  .cab-fila .buscador { display: flex; margin-left: auto; max-width: 400px; }
+  .cab-iconos { margin-left: 0; }
+  .cab-menu, .cab-buscador-movil { display: none; }
+  .nav { display: block; padding-bottom: var(--esp-2); }
+}
+
+/* Foto (hueco marcado) y velo */
+.foto { position: relative; background-color: var(--color-hueco-foto); background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / .05) 0 2px, transparent 2px 22px), linear-gradient(160deg, #4A4A4A, #1C1C1C 70%); overflow: hidden; }
+.foto::after { content: ""; position: absolute; inset: 0; background: var(--velo-foto); }
+.foto-pie { position: absolute; z-index: 1; top: var(--esp-3); right: var(--esp-3); max-width: 60%; font-size: var(--texto-2xs); color: var(--color-texto-sobre-oscuro); text-align: right; }
+.foto-pie b { text-transform: uppercase; letter-spacing: var(--tracking-rotulo); }
+
+/* Héroe (organismo) */
+.heroe { position: relative; min-height: 440px; display: flex; align-items: flex-end; color: var(--color-texto-sobre-oscuro); }
+.heroe > .foto { position: absolute; inset: 0; }
+.heroe-texto { position: relative; z-index: 1; padding: var(--esp-6) var(--esp-4) var(--esp-8); max-width: 760px; }
+@media (min-width: 900px) { .heroe { min-height: 560px; } .heroe-texto { padding: var(--esp-16) var(--esp-8) var(--esp-12); } }
+.antetitulo { font-size: var(--texto-sm); font-weight: 700; line-height: 1.35; }
+@media (min-width: 900px) { .antetitulo { font-size: var(--texto-md); } }
+.display { font-size: var(--display-sm); font-weight: var(--display-peso); line-height: var(--display-interlineado); letter-spacing: var(--display-tracking); text-transform: uppercase; }
+@media (min-width: 640px) { .display { font-size: var(--display-md); } }
+@media (min-width: 1024px) { .display { font-size: var(--display-lg); } }
+.heroe-texto > p:last-child { font-size: var(--texto-md); max-width: 46ch; }
+
+/* Accesos (molécula + organismo) */
+.accesos { display: grid; }
+@media (min-width: 900px) { .accesos { grid-template-columns: repeat(3, 1fr); } }
+.acceso { display: flex; align-items: center; gap: var(--esp-4); min-height: 72px; padding: var(--esp-4); border-bottom: var(--borde-linea) solid var(--color-separador); text-decoration: none; }
+@media (min-width: 900px) { .acceso { border-bottom: 0; border-right: var(--borde-linea) solid var(--color-separador); padding: var(--esp-6) var(--esp-8); } .accesos li:last-child .acceso { border-right: 0; } }
+.acceso-t { flex: 1; font-size: var(--texto-md); font-weight: 800; text-transform: uppercase; line-height: 1.15; }
+.acceso-d { display: block; font-size: var(--texto-xs); font-weight: 400; text-transform: none; color: var(--color-texto-secundario); margin-top: var(--esp-1); }
+.acceso .ico { transition: transform var(--dur-base) var(--curva-salida); }
+.acceso:hover .ico { transform: translateX(4px); }
+
+/* Bloque con foto de fondo (organismo) */
+.bloque-foto { position: relative; color: var(--color-texto-sobre-oscuro); }
+.bloque-foto > .foto { position: absolute; inset: 0; }
+.bloque-foto-cont { position: relative; z-index: 1; padding: var(--esp-24) var(--esp-4) var(--esp-12); }
+@media (min-width: 900px) { .bloque-foto-cont { padding: var(--esp-16) var(--esp-8); } }
+.categorias { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--esp-4); margin-top: var(--esp-6); }
+@media (min-width: 900px) { .categorias { grid-template-columns: repeat(3, 1fr); gap: 0 var(--esp-8); } }
+.categorias a { display: flex; align-items: center; justify-content: space-between; gap: var(--esp-2); min-height: 56px; border-bottom: var(--borde-linea) solid rgb(255 255 255 / .5); font-size: var(--texto-md); font-weight: 800; text-transform: uppercase; text-decoration: none; line-height: 1.1; }
+@media (min-width: 900px) { .categorias a { min-height: 72px; font-size: var(--titulo-sm); } }
+.categorias a:focus-visible, .bloque-foto a:focus-visible, .bloque-negro a:focus-visible, .pie a:focus-visible { outline-color: var(--color-foco-sobre-oscuro); }
+
+.bloque-foto .rotulo { color: var(--color-texto-sobre-oscuro); }
+.bloque-negro .nota-demo, .marco-oscuro .nota-demo { color: var(--color-texto-secundario-sobre-oscuro); }
+/* Bloque negro (organismo; sustituye a los bloques verde y naranja) */
+.bloque-negro { background: var(--color-superficie-oscura); color: var(--color-texto-sobre-oscuro); padding: var(--esp-12) var(--esp-4); }
+@media (min-width: 900px) { .bloque-negro { padding: var(--esp-16) var(--esp-8); } }
+.bloque-negro .rotulo { color: var(--color-acento-sobre-oscuro); }
+.bloque-negro .boton-icono:focus-visible, .bloque-negro .boton-icono--borde:focus-visible { color: var(--color-foco-sobre-oscuro); }
+
+/* Rejilla de productos con tarjeta editorial */
+.seccion { padding: var(--esp-12) var(--esp-4); }
+@media (min-width: 900px) { .seccion { padding: var(--esp-16) var(--esp-8); } }
+.rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-8) var(--esp-4); }
+.rejilla .editorial { grid-column: span 2; }
+@media (min-width: 900px) { .rejilla { grid-template-columns: repeat(4, 1fr); grid-auto-flow: row dense; gap: var(--esp-12) var(--esp-6); } .rejilla .editorial { grid-column: span 2; grid-row: span 2; justify-content: flex-end; padding: var(--esp-12); } .rejilla .editorial-t { font-size: var(--titulo-lg); } }
+
+/* Pie (organismo) */
+.pie { background: var(--color-superficie-oscura); color: var(--color-texto-sobre-oscuro); padding: var(--esp-12) var(--esp-4) var(--esp-8); }
+@media (min-width: 900px) { .pie { padding: var(--esp-16) var(--esp-8) var(--esp-8); } }
+.pie-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--esp-6) var(--esp-4); margin-top: var(--esp-8); }
+@media (min-width: 900px) { .pie-cols { grid-template-columns: repeat(4, 1fr); } }
+.pie h3 { font-size: var(--texto-2xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-rotulo); color: var(--color-acento-sobre-oscuro); }
+.pie li a { display: inline-flex; align-items: center; min-height: 32px; font-size: var(--texto-sm); text-decoration: none; }
+.pie li a:hover { text-decoration: underline; }
+.pie-legal { margin-top: var(--esp-8); padding-top: var(--esp-4); border-top: var(--borde-linea) solid #4D4D4D; font-size: var(--texto-xs); color: var(--color-texto-secundario-sobre-oscuro); display: grid; gap: var(--esp-2); }
+
+/* Marco de página de ejemplo */
+.pagina { border: var(--borde-linea) solid var(--color-separador-fuerte); overflow: hidden; }
+
+/* Tipografías: especímenes */
+.tipo { border-top: var(--borde-linea) solid var(--color-separador-fuerte); padding-top: var(--esp-4); margin-top: var(--esp-8); }
+.tipo-cab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--esp-2) var(--esp-4); align-items: baseline; }
+.tipo-n { font-size: var(--titulo-sm); font-weight: 800; }
+.tipo-datos { font-size: var(--texto-xs); color: var(--color-texto-secundario); max-width: 70ch; margin-top: var(--esp-2); }
+.tipo-cajas { display: grid; gap: var(--esp-4); margin-top: var(--esp-4); }
+@media (min-width: 900px) { .tipo-cajas { grid-template-columns: 375px 1fr; } }
+.caja { border: var(--borde-linea) solid var(--color-separador); padding: var(--esp-4); min-width: 0; }
+.caja > .rotulo { display: block; margin-bottom: var(--esp-3); }
+.f-jakarta { font-family: "Plus Jakarta Sans", var(--fuente-respaldo); }
+.f-outfit { font-family: "Outfit", var(--fuente-respaldo); }
+.f-urbanist { font-family: "Urbanist", var(--fuente-respaldo); }
+.m-tit { font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; line-height: .95; font-size: var(--display-sm); }
+.m-tit7 { font-weight: 700; text-transform: uppercase; letter-spacing: -.02em; line-height: 1; font-size: var(--titulo-md); margin-top: var(--esp-3); }
+.caja--esc .m-tit { font-size: var(--display-lg); }
+.caja--esc .m-tit7 { font-size: var(--titulo-lg); }
+.m-menu { display: flex; flex-wrap: wrap; gap: var(--esp-1) var(--esp-4); font-size: var(--texto-menu); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-menu); margin-top: var(--esp-4); }
+.caja--esc .m-menu { font-size: 15px; }
+.m-prod { margin-top: var(--esp-4); display: grid; gap: 2px; }
+.m-cifras { font-size: var(--texto-producto); font-weight: 600; font-variant-numeric: tabular-nums; display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 var(--esp-6); margin-top: var(--esp-2); }
+.m-cifras span:nth-child(even) { text-align: right; }
+.m-parr { margin-top: var(--esp-4); font-size: var(--texto-md); line-height: 1.55; max-width: 62ch; }
+
+/* Paleta */
+.paleta { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--esp-4); }
+.muestra-color { border: var(--borde-linea) solid var(--color-separador); font-size: var(--texto-xs); }
+.muestra-color i { display: block; height: 64px; background: var(--c); }
+.muestra-color div { padding: var(--esp-2); }
+.muestra-color b { display: block; font-size: var(--texto-sm); }
+.tabla-scroll { overflow-x: auto; padding: var(--esp-1); margin: calc(var(--esp-1) * -1); }
+table { border-collapse: collapse; width: 100%; font-size: var(--texto-sm); }
+th, td { text-align: left; padding: var(--esp-2) var(--esp-3); border-bottom: var(--borde-linea) solid var(--color-separador); vertical-align: top; }
+thead th { font-size: var(--texto-2xs); text-transform: uppercase; letter-spacing: var(--tracking-rotulo); border-bottom-color: var(--color-separador-fuerte); }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.par { display: inline-block; padding: 2px var(--esp-2); background: var(--bg); color: var(--fg); border: var(--borde-linea) solid var(--color-separador); font-weight: 600; white-space: nowrap; }
+.par-ui { display: inline-flex; align-items: center; gap: var(--esp-2); font-weight: 600; white-space: nowrap; }
+.par-ui i { width: 32px; height: 20px; background: var(--bg); border: var(--borde-linea) solid var(--color-separador); box-shadow: inset 0 -6px 0 var(--fg); }
+.velo-demo { position: relative; height: 160px; background: #FFFFFF; border: var(--borde-linea) solid var(--color-separador); }
+.velo-demo::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / .55); }
+.velo-demo p { position: relative; z-index: 1; color: var(--color-texto-sobre-oscuro); padding: var(--esp-4); font-weight: 600; }
+
+/* Iconos */
+.iconos-tabla td, .iconos-tabla th { text-align: center; }
+.iconos-tabla th[scope="row"] { text-align: left; white-space: nowrap; }
+.iconos-tabla svg { margin: 0 auto; }
+.ico-36 { width: 36px; height: 36px; }
+
+/* ---------- 5. Lo actual (v1.4), solo para comparar ---------- */
+.a { --a-verde: #22B35B; --a-verde-osc: #198443; --a-naranja: #FF6A13; --a-tinte-v: #E6F6EC; --a-tinte-n: #FFEFE5; --a-foco-v: #F3FBF6; font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", var(--fuente-respaldo); color: #000; }
+.a .a-titulo, .a-titulo { font-family: "Fredoka", var(--fuente-respaldo); font-weight: 700; }
+.a-btn { display: inline-flex; align-items: center; gap: var(--esp-2); min-height: 48px; padding: 0 var(--esp-6); border: 2px solid #000; border-radius: 999px; background: #FFF; font-size: 16px; font-weight: 700; color: #000; cursor: pointer; white-space: nowrap; }
+.a-btn--m { min-height: 40px; font-size: 14px; padding: 0 var(--esp-4); }
+.a-btn--p { background: #000; color: #FFF; }
+.a-btn.es-foco { box-shadow: 0 0 0 2px #000; }
+.a-btn--p.es-foco { border-color: #C84A00; box-shadow: 0 0 0 2px #C84A00; }
+.a-campo-i { width: 100%; max-width: 360px; min-height: 48px; padding: 0 var(--esp-5); border: 2px solid #000; border-radius: 999px; background: #FFF; font-size: 16px; }
+.a-campo-i.es-foco { background: var(--a-foco-v); box-shadow: 0 0 0 2px #000; outline: none; }
+.a-seg { display: inline-flex; }
+.a-seg .a-btn { border-radius: 0; margin-left: -2px; }
+.a-seg .a-btn:first-child { border-radius: 999px 0 0 999px; margin-left: 0; }
+.a-seg .a-btn:last-child { border-radius: 0 999px 999px 0; }
+.a-chip { display: inline-flex; align-items: center; gap: var(--esp-1); min-height: 32px; padding: 0 var(--esp-3); border-radius: 999px; background: #000; color: #FFF; font-size: 13px; font-weight: 700; }
+.a-chip--c { background: #FFF; color: #000; border: 2px solid #000; }
+.a-etq { display: inline-flex; align-items: center; min-height: 24px; padding: 2px var(--esp-3); border-radius: 999px; background: #F3F3F3; font-size: 13px; }
+.a-etq--v { background: var(--a-tinte-v); }
+.a-etq--n { background: var(--a-tinte-n); }
+.a-tesela-img { aspect-ratio: 1; background: #F3F3F3; display: grid; place-items: center; margin-bottom: var(--esp-2); }
+.a-tesela-n { font-weight: 700; font-size: 16px; line-height: 1.3; }
+.a-precio { font-weight: 700; font-size: 18px; }
+.a-mini-drawer { position: absolute; top: 0; bottom: 0; right: 0; width: min(300px, calc(100% - var(--esp-12))); background: #FFF; border-left: 2px solid #000; display: flex; flex-direction: column; }
+.a-mini-drawer .drawer-t { font-family: "Fredoka", var(--fuente-respaldo); font-size: 24px; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.a-mini-drawer .drawer-pie { border-top: 2px solid #000; }
+.a-mini-drawer .a-btn { flex: 1; justify-content: center; }
+.a-modal { position: absolute; left: var(--esp-4); right: var(--esp-4); top: 50%; transform: translateY(-50%); background: #000; color: #FFF; padding: var(--esp-6); }
+.a-modal .a-titulo { font-size: 24px; }
+.a-modal .a-btn { border-color: #FFF; }
+.a-modal .a-btn--blanco { background: #FFF; color: #000; }
+.a-modal .a-btn--cb { background: transparent; color: #FFF; }
+.a-migas { display: flex; gap: var(--esp-2); font-size: 13px; color: #595959; white-space: nowrap; overflow: hidden; }
+.a-migas a { text-decoration-thickness: 1px; }
+.a-carr { display: flex; gap: var(--esp-4); overflow: hidden; }
+.a-carr > li { flex: 0 0 72%; border-left: 2px solid #000; padding-left: var(--esp-3); }
+@media (min-width: 900px) { .a-carr > li { flex-basis: 30%; } }
+.a-carr-pie { display: flex; justify-content: space-between; align-items: center; margin-top: var(--esp-3); font-size: 13px; color: #595959; }
+.a-carr-btn { width: 32px; height: 32px; border: 2px solid #000; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: #FFF; color: #000; }
+.a-cab { background: var(--a-verde-osc); color: #FFF; padding: var(--esp-3) var(--esp-4); display: flex; align-items: center; gap: var(--esp-3); }
+.a-cab .a-titulo { font-size: 20px; }
+.a-logo-peq { width: 37px; height: 44px; --logo-contorno: #000; --logo-piernas: #000; --logo-cara: #FFF; --logo-ojos: #000; --logo-boca: #000; --logo-zapatos: #FF6A13; }
+.lg-piernas { stroke: var(--logo-piernas, #000); fill: none; }
+.lg-zapato { fill: var(--logo-zapatos, #22B35B); stroke: var(--logo-contorno, #000); }
+.lg-cara { fill: var(--logo-cara, #FFF); stroke: var(--logo-contorno, #000); }
+.lg-ojo { fill: var(--logo-ojos, #000); stroke: none; }
+.lg-boca { stroke: var(--logo-boca, #000); fill: none; }
+.a-bloque-v { background: var(--a-verde-osc); color: #FFF; padding: var(--esp-6) var(--esp-4); }
+.a-bloque-n { background: #C84A00; color: #FFF; padding: var(--esp-6) var(--esp-4); }
+.a-resp { border-left: 6px solid var(--a-verde); padding-left: var(--esp-4); }
+</style>
+</head>
+<body>
+<svg class="sr" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<symbol id="r-magnifying-glass" viewBox="0 0 256 256"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol>
+<symbol id="r-list" viewBox="0 0 256 256"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol>
+<symbol id="r-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+<symbol id="r-caret-left" viewBox="0 0 256 256"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></symbol>
+<symbol id="r-caret-right" viewBox="0 0 256 256"><path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"/></symbol>
+<symbol id="r-caret-down" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="r-arrow-right" viewBox="0 0 256 256"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol>
+<symbol id="r-heart" viewBox="0 0 256 256"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></symbol>
+<symbol id="r-share-network" viewBox="0 0 256 256"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></symbol>
+<symbol id="r-gear-six" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z"/></symbol>
+<symbol id="r-sliders-horizontal" viewBox="0 0 256 256"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"/></symbol>
+<symbol id="r-gift" viewBox="0 0 256 256"><path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"/></symbol>
+<symbol id="r-clock" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></symbol>
+<symbol id="r-warning" viewBox="0 0 256 256"><path d="M236.8,188.09,149.35,36.22h0a24.76,24.76,0,0,0-42.7,0L19.2,188.09a23.51,23.51,0,0,0,0,23.72A24.35,24.35,0,0,0,40.55,224h174.9a24.35,24.35,0,0,0,21.33-12.19A23.51,23.51,0,0,0,236.8,188.09ZM222.93,203.8a8.5,8.5,0,0,1-7.48,4.2H40.55a8.5,8.5,0,0,1-7.48-4.2,7.59,7.59,0,0,1,0-7.72L120.52,44.21a8.75,8.75,0,0,1,15,0l87.45,151.87A7.59,7.59,0,0,1,222.93,203.8ZM120,144V104a8,8,0,0,1,16,0v40a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,180Z"/></symbol>
+<symbol id="r-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+<symbol id="r-ruler" viewBox="0 0 256 256"><path d="M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z"/></symbol>
+<symbol id="r-arrow-square-out" viewBox="0 0 256 256"><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></symbol>
+<symbol id="r-pause" viewBox="0 0 256 256"><path d="M200,32H160a16,16,0,0,0-16,16V208a16,16,0,0,0,16,16h40a16,16,0,0,0,16-16V48A16,16,0,0,0,200,32Zm0,176H160V48h40ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Zm0,176H56V48H96Z"/></symbol>
+<symbol id="r-play" viewBox="0 0 256 256"><path d="M232.4,114.49,88.32,26.35a16,16,0,0,0-16.2-.3A15.86,15.86,0,0,0,64,39.87V216.13A15.94,15.94,0,0,0,80,232a16.07,16.07,0,0,0,8.36-2.35L232.4,141.51a15.81,15.81,0,0,0,0-27ZM80,215.94V40l143.83,88Z"/></symbol>
+<symbol id="r-arrows-left-right" viewBox="0 0 256 256"><path d="M213.66,181.66l-32,32a8,8,0,0,1-11.32-11.32L188.69,184H48a8,8,0,0,1,0-16H188.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,213.66,181.66Zm-139.32-64a8,8,0,0,0,11.32-11.32L67.31,88H208a8,8,0,0,0,0-16H67.31L85.66,53.66A8,8,0,0,0,74.34,42.34l-32,32a8,8,0,0,0,0,11.32Z"/></symbol>
+<symbol id="r-warning-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z"/></symbol>
+<symbol id="r-envelope-simple" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"/></symbol>
+<symbol id="r-copy" viewBox="0 0 256 256"><path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z"/></symbol>
+<symbol id="r-shopping-cart" viewBox="0 0 256 256"><path d="M230.14,58.87A8,8,0,0,0,224,56H62.68L56.6,22.57A8,8,0,0,0,48.73,16H24a8,8,0,0,0,0,16h18L67.56,172.29a24,24,0,0,0,5.33,11.27,28,28,0,1,0,44.4,8.44h45.42A27.75,27.75,0,0,0,160,204a28,28,0,1,0,28-28H91.17a8,8,0,0,1-7.87-6.57L80.13,152h116a24,24,0,0,0,23.61-19.71l12.16-66.86A8,8,0,0,0,230.14,58.87ZM104,204a12,12,0,1,1-12-12A12,12,0,0,1,104,204Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,200,204Zm4-74.57A8,8,0,0,1,196.1,136H77.22L65.59,72H214.41Z"/></symbol>
+<symbol id="r-gear" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.21,107.21,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.71,107.71,0,0,0-26.25-10.87,8,8,0,0,0-7.06,1.49L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.21,107.21,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06Zm-16.1-6.5a73.93,73.93,0,0,1,0,8.68,8,8,0,0,0,1.74,5.48l14.19,17.73a91.57,91.57,0,0,1-6.23,15L187,173.11a8,8,0,0,0-5.1,2.64,74.11,74.11,0,0,1-6.14,6.14,8,8,0,0,0-2.64,5.1l-2.51,22.58a91.32,91.32,0,0,1-15,6.23l-17.74-14.19a8,8,0,0,0-5-1.75h-.48a73.93,73.93,0,0,1-8.68,0,8,8,0,0,0-5.48,1.74L100.45,215.8a91.57,91.57,0,0,1-15-6.23L82.89,187a8,8,0,0,0-2.64-5.1,74.11,74.11,0,0,1-6.14-6.14,8,8,0,0,0-5.1-2.64L46.43,170.6a91.32,91.32,0,0,1-6.23-15l14.19-17.74a8,8,0,0,0,1.74-5.48,73.93,73.93,0,0,1,0-8.68,8,8,0,0,0-1.74-5.48L40.2,100.45a91.57,91.57,0,0,1,6.23-15L69,82.89a8,8,0,0,0,5.1-2.64,74.11,74.11,0,0,1,6.14-6.14A8,8,0,0,0,82.89,69L85.4,46.43a91.32,91.32,0,0,1,15-6.23l17.74,14.19a8,8,0,0,0,5.48,1.74,73.93,73.93,0,0,1,8.68,0,8,8,0,0,0,5.48-1.74L155.55,40.2a91.57,91.57,0,0,1,15,6.23L173.11,69a8,8,0,0,0,2.64,5.1,74.11,74.11,0,0,1,6.14,6.14,8,8,0,0,0,5.1,2.64l22.58,2.51a91.32,91.32,0,0,1,6.23,15l-14.19,17.74A8,8,0,0,0,199.87,123.66Z"/></symbol>
+<symbol id="r-soccer-ball" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm76.52,147.42H170.9l-9.26-12.76,12.63-36.78,15-4.89,26.24,20.13A87.38,87.38,0,0,1,204.52,171.42Zm-164-34.3L66.71,117l15,4.89,12.63,36.78L85.1,171.42H51.48A87.38,87.38,0,0,1,40.47,137.12Zm10-50.64,5.51,18.6L40.71,116.77A87.33,87.33,0,0,1,50.43,86.48ZM109,152,97.54,118.65,128,97.71l30.46,20.94L147,152Zm91.07-46.92,5.51-18.6a87.33,87.33,0,0,1,9.72,30.29Zm-6.2-35.38-9.51,32.08-15.07,4.89L136,83.79V68.21l29.09-20A88.58,88.58,0,0,1,193.86,69.7ZM146.07,41.87,128,54.29,109.93,41.87a88.24,88.24,0,0,1,36.14,0ZM90.91,48.21l29.09,20V83.79L86.72,106.67l-15.07-4.89L62.14,69.7A88.58,88.58,0,0,1,90.91,48.21ZM63.15,187.42H83.52l7.17,20.27A88.4,88.4,0,0,1,63.15,187.42ZM110,214.13,98.12,180.71,107.35,168h41.3l9.23,12.71-11.83,33.42a88,88,0,0,1-36.1,0Zm55.36-6.44,7.17-20.27h20.37A88.4,88.4,0,0,1,165.31,207.69Z"/></symbol>
+<symbol id="r-t-shirt" viewBox="0 0 256 256"><path d="M247.59,61.22,195.83,33A8,8,0,0,0,192,32H160a8,8,0,0,0-8,8,24,24,0,0,1-48,0,8,8,0,0,0-8-8H64a8,8,0,0,0-3.84,1L8.41,61.22A15.76,15.76,0,0,0,1.82,82.48l19.27,36.81A16.37,16.37,0,0,0,35.67,128H56v80a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V128h20.34a16.37,16.37,0,0,0,14.58-8.71l19.27-36.81A15.76,15.76,0,0,0,247.59,61.22ZM35.67,112a.62.62,0,0,1-.41-.13L16.09,75.26,56,53.48V112ZM184,208H72V48h16.8a40,40,0,0,0,78.38,0H184Zm36.75-96.14a.55.55,0,0,1-.41.14H200V53.48l39.92,21.78Z"/></symbol>
+<symbol id="r-sneaker" viewBox="0 0 256 256"><path d="M228.65,129.11l-60.73-20.24a24,24,0,0,1-14.32-13L130.39,41.6s0-.07,0-.1A16,16,0,0,0,110.25,33L34.53,60.49A16.05,16.05,0,0,0,24,75.53V192a16,16,0,0,0,16,16H240a16,16,0,0,0,16-16V167.06A40,40,0,0,0,228.65,129.11ZM115.72,48l7.11,16.63-21.56,7.85A8,8,0,0,0,104,88a7.91,7.91,0,0,0,2.73-.49l22.4-8.14,4.74,11.07-16.6,6A8,8,0,0,0,120,112a7.91,7.91,0,0,0,2.73-.49l17.6-6.4a40.24,40.24,0,0,0,7.68,10l-14.74,5.36A8,8,0,0,0,136,136a8.14,8.14,0,0,0,2.73-.48l28-10.18,56.87,18.95A24,24,0,0,1,238.93,160H40V75.53ZM40,192h0V176H240v16Z"/></symbol>
+<symbol id="b-arrow-right" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></symbol>
+<symbol id="b-shopping-cart" viewBox="0 0 256 256"><path d="M233.21,56.31A12,12,0,0,0,224,52H66L60.53,21.85A12,12,0,0,0,48.73,12H24a12,12,0,0,0,0,24H38.71L63.62,173a28,28,0,0,0,4.07,10.21A32,32,0,1,0,123,196h34a32,32,0,1,0,31-24H91.17a4,4,0,0,1-3.93-3.28L84.92,156H196.1a28,28,0,0,0,27.55-23l12.16-66.86A12,12,0,0,0,233.21,56.31ZM100,204a8,8,0,1,1-8-8A8,8,0,0,1,100,204Zm88,8a8,8,0,1,1,8-8A8,8,0,0,1,188,212Zm12-83.28A4,4,0,0,1,196.1,132H80.56L70.38,76H209.62Z"/></symbol>
+<symbol id="b-gear" viewBox="0 0 256 256"><path d="M128,76a52,52,0,1,0,52,52A52.06,52.06,0,0,0,128,76Zm0,80a28,28,0,1,1,28-28A28,28,0,0,1,128,156Zm92-27.21v-1.58l14-17.51a12,12,0,0,0,2.23-10.59A111.75,111.75,0,0,0,225,71.89,12,12,0,0,0,215.89,66L193.61,63.5l-1.11-1.11L190,40.1A12,12,0,0,0,184.11,31a111.67,111.67,0,0,0-27.23-11.27A12,12,0,0,0,146.3,22L128.79,36h-1.58L109.7,22a12,12,0,0,0-10.59-2.23A111.75,111.75,0,0,0,71.89,31.05,12,12,0,0,0,66,40.11L63.5,62.39,62.39,63.5,40.1,66A12,12,0,0,0,31,71.89,111.67,111.67,0,0,0,19.77,99.12,12,12,0,0,0,22,109.7l14,17.51v1.58L22,146.3a12,12,0,0,0-2.23,10.59,111.75,111.75,0,0,0,11.29,27.22A12,12,0,0,0,40.11,190l22.28,2.48,1.11,1.11L66,215.9A12,12,0,0,0,71.89,225a111.67,111.67,0,0,0,27.23,11.27A12,12,0,0,0,109.7,234l17.51-14h1.58l17.51,14a12,12,0,0,0,10.59,2.23A111.75,111.75,0,0,0,184.11,225a12,12,0,0,0,5.91-9.06l2.48-22.28,1.11-1.11L215.9,190a12,12,0,0,0,9.06-5.91,111.67,111.67,0,0,0,11.27-27.23A12,12,0,0,0,234,146.3Zm-24.12-4.89a70.1,70.1,0,0,1,0,8.2,12,12,0,0,0,2.61,8.22l12.84,16.05A86.47,86.47,0,0,1,207,166.86l-20.43,2.27a12,12,0,0,0-7.65,4,69,69,0,0,1-5.8,5.8,12,12,0,0,0-4,7.65L166.86,207a86.47,86.47,0,0,1-10.49,4.35l-16.05-12.85a12,12,0,0,0-7.5-2.62c-.24,0-.48,0-.72,0a70.1,70.1,0,0,1-8.2,0,12.06,12.06,0,0,0-8.22,2.6L99.63,211.33A86.47,86.47,0,0,1,89.14,207l-2.27-20.43a12,12,0,0,0-4-7.65,69,69,0,0,1-5.8-5.8,12,12,0,0,0-7.65-4L49,166.86a86.47,86.47,0,0,1-4.35-10.49l12.84-16.05a12,12,0,0,0,2.61-8.22,70.1,70.1,0,0,1,0-8.2,12,12,0,0,0-2.61-8.22L44.67,99.63A86.47,86.47,0,0,1,49,89.14l20.43-2.27a12,12,0,0,0,7.65-4,69,69,0,0,1,5.8-5.8,12,12,0,0,0,4-7.65L89.14,49a86.47,86.47,0,0,1,10.49-4.35l16.05,12.85a12.06,12.06,0,0,0,8.22,2.6,70.1,70.1,0,0,1,8.2,0,12,12,0,0,0,8.22-2.6l16.05-12.85A86.47,86.47,0,0,1,166.86,49l2.27,20.43a12,12,0,0,0,4,7.65,69,69,0,0,1,5.8,5.8,12,12,0,0,0,7.65,4L207,89.14a86.47,86.47,0,0,1,4.35,10.49l-12.84,16.05A12,12,0,0,0,195.88,123.9Z"/></symbol>
+<symbol id="b-gift" viewBox="0 0 256 256"><path d="M216,68H190.06A33.82,33.82,0,0,0,196,49.69,36.62,36.62,0,0,0,158.31,12,33.44,33.44,0,0,0,134,23.25a54.65,54.65,0,0,0-6,8.3,54.65,54.65,0,0,0-6-8.3A33.44,33.44,0,0,0,97.69,12,36.62,36.62,0,0,0,60,49.69,33.82,33.82,0,0,0,65.94,68H40A20,20,0,0,0,20,88v32a20,20,0,0,0,16,19.6V200a20,20,0,0,0,20,20H200a20,20,0,0,0,20-20V139.6A20,20,0,0,0,236,120V88A20,20,0,0,0,216,68Zm-4,48H140V92h72ZM152,39.17A9.59,9.59,0,0,1,159,36h.35A12.62,12.62,0,0,1,172,49,9.59,9.59,0,0,1,168.83,56c-6.9,6.12-18.25,9.26-27.63,10.76C142.7,57.42,145.84,46.07,152,39.17ZM87.7,39.7A12.8,12.8,0,0,1,96.61,36H97A9.59,9.59,0,0,1,104,39.17c6.12,6.9,9.26,18.24,10.75,27.61C105.45,65.27,94,62.13,87.17,56A9.59,9.59,0,0,1,84,49,12.72,12.72,0,0,1,87.7,39.7ZM44,92h72v24H44Zm16,48h56v56H60Zm80,56V140h56v56Z"/></symbol>
+<symbol id="b-heart" viewBox="0 0 256 256"><path d="M178,36c-20.09,0-37.92,7.93-50,21.56C115.92,43.93,98.09,36,78,36a66.08,66.08,0,0,0-66,66c0,72.34,105.81,130.14,110.31,132.57a12,12,0,0,0,11.38,0C138.19,232.14,244,174.34,244,102A66.08,66.08,0,0,0,178,36Zm-5.49,142.36A328.69,328.69,0,0,1,128,210.16a328.69,328.69,0,0,1-44.51-31.8C61.82,159.77,36,131.42,36,102A42,42,0,0,1,78,60c17.8,0,32.7,9.4,38.89,24.54a12,12,0,0,0,22.22,0C145.3,69.4,160.2,60,178,60a42,42,0,0,1,42,42C220,131.42,194.18,159.77,172.51,178.36Z"/></symbol>
+<symbol id="b-share-network" viewBox="0 0 256 256"><path d="M176,156a43.78,43.78,0,0,0-29.09,11L106.1,140.8a44.07,44.07,0,0,0,0-25.6L146.91,89a43.83,43.83,0,1,0-13-20.17L93.09,95a44,44,0,1,0,0,65.94L133.9,187.2A44,44,0,1,0,176,156Zm0-120a20,20,0,1,1-20,20A20,20,0,0,1,176,36ZM64,148a20,20,0,1,1,20-20A20,20,0,0,1,64,148Zm112,72a20,20,0,1,1,20-20A20,20,0,0,1,176,220Z"/></symbol>
+<symbol id="b-magnifying-glass" viewBox="0 0 256 256"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></symbol>
+<symbol id="b-soccer-ball" viewBox="0 0 256 256"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm71.88,151.42h-24L166.1,158l11.3-32.94L193.15,120l18.6,14.26A83.42,83.42,0,0,1,199.88,171.42ZM44.25,134.21,62.85,120l15.75,5.11L89.9,158l-9.75,13.42h-24A83.42,83.42,0,0,1,44.25,134.21ZM111.85,148l-9.54-27.77L128,102.56l25.69,17.67L144.15,148Zm80.66-73.73-6.78,22.85-15.81,5.14L140,81.69V65.46l21.22-14.59A84.27,84.27,0,0,1,192.51,74.27ZM94.78,50.87,116,65.46V81.69L86.08,102.26,70.27,97.12,63.49,74.27A84.27,84.27,0,0,1,94.78,50.87Zm13.58,158.79-8.62-24.37L109.39,172h37.22l9.65,13.29-8.62,24.37a83.59,83.59,0,0,1-39.28,0Z"/></symbol>
+<symbol id="b-t-shirt" viewBox="0 0 256 256"><path d="M246.17,57.9,198.09,29.65h0A11.9,11.9,0,0,0,192,28H160a12,12,0,0,0-12,12,20,20,0,0,1-40,0A12,12,0,0,0,96,28H64a11.9,11.9,0,0,0-6.07,1.66h0L9.83,57.9A20.18,20.18,0,0,0,2,84l17.9,36.8A19.62,19.62,0,0,0,37.67,132H52v76a20,20,0,0,0,20,20H184a20,20,0,0,0,20-20V132h14.32a19.64,19.64,0,0,0,17.75-11.17L254,84A20.18,20.18,0,0,0,246.17,57.9ZM40.37,108,25.16,76.73,52,61v47ZM180,204H76V52h9.67a44,44,0,0,0,84.68,0H180Zm35.62-96H204V61l26.83,15.76Z"/></symbol>
+<symbol id="b-sneaker" viewBox="0 0 256 256"><path d="M255.8,162.93l0-.31A43.94,43.94,0,0,0,226,125.36l-56.62-20.2-.24-.09a20,20,0,0,1-11.92-10.78L134.06,40l-.06-.16A20.06,20.06,0,0,0,108.89,29.2L33.17,56.73A20.07,20.07,0,0,0,20,75.53V192a20,20,0,0,0,20,20H236a20,20,0,0,0,20-20V167.06C256,165.67,255.93,164.3,255.8,162.93ZM113.53,53.05l6,14L103.9,72.72a12,12,0,1,0,8.2,22.55L129,89.14l4.54,10.63-13.6,5A12,12,0,0,0,124,128a11.79,11.79,0,0,0,4.1-.73l19.57-7.11a43.86,43.86,0,0,0,13.8,7.64L218.09,148l.23.08a19.89,19.89,0,0,1,6.84,3.91H44V78.33ZM44,188V176H232v12Z"/></symbol>
+<symbol id="b-ruler" viewBox="0 0 256 256"><path d="M238.15,70.54,185.46,17.86a20,20,0,0,0-28.29,0L17.85,157.17a20,20,0,0,0,0,28.29l52.69,52.68a20,20,0,0,0,28.29,0L238.15,98.83A20,20,0,0,0,238.15,70.54ZM84.68,218.34l-47-47L64,145l23.52,23.52a12,12,0,0,0,17-17L81,128l15-15,23.51,23.52a12,12,0,0,0,17-17L113,96l15-15,23.52,23.52a12,12,0,0,0,17-17L145,64l26.35-26.34,47,47Z"/></symbol>
+<symbol id="b-arrow-square-out" viewBox="0 0 256 256"><path d="M228,104a12,12,0,0,1-24,0V69l-59.51,59.51a12,12,0,0,1-17-17L187,52H152a12,12,0,0,1,0-24h64a12,12,0,0,1,12,12Zm-44,24a12,12,0,0,0-12,12v64H52V84h64a12,12,0,0,0,0-24H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V140A12,12,0,0,0,184,128Z"/></symbol>
+<symbol id="sym-logo-peq" viewBox="0 0 40 48"><g stroke-width="3.9" stroke-linejoin="round" stroke-linecap="round"><path class="lg-piernas" d="M14 32 L 11.5 39 M26 32 L 28.5 39"/><path class="lg-zapato" d="M4 39 L 15 38.5 L 16 46 L 3.5 46 Z"/><path class="lg-zapato" d="M25 38.5 L 36 39 L 36.5 46 L 24 46 Z"/><path class="lg-cara" d="M20.5 2.5 C 29.5 2.5, 36.5 9, 36 18 C 35.5 26.5, 28.5 33, 20 32.8 C 11 32.5, 4.2 26, 4.5 17.5 C 4.8 9, 11.5 2.5, 20.5 2.5 Z"/><circle class="lg-ojo" cx="16.5" cy="14.5" r="2"/><circle class="lg-ojo" cx="26" cy="14" r="2"/><path class="lg-boca" d="M14.5 20.5 Q 21 26 28 20"/></g></symbol>
+</svg>
+
+<main class="doc">
+  <header class="doc-cab">
+    <p class="rotulo">Cortita y al pie · paso 6 · v2.0 «sport» · 06-12-2026</p>
+    <h1 class="doc-t u-mt2">Design system v2.0: muestra para elegir</h1>
+    <p class="doc-nota u-mt3">Esto es una muestra, no la web. Productos, marcas y precios son de ejemplo ("00,00 €"); no hay fotos: cada hueco marcado "Foto" describe la foto prevista (banco gratuito, sin marcas). En cada componente se ve lo actual (v1.4) al lado de lo nuevo (v2.0). Detalle y preguntas en <code>docs/pipeline/06-design-system.md</code>.</p>
+    <nav class="u-mt4" aria-label="Índice de la muestra"><ul class="doc-indice">
+      <li><a href="#tipos">A. Tipografías</a></li><li><a href="#color">B. Color y contrastes</a></li><li><a href="#lado">C. Actual y nuevo</a></li><li><a href="#pagina">D. Página de ejemplo</a></li>
+    </ul></nav>
+    <div class="selector-fuente">
+      <span class="rotulo" id="sel-f">Ver toda la muestra con</span>
+      <div class="segmentado" role="group" aria-labelledby="sel-f">
+        <button class="btn btn--m" type="button" data-fuente="jakarta" aria-pressed="true"><span class="btn-t">Plus Jakarta Sans</span></button>
+        <button class="btn btn--m" type="button" data-fuente="outfit" aria-pressed="false"><span class="btn-t">Outfit</span></button>
+        <button class="btn btn--m" type="button" data-fuente="urbanist" aria-pressed="false"><span class="btn-t">Urbanist</span></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= A. TIPOGRAFÍAS ================= -->
+  <section class="doc-sec" id="tipos" aria-labelledby="tipos-t">
+    <h2 id="tipos-t">A. Tipografías: tres candidatas parecidas a Gilroy</h2>
+    <p class="u-mt3">Las tres son gratuitas (licencia SIL Open Font License, Google Fonts). Cada una con los mismos textos: titular en mayúsculas a 800 y a 700, menú, marca, nombre de producto, cifras y un párrafo, a tamaño de móvil (375 px) y de escritorio (1280 px). Las cifras son de muestra, no son precios.</p>
+    <article class="tipo f-jakarta" aria-labelledby="tipo-jakarta">
+      <div class="tipo-cab"><h3 class="tipo-n" id="tipo-jakarta">Plus Jakarta Sans</h3><span class="etq etq--invertida">Recomendada</span></div>
+      <p class="tipo-datos">Pesos 200-800. Ojo (altura de la x) grande: 0,54 del cuerpo, la mayor de las tres, así que el texto largo se lee mejor a 15-16 px. Tiene cifras tabulares (tnum): los precios no bailan de ancho. Tildes y la tilde de la Ñ caben dentro de la altura de línea en mayúsculas. Algo menos geométrica que Gilroy.</p>
+      <div class="tipo-cajas">
+      <div class="caja caja--movil"><span class="rotulo">Móvil · 375 px</span>
+        <p class="m-tit">Fútbol sin rodeos.</p>
+        <p class="m-tit7">Botas para niños y niñas</p>
+        <p class="m-tit7">Guía de tallas: ¿qué balón le toca?</p>
+        <p class="m-menu"><span>Regalos</span><span>Botas</span><span>Fútbol sala</span><span>Balones</span><span>Guantes de portero</span><span>Guías</span></p>
+        <div class="m-prod"><span class="tesela-marca">Marca de ejemplo</span><span class="tesela-n">Bota de ejemplo para césped artificial, de niño</span><span class="precio">00,00 €</span></div>
+        <p class="m-cifras" aria-label="Cifras de muestra"><span>Cifras</span><span>0123456789</span><span>Muestra</span><span>11,11 €</span><span>Muestra</span><span>88,88 €</span></p>
+        <p class="m-parr">Antes de elegir, mira en qué campo juega: césped natural, césped artificial, tierra o pista. Cada superficie pide una suela distinta, y acertar con ella importa más que la marca. Si no lo tienes claro, el asistente te hace cuatro preguntas y te enseña las que encajan.</p>
+      </div>
+      <div class="caja caja--esc"><span class="rotulo">Escritorio · 1280 px</span>
+        <p class="m-tit">Fútbol sin rodeos.</p>
+        <p class="m-tit7">Botas para niños y niñas</p>
+        <p class="m-tit7">Guía de tallas: ¿qué balón le toca?</p>
+        <p class="m-menu"><span>Regalos</span><span>Botas</span><span>Fútbol sala</span><span>Balones</span><span>Guantes de portero</span><span>Guías</span></p>
+        <div class="m-prod"><span class="tesela-marca">Marca de ejemplo</span><span class="tesela-n">Bota de ejemplo para césped artificial, de niño</span><span class="precio">00,00 €</span></div>
+        <p class="m-cifras" aria-label="Cifras de muestra"><span>Cifras</span><span>0123456789</span><span>Muestra</span><span>11,11 €</span><span>Muestra</span><span>88,88 €</span></p>
+        <p class="m-parr">Antes de elegir, mira en qué campo juega: césped natural, césped artificial, tierra o pista. Cada superficie pide una suela distinta, y acertar con ella importa más que la marca. Si no lo tienes claro, el asistente te hace cuatro preguntas y te enseña las que encajan.</p>
+      </div>
+      </div>
+    </article>
+    <article class="tipo f-outfit" aria-labelledby="tipo-outfit">
+      <div class="tipo-cab"><h3 class="tipo-n" id="tipo-outfit">Outfit</h3><span class="etq">Alternativa</span></div>
+      <p class="tipo-datos">Pesos 100-900. La más geométrica y la que más recuerda a Gilroy en titulares. Ojo pequeño: 0,46 del cuerpo, así que el texto largo se ve más pequeño y apretado al mismo tamaño. Tiene cifras tabulares (tnum).</p>
+      <div class="tipo-cajas">
+      <div class="caja caja--movil"><span class="rotulo">Móvil · 375 px</span>
+        <p class="m-tit">Fútbol sin rodeos.</p>
+        <p class="m-tit7">Botas para niños y niñas</p>
+        <p class="m-tit7">Guía de tallas: ¿qué balón le toca?</p>
+        <p class="m-menu"><span>Regalos</span><span>Botas</span><span>Fútbol sala</span><span>Balones</span><span>Guantes de portero</span><span>Guías</span></p>
+        <div class="m-prod"><span class="tesela-marca">Marca de ejemplo</span><span class="tesela-n">Bota de ejemplo para césped artificial, de niño</span><span class="precio">00,00 €</span></div>
+        <p class="m-cifras" aria-label="Cifras de muestra"><span>Cifras</span><span>0123456789</span><span>Muestra</span><span>11,11 €</span><span>Muestra</span><span>88,88 €</span></p>
+        <p class="m-parr">Antes de elegir, mira en qué campo juega: césped natural, césped artificial, tierra o pista. Cada superficie pide una suela distinta, y acertar con ella importa más que la marca. Si no lo tienes claro, el asistente te hace cuatro preguntas y te enseña las que encajan.</p>
+      </div>
+      <div class="caja caja--esc"><span class="rotulo">Escritorio · 1280 px</span>
+        <p class="m-tit">Fútbol sin rodeos.</p>
+        <p class="m-tit7">Botas para niños y niñas</p>
+        <p class="m-tit7">Guía de tallas: ¿qué balón le toca?</p>
+        <p class="m-menu"><span>Regalos</span><span>Botas</span><span>Fútbol sala</span><span>Balones</span><span>Guantes de portero</span><span>Guías</span></p>
+        <div class="m-prod"><span class="tesela-marca">Marca de ejemplo</span><span class="tesela-n">Bota de ejemplo para césped artificial, de niño</span><span class="precio">00,00 €</span></div>
+        <p class="m-cifras" aria-label="Cifras de muestra"><span>Cifras</span><span>0123456789</span><span>Muestra</span><span>11,11 €</span><span>Muestra</span><span>88,88 €</span></p>
+        <p class="m-parr">Antes de elegir, mira en qué campo juega: césped natural, césped artificial, tierra o pista. Cada superficie pide una suela distinta, y acertar con ella importa más que la marca. Si no lo tienes claro, el asistente te hace cuatro preguntas y te enseña las que encajan.</p>
+      </div>
+      </div>
+    </article>
+    <article class="tipo f-urbanist" aria-labelledby="tipo-urbanist">
+      <div class="tipo-cab"><h3 class="tipo-n" id="tipo-urbanist">Urbanist</h3><span class="etq">Alternativa</span></div>
+      <p class="tipo-datos">Pesos 100-900. Geométrica, de ojo medio (0,50 del cuerpo). No trae cifras tabulares (sin tnum): en precios y tablas las cifras cambian de ancho y no se alinean.</p>
+      <div class="tipo-cajas">
+      <div class="caja caja--movil"><span class="rotulo">Móvil · 375 px</span>
+        <p class="m-tit">Fútbol sin rodeos.</p>
+        <p class="m-tit7">Botas para niños y niñas</p>
+        <p class="m-tit7">Guía de tallas: ¿qué balón le toca?</p>
+        <p class="m-menu"><span>Regalos</span><span>Botas</span><span>Fútbol sala</span><span>Balones</span><span>Guantes de portero</span><span>Guías</span></p>
+        <div class="m-prod"><span class="tesela-marca">Marca de ejemplo</span><span class="tesela-n">Bota de ejemplo para césped artificial, de niño</span><span class="precio">00,00 €</span></div>
+        <p class="m-cifras" aria-label="Cifras de muestra"><span>Cifras</span><span>0123456789</span><span>Muestra</span><span>11,11 €</span><span>Muestra</span><span>88,88 €</span></p>
+        <p class="m-parr">Antes de elegir, mira en qué campo juega: césped natural, césped artificial, tierra o pista. Cada superficie pide una suela distinta, y acertar con ella importa más que la marca. Si no lo tienes claro, el asistente te hace cuatro preguntas y te enseña las que encajan.</p>
+      </div>
+      <div class="caja caja--esc"><span class="rotulo">Escritorio · 1280 px</span>
+        <p class="m-tit">Fútbol sin rodeos.</p>
+        <p class="m-tit7">Botas para niños y niñas</p>
+        <p class="m-tit7">Guía de tallas: ¿qué balón le toca?</p>
+        <p class="m-menu"><span>Regalos</span><span>Botas</span><span>Fútbol sala</span><span>Balones</span><span>Guantes de portero</span><span>Guías</span></p>
+        <div class="m-prod"><span class="tesela-marca">Marca de ejemplo</span><span class="tesela-n">Bota de ejemplo para césped artificial, de niño</span><span class="precio">00,00 €</span></div>
+        <p class="m-cifras" aria-label="Cifras de muestra"><span>Cifras</span><span>0123456789</span><span>Muestra</span><span>11,11 €</span><span>Muestra</span><span>88,88 €</span></p>
+        <p class="m-parr">Antes de elegir, mira en qué campo juega: césped natural, césped artificial, tierra o pista. Cada superficie pide una suela distinta, y acertar con ella importa más que la marca. Si no lo tienes claro, el asistente te hace cuatro preguntas y te enseña las que encajan.</p>
+      </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= B. COLOR ================= -->
+  <section class="doc-sec" id="color" aria-labelledby="color-t">
+    <h2 id="color-t">B. Color: negro, blanco y verde de acento</h2>
+    <p class="u-mt3">Sin fondos de color: blanco para casi todo, negro para lo especial (pie, avisos, tarjetas editoriales, bloques destacados) y fotos con velo. El verde es el único acento; el rojo, solo para errores.</p>
+    <div class="paleta u-mt6">
+      <div class="muestra-color" style="--c:#111111"><i></i><div><b>#111111</b>Tinta: texto, botones, negro</div></div>
+      <div class="muestra-color" style="--c:#FFFFFF"><i></i><div><b>#FFFFFF</b>Papel: fondo</div></div>
+      <div class="muestra-color" style="--c:#F2F2F2"><i></i><div><b>#F2F2F2</b>Fondo sutil: imagen de producto, esqueleto</div></div>
+      <div class="muestra-color" style="--c:#595959"><i></i><div><b>#595959</b>Texto secundario</div></div>
+      <div class="muestra-color" style="--c:#767676"><i></i><div><b>#767676</b>Borde de controles (1 px)</div></div>
+      <div class="muestra-color" style="--c:#D6D6D6"><i></i><div><b>#D6D6D6</b>Separador decorativo</div></div>
+      <div class="muestra-color" style="--c:#22B35B"><i></i><div><b>#22B35B</b>Verde vivo: solo sobre negro</div></div>
+      <div class="muestra-color" style="--c:#198443"><i></i><div><b>#198443</b>Verde de interfaz sobre blanco</div></div>
+      <div class="muestra-color" style="--c:#0A6A30"><i></i><div><b>#0A6A30</b>Verde para texto</div></div>
+      <div class="muestra-color" style="--c:#BDBDBD"><i></i><div><b>#BDBDBD</b>Texto secundario sobre negro</div></div>
+      <div class="muestra-color" style="--c:#B42318"><i></i><div><b>#B42318</b>Error (solo errores)</div></div>
+      <div class="muestra-color" style="--c:#FBF3F2"><i></i><div><b>#FBF3F2</b>Campo con error enfocado</div></div>
+    </div>
+    <h3 class="doc-sub">Contrastes de los pares que se usan (fórmula WCAG)</h3>
+    <div class="tabla-scroll" tabindex="0" role="region" aria-label="Tabla de contrastes">
+    <table>
+      <thead><tr><th scope="col">Par (texto o elemento / fondo)</th><th scope="col">Ratio</th><th scope="col">Texto normal (4,5)</th><th scope="col">Texto grande y UI (3)</th><th scope="col">Uso</th></tr></thead>
+      <tbody>
+        <tr><td><span class="par" style="--fg:#111111;--bg:#FFFFFF">#111111 / #FFFFFF</span></td><td class="num">18,88:1</td><td>✓</td><td>✓</td><td>Texto, botón de contorno, foco</td></tr>
+        <tr><td><span class="par" style="--fg:#FFFFFF;--bg:#111111">#FFFFFF / #111111</span></td><td class="num">18,88:1</td><td>✓</td><td>✓</td><td>Botón primario, pie, modal, tarjeta editorial, bloque negro; foco sobre negro</td></tr>
+        <tr><td><span class="par" style="--fg:#111111;--bg:#F2F2F2">#111111 / #F2F2F2</span></td><td class="num">16,87:1</td><td>✓</td><td>✓</td><td>Texto y etiquetas sobre gris</td></tr>
+        <tr><td><span class="par" style="--fg:#FFFFFF;--bg:#333333">#FFFFFF / #333333</span></td><td class="num">12,63:1</td><td>✓</td><td>✓</td><td>Botón primario al pasar el ratón</td></tr>
+        <tr><td><span class="par" style="--fg:#595959;--bg:#FFFFFF">#595959 / #FFFFFF</span></td><td class="num">7,00:1</td><td>✓</td><td>✓</td><td>Texto secundario, marca, migas</td></tr>
+        <tr><td><span class="par" style="--fg:#595959;--bg:#F2F2F2">#595959 / #F2F2F2</span></td><td class="num">6,26:1</td><td>✓</td><td>✓</td><td>Hueco "Producto", texto sobre gris</td></tr>
+        <tr><td><span class="par" style="--fg:#BDBDBD;--bg:#111111">#BDBDBD / #111111</span></td><td class="num">10,05:1</td><td>✓</td><td>✓</td><td>Texto secundario sobre negro</td></tr>
+        <tr><td><span class="par" style="--fg:#22B35B;--bg:#111111">#22B35B / #111111</span></td><td class="num">6,89:1</td><td>✓</td><td>✓</td><td>Rótulos verdes sobre negro</td></tr>
+        <tr><td><span class="par" style="--fg:#0A6A30;--bg:#FFFFFF">#0A6A30 / #FFFFFF</span></td><td class="num">6,74:1</td><td>✓</td><td>✓</td><td>Texto verde ("Disponible")</td></tr>
+        <tr><td><span class="par" style="--fg:#0A6A30;--bg:#F2F2F2">#0A6A30 / #F2F2F2</span></td><td class="num">6,02:1</td><td>✓</td><td>✓</td><td>Texto verde sobre gris</td></tr>
+        <tr><td><span class="par" style="--fg:#198443;--bg:#FFFFFF">#198443 / #FFFFFF</span></td><td class="num">4,75:1</td><td>✓</td><td>✓</td><td>Regla de "Respuesta corta", foco B (solo interfaz)</td></tr>
+        <tr><td><span class="par-ui"><i style="--fg:#198443;--bg:#111111"></i>#198443 / #111111</span></td><td class="num">3,98:1</td><td>✗</td><td>✓</td><td>Foco B junto al botón negro (solo interfaz)</td></tr>
+        <tr><td><span class="par" style="--fg:#767676;--bg:#FFFFFF">#767676 / #FFFFFF</span></td><td class="num">4,54:1</td><td>✓</td><td>✓</td><td>Borde de campos y filtros (1 px)</td></tr>
+        <tr><td><span class="par-ui"><i style="--fg:#767676;--bg:#F2F2F2"></i>#767676 / #F2F2F2</span></td><td class="num">4,06:1</td><td>✗</td><td>✓</td><td>Borde de control sobre gris</td></tr>
+        <tr><td><span class="par" style="--fg:#B42318;--bg:#FFFFFF">#B42318 / #FFFFFF</span></td><td class="num">6,57:1</td><td>✓</td><td>✓</td><td>Error</td></tr>
+        <tr><td><span class="par" style="--fg:#B42318;--bg:#FBF3F2">#B42318 / #FBF3F2</span></td><td class="num">6,01:1</td><td>✓</td><td>✓</td><td>Error en campo enfocado</td></tr>
+        <tr><td><span class="par" style="--fg:#FFFFFF;--bg:#737373">#FFFFFF / #737373</span></td><td class="num">4,74:1</td><td>✓</td><td>✓</td><td>Texto sobre foto: peor caso con velo del 55 %</td></tr>
+        <tr><td><span class="par-ui"><i style="--fg:#22B35B;--bg:#FFFFFF"></i>#22B35B / #FFFFFF</span></td><td class="num">2,74:1</td><td>✗</td><td>✗</td><td>Prohibido como texto o icono sobre blanco</td></tr>
+        <tr><td><span class="par-ui"><i style="--fg:#D6D6D6;--bg:#FFFFFF"></i>#D6D6D6 / #FFFFFF</span></td><td class="num">1,45:1</td><td>✗</td><td>✗</td><td>Solo separador decorativo</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <h3 class="doc-sub">Velo de foto: el peor caso</h3>
+    <div class="comparar">
+      <div class="velo-demo" data-fondo-peor="#737373"><p>Texto blanco sobre un píxel blanco con el velo mínimo (55 % de negro): 4,76:1. Cumple AA para cualquier tamaño.</p></div>
+      <p class="nota-demo">El velo de las fotos nunca baja del 55 % de negro donde hay texto y llega al 78 % abajo, donde van los títulos. Así el texto blanco cumple 4,5:1 aunque la foto tenga zonas blancas. Con un 45 % solo llegaría a 3,35:1 (vale únicamente para texto grande), así que no se usa: una sola regla para todos los tamaños. Verde sobre foto: no (sobre el peor caso da 1,7:1).</p>
+    </div>
+  </section>
+
+  <!-- ================= C. LADO A LADO ================= -->
+  <section class="doc-sec" id="lado" aria-labelledby="lado-t">
+    <h2 id="lado-t">C. Lo actual (v1.4) y lo nuevo (v2.0), lado a lado</h2>
+    <p class="u-mt3">Mismo componente, mismo comportamiento; cambia la forma. Los estados de foco se muestran fijos (marcados "foco") para poder compararlos; en la web aparecen al usar el teclado.</p>
+
+    <h3 class="doc-sub">Botones</h3>
+    <div class="comparar">
+      <figure class="lado a"><figcaption class="rotulo">Actual · píldora, borde 2 px</figcaption>
+        <div class="fila-demo"><button class="a-btn a-btn--p" type="button">Ver en la tienda</button><button class="a-btn" type="button">Comparar</button></div>
+        <div class="fila-demo"><button class="a-btn a-btn--p es-foco" type="button" tabindex="-1">Foco naranja</button><button class="a-btn es-foco" type="button" tabindex="-1">Foco</button><button class="a-btn a-btn--m" type="button">Tamaño M</button></div>
+      </figure>
+      <figure class="lado lado--nuevo"><figcaption class="rotulo">Nuevo · esquinas rectas, borde 1 px</figcaption>
+        <div class="fila-demo"><a class="btn btn--primario" href="#lado"><span class="btn-t">Ver en la tienda</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-square-out"/></svg></a><button class="btn btn--secundario" type="button"><span class="btn-t">Comparar</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrows-left-right"/></svg></button></div>
+        <div class="fila-demo"><button class="btn btn--primario es-foco" type="button" tabindex="-1"><span class="btn-t">Foco A</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></button><button class="btn btn--primario es-foco-b" type="button" tabindex="-1"><span class="btn-t">Foco B</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></button><button class="btn btn--secundario es-foco" type="button" tabindex="-1"><span class="btn-t">Foco</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></button></div>
+        <div class="fila-demo"><button class="btn btn--m" type="button"><span class="btn-t">Tamaño M</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></button><button class="btn btn--s" type="button"><span class="btn-t">Tamaño S</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></button><button class="btn btn--m" type="button" aria-disabled="true"><span class="btn-t">Desactivado</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></button></div>
+        <div class="fila-demo marco-oscuro u-mt3"><a class="btn btn--claro" href="#lado"><span class="btn-t">Ver regalos</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></a><button class="btn btn--contorno-claro" type="button"><span class="btn-t">Cancelar</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-x"/></svg></button><button class="btn btn--claro es-foco" type="button" tabindex="-1"><span class="btn-t">Foco</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></button></div>
+        <p class="nota-demo">Texto en minúscula, 15 px y 600, como los botones de la referencia. El icono entra por la derecha en un hueco reservado (pasa el ratón): el botón no cambia de ancho. Foco A (recomendado): anillo negro de 2 px separado 2 px del botón relleno. Foco B: línea verde #198443 de 4 px. En los botones de contorno, el borde pasa a 4 px negros.</p>
+      </figure>
+    </div>
+
+    <h3 class="doc-sub">Campos</h3>
+    <div class="comparar">
+      <figure class="lado a"><figcaption class="rotulo">Actual · píldora, fondo verde al enfocar</figcaption>
+        <label class="campo"><span class="campo-l">Buscar en <span data-marca>Cortita y al pie</span></span><input class="a-campo-i" type="text" placeholder="Botas, balones, regalos…"></label>
+        <div class="u-mt3"><input class="a-campo-i es-foco" type="text" value="Botas de niño" aria-label="Campo enfocado (actual)" tabindex="-1"></div>
+      </figure>
+      <figure class="lado lado--nuevo"><figcaption class="rotulo">Nuevo · rectángulo, borde gris 1 px, sin fondo de color</figcaption>
+        <form class="buscador" role="search" action="#lado"><label class="sr" for="bus-n">Buscar en <span data-marca>Cortita y al pie</span></label><input class="campo-i" id="bus-n" type="search" placeholder="Botas, balones, regalos…"><button class="boton-icono" type="submit" aria-label="Buscar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-magnifying-glass"/></svg></button></form>
+        <div class="u-mt3"><input class="campo-i es-foco" type="text" value="Botas de niño" aria-label="Campo enfocado (nuevo)" tabindex="-1"></div>
+        <div class="campo campo--error u-mt3"><label class="campo-l" for="cor-n">Correo</label><input class="campo-i es-foco" id="cor-n" type="email" value="nombre@" aria-invalid="true" aria-describedby="cor-n-e" tabindex="-1"><p class="campo-err" id="cor-n-e"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-warning-circle"/></svg>Escribe un correo válido.</p></div>
+      </figure>
+    </div>
+
+    <h3 class="doc-sub">Filtros (listado)</h3>
+    <div class="comparar">
+      <figure class="lado a"><figcaption class="rotulo">Actual · segmentado y chips en píldora</figcaption>
+        <div class="a-seg"><button class="a-btn a-btn--m" type="button">Filtrar</button><button class="a-btn a-btn--m" type="button">Ordenar</button><button class="a-btn a-btn--m" type="button">Comparar</button></div>
+        <div class="fila-demo u-mt3"><span class="a-chip">Césped artificial ✕</span><span class="a-chip">Hasta 30 € ✕</span><span class="a-chip a-chip--c">Quitar todos</span></div>
+      </figure>
+      <figure class="lado lado--nuevo"><figcaption class="rotulo">Nuevo · botones rectos con borde gris y flecha</figcaption>
+        <div class="fila-demo"><button class="filtro filtro--todos" type="button"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-sliders-horizontal"/></svg>Filtrar</button><button class="filtro" type="button">Ordenar<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-caret-down"/></svg></button><button class="filtro" type="button">Comparar<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrows-left-right"/></svg></button></div>
+        <ul class="chips u-mt3" aria-label="Filtros activos"><li><button class="chip" type="button" aria-label="Quitar filtro: Césped artificial">Césped artificial<svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-x"/></svg></button></li><li><button class="chip" type="button" aria-label="Quitar filtro: Hasta 30 €">Hasta 30 €<svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-x"/></svg></button></li><li><button class="chip chip--contorno" type="button">Quitar todos</button></li></ul>
+        <p class="nota-demo">Misma estructura aprobada (Filtrar · Ordenar · Comparar, y lo aplicado en una línea): "Filtrar" en negro relleno como el "Todos los filtros" de la referencia; el resto con borde gris de 1 px (#767676, 4,54:1) y flecha.</p>
+      </figure>
+    </div>
+
+    <h3 class="doc-sub">Etiquetas</h3>
+    <div class="comparar">
+      <figure class="lado a"><figcaption class="rotulo">Actual · píldora con tinte de color</figcaption>
+        <div class="fila-demo"><span class="a-etq a-etq--n">Hay que saber su talla</span><span class="a-etq a-etq--v">Elige según su edad</span><span class="a-etq">Césped artificial</span></div>
+      </figure>
+      <figure class="lado lado--nuevo"><figcaption class="rotulo">Nuevo · rectángulo gris, sin color</figcaption>
+        <div class="fila-demo"><span class="etq"><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-ruler"/></svg>Hay que saber su talla</span><span class="etq">Elige según su edad</span><span class="etq">Césped artificial</span><span class="etq etq--invertida">Ejemplo</span></div>
+        <p class="nota-demo">12 px, peso 600, en minúscula (son frases; en mayúsculas se leerían peor). El color ya no distingue tipos: lo hace el texto, como antes.</p>
+      </figure>
+    </div>
+
+    <h3 class="doc-sub">Tarjeta de producto</h3>
+    <div class="comparar">
+      <figure class="lado a"><figcaption class="rotulo">Actual</figcaption>
+        <div class="comparar">
+          <div><div class="a-tesela-img"><span class="hueco-producto">Producto</span></div><p class="a-tesela-n">Bota de ejemplo para césped artificial</p><p class="nota-demo">Agarre para césped artificial</p><p class="u-mt2"><span class="a-etq a-etq--n">Hay que saber su talla</span></p><p class="a-precio u-mt2">00,00 €</p></div>
+        </div>
+      </figure>
+      <figure class="lado lado--nuevo"><figcaption class="rotulo">Nuevo · imagen cuadrada sobre gris, marca en mayúsculas</figcaption>
+        <div class="comparar">
+          <article class="tesela"><div class="tesela-img"><span class="hueco-producto">Producto</span><button class="boton-icono tesela-guardar" type="button" aria-label="Guardar en mi lista: Bota de ejemplo" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-heart"/></svg></button></div><p class="tesela-marca">Marca de ejemplo</p><h4 class="tesela-n"><a href="#lado">Bota de ejemplo para césped artificial</a></h4><p class="tesela-motivo">Agarre para césped artificial</p><div class="tesela-pie"><span class="precio">00,00 €</span><span class="comprobado"><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-clock"/></svg><span class="sr">Precio comprobado hoy</span></span><span class="etq"><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-ruler"/></svg>Hay que saber su talla</span></div></article>
+        </div>
+      </figure>
+    </div>
+
+    <h3 class="doc-sub">Drawer (acciones por la derecha; filtros y "Tus respuestas" por la izquierda)</h3>
+    <div class="comparar">
+      <figure class="lado a"><figcaption class="rotulo">Actual</figcaption>
+        <div class="mini-pantalla" aria-hidden="true"><p class="mini-fondo">Página</p><div class="mini-velo"></div>
+          <div class="a-mini-drawer"><div class="drawer-cab"><p class="drawer-t">Ordenar</p><span class="a-carr-btn">✕</span></div><div class="drawer-cuerpo"><ul class="opcion-lista"><li>Nuestro orden</li><li>Precio: de menor a mayor</li><li>Precio: de mayor a menor</li></ul></div><div class="drawer-pie"><span class="a-btn a-btn--p">Aplicar</span></div></div>
+        </div>
+      </figure>
+      <figure class="lado lado--nuevo"><figcaption class="rotulo">Nuevo · panel recto, título en mayúsculas</figcaption>
+        <div class="comparar">
+          <div class="mini-pantalla" aria-hidden="true"><p class="mini-fondo">Página</p><div class="mini-velo"></div>
+            <div class="drawer"><div class="drawer-cab"><p class="drawer-t">Ordenar</p><span class="boton-icono"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-x"/></svg></span></div><div class="drawer-cuerpo"><ul class="opcion-lista"><li>Nuestro orden<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-check"/></svg></li><li>Precio: de menor a mayor</li><li>Precio: de mayor a menor</li></ul></div><div class="drawer-pie"><span class="btn btn--primario"><span class="btn-t">Aplicar</span></span></div></div>
+          </div>
+          <div class="mini-pantalla" aria-hidden="true"><p class="mini-fondo">Página</p><div class="mini-velo"></div>
+            <div class="drawer drawer--izq"><div class="drawer-cab"><p class="drawer-t">Filtrar</p><span class="boton-icono"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-x"/></svg></span></div><div class="drawer-cuerpo"><ul class="opcion-lista"><li>Superficie<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-caret-down"/></svg></li><li>Talla<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-caret-down"/></svg></li><li>Precio<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-caret-down"/></svg></li></ul></div><div class="drawer-pie"><span class="btn btn--secundario btn--m"><span class="btn-t">Quitar</span></span><span class="btn btn--primario btn--m"><span class="btn-t">Ver 12</span></span></div></div>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <h3 class="doc-sub">Modal de aviso (fondo oscuro)</h3>
+    <div class="comparar">
+      <figure class="lado a"><figcaption class="rotulo">Actual</figcaption>
+        <div class="mini-pantalla" aria-hidden="true"><p class="mini-fondo">Página</p><div class="mini-velo"></div>
+          <div class="a-modal"><p class="a-titulo">¿Empezar de nuevo?</p><p class="u-mt2">Se borran tus respuestas.</p><div class="a-seg u-mt4"><span class="a-btn a-btn--m a-btn--blanco">Cancelar</span><span class="a-btn a-btn--m a-btn--cb">Sí, empezar</span></div></div>
+        </div>
+      </figure>
+      <figure class="lado lado--nuevo"><figcaption class="rotulo">Nuevo · negro, recto, foco blanco</figcaption>
+        <div class="mini-pantalla" aria-hidden="true"><p class="mini-fondo">Página</p><div class="mini-velo"></div>
+          <div class="modal"><p class="modal-t">¿Empezar de nuevo?</p><p>Se borran tus respuestas.</p><div class="segmentado"><span class="btn btn--claro btn--m es-foco"><span class="btn-t">Cancelar</span></span><span class="btn btn--contorno-claro btn--m"><span class="btn-t">Sí, empezar</span></span></div></div>
+        </div>
+      </figure>
+    </div>
+
+    <h3 class="doc-sub">Migas (única navegación hacia atrás)</h3>
+    <div class="comparar">
+      <figure class="lado a"><figcaption class="rotulo">Actual · 13 px, minúscula</figcaption>
+        <p class="a-migas"><a href="#lado">Inicio</a> / <a href="#lado">Botas de fútbol</a> / <span>Para niños y niñas</span></p>
+      </figure>
+      <figure class="lado lado--nuevo"><figcaption class="rotulo">Nuevo · 12 px, mayúsculas finas</figcaption>
+        <nav class="migas" aria-label="Migas de pan (ejemplo)"><ol><li><a href="#lado">Inicio</a></li><li><a href="#lado">Botas de fútbol</a></li><li><span aria-current="page">Para niños y niñas</span></li></ol></nav>
+      </figure>
+    </div>
+
+    <h3 class="doc-sub">Carrusel (un solo componente)</h3>
+    <div class="comparar">
+      <figure class="lado a"><figcaption class="rotulo">Actual · flechas en círculo, posición en texto</figcaption>
+        <ul class="a-carr" aria-hidden="true"><li><p class="a-titulo">Para 5 a 7 años</p><p class="nota-demo">Ideas por edad</p></li><li><p class="a-titulo">Para 8 a 10 años</p><p class="nota-demo">Ideas por edad</p></li><li><p class="a-titulo">Para 11 y 12 años</p><p class="nota-demo">Ideas por edad</p></li></ul>
+        <div class="a-carr-pie"><span>1 a 3 de 8</span><span class="fila-demo"><span class="a-carr-btn">‹</span><span class="a-carr-btn">›</span></span></div>
+      </figure>
+      <figure class="lado lado--nuevo"><figcaption class="rotulo">Nuevo · flechas cuadradas, barra de progreso fina</figcaption>
+        <section class="carrusel" data-carrusel aria-roledescription="carrusel" aria-labelledby="carr-1">
+          <div class="carrusel-cab"><h4 class="seccion-t" id="carr-1">Ideas por edad y para quién</h4></div>
+          <ul class="carrusel-pista">
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para 5 a 7 años<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas por edad</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para 8 a 10 años<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas por edad</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para 11 y 12 años<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas por edad</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para adolescentes<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas por edad</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para niñas futboleras<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas para ella</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para su entrenador<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas por precio</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para un árbitro<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas por precio</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Regalos de fútbol baratos<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Hasta 10, entre 10 y 20 y entre 20 y 40 €</span></a></li>
+          </ul>
+          <div class="carrusel-pie"><span class="carrusel-pos">1–4 / 8</span><span class="carrusel-progreso" aria-hidden="true"><span></span></span><div class="carrusel-ctrl"><button class="boton-icono boton-icono--borde" type="button" data-ant aria-label="Anterior"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-caret-left"/></svg></button><button class="boton-icono boton-icono--borde" type="button" data-sig aria-label="Siguiente"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-caret-right"/></svg></button></div></div>
+          <p class="sr" role="status"></p>
+        </section>
+      </figure>
+    </div>
+    <div class="comparar u-mt4">
+      <figure class="lado lado--nuevo bloque-negro"><figcaption class="rotulo">Nuevo · el que avanza solo (opción A: barra + "01 / 08" + pausa)</figcaption>
+        <section class="carrusel carrusel--auto" data-carrusel data-auto="5000" aria-roledescription="carrusel" aria-labelledby="carr-2">
+          <div class="carrusel-cab"><h4 class="seccion-t" id="carr-2">Ideas por edad y para quién</h4></div>
+          <ul class="carrusel-pista">
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para 5 a 7 años<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas por edad</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para 8 a 10 años<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas por edad</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para 11 y 12 años<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas por edad</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para adolescentes<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas por edad</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para niñas futboleras<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas para ella</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para su entrenador<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas por precio</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Para un árbitro<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Ideas por precio</span></a></li>
+          <li><a class="coleccion" href="#lado"><span class="coleccion-t">Regalos de fútbol baratos<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></span><span class="coleccion-d">Hasta 10, entre 10 y 20 y entre 20 y 40 €</span></a></li>
+          </ul>
+          <div class="carrusel-pie"><span class="carrusel-pos">1–4 / 8</span><span class="carrusel-progreso" aria-hidden="true"><span></span></span><div class="carrusel-ctrl"><button class="boton-icono boton-icono--borde" type="button" data-pausa aria-label="Pausar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-pause"/></svg></button><button class="boton-icono boton-icono--borde" type="button" data-ant aria-label="Anterior"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-caret-left"/></svg></button><button class="boton-icono boton-icono--borde" type="button" data-sig aria-label="Siguiente"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-caret-right"/></svg></button></div></div>
+          <p class="sr" role="status"></p>
+        </section>
+      </figure>
+      <figure class="lado lado--nuevo bloque-negro"><figcaption class="rotulo">Opción B: pestañas numeradas como la referencia</figcaption>
+        <ul class="pestanas" aria-hidden="true"><li class="pestana pestana--activa"><b>01</b>5 a 7 años</li><li class="pestana"><b>02</b>8 a 10 años</li><li class="pestana"><b>03</b>11 y 12 años</li><li class="pestana"><b>04</b>Adolescentes</li></ul>
+        <p class="nota-demo">Cada pestaña sería un botón más ("ir a la idea 3"): es un control nuevo, por eso se pregunta.</p>
+      </figure>
+    </div>
+
+    <h3 class="doc-sub">Cabecera y logo</h3>
+    <div class="comparar">
+      <figure class="lado a"><figcaption class="rotulo">Actual · cabecera verde, dibujo + nombre</figcaption>
+        <div class="a-cab"><svg class="a-logo-peq" viewBox="0 0 40 48" aria-hidden="true"><use href="#sym-logo-peq"/></svg><span class="a-titulo" data-marca>Cortita y al pie</span></div>
+      </figure>
+      <figure class="lado lado--nuevo"><figcaption class="rotulo">Nuevo · blanca, solo el nombre (caja normal y mayúsculas)</figcaption>
+        <p><a class="logo" href="#lado"><span data-marca>Cortita y al pie</span><span class="sr">, inicio</span></a></p>
+        <p><a class="logo logo--mayus" href="#lado"><span data-marca>Cortita y al pie</span><span class="sr">, inicio</span></a></p>
+        <div class="marco-oscuro u-mt3"><a class="logo" href="#lado"><span data-marca>Cortita y al pie</span><span class="sr">, inicio</span></a></div>
+        <p class="nota-demo">El texto sale de la configuración de marca (un solo sitio). Sobre negro, blanco; nunca invertido ni dentro de un círculo.</p>
+      </figure>
+    </div>
+
+    <h3 class="doc-sub">Bloques destacados (antes verde y naranja)</h3>
+    <div class="comparar">
+      <figure class="lado a"><figcaption class="rotulo">Actual</figcaption>
+        <div class="a-bloque-n"><p class="a-titulo">Regalos de Navidad y Reyes</p><p>Ideas por edad y por presupuesto.</p></div>
+        <div class="a-bloque-v u-mt3"><p class="a-titulo">Cómo elegimos</p><p>Qué miramos antes de recomendar.</p></div>
+      </figure>
+      <figure class="lado lado--nuevo"><figcaption class="rotulo">Nuevo · foto con velo, o negro</figcaption>
+        <div class="bloque-foto"><div class="foto"><p class="foto-pie"><b>Foto:</b> regalo envuelto junto a un balón en césped, luz de tarde</p></div><div class="bloque-foto-cont" data-fondo-peor="#737373"><p class="seccion-t">Regalos de Navidad y Reyes</p><p class="u-mt2">Ideas por edad y por presupuesto.</p><a class="btn btn--claro u-mt4" href="#lado"><span class="btn-t">Ver regalos</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></a></div></div>
+        <div class="bloque-negro u-mt3"><p class="rotulo">Sobre nosotros</p><p class="seccion-t u-mt2">Cómo elegimos</p><p class="u-mt2">Qué miramos antes de recomendar.</p></div>
+      </figure>
+    </div>
+
+    <h3 class="doc-sub">Respuesta corta</h3>
+    <div class="comparar">
+      <figure class="lado a"><figcaption class="rotulo">Actual · regla verde viva de 6 px</figcaption>
+        <div class="a-resp"><p class="a-titulo">Respuesta corta</p><p>Elige la suela según el campo en el que juega.</p></div>
+      </figure>
+      <figure class="lado lado--nuevo"><figcaption class="rotulo">Nuevo · regla verde de 3 px, rótulo en mayúsculas</figcaption>
+        <div class="respuesta-corta"><h4 class="rotulo">Respuesta corta</h4><p class="u-mt2">Elige la suela según el campo en el que juega.</p></div>
+      </figure>
+    </div>
+
+    <h3 class="doc-sub">Iconos: Phosphor, tritono actual y negro sin tritono</h3>
+    <div class="tabla-scroll" tabindex="0" role="region" aria-label="Comparativa de iconos">
+<table class="iconos-tabla"><thead><tr><th scope="col">Versión</th><th scope="col">Flecha</th><th scope="col">Carrito</th><th scope="col">Ajustes</th><th scope="col">Regalo</th><th scope="col">Guardar</th><th scope="col">Compartir</th><th scope="col">Buscar</th><th scope="col">Balón</th><th scope="col">Camiseta</th><th scope="col">Zapatilla</th><th scope="col">Talla</th><th scope="col">Otra pestaña</th></tr></thead><tbody><tr><th scope="row">Actual: tritono (36 px)</th><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M190.0 217.8 L185.5 217.8 L181.0 215.8 L175.8 210.5 L173.8 206.0 L173.8 201.5 L175.2 197.5 L181.0 191.8 L185.5 189.8 L190.0 189.8 L194.5 191.8 L200.2 197.5 L201.8 201.5 L201.8 206.0 L199.8 210.5 L194.5 215.8 L190.0 217.8Z" fill="#FF6A13"/><path d="M94.0 217.8 L89.5 217.8 L85.0 215.8 L79.8 210.5 L77.8 206.0 L77.8 201.5 L79.2 197.5 L85.0 191.8 L89.5 189.8 L94.0 189.8 L98.5 191.8 L104.2 197.5 L105.8 201.5 L105.8 206.0 L103.8 210.5 L98.5 215.8 L94.0 217.8Z" fill="#22B35B"/><path d="M230.14,58.87A8,8,0,0,0,224,56H62.68L56.6,22.57A8,8,0,0,0,48.73,16H24a8,8,0,0,0,0,16h18L67.56,172.29a24,24,0,0,0,5.33,11.27,28,28,0,1,0,44.4,8.44h45.42A27.75,27.75,0,0,0,160,204a28,28,0,1,0,28-28H91.17a8,8,0,0,1-7.87-6.57L80.13,152h116a24,24,0,0,0,23.61-19.71l12.16-66.86A8,8,0,0,0,230.14,58.87ZM104,204a12,12,0,1,1-12-12A12,12,0,0,1,104,204Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,200,204Zm4-74.57A8,8,0,0,1,196.1,136H77.22L65.59,72H214.41Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M131.5 161.8 L124.0 161.8 L119.0 160.8 L112.0 157.8 L107.0 154.2 L100.8 148.0 L97.8 143.5 L95.2 138.0 L93.8 131.5 L93.8 124.0 L95.2 117.5 L100.8 107.5 L111.0 98.2 L116.0 95.8 L124.0 93.8 L131.5 93.8 L136.5 94.8 L144.5 98.2 L148.0 100.8 L154.2 107.0 L157.8 112.0 L160.2 117.5 L161.8 124.0 L161.8 131.0 L160.2 138.0 L154.8 148.0 L148.5 154.2 L143.5 157.8 L139.5 159.8 L131.5 161.8Z" fill="#FF6A13"/><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.21,107.21,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.71,107.71,0,0,0-26.25-10.87,8,8,0,0,0-7.06,1.49L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.21,107.21,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.06Zm-16.1-6.5a73.93,73.93,0,0,1,0,8.68,8,8,0,0,0,1.74,5.48l14.19,17.73a91.57,91.57,0,0,1-6.23,15L187,173.11a8,8,0,0,0-5.1,2.64,74.11,74.11,0,0,1-6.14,6.14,8,8,0,0,0-2.64,5.1l-2.51,22.58a91.32,91.32,0,0,1-15,6.23l-17.74-14.19a8,8,0,0,0-5-1.75h-.48a73.93,73.93,0,0,1-8.68,0,8,8,0,0,0-5.48,1.74L100.45,215.8a91.57,91.57,0,0,1-15-6.23L82.89,187a8,8,0,0,0-2.64-5.1,74.11,74.11,0,0,1-6.14-6.14,8,8,0,0,0-5.1-2.64L46.43,170.6a91.32,91.32,0,0,1-6.23-15l14.19-17.74a8,8,0,0,0,1.74-5.48,73.93,73.93,0,0,1,0-8.68,8,8,0,0,0-1.74-5.48L40.2,100.45a91.57,91.57,0,0,1,6.23-15L69,82.89a8,8,0,0,0,5.1-2.64,74.11,74.11,0,0,1,6.14-6.14A8,8,0,0,0,82.89,69L85.4,46.43a91.32,91.32,0,0,1,15-6.23l17.74,14.19a8,8,0,0,0,5.48,1.74,73.93,73.93,0,0,1,8.68,0,8,8,0,0,0,5.48-1.74L155.55,40.2a91.57,91.57,0,0,1,15,6.23L173.11,69a8,8,0,0,0,2.64,5.1,74.11,74.11,0,0,1,6.14,6.14,8,8,0,0,0,5.1,2.64l22.58,2.51a91.32,91.32,0,0,1,6.23,15l-14.19,17.74A8,8,0,0,0,199.87,123.66Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M119.5 201.8 L56.0 201.8 L53.8 199.5 L53.8 136.0 L56.0 133.8 L119.5 133.8 L121.8 136.0 L121.8 199.5 L119.5 201.8Z" fill="#FF6A13"/><path d="M215.5 121.8 L136.0 121.8 L133.8 119.5 L133.8 88.0 L136.0 85.8 L215.5 85.8 L217.8 88.0 L217.8 119.5 L215.5 121.8Z" fill="#22B35B"/><path d="M119.5 121.8 L40.0 121.8 L37.8 119.5 L37.8 88.0 L40.0 85.8 L119.5 85.8 L121.8 88.0 L121.8 119.5 L119.5 121.8Z" fill="#FF6A13"/><path d="M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M66.5 153.8 L61.0 153.8 L56.5 152.8 L49.5 149.2 L41.2 140.5 L37.8 131.0 L38.2 122.0 L42.2 113.5 L51.0 105.2 L55.0 103.2 L61.0 101.8 L69.5 102.2 L78.5 106.8 L86.2 115.0 L88.2 119.0 L89.8 125.0 L89.2 133.5 L84.8 142.5 L76.5 150.2 L72.5 152.2 L66.5 153.8Z" fill="#FF6A13"/><path d="M178.5 81.8 L173.0 81.8 L168.5 80.8 L161.5 77.2 L153.2 68.5 L149.8 59.0 L150.2 50.0 L154.2 41.5 L163.0 33.2 L167.0 31.2 L173.0 29.8 L181.5 30.2 L190.5 34.8 L198.2 43.0 L200.2 47.0 L201.8 53.0 L201.2 61.5 L196.8 70.5 L188.5 78.2 L184.5 80.2 L178.5 81.8Z" fill="#22B35B"/><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M146.5 153.8 L109.0 153.8 L106.2 151.0 L95.2 118.5 L101.5 113.2 L127.5 95.8 L154.0 113.2 L160.2 118.5 L149.2 151.0 L146.5 153.8Z" fill="#FF6A13"/><path d="M170.0 108.2 L168.5 108.2 L136.5 86.2 L133.8 83.5 L133.8 68.0 L136.5 65.2 L164.5 46.2 L171.5 49.2 L178.5 53.8 L185.5 59.2 L195.8 69.5 L186.2 101.0 L182.5 104.2 L170.0 108.2Z" fill="#22B35B"/><path d="M87.0 108.2 L73.0 104.2 L69.2 101.0 L59.8 69.5 L70.0 59.2 L77.0 53.8 L84.0 49.2 L91.0 46.2 L119.0 65.2 L121.8 68.0 L121.8 83.5 L119.0 86.2 L87.0 108.2Z" fill="#FF6A13"/><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm76.52,147.42H170.9l-9.26-12.76,12.63-36.78,15-4.89,26.24,20.13A87.38,87.38,0,0,1,204.52,171.42Zm-164-34.3L66.71,117l15,4.89,12.63,36.78L85.1,171.42H51.48A87.38,87.38,0,0,1,40.47,137.12Zm10-50.64,5.51,18.6L40.71,116.77A87.33,87.33,0,0,1,50.43,86.48ZM109,152,97.54,118.65,128,97.71l30.46,20.94L147,152Zm91.07-46.92,5.51-18.6a87.33,87.33,0,0,1,9.72,30.29Zm-6.2-35.38-9.51,32.08-15.07,4.89L136,83.79V68.21l29.09-20A88.58,88.58,0,0,1,193.86,69.7ZM146.07,41.87,128,54.29,109.93,41.87a88.24,88.24,0,0,1,36.14,0ZM90.91,48.21l29.09,20V83.79L86.72,106.67l-15.07-4.89L62.14,69.7A88.58,88.58,0,0,1,90.91,48.21ZM63.15,187.42H83.52l7.17,20.27A88.4,88.4,0,0,1,63.15,187.42ZM110,214.13,98.12,180.71,107.35,168h41.3l9.23,12.71-11.83,33.42a88,88,0,0,1-36.1,0Zm55.36-6.44,7.17-20.27h20.37A88.4,88.4,0,0,1,165.31,207.69Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M220.5 113.8 L200.0 113.8 L197.8 111.5 L197.8 53.5 L200.0 51.2 L239.5 72.8 L241.8 75.0 L222.8 111.5 L220.5 113.8Z" fill="#FF6A13"/><path d="M55.5 113.8 L35.0 113.8 L32.8 111.5 L13.8 75.0 L16.0 72.8 L55.5 51.2 L57.8 53.5 L57.8 111.5 L55.5 113.8Z" fill="#22B35B"/><path d="M247.59,61.22,195.83,33A8,8,0,0,0,192,32H160a8,8,0,0,0-8,8,24,24,0,0,1-48,0,8,8,0,0,0-8-8H64a8,8,0,0,0-3.84,1L8.41,61.22A15.76,15.76,0,0,0,1.82,82.48l19.27,36.81A16.37,16.37,0,0,0,35.67,128H56v80a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V128h20.34a16.37,16.37,0,0,0,14.58-8.71l19.27-36.81A15.76,15.76,0,0,0,247.59,61.22ZM35.67,112a.62.62,0,0,1-.41-.13L16.09,75.26,56,53.48V112ZM184,208H72V48h16.8a40,40,0,0,0,78.38,0H184Zm36.75-96.14a.55.55,0,0,1-.41.14H200V53.48l39.92,21.78Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M239.5 193.8 L40.0 193.8 L37.8 191.5 L37.8 176.0 L40.0 173.8 L239.5 173.8 L241.8 176.0 L241.8 191.5 L239.5 193.8Z" fill="#FF6A13"/><path d="M228.65,129.11l-60.73-20.24a24,24,0,0,1-14.32-13L130.39,41.6s0-.07,0-.1A16,16,0,0,0,110.25,33L34.53,60.49A16.05,16.05,0,0,0,24,75.53V192a16,16,0,0,0,16,16H240a16,16,0,0,0,16-16V167.06A40,40,0,0,0,228.65,129.11ZM115.72,48l7.11,16.63-21.56,7.85A8,8,0,0,0,104,88a7.91,7.91,0,0,0,2.73-.49l22.4-8.14,4.74,11.07-16.6,6A8,8,0,0,0,120,112a7.91,7.91,0,0,0,2.73-.49l17.6-6.4a40.24,40.24,0,0,0,7.68,10l-14.74,5.36A8,8,0,0,0,136,136a8.14,8.14,0,0,0,2.73-.48l28-10.18,56.87,18.95A24,24,0,0,1,238.93,160H40V75.53ZM40,192h0V176H240v16Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M235.32,73.37,182.63,20.69a16,16,0,0,0-22.63,0L20.68,160a16,16,0,0,0,0,22.63l52.69,52.68a16,16,0,0,0,22.63,0L235.32,96A16,16,0,0,0,235.32,73.37ZM84.68,224,32,171.31l32-32,26.34,26.35a8,8,0,0,0,11.32-11.32L75.31,128,96,107.31l26.34,26.35a8,8,0,0,0,11.32-11.32L107.31,96,128,75.31l26.34,26.35a8,8,0,0,0,11.32-11.32L139.31,64l32-32L224,84.69Z"/></svg></td><td><svg class="ico-36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M224,104a8,8,0,0,1-16,0V59.32l-66.33,66.34a8,8,0,0,1-11.32-11.32L196.68,48H152a8,8,0,0,1,0-16h64a8,8,0,0,1,8,8Zm-40,24a8,8,0,0,0-8,8v72H48V80h72a8,8,0,0,0,0-16H48A16,16,0,0,0,32,80V208a16,16,0,0,0,16,16H176a16,16,0,0,0,16-16V136A8,8,0,0,0,184,128Z"/></svg></td></tr>
+<tr><th scope="row">Nuevo: regular negro (36 px)</th><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-shopping-cart"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-gear"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-gift"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-heart"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-share-network"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-magnifying-glass"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-soccer-ball"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-t-shirt"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-sneaker"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-ruler"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#r-arrow-square-out"/></svg></td></tr>
+<tr><th scope="row">Nuevo: regular negro (24 px)</th><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-shopping-cart"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-gear"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-gift"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-heart"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-share-network"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-magnifying-glass"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-soccer-ball"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-t-shirt"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-sneaker"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-ruler"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-arrow-square-out"/></svg></td></tr>
+<tr><th scope="row">Nuevo: regular negro (20 px)</th><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-shopping-cart"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-gear"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-gift"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-heart"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-share-network"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-magnifying-glass"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-soccer-ball"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-t-shirt"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-sneaker"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-ruler"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-square-out"/></svg></td></tr>
+<tr><th scope="row">Nuevo: regular negro (16 px)</th><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-shopping-cart"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-gear"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-gift"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-heart"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-share-network"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-magnifying-glass"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-soccer-ball"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-t-shirt"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-sneaker"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-ruler"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-arrow-square-out"/></svg></td></tr>
+<tr><th scope="row">Alternativa: bold negro (36 px)</th><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#b-arrow-right"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#b-shopping-cart"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#b-gear"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#b-gift"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#b-heart"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#b-share-network"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#b-magnifying-glass"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#b-soccer-ball"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#b-t-shirt"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#b-sneaker"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#b-ruler"/></svg></td><td><svg class="ico-36" aria-hidden="true" focusable="false"><use href="#b-arrow-square-out"/></svg></td></tr>
+<tr><th scope="row">Alternativa: bold negro (24 px)</th><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#b-arrow-right"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#b-shopping-cart"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#b-gear"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#b-gift"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#b-heart"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#b-share-network"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#b-magnifying-glass"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#b-soccer-ball"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#b-t-shirt"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#b-sneaker"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#b-ruler"/></svg></td><td><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#b-arrow-square-out"/></svg></td></tr>
+<tr><th scope="row">Alternativa: bold negro (20 px)</th><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#b-arrow-right"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#b-shopping-cart"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#b-gear"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#b-gift"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#b-heart"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#b-share-network"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#b-magnifying-glass"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#b-soccer-ball"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#b-t-shirt"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#b-sneaker"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#b-ruler"/></svg></td><td><svg class="ico" aria-hidden="true" focusable="false"><use href="#b-arrow-square-out"/></svg></td></tr>
+<tr><th scope="row">Alternativa: bold negro (16 px)</th><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#b-arrow-right"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#b-shopping-cart"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#b-gear"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#b-gift"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#b-heart"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#b-share-network"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#b-magnifying-glass"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#b-soccer-ball"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#b-t-shirt"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#b-sneaker"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#b-ruler"/></svg></td><td><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#b-arrow-square-out"/></svg></td></tr></tbody></table>
+    </div>
+    <p class="nota-demo">Recomendado: regular. Su trazo a 20 px mide 1,25 px y casa con los bordes de 1 px del sistema nuevo; el bold (1,9 px) casaba con los bordes de 2 px de antes. A 16 px el regular sigue viéndose (1 px).</p>
+  </section>
+
+  <!-- ================= D. PÁGINA DE EJEMPLO ================= -->
+  <section class="doc-sec" id="pagina" aria-labelledby="pagina-t">
+    <h2 id="pagina-t">D. Página de ejemplo (portada, trozo)</h2>
+    <p class="u-mt3">Cabecera con el logotipo de texto, héroe con hueco de foto, categorías con imagen de fondo y una rejilla de productos limpios con una tarjeta editorial negra. En la web, el antetítulo del héroe es el H1.</p>
+    <div class="pagina u-mt6">
+      <header class="cab">
+        <div class="cab-fila">
+          <a class="logo" href="#pagina"><span data-marca>Cortita y al pie</span><span class="sr">, inicio</span></a>
+          <form class="buscador" role="search" action="#pagina"><label class="sr" for="bus-e">Buscar en <span data-marca>Cortita y al pie</span></label><input class="campo-i" id="bus-e" type="search" placeholder="Botas, balones, regalos…"><button class="boton-icono" type="submit" aria-label="Buscar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-magnifying-glass"/></svg></button></form>
+          <div class="cab-iconos"><a class="boton-icono" href="#pagina" aria-label="Tu lista"><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-heart"/></svg></a><button class="boton-icono cab-menu" type="button" aria-label="Menú"><svg class="ico ico--l" aria-hidden="true" focusable="false"><use href="#r-list"/></svg></button></div>
+        </div>
+        <form class="buscador cab-buscador-movil" role="search" action="#pagina"><label class="sr" for="bus-m">Buscar en <span data-marca>Cortita y al pie</span></label><input class="campo-i" id="bus-m" type="search" placeholder="Botas, balones, regalos…"><button class="boton-icono" type="submit" aria-label="Buscar"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-magnifying-glass"/></svg></button></form>
+        <nav class="nav" aria-label="Principal (ejemplo)"><ul>
+          <li><a href="#pagina">Regalos</a></li><li><a href="#pagina">Botas</a></li><li><a href="#pagina">Fútbol sala</a></li><li><a href="#pagina">Balones</a></li><li><a href="#pagina">Guantes de portero</a></li><li><a href="#pagina">Espinilleras</a></li><li><a href="#pagina">Camisetas</a></li><li><a href="#pagina">Entrenador y árbitro</a></li><li><a href="#pagina">Guías</a></li>
+        </ul></nav>
+      </header>
+
+      <section class="heroe" aria-label="Héroe (ejemplo)">
+        <div class="foto" role="img" aria-label="Hueco de foto"><p class="foto-pie"><b>Foto:</b> jugador golpeando el balón en césped, contraluz</p></div>
+        <div class="heroe-texto" data-fondo-peor="#737373">
+          <p class="antetitulo">Botas, balones y regalos de fútbol, elegidos con criterio</p>
+          <p class="display u-mt3">Fútbol sin rodeos.</p>
+          <p class="u-mt4">Te decimos qué mirar y comparamos precios de varias tiendas, con la fecha en que los comprobamos.</p>
+        </div>
+      </section>
+      <ul class="accesos">
+        <li><a class="acceso" href="#pagina"><span class="acceso-t">Para mi hijo o hija<span class="acceso-d">Botas, espinilleras y guantes por edad</span></span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></a></li>
+        <li><a class="acceso" href="#pagina"><span class="acceso-t">Para regalar<span class="acceso-d">Ideas por edad y presupuesto, sin saber de fútbol</span></span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></a></li>
+        <li><a class="acceso" href="#pagina"><span class="acceso-t">Para mí<span class="acceso-d">Compara precios del modelo que buscas</span></span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></a></li>
+      </ul>
+
+      <section class="bloque-foto" aria-labelledby="cat-t">
+        <div class="foto"><p class="foto-pie"><b>Foto:</b> balón en movimiento sobre césped artificial, plano bajo, desenfoque de movimiento</p></div>
+        <div class="bloque-foto-cont" data-fondo-peor="#737373">
+          <p class="rotulo-claro rotulo">Por tipo de producto</p>
+          <h3 class="seccion-t u-mt2" id="cat-t">Todo el fútbol, elegido con criterio</h3>
+          <ul class="categorias">
+            <li><a href="#pagina">Botas<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></a></li><li><a href="#pagina">Balones<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></a></li><li><a href="#pagina">Guantes de portero<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></a></li><li><a href="#pagina">Espinilleras<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></a></li><li><a href="#pagina">Camisetas<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></a></li><li><a href="#pagina">Fútbol sala<svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="seccion" aria-labelledby="sel-t">
+        <div class="carrusel-cab"><h3 class="seccion-t" id="sel-t">Nuestra selección</h3><a class="enlace-rotulo" href="#pagina">Ver todo<svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></a></div>
+        <div class="rejilla">
+          <article class="tesela"><div class="tesela-img"><span class="hueco-producto">Producto</span><button class="boton-icono tesela-guardar" type="button" aria-label="Guardar en mi lista: Bota de ejemplo para césped artificial" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-heart"/></svg></button></div><p class="tesela-marca">Marca de ejemplo</p><h4 class="tesela-n"><a href="#pagina">Bota de ejemplo para césped artificial</a></h4><p class="tesela-motivo">Agarre para césped artificial</p><div class="tesela-pie"><span class="precio">00,00 €</span><span class="etq"><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-ruler"/></svg>Hay que saber su talla</span></div></article>
+          <article class="tesela"><div class="tesela-img"><span class="hueco-producto">Producto</span><button class="boton-icono tesela-guardar" type="button" aria-label="Guardar en mi lista: Balón de ejemplo talla 4" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-heart"/></svg></button></div><p class="tesela-marca">Marca de ejemplo</p><h4 class="tesela-n"><a href="#pagina">Balón de ejemplo talla 4</a></h4><p class="tesela-motivo">Para entrenar de 8 a 12 años</p><div class="tesela-pie"><span class="precio">00,00 €</span></div></article>
+          <article class="editorial"><p class="editorial-rotulo">Guía</p><h4 class="editorial-t">Qué talla de balón le toca</h4><p>La talla del balón cambia con la edad. Te lo explicamos en una tabla.</p><a class="btn btn--claro" href="#pagina"><span class="btn-t">Leer la guía</span><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-arrow-right"/></svg></a></article>
+          <article class="tesela"><div class="tesela-img"><span class="hueco-producto">Producto</span><button class="boton-icono tesela-guardar" type="button" aria-label="Guardar en mi lista: Guantes de portero de ejemplo" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-heart"/></svg></button></div><p class="tesela-marca">Marca de ejemplo</p><h4 class="tesela-n"><a href="#pagina">Guantes de portero de ejemplo</a></h4><p class="tesela-motivo">Para empezar en la portería</p><div class="tesela-pie"><span class="precio">00,00 €</span><span class="etq"><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-ruler"/></svg>Hay que saber su talla</span></div></article>
+          <article class="tesela"><div class="tesela-img"><span class="hueco-producto">Producto</span><button class="boton-icono tesela-guardar" type="button" aria-label="Guardar en mi lista: Espinilleras de ejemplo" aria-pressed="false"><svg class="ico" aria-hidden="true" focusable="false"><use href="#r-heart"/></svg></button></div><p class="tesela-marca">Marca de ejemplo</p><h4 class="tesela-n"><a href="#pagina">Espinilleras de ejemplo</a></h4><p class="tesela-motivo">Ligeras y con tobillera</p><div class="tesela-pie"><span class="precio">00,00 €</span><span class="etq"><svg class="ico ico--s" aria-hidden="true" focusable="false"><use href="#r-ruler"/></svg>Hay que saber su talla</span></div></article>
+        </div>
+      </section>
+
+      <footer class="pie">
+        <a class="logo" href="#pagina"><span data-marca>Cortita y al pie</span><span class="sr">, inicio</span></a>
+        <div class="pie-cols">
+          <div><h3>Regalos</h3><ul><li><a href="#pagina">Para niños de 11 y 12 años</a></li><li><a href="#pagina">Regalos de fútbol baratos</a></li><li><a href="#pagina">Para su entrenador</a></li></ul></div>
+          <div><h3>Productos</h3><ul><li><a href="#pagina">Botas para niños y niñas</a></li><li><a href="#pagina">Balones de fútbol</a></li><li><a href="#pagina">Guantes de portero</a></li></ul></div>
+          <div><h3>Guías</h3><ul><li><a href="#pagina">Talla de balón</a></li><li><a href="#pagina">Tipos de tacos</a></li><li><a href="#pagina">Talla de botas</a></li></ul></div>
+          <div><h3>Sobre nosotros</h3><ul><li><a href="#pagina">Cómo elegimos</a></li><li><a href="#pagina">Afiliación</a></li><li><a href="#pagina">Aviso legal y privacidad</a></li></ul></div>
+        </div>
+        <div class="pie-legal">
+          <p>Si compras desde nuestros enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.</p>
+          <p>Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+          <p>Equipo <span data-marca>Cortita y al pie</span></p>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+/* Configuración de marca: el único sitio donde se escribe el nombre (R-MARCA). */
+const MARCA = { nombre: 'Cortita y al pie' };
+document.querySelectorAll('[data-marca]').forEach(el => { el.textContent = MARCA.nombre; });
+
+/* Selector de tipografía de la muestra */
+document.querySelectorAll('[data-fuente]').forEach(b => {
+  if (b.tagName !== 'BUTTON') return;
+  b.addEventListener('click', () => {
+    document.documentElement.dataset.fuente = b.dataset.fuente;
+    document.querySelectorAll('button[data-fuente]').forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+  });
+});
+
+/* Carrusel: un solo componente (manual y automático) */
+document.querySelectorAll('[data-carrusel]').forEach(c => {
+  const pista = c.querySelector('.carrusel-pista');
+  const items = [...pista.children];
+  const ant = c.querySelector('[data-ant]'), sig = c.querySelector('[data-sig]');
+  const pos = c.querySelector('.carrusel-pos'), barra = c.querySelector('.carrusel-progreso');
+  const estado = c.querySelector('[role="status"]');
+  const pausa = c.querySelector('[data-pausa]');
+  const auto = Number(c.dataset.auto || 0);
+  const dos = n => String(n).padStart(2, '0');
+  let i = 0;
+  const porVista = () => Math.max(1, Math.round(pista.clientWidth / items[0].getBoundingClientRect().width));
+  function pintar(anunciar) {
+    const v = porVista(), total = items.length, ultimo = Math.max(0, total - v);
+    i = Math.min(i, ultimo);
+    const fin = Math.min(total, i + v);
+    pos.textContent = auto ? dos(i + 1) + ' / ' + dos(total) : (i + 1) + '–' + fin + ' / ' + total;
+    barra.style.setProperty('--progreso', ((auto ? i + 1 : fin) / total * 100) + '%');
+    [ant, sig].forEach(b => b && b.setAttribute('aria-disabled', 'false'));
+    if (!auto) { if (i === 0) ant.setAttribute('aria-disabled', 'true'); if (i >= ultimo) sig.setAttribute('aria-disabled', 'true'); }
+    if (anunciar && estado) estado.textContent = 'Mostrando ' + (i + 1) + ' a ' + fin + ' de ' + total;
+  }
+  function ir(n, anunciar) {
+    const v = porVista(), ultimo = Math.max(0, items.length - v);
+    i = auto ? (n > ultimo ? 0 : n < 0 ? ultimo : n) : Math.max(0, Math.min(n, ultimo));
+    pista.scrollTo({ left: items[i].offsetLeft - pista.offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    pintar(anunciar);
+  }
+  ant.addEventListener('click', () => { if (ant.getAttribute('aria-disabled') !== 'true') ir(i - 1, true); });
+  sig.addEventListener('click', () => { if (sig.getAttribute('aria-disabled') !== 'true') ir(i + 1, true); });
+  addEventListener('resize', () => pintar(false));
+  pintar(false);
+  if (auto && pausa) {
+    let t = null;
+    const reducir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const arrancar = () => { t = setInterval(() => ir(i + 1, false), auto); pausa.setAttribute('aria-label', 'Pausar'); pausa.querySelector('use').setAttribute('href', '#r-pause'); };
+    const parar = () => { clearInterval(t); t = null; pausa.setAttribute('aria-label', 'Reanudar'); pausa.querySelector('use').setAttribute('href', '#r-play'); };
+    pausa.addEventListener('click', () => (t ? parar() : arrancar()));
+    if (reducir) parar(); else arrancar();
+  }
+});
+</script>
+</body>
+</html>
