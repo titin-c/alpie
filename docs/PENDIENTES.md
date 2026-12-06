@@ -225,6 +225,26 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       color según contexto (verde #198443 en botones, buscador y filtros; naranja #C84A00 en
       formularios), ≥ 3:1 sobre blanco y sobre negro; aplicado en el documento y en el boceto.
 
+- [ ] Design system v2.0 «sport» (06-12-2026): respuestas del usuario a las preguntas 1-13
+      (tipografía, formas, iconos, foco del botón negro, aviso de precio, bloques destacados,
+      cabecera, negro #111111, sustitutos de ilustración, listado en filas o rejilla, logo y favicon,
+      "Disponible" en verde, carrusel automático) y aplicarlas al boceto del paso 8.
+      Origen: docs/pipeline/06-design-system.md, parte I, I.11.
+- [ ] Elegir las fotos de banco (Unsplash, Pexels) del héroe, categorías y bloques destacados: licencia
+      comercial, sin marcas visibles ni menores identificables, lo más deportivas posible; guardar autor
+      y licencia de cada una. Nunca fotos de tiendas ni marcas. Origen: design system v2.0, I.5.
+- [ ] Medir el velo de foto con cada foto real (texto ≥ 4,5:1 en su zona; velo mínimo 55 %).
+      Origen: design system v2.0, I.3.1.
+- [ ] Si se elige Plus Jakarta Sans: ajustar el espacio del punto final en titulares en mayúsculas.
+      Origen: design system v2.0, I.3.2.
+- [ ] Si se responde A a la pregunta 9 de la v2.0: esquemas de línea negra para las guías (medir el pie,
+      tallas de balón). Origen: design system v2.0, I.11.
+- [ ] Al validar la v2.0: retirar o marcar como históricos el logo dibujado (06-logo-provisional*.svg),
+      la comparativa de iconos en tritono y la muestra v1.4; los pendientes de ilustraciones y logo
+      dibujado de esta sección quedan sin objeto si se confirma. Origen: design system v2.0, I.12.
+- [ ] Margen lateral de tableta (16/24/32 px o 16/32 px): sigue sin decidir (pregunta P2 de la rama
+      ds-v1.5-pop-sin-terminar). Origen: design system v1.5/v2.0, I.3.3.
+
 ## 12. Accesibilidad del design system (paso 7, docs/pipeline/07-accessibility-system.md)
 
 - [x] Respuestas del usuario a Q1 (foco del botón negro), Q2 (excepción a "nada se desplaza" al

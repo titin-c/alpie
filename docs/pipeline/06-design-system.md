@@ -1,5 +1,665 @@
 # Cortita y al pie: design system (paso 6 del pipeline)
 
+Versión: **v2.0 «sport»** (06-12-2026). Autor: design-system-agent. Estado: **pendiente de validar por el
+usuario** (tabla "Validación del usuario v2.0", al final de la parte I).
+
+**Cómo leer este documento**
+- **Parte I (v2.0, este bloque):** la estética nueva pedida por el usuario el 06-12-2026 (sección
+  "Rediseño sport" de `CLAUDE.md`, que prevalece sobre la sección "Design system (paso 6)"). Manda
+  sobre la parte II en todo lo visual: tokens de color, tipografía, formas, iconos, logo, bloques de
+  color e ilustración.
+- **Parte II (v1.4, historial):** el documento aprobado el 05-12-2026, sin tocar. Sigue vigente en
+  todo lo que no es estética: comportamiento de cada componente (sección 5), contrato de datos,
+  estados, accesibilidad, reglas de composición que no hablan de color, cascada de herencia y
+  verificación de QA. Si la parte II habla de Fredoka, Atkinson, píldoras, tritono, ilustraciones,
+  logo dibujado o bloques verde/naranja, lo sustituye la parte I.
+- La rama `ds-v1.5-pop-sin-terminar` (traslado sin terminar del paso 8 a la estética "pop") no se
+  aprobó; de ella se reaprovecha el inventario atómico (sección I.6), ya con la apariencia nueva.
+
+Muestra visual obligatoria para elegir: `docs/pipeline/06-design-system-v2-muestra.html` (abrir en el
+navegador). Tiene: (A) las 3 tipografías candidatas en 375 y 1280 px, con un selector que cambia toda
+la muestra; (B) paleta y contrastes; (C) cada componente actual y nuevo lado a lado; (D) un trozo de
+portada (cabecera con logotipo de texto, héroe con hueco de foto, categorías con imagen de fondo,
+rejilla de 4 productos con tarjeta editorial negra y pie). No hay fotos: cada hueco dice qué foto va.
+Marca de trabajo: **{marca}** = el nombre configurado (hoy "Cortita y al pie"), nunca texto fijo.
+
+Consumido por: accessibility-agent [system], ui-agent, dev-agent, testing-agent, qa-agent.
+
+---
+
+## I.0 Entradas y qué se mantiene
+
+| Entrada | Qué aporta |
+| --- | --- |
+| `CLAUDE.md`, "Rediseño sport" (06-12-2026) | Referencia bouncewear.es; sans gratuita parecida a Gilroy (3 candidatas); negro y blanco con verde de acento; fotos de banco sin marcas; logo solo con el nombre; formas lado a lado |
+| Encargo del 06-12-2026 (decisiones 1-5 del usuario) | Candidatas Plus Jakarta Sans, Outfit, Urbanist; verde de texto ≥ 4,5:1; rojo solo errores; velo de foto ≥ 4,5:1; huecos "Foto" descritos; Phosphor regular o bold sin tritono |
+| Datos medidos de la referencia | Titular 66 px, 700, mayúsculas, −0,02 em, blanco sobre foto oscura a sangre; menú en mayúsculas 600-700 a 15 px; enlaces secundarios en mayúsculas finas; texto #232323; esquinas rectas; botón blanco sobre foto y negro relleno en la barra de filtros; filtros rectangulares con borde gris de 1 px y flecha; tarjeta: imagen cuadrada sobre #F2F2F2, marca en mayúsculas pequeñas espaciadas en gris, nombre 15 px 600, precio 15 px; tarjetas editoriales negras en la rejilla; carrusel de portada con pestañas "01 NOMBRE" y barra fina; rótulos en mayúsculas espaciadas. En las capturas, los botones van en minúscula ("Descubrir ahora", "Todos los filtros") |
+| `docs/pipeline/08-ui.md` §4 y §7 | Inventario de componentes y plantillas (C-01 a C-11), aprobado el 06-12-2026 |
+| Parte II (v1.4) | Comportamiento, contrato de datos, accesibilidad, cascada |
+
+**Se mantiene sin cambios** (reglas del usuario): estructura de páginas y flujos; WCAG 2.2 AA; foco
+visible de una sola línea (2.4.7, 2.4.11, 1.4.11); el botón nunca crece ni empuja a sus vecinos (hueco
+del icono reservado); drawers de derecha a izquierda y "Filtrar" y "Tus respuestas" (Cambiar
+respuestas) de izquierda a derecha; avisos en modal con fondo oscuro; botones en una línea y, en
+escritorio, con el ancho de su texto; textos secundarios de 12-13 px que cumplen AA; migas como único
+"volver"; productos visibles en la primera pantalla del móvil; prioridad móvil; un solo componente de
+carrusel, con pausa solo en el que avanza solo; diseño atómico (todo lo que se repite 2 o más veces es
+componente, ningún estilo suelto); cabecera no fija; reducir movimiento; marca configurable.
+
+---
+
+## I.1 Principios v2.0
+
+1. **Negro, blanco y foto.** La estructura es negro sobre blanco. Lo especial va en negro (pie,
+   avisos, tarjetas editoriales, bloques destacados) o sobre una foto con velo. No hay fondos de color.
+2. **El verde es un acento, no un fondo.** Rótulos sobre negro, una regla, una barra de progreso, el
+   texto "Disponible". Nunca un bloque verde, nunca un botón verde.
+3. **Recto y fino.** Esquinas rectas en todo; bordes de 1 px; iconos Phosphor en línea negra.
+4. **Mayúsculas para mandar, minúsculas para leer.** En mayúsculas: titulares (display), títulos de
+   sección, menú, rótulos, marca del producto y migas. En caja normal: H1 de SEO, nombres de
+   producto, botones, etiquetas, párrafos y campos (se leen mejor y así lo hace la referencia).
+5. **Producto limpio.** Imagen cuadrada sobre gris muy claro, marca, nombre, precio. Sin cajas ni
+   sombras alrededor.
+6. **Foto con garantía.** Todo texto sobre foto lleva el velo del token `velo-foto` (≥ 4,5:1 aunque la
+   foto tenga zonas blancas).
+7. **Sin ilustraciones.** Ni logo dibujado, ni personajes, ni tritono. Donde antes había un dibujo
+   va una foto de banco, un hueco gris con texto o nada (pregunta 9).
+
+---
+
+## I.2 Auditoría de necesidades (qué tiene que cubrir la estética nueva)
+
+Las acciones, estados y jerarquías son los de la parte II (sección 2), sin cambios. Lo que la
+estética nueva tiene que resolver porque desaparece algo:
+
+| Desaparece | Qué lo resolvía | Qué lo resuelve en v2.0 |
+| --- | --- | --- |
+| Naranja #C84A00 del foco del botón negro | Se veía junto al negro | Anillo negro separado 2 px (opción A, recomendada) o línea verde (B): pregunta 4 |
+| Naranja #A63A00 del aviso "puede haber cambiado" | Texto naranja + icono | Negro + triángulo de aviso + texto (recomendada) o mantener el naranja: pregunta 5 |
+| Fondos verde/naranja de los campos al enfocar | Marcaban el foco además de la línea | La línea de 4 px basta (WCAG 2.4.7 y 1.4.11); fondo blanco. El campo con error conserva su fondo rojo muy claro (excepción: errores) |
+| Bloques verde #198443 y naranja #C84A00 (C-09) | Ritmo y "menos soso" | Bloque negro o bloque con foto y velo: pregunta 6 |
+| Cabecera verde con logo "sobre verde" | Color de marca | Cabecera blanca con logotipo de texto, como la referencia |
+| Ilustraciones (tipo de producto, vacíos, ruleta, opciones del asistente, guías, OG) | Sustituían fotos y daban carácter | Pregunta 9 |
+| Tintes de etiqueta (verde, naranja) | Adorno (el texto ya distinguía) | Gris #F2F2F2 para todas |
+
+---
+
+## I.3 Tokens v2.0
+
+Mismos nombres que la v1.4 donde el papel no cambia (así cambiar el token cambia el componente en
+todas partes); los nuevos se marcan **nuevo**. Viven en `tokens/brand.css` y `tokens/funcionales.css`.
+
+### I.3.1 Color
+
+**Marca** (R-MARCA: el único sitio que se toca si cambia la identidad)
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `brand-ink` | #111111 (antes #000000) | Tinta: texto, botones, pie, avisos, tarjeta editorial. Algo menos duro que el negro puro, en la línea del #232323 de la referencia |
+| `brand-paper` | #FFFFFF | Fondo |
+| `brand-acento` | #22B35B | Verde vivo: **solo sobre negro** (texto y detalles) |
+| `brand-acento-ui` **nuevo nombre** | #198443 | Verde para elementos de interfaz sobre blanco (regla de "Respuesta corta", barra, foco B). Nunca texto pequeño |
+| `brand-acento-texto` | #0A6A30 (antes `brand-accent-1-ink`) | Verde para texto sobre blanco o gris claro |
+| `brand-fuente` | Plus Jakarta Sans (recomendada; pregunta 1) | Toda la web |
+| `brand-logo` | `{ tipo: 'texto', mayusculas: false }` | Logo = el nombre configurado (I.5, Logo) |
+
+Se retiran: `brand-accent-2` (#FF6A13), `brand-accent-2-ink` (#A63A00, salvo respuesta B de la
+pregunta 5), `brand-accent-1-tint`, `brand-accent-2-tint`, `brand-font-display`, `brand-font-text`,
+`color-campo-foco-verde`, `color-campo-foco-naranja`, `color-bloque-verde`, `color-bloque-naranja`,
+`color-foco-naranja`, `--logo-*`.
+
+**Funcionales**
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `color-fondo` | #FFFFFF | Página |
+| `color-fondo-sutil` | #F2F2F2 (antes #F3F3F3) | Fondo de imagen de producto, etiquetas, esqueleto, hover |
+| `color-texto` | brand-ink | Texto |
+| `color-texto-secundario` | #595959 | Marca, migas, motivo, metadatos, texto de ejemplo de los campos |
+| `color-superficie-oscura` **nuevo** | brand-ink | Pie, modal, tarjeta editorial, bloque negro, nota (tooltip) |
+| `color-texto-sobre-oscuro` **nuevo** | #FFFFFF | Texto sobre negro y sobre foto |
+| `color-texto-secundario-sobre-oscuro` **nuevo** | #BDBDBD | Texto secundario sobre negro (pie legal, descripciones) |
+| `color-borde-control` | #767676 | Borde de 1 px de campos, filtros, casillas y botón desactivado |
+| `color-separador` | #D6D6D6 | Líneas decorativas (filas, drawer, carrusel) |
+| `color-separador-fuerte` | brand-ink | Inicio de sección cuando hace falta |
+| `color-accion` / `color-accion-hover` | brand-ink / #333333 | Botón primario |
+| `color-sobre-accion` | #FFFFFF | Texto del botón primario |
+| `color-acento-sobre-oscuro` **nuevo** | brand-acento | Rótulos y barra de progreso sobre negro |
+| `color-acento-ui` **nuevo** | brand-acento-ui | Regla de "Respuesta corta"; foco B |
+| `color-acento-texto` **nuevo** | brand-acento-texto | "Disponible" y cualquier texto verde |
+| `color-aviso-texto` | brand-ink (recomendada; antes #A63A00) | "Hace 3 días" junto al triángulo (pregunta 5) |
+| `color-error` / `color-error-suave` | #B42318 / #FBF3F2 | Solo errores; el suave, solo como fondo del campo con error enfocado |
+| `color-foco` | brand-ink | Foco en fondos claros |
+| `color-foco-sobre-oscuro` **nuevo** (sustituye a `color-foco-sobre-negro`) | #FFFFFF | Foco sobre negro y sobre foto |
+| `color-velo` | rgb(0 0 0 / .6) | Fondo detrás de drawer y modal (sin cambios) |
+| `velo-foto` **nuevo** | `linear-gradient(to top, rgb(0 0 0/.78) 0%, rgb(0 0 0/.62) 45%, rgb(0 0 0/.55) 100%)` | Encima de toda foto que lleve texto |
+| `velo-foto-min` **nuevo** | 0,55 | Opacidad mínima del velo donde haya texto (regla de QA) |
+| `color-hueco-foto` **nuevo** | #262626 | Hueco de foto mientras carga o si falta |
+
+#### Ratios de contraste (fórmula WCAG, script de la parte II, anexo A)
+
+| Par (texto o elemento / fondo) | Ratio | Texto normal (4,5) | Texto grande y UI (3) | Uso |
+| --- | --- | --- | --- | --- |
+| #111111 / #FFFFFF | 18,88 | ✅ | ✅ | Texto, botón de contorno, foco |
+| #FFFFFF / #111111 | 18,88 | ✅ | ✅ | Botón primario, pie, modal, editorial, bloque negro, foco sobre negro |
+| #111111 / #F2F2F2 | 16,87 | ✅ | ✅ | Texto y etiquetas sobre gris |
+| #FFFFFF / #333333 | 12,63 | ✅ | ✅ | Botón primario al pasar el ratón |
+| #595959 / #FFFFFF | 7,00 | ✅ | ✅ | Texto secundario |
+| #595959 / #F2F2F2 | 6,26 | ✅ | ✅ | Hueco "Producto", texto secundario sobre gris |
+| #BDBDBD / #111111 | 10,05 | ✅ | ✅ | Texto secundario sobre negro |
+| #22B35B / #111111 | 6,89 | ✅ | ✅ | Rótulos verdes sobre negro |
+| #0A6A30 / #FFFFFF | 6,74 | ✅ | ✅ | Texto verde |
+| #0A6A30 / #F2F2F2 | 6,02 | ✅ | ✅ | Texto verde sobre gris |
+| #198443 / #FFFFFF | 4,75 | (✅) | ✅ | Solo interfaz y texto grande: regla de "Respuesta corta", foco B |
+| #198443 / #F2F2F2 | 4,24 | ❌ | ✅ | Solo interfaz |
+| #198443 / #111111 | 3,98 | ❌ | ✅ | Foco B junto al botón negro |
+| #767676 / #FFFFFF | 4,54 | (✅) | ✅ | Borde de control de 1 px |
+| #767676 / #F2F2F2 | 4,06 | ❌ | ✅ | Borde de control sobre gris (nunca texto) |
+| #B42318 / #FFFFFF | 6,57 | ✅ | ✅ | Error |
+| #B42318 / #FBF3F2 | 6,01 | ✅ | ✅ | Error en campo enfocado |
+| #FFFFFF / #737373 | 4,76 | ✅ | ✅ | Texto sobre foto, peor caso (píxel blanco bajo un velo del 55 %) |
+| #FFFFFF / #8C8C8C | 3,35 | ❌ | ✅ | Velo del 45 %: **no se usa** (solo valdría para texto grande) |
+| #22B35B / #737373 | 1,73 | ❌ | ❌ | **Prohibido**: verde sobre foto |
+| #22B35B / #FFFFFF | 2,74 | ❌ | ❌ | **Prohibido** como texto o icono sobre blanco |
+| #198443 / #FFFFFF como texto pequeño | 4,75 | — | — | Cumple, pero se usa #0A6A30 para texto: una sola regla que vale también sobre #F2F2F2 (donde #198443 da 4,24) |
+| #D6D6D6 / #FFFFFF | 1,45 | ❌ | ❌ | Solo separador decorativo |
+
+Reglas que salen de la tabla:
+- Verde para texto: siempre `color-acento-texto` #0A6A30 sobre claro y `color-acento-sobre-oscuro`
+  #22B35B sobre negro. #198443 solo en elementos de interfaz (≥ 3:1).
+- **Velo de foto**: el texto sobre foto solo puede estar donde el velo es ≥ 55 % de negro. Cálculo:
+  un píxel blanco (#FFFFFF) bajo un 55 % de negro queda en #737373; texto blanco sobre #737373 = 4,76:1.
+  Una sola regla para todo tamaño (con 45 % se llega a 3,35:1, que solo serviría para texto grande, y
+  se descarta para no tener dos reglas). Si una foto concreta lo necesita, más velo, nunca menos.
+- Sobre foto: solo texto blanco y botón blanco relleno o de contorno blanco. Nunca verde ni gris.
+- Foco: ver I.4. Todos los pares de foco ≥ 3:1 con lo que tienen al lado.
+
+### I.3.2 Tipografía
+
+#### Candidatas (gratuitas, SIL Open Font License, Google Fonts; medidas en sus archivos)
+
+| | **Plus Jakarta Sans (recomendada)** | Outfit | Urbanist |
+| --- | --- | --- | --- |
+| Pesos | 200-800 (variable) | 100-900 (variable) | 100-900 (variable) |
+| Ojo (altura de la x / cuerpo) | **0,536** | 0,460 | 0,500 |
+| Cifras tabulares (`tnum`) | Sí | Sí | **No** |
+| Ñ y tildes en mayúsculas dentro de la altura de línea | Sí (Á hasta 999 de 1038) | Sí (Á hasta 920 de 1000) | Sí (Á hasta 1798 de 1900) |
+| ñ, ¿, ¡, €, ç, punto volado (·) | Sí | Sí | Sí |
+| Parecido a Gilroy | Medio: geométrica moderna, algo más humanista | **El mayor** en titulares | Alto |
+| Detalle visto en la muestra | El punto final queda algo separado en titulares con tracking negativo ("RODEOS .") | — | Las cifras de precio cambian de ancho y no alinean en columna |
+
+**Recomendada: Plus Jakarta Sans.** Motivos, con los criterios que pidió el usuario:
+1. *Texto largo*: tiene el ojo más grande de las tres (0,54 frente a 0,46 de Outfit): a 15-16 px el
+   texto se ve mayor y más abierto, lo que importa para familias y personas mayores que leen guías
+   en el móvil.
+2. *Cifras de precio*: tiene cifras tabulares (`tnum`), así los precios no cambian de ancho al
+   actualizarse y se alinean en la tabla de ofertas y en el comparador. Urbanist no las tiene.
+3. *Ñ y tildes en mayúsculas*: caben dentro de la altura de línea en las tres; Jakarta y Outfit las
+   dibujan claras a 800 ("NIÑOS Y NIÑAS", "GUÍA", "¿QUÉ BALÓN?").
+Contrapartida: Outfit se parece más a Gilroy en los titulares. Si el parecido manda sobre la lectura,
+Outfit es la segunda opción. El detalle del punto final de Jakarta se corrige con un ajuste de
+`letter-spacing` en el display si se elige.
+
+Requisitos (de la parte II, sin cambios): subconjuntos latin + latin-ext; autoalojada con `next/font`
+(nada de peticiones a Google desde el navegador del visitante; la muestra sí las hace porque es una
+muestra); `font-display: swap` con métricas de respaldo ajustadas; como mucho 2 archivos (una fuente
+variable, normal y, si hiciera falta, cursiva). Una sola familia sustituye a dos (Fredoka + Atkinson).
+
+#### Escala
+
+| Token | Tamaño / interlineado | Peso y forma | Uso |
+| --- | --- | --- | --- |
+| `display-lg` | 66 px / 0,95 | 800, MAYÚSCULAS, −0,02 em | Título comercial en escritorio (≥ 1024 px) |
+| `display-md` | 48 px / 0,95 | ídem | Tableta (640-1023 px) |
+| `display-sm` | 36 px / 0,95 | ídem | Móvil |
+| `titulo-lg` | 32 px / 1,1 | 800, MAYÚSCULAS, −0,01 em | Título de tarjeta editorial grande; H1 en display (páginas sin título comercial) en escritorio |
+| `titulo-md` | 24 px / 1,15 | 800, MAYÚSCULAS | Títulos de sección (H2) en escritorio; H1 en display en móvil; tarjeta editorial |
+| `titulo-sm` | 20 px / 1,15 | 800, MAYÚSCULAS | Títulos de sección en móvil; títulos de modal |
+| `texto-lg` | 18 px / 1,5 | 400 / 700 | Respuesta corta, opción del asistente |
+| `texto-md` | 16 px / 1,55 | 400 / 700 | Texto base, campos (nunca menos de 16 px en campos) |
+| `texto-producto` **nuevo** | 15 px / 1,35 | 600 | Nombre de producto, precio, texto de botón L |
+| `texto-sm` | 14 px / 1,45 | 400-600 | Botón M, filtros, descripciones, pie |
+| `texto-xs` | 13 px / 1,4 | 400-600 | Motivo, metadatos, nota, mensajes de error |
+| `texto-2xs` **nuevo** | 12 px / 1,35 | 600-700, MAYÚSCULAS, +0,08 em (rótulos); 600 en caja normal (etiquetas) | Rótulos, marca, migas (+0,04 em, peso 400), etiquetas |
+| `texto-menu` **nuevo** | 15 px | 700, MAYÚSCULAS, +0,02 em | Menú principal, como la referencia. Medido: las 9 entradas caben en una línea a 1280 px (1075 px de 1086 disponibles dentro del marco de la muestra; en la web hay 1216), en una segunda fila bajo el logo |
+
+Reglas: H1 de SEO y nombres de producto **nunca** en mayúsculas (se leen peor y el H1 debe verse como
+se escribe); la transformación a mayúsculas es siempre CSS (`text-transform`), el texto se escribe
+normal (lectores de pantalla y buscadores leen la frase, no las letras); cifras tabulares en precios;
+mínimo de texto público 12 px y solo en rótulos y etiquetas (todos cumplen AA: #595959 o #111111);
+interlineado ≥ 1,5 en párrafos; todo en rem en código. El orden H1 (antetítulo) → título comercial
+(display, `<p>`) de la parte II §3.2 no cambia.
+
+### I.3.3 Espaciado, rejilla y táctiles
+
+Sin cambios respecto a la parte II (§3.3, §3.4, §3.6): escala de 4 px (`esp-1` a `esp-24`), rejilla de
+4/8/12 columnas, márgenes 16/32 px (la de 24 px en tableta sigue pendiente, PENDIENTES §11),
+`tactil-min` 44 px, `control-alto` 48 px, botones S/M/L de 32/40/48 px con zona táctil ampliada.
+
+### I.3.4 Formas, bordes, sombras y capas
+
+| Token | v1.4 | **v2.0** | Uso |
+| --- | --- | --- | --- |
+| `radio-boton` | 999 px | **0** | Botones, segmentado, botones de icono con borde |
+| `radio-campo` **nuevo** (antes compartía `radio-boton`) | 999 px | **0** | Campos y buscador |
+| `radio-pastilla` | 999 px | **0** | Etiquetas y chips |
+| `radio-0` | 0 | 0 | Imágenes, paneles, capas, tarjetas |
+| `borde-grueso` → `borde-control` | 2 px | **1 px** | Borde de botones de contorno, campos, filtros, chips |
+| `borde-linea` | 2 px | **1 px** | Todas las líneas (separadores, carrusel, drawer). Igual que el trazo del icono regular a 20 px (1,25 px; se pinta a 1 px) |
+| `regla-acento` | 6 px | **3 px** | Regla izquierda de "Respuesta corta" (#198443) |
+| `foco-ancho` **nuevo** | (4 px implícito) | 4 px | Grosor visible de la línea de foco |
+| `foco-separacion` **nuevo** | — | 2 px | Separación del anillo en botones rellenos (opción A) |
+| Sombra | ninguna | **ninguna** | |
+| Capas (`z-*`) | — | sin cambios | |
+
+---
+
+## I.4 Foco (una sola línea, WCAG 2.4.7, 2.4.11 y 1.4.11)
+
+| Elemento | Foco v2.0 | Contraste |
+| --- | --- | --- |
+| Botón de contorno, campo, filtro, chip de contorno | El borde de 1 px pasa a negro y se engrosa a 4 px (borde + sombra de 3 px), pegado: una sola línea, como ahora | 18,88:1 sobre blanco |
+| **Botón relleno negro** (antes naranja) | **A (recomendada):** anillo negro de 2 px separado 2 px del botón. **B:** borde verde #198443 de 4 px pegado | A: 18,88:1 con el blanco que lo rodea. B: 4,75:1 con el blanco y 3,98:1 con el negro del botón |
+| Botón blanco sobre negro o sobre foto | Anillo blanco de 2 px separado 2 px (el mismo patrón que A, invertido) | 18,88:1 sobre negro; 4,76:1 sobre el peor caso de foto |
+| Botón de contorno blanco sobre negro | El borde blanco pasa a 4 px | 18,88:1 |
+| Campo con error | Línea roja #B42318 de 4 px y fondo #FBF3F2 (sin cambios) | 6,01:1 |
+| Enlaces, botones de icono sin borde | Contorno de 2 px del color del texto (negro o blanco) | ≥ 18:1 |
+
+La opción A pinta el foco del botón negro como un anillo separado: se ve como una sola línea negra
+con un hueco blanco, no como dos rayas del mismo elemento; aun así es distinto de lo aprobado en v1.3
+("el borde se engrosa"), porque el naranja ya no existe. Por eso se pregunta (pregunta 4). Las dos se
+ven en la muestra (sección C, Botones).
+
+---
+
+## I.5 Componentes con la apariencia nueva
+
+Comportamiento, estados, contrato de datos y accesibilidad: **los de la parte II §5 y de 08-ui.md §4**,
+sin cambios. Aquí solo lo que cambia de forma. Cada uno se ve lado a lado en la muestra (sección C).
+
+| Componente | v1.4 (actual) | v2.0 (nuevo) | Tokens |
+| --- | --- | --- | --- |
+| **Botón** | Píldora, borde 2 px, Atkinson 16 px 700 | Recto, borde 1 px, 15 px 600 en caja normal (L); M 14 px; S 13 px. Primario negro relleno; secundario contorno negro; sobre negro o foto: blanco relleno o contorno blanco. Icono Phosphor regular de 20 px a la derecha en hueco reservado (entra al pasar el ratón o enfocar; siempre en móvil) | `radio-boton`, `borde-control`, `boton-alto-*`, `texto-producto`, `color-accion` |
+| **Botón de icono** | 44 px sin borde o 32 px con borde 2 px redondo | Igual de tamaño; con borde: cuadrado de 1 px | `borde-control`, `radio-boton` |
+| **Campo y buscador** | Píldora, borde negro 2 px, fondo verde o naranja al enfocar | Rectángulo, borde gris #767676 de 1 px, fondo blanco siempre; foco negro de 4 px; error en rojo con icono | `radio-campo`, `color-borde-control` |
+| **Filtros** (Segmentado "Filtrar · Ordenar · Comparar" + chips de lo aplicado) | Segmentado en píldora; chips negros redondos | Barra de botones rectos de 40 px: "Filtrar" negro relleno con icono de ajustes (como "Todos los filtros" de la referencia); "Ordenar" y "Comparar" con borde gris de 1 px y flecha o icono. Chips rectos negros de 32 px con X; "Quitar todos" de contorno | `borde-control`, `radio-pastilla` |
+| **Etiqueta** | Píldora con tinte verde o naranja | Rectángulo #F2F2F2, 12 px 600 en caja normal, icono de 16 px opcional (regla en "Hay que saber su talla"); variante invertida (negra) para casos especiales | `radio-pastilla`, `color-fondo-sutil`, `texto-2xs` |
+| **Tarjeta de producto** (Tesela) | Imagen sobre #F3F3F3, nombre 16 px 700, precio 18 px 700, etiqueta de color | Imagen cuadrada sobre #F2F2F2; Guardar (corazón) en la esquina de la imagen; marca en MAYÚSCULAS 12 px gris espaciada; nombre 15 px 600 (enlace de toda la tarjeta); motivo 13 px gris; precio 15 px 600 con cifras tabulares + comprobación + etiqueta | `texto-producto`, `texto-2xs` |
+| **Fila de producto** (listado) | Imagen a la izquierda, texto a la derecha, líneas de 2 px | Misma estructura (pregunta 10) con la tipografía de la tarjeta y líneas de 1 px | |
+| **Tarjeta editorial** **nueva molécula** | — | Negra, rótulo verde #22B35B en mayúsculas, título 24-32 px 800 en mayúsculas blanco, texto 14 px, botón blanco. Intercalada en rejillas y carruseles de productos (como guía o colección) | `color-superficie-oscura`, `color-acento-sobre-oscuro` |
+| **Drawer** | Título Fredoka 24 px, borde izquierdo negro de 2 px, botones en píldora | Panel recto sin borde (el velo ya lo separa), título 16 px 800 en mayúsculas, X de 44 px, opciones en filas con línea de 1 px, pie con línea de 1 px y botones rectos. Lado: derecha por defecto; izquierda para Filtrar y Tus respuestas (sin cambios) | `borde-linea`, `ancho-panel`, `color-velo` |
+| **Modal de aviso** | Negro, título Fredoka, botones en píldora, foco naranja | Negro #111111, recto, título 20 px 800 en mayúsculas, segmentado blanco relleno + contorno blanco, foco blanco | `color-superficie-oscura`, `color-foco-sobre-oscuro` |
+| **Migas** | 13 px gris, caja normal, subrayado | 12 px, MAYÚSCULAS finas (400, +0,04 em), gris #595959, separador "/", subrayado gris claro que se oscurece al pasar el ratón; la actual en negro. Variante corta "‹ nivel anterior" igual | `texto-2xs`, `color-texto-secundario` |
+| **Carrusel** | Flechas en círculo de 32 px, posición "1 a 4 de 8", línea izquierda de 2 px | Flechas cuadradas de 32 px con borde 1 px; pie con posición "1–4 / 8" + barra de progreso fina (2 px, negra sobre gris; verde sobre negro) + controles; línea izquierda de 1 px en cada elemento; título de sección en mayúsculas. La región de estado sigue diciendo "Mostrando 1 a 4 de 8" | `borde-linea`, `boton-alto-s` |
+| **Carrusel que avanza solo** ("Ideas por edad") | Igual que los demás + pausa | Mismo componente sobre bloque negro: posición "01 / 08", barra verde que avanza con cada idea, Pausar/Reanudar. Opción B: pestañas numeradas "01 5 A 7 AÑOS" como la referencia (pregunta 13) | `color-acento-sobre-oscuro`, `dur-auto` 5 s |
+| **Respuesta corta** | Regla verde viva de 6 px, título Fredoka | Regla #198443 de 3 px, rótulo "RESPUESTA CORTA" 12 px en mayúsculas | `regla-acento`, `color-acento-ui` |
+| **Logo** | Dibujo (balón con patitas) + nombre en Fredoka; variantes por fondo | Solo el nombre configurado, 800, tracking −0,03 em, 20 px en móvil y 24 px en escritorio; negro sobre blanco y blanco sobre negro. Sin dibujo, sin círculo, sin invertir. Caja normal (recomendada) o MAYÚSCULAS, con un interruptor de configuración (pregunta 11) | `brand-logo`, `titulo-sm/md` |
+| **Cabecera** | Verde, logo "sobre verde", buscador blanco | Blanca: logo a la izquierda; buscador (visible en portada, lupa en interiores, sin cambios) e iconos a la derecha; en escritorio, menú en una segunda fila en MAYÚSCULAS 15 px 700. No fija | `texto-menu` |
+| **Pie** | Negro con logo dibujado | Negro, logo de texto blanco, rótulos de columna en verde #22B35B en mayúsculas, enlaces blancos 14 px, textos legales #BDBDBD | `color-superficie-oscura` |
+| **Héroe** | Título Fredoka + ilustración | Foto a sangre con `velo-foto`; antetítulo H1 blanco 14-16 px 700; título comercial `display-*` en mayúsculas; texto 16 px. Los 3 accesos debajo, sobre blanco, en filas (móvil) o 3 columnas (escritorio) con título en mayúsculas y flecha | `velo-foto`, `display-*` |
+| **Bloque destacado** (antes `BloqueColor` verde/naranja, C-09) | Verde #198443 o naranja #C84A00, letra blanca | `BloqueDestacado` con `fondo`: **foto** (foto + `velo-foto`, para categorías y textos; estilo Nike/Decathlon/Puma) o **negro**. Mismas reglas de C-09: a sangre, contenido en la rejilla, botón blanco relleno y secundario de contorno blanco, foco blanco, **nunca dos bloques oscuros seguidos** (uno blanco entre medias; antes "nunca verde junto a naranja"). Nunca listas de productos encima de foto (pregunta 6) | `velo-foto`, `color-superficie-oscura` |
+| **Nota (tooltip)** | Negra, 13 px | Sin cambios (negra #111111, 13 px), recta | |
+| **Botón de información / aviso de precio** | Reloj; aviso en naranja #A63A00 | Reloj gris; aviso con triángulo y "Hace 3 días" en negro 600 (recomendada) o naranja (pregunta 5) | `color-aviso-texto` |
+| **Desplegable, nota emergente, firma, tabla editorial, tabla de ofertas, bandeja de comparar, pregunta del asistente** | | Misma estructura; tipografía nueva, líneas de 1 px, títulos de sección en mayúsculas, sin rellenos de color | |
+| **Opción del asistente** | Botón con dibujo de 48 px | Botón rectangular de borde 1 px, texto 18 px; elegida: fondo negro y texto blanco (`aria-pressed`). Sin dibujo (pregunta 9) | `control-alto`, `borde-control` |
+| **Ruleta** | Rueda dibujada en bloque naranja | Bloque negro: rótulo, idea en grande (título 24 px 800), botón blanco "Ruleta de regalos" con icono de barajar; el "giro" es el cambio rápido de ideas en el hueco reservado (≤ 1 s, nada con reducir movimiento). Comportamiento igual (> 6 ideas, no repite) | `dur-ruleta`, `color-superficie-oscura` |
+| **Iconos** | Phosphor bold; tritono por piezas en grandes | Phosphor **regular** (recomendado) en negro o blanco, nunca de color ni tritono; 16/20/24 px; flechas a 20 px. Alternativa bold (pregunta 3) | `icono-s/m/l` |
+| **Vacío, error, sin imagen** | Ilustración + texto | Texto + acción; sin imagen de producto: hueco #F2F2F2 con el rótulo del tipo ("BOTAS") en gris (pregunta 9) | |
+| **Hueco de foto** **nuevo átomo** | — | `Foto` con `src`, `alt`, `descripcion` y velo opcional; mientras carga o si falta, `color-hueco-foto` | `velo-foto`, `color-hueco-foto` |
+
+Fotos (decisión 3 del usuario): de Unsplash o Pexels, con licencia comercial, sin marcas visibles, sin
+menores identificables, lo más deportivas posible. Nunca fotos de tiendas ni de marcas. Cada uso de foto
+en las plantillas lleva una descripción de la foto prevista (ejemplos en la muestra: "jugador golpeando
+el balón en césped, contraluz"; "balón en movimiento sobre césped artificial, plano bajo, desenfoque de
+movimiento"; "regalo envuelto junto a un balón en césped, luz de tarde"). Las fotos de producto siguen
+siendo las de los feeds y Amazon (sin cambios).
+
+---
+
+## I.6 Inventario atómico v2.0
+
+Mismo inventario que `08-ui.md` §7 (recuentos por pantalla allí) y que la rama
+`ds-v1.5-pop-sin-terminar` §14, con la apariencia nueva. Nombre = componente React del paso 9.
+
+**Átomos**: `Boton` (primario, secundario, claro, contorno claro; S/M/L; icono en hueco reservado) ·
+`BotonIcono` (sin borde 44 px; con borde 32 px recto) · `BotonInfo` · `Icono` (Phosphor regular) ·
+`Enlace` / `EnlaceAccion` · `EnlaceRotulo` **nuevo** ("VER TODO →", 12 px mayúsculas) · `Etiqueta`
+(normal, invertida) · `Campo` / `Buscador` · `Nota` · `Logo` (texto de la configuración; `mayusculas`)
+· `Linea` (1 px) · `Precio` · `Chip` · `Tramo` · `Casilla` / `Talla` · `OpcionAsistente` · `Rotulo`
+**nuevo** (12 px mayúsculas espaciadas; gris sobre blanco, verde o blanco sobre negro) · `Foto`
+**nuevo** (hueco + velo).
+
+**Moléculas**: `FilaOferta` · `GrupoOfertas` · `Segmentado` (barra de filtros incluida) · `Migas` ·
+`TituloPagina` · `AvisoPrecio` · `ItemCarrusel` · `Tesela` · `TarjetaEditorial` **nueva** ·
+`Coleccion` · `Acceso` · `Desplegable` · `NotaEmergente` · `RespuestaCorta` · `Firma` · `AvisoLinea`.
+
+**Organismos**: `Cabecera` (blanca) · `Pie` (negro) · `Carrusel` (manual y automático, un solo
+componente) · `Drawer` (derecha; `--izq` para Filtrar y Tus respuestas; `--pantalla` para el menú) ·
+`Modal` · `FilaProducto` · `TablaOfertas` · `BloqueDestacado` (foto o negro; sustituye a `BloqueColor`)
+· `ResumenAplicado` · `Compartir` · `BandejaComparar` · `Ruleta` · `PreguntaAsistente` · `SeccionFAQ`
+· `Heroe` (con foto) · `Categorias` **nuevo uso de `BloqueDestacado` foto** (lista de tipos de
+producto con flecha) · `RejillaProductos` **nuevo** (rejilla de `Tesela` con `TarjetaEditorial`
+intercalada: 2 columnas en móvil, 4 en escritorio; la editorial ocupa 2 × 2 en escritorio y el ancho
+completo en móvil) · `EstadoVacio` / `EstadoError` · `Esqueleto` · `Accesos` · `TablaGuia`.
+
+**Plantillas**: las 6 de 08-ui.md §7.4, con estos cambios de apariencia: los `BloqueColor` pasan a
+`BloqueDestacado` (foto o negro, propuesta de reparto en la pregunta 6); la portada gana el `Heroe` con
+foto. Ningún cambio de orden ni de contenido.
+
+---
+
+## I.7 Reglas de composición v2.0 (sustituyen solo a las de color de la parte II)
+
+1. Fondo blanco por defecto; negro o foto solo para `BloqueDestacado`, `TarjetaEditorial`, `Modal`,
+   `Nota` y `Pie`. Ningún otro fondo de color. Excepción: el fondo rojo muy claro del campo con error.
+2. Nunca dos bloques oscuros (negro o foto) seguidos: siempre uno blanco entre medias. El pie cuenta
+   como oscuro.
+3. Listas de productos siempre sobre blanco (productos limpios); nunca sobre foto. Una tarjeta
+   editorial negra como mucho cada 8 productos.
+4. Un solo titular en display por pantalla (sin cambios).
+5. El verde nunca rellena un área mayor que una regla o una barra; el rojo, solo errores.
+6. Sobre foto: texto blanco, botón blanco o de contorno blanco, con el velo del token.
+7. Sin sombras, sin esquinas redondeadas, sin ilustraciones, sin iconos de color.
+8. Mayúsculas solo donde dice I.1, punto 4.
+9. Siguen: márgenes únicos, botones en una línea y con ancho de texto en escritorio, sin líneas bajo
+   los títulos ni en el menú, línea vertical a la izquierda en carruseles (ahora de 1 px), una sola
+   capa abierta, migas como único "volver".
+
+Anti-patrones bloqueantes nuevos (se suman a los de la parte II §6.4): `border-radius` distinto de 0;
+color de fondo fuera de los tokens; texto verde #22B35B o #198443 sobre blanco en tamaño normal; texto
+sobre foto sin `velo-foto`; icono de color o tritono; cualquier ilustración o logo dibujado; mayúsculas
+escritas en el texto (en vez de `text-transform`).
+
+---
+
+## I.8 Mapeo a desarrollo
+
+```css
+/* tokens/brand.css: lo único que se toca si cambia la identidad */
+:root {
+  --brand-ink: #111111;
+  --brand-paper: #FFFFFF;
+  --brand-acento: #22B35B;
+  --brand-acento-ui: #198443;
+  --brand-acento-texto: #0A6A30;
+  --brand-fuente: "Plus Jakarta Sans";            /* pregunta 1 */
+}
+/* tokens/funcionales.css (extracto; la muestra tiene la lista completa) */
+:root {
+  --color-fondo: var(--brand-paper);
+  --color-fondo-sutil: #F2F2F2;
+  --color-texto: var(--brand-ink);
+  --color-texto-secundario: #595959;
+  --color-superficie-oscura: var(--brand-ink);
+  --color-texto-sobre-oscuro: var(--brand-paper);
+  --color-texto-secundario-sobre-oscuro: #BDBDBD;
+  --color-borde-control: #767676;
+  --color-separador: #D6D6D6;
+  --color-accion: var(--brand-ink);
+  --color-accion-hover: #333333;
+  --color-sobre-accion: var(--brand-paper);
+  --color-acento-sobre-oscuro: var(--brand-acento);
+  --color-acento-ui: var(--brand-acento-ui);
+  --color-acento-texto: var(--brand-acento-texto);
+  --color-aviso-texto: var(--brand-ink);           /* pregunta 5 */
+  --color-error: #B42318;
+  --color-error-suave: #FBF3F2;
+  --color-foco: var(--brand-ink);
+  --color-foco-sobre-oscuro: var(--brand-paper);
+  --color-velo: rgb(0 0 0 / .6);
+  --velo-foto: linear-gradient(to top, rgb(0 0 0 / .78) 0%, rgb(0 0 0 / .62) 45%, rgb(0 0 0 / .55) 100%);
+  --color-hueco-foto: #262626;
+  --fuente: var(--brand-fuente), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display-lg: 66px; --display-md: 48px; --display-sm: 36px;
+  --titulo-lg: 32px; --titulo-md: 24px; --titulo-sm: 20px;
+  --texto-lg: 18px; --texto-md: 16px; --texto-producto: 15px; --texto-sm: 14px; --texto-xs: 13px; --texto-2xs: 12px;
+  --texto-menu: 15px; --tracking-rotulo: .08em; --tracking-menu: .02em;
+  --radio-0: 0; --radio-boton: 0; --radio-campo: 0; --radio-pastilla: 0;
+  --borde-control: 1px; --borde-linea: 1px; --foco-ancho: 4px; --foco-separacion: 2px;
+}
+```
+
+```ts
+// config/marca.ts: nombre, dominio y logo en un único sitio (R-MARCA)
+export const marca = {
+  nombre: 'Cortita y al pie',
+  nombreCorto: 'CyP',                  // pregunta 11 (favicon)
+  dominio: 'cortitayalpie.com',        // provisional, sin comprar
+  logo: { tipo: 'texto', mayusculas: false } as const, // pregunta 11
+} as const;
+
+// tokens.ts: mismos nombres que en CSS
+export const tokens = {
+  color: { texto: 'var(--color-texto)', superficieOscura: 'var(--color-superficie-oscura)',
+           acentoTexto: 'var(--color-acento-texto)', foco: 'var(--color-foco)' },
+  radio: { boton: 'var(--radio-boton)', campo: 'var(--radio-campo)', pastilla: 'var(--radio-pastilla)' },
+  borde: { control: 'var(--borde-control)', linea: 'var(--borde-linea)' },
+  velo: { foto: 'var(--velo-foto)' },
+} as const;
+```
+
+Fuente en Next.js: `next/font/google` con `Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], display:
+'swap', variable: '--brand-fuente' })` (autoalojada al compilar). Iconos: `@phosphor-icons/react` con
+`weight="regular"` por defecto en el componente `Icono` (un solo sitio para cambiarlo a bold).
+
+---
+
+## I.9 Validación v2.0
+
+**Comprobado en la muestra con Playwright** (Chromium, `chromium.launch()` sin opciones), a 375 y 1280 px,
+en dos pasadas: con las peticiones a fonts.googleapis.com y fonts.gstatic.com abortadas (letra de
+respaldo del sistema) y sin abortarlas (cargan las 5 familias de Google):
+- Errores de JavaScript: ninguno. En la pasada sin red, el único mensaje de consola es el de las
+  fuentes abortadas a propósito.
+- Desbordamiento horizontal: ninguno (`scrollWidth` = ancho de la ventana en las 4 pasadas).
+- Contraste: se midió cada texto visible de la página (unos 580 elementos) contra su fondo real (y,
+  sobre foto, contra el peor caso #737373): 0 fallos AA. Los pares que solo valen para interfaz se
+  enseñan en la tabla como muestra de color, no como texto.
+- Botón: al pasar el ratón, ni el ancho ni la posición cambian (medido). Ningún botón parte línea.
+- Carrusel: "Siguiente" avanza y actualiza la posición; "Pausar" cambia a "Reanudar".
+- Selector de tipografía: cambia la familia de toda la muestra.
+- Capturas revisadas a ojo: se corrigieron el pie de foto que tapaba el rótulo de categorías en móvil,
+  el carrusel apretado dentro de la columna de comparación y el icono que no se veía en los estados de
+  foco fijos.
+
+**Errores detectados y ajustes**
+- #22B35B no llega como texto sobre blanco (2,74): se reserva para fondos negros (6,89).
+- #198443 sobre #F2F2F2 da 4,24 (no vale para texto): el texto verde es siempre #0A6A30.
+- Sin naranja, el botón negro se quedaba sin color de foco: dos opciones medidas (pregunta 4).
+- Con un velo del 45 % el texto normal no llega (3,35): velo mínimo del 55 % (4,76).
+- Urbanist no tiene cifras tabulares: se descarta como recomendada.
+- Con 9 entradas, el menú en 15 px no cabe junto al logo y al buscador a 1280 px: va en una segunda
+  fila, como la referencia (medido: cabe en una línea, 1075 px de 1086).
+- Etiquetas en mayúsculas (como los rótulos de la referencia) se leían peor por ser frases: caja normal.
+
+**Para accessibility-agent [system]**: tabla de I.3.1 completa; foco de I.4 (decidir A o B con el
+usuario y medir A en navegadores con contraste alto); velo de foto (medir con las fotos reales);
+mayúsculas con `text-transform` (lectura correcta); iconos regular a 16 px (1,4.11 en iconos que
+informan, todos acompañan a un texto o llevan nombre); ARIA sin cambios respecto a la parte II §9.
+
+---
+
+## I.10 Qué cambia respecto a v1.4
+
+| Tema | v1.4 (aprobada el 05-12-2026 y ajustes del 06-12-2026) | v2.0 «sport» (propuesta) |
+| --- | --- | --- |
+| Referencia | Limpio tipo Zara + ilustración con carácter | bouncewear.es; fotos dinámicas tipo Nike/Decathlon/Puma; productos limpios |
+| Tipografía | Fredoka (títulos) + Atkinson Hyperlegible Next (texto) | Una sola sans parecida a Gilroy (recomendada Plus Jakarta Sans) |
+| Titulares | Redondeados, caja normal, 80/56/40 px | MAYÚSCULAS 800, −0,02 em, 66/48/36 px |
+| Menú, rótulos, marca, migas | Caja normal | MAYÚSCULAS espaciadas |
+| Negro | #000000 | #111111 |
+| Verde y naranja | Vivos en ilustración; oscuros en bloques con letra blanca; tintes en etiquetas y campos | Solo verde, como acento (rótulos sobre negro, regla, barra, texto "Disponible"); sin naranja; sin tintes |
+| Bloques de color | Verde #198443 y naranja #C84A00 a sangre | Bloque negro o bloque con foto y velo |
+| Cabecera | Verde con logo "sobre verde" | Blanca |
+| Logo | Dibujo del balón con patitas + nombre; 4 variantes de color | Solo el nombre, de la configuración |
+| Ilustración | Bocetos pulidos con agentes (iconos de tipo, cabeceras, vacíos, ruleta) | Ninguna; fotos de banco o huecos con texto |
+| Iconos | Phosphor bold; tritono por piezas en grandes | Phosphor regular (o bold), negro o blanco, sin tritono |
+| Esquinas | Píldora en botones, campos, etiquetas, chips | Rectas en todo |
+| Bordes y líneas | 2 px | 1 px; foco sigue en 4 px |
+| Campos al enfocar | Fondo verde o naranja muy claro | Fondo blanco (salvo error) |
+| Foco del botón negro | Naranja #C84A00 | Anillo negro separado (A) o verde (B) |
+| Aviso "puede haber cambiado" | Naranja #A63A00 | Negro con triángulo (recomendada) |
+| Tarjeta de producto | Nombre 16 px 700, precio 18 px | Marca en mayúsculas gris, nombre 15 px 600, precio 15 px 600 |
+| Tarjeta editorial | No existía | Negra, intercalada en rejillas |
+| Fotos | Solo de feeds y Amazon; si no, ilustración | Además, fotos de banco para héroe, categorías y bloques |
+| Sin cambios | Estructura, flujos, componentes y su comportamiento, accesibilidad, tamaños, espaciado, rejilla, movimiento, drawers y lados, modal oscuro, migas, carruseles, marca configurable | |
+
+---
+
+## I.11 Preguntas para el usuario (v2.0)
+
+Cada una se entiende sola; se pueden contestar por número. La primera opción es la recomendada y es
+la que se ve aplicada en la muestra `docs/pipeline/06-design-system-v2-muestra.html`.
+
+**1. ¿Qué tipografía elegís?**
+Contexto: la referencia usa Gilroy, que es de pago. Buscamos una gratuita de Google Fonts lo más
+parecida. Las tres se ven en la sección A de la muestra (titular en mayúsculas, menú, nombre de
+producto, precio y un párrafo, en móvil y escritorio) y con el selector de arriba podéis ver toda la
+muestra con cada una.
+- A) **[recomendada]** Plus Jakarta Sans: la que mejor se lee en textos largos (letra minúscula más
+  grande), cifras de precio que no bailan de ancho y buenas Ñ y tildes en mayúsculas. Algo menos
+  parecida a Gilroy.
+- B) Outfit: la más parecida a Gilroy en los titulares; en textos largos se ve más pequeña.
+- C) Urbanist: también parecida, pero sus cifras cambian de ancho (los precios no se alinean).
+
+**2. ¿Os gustan las formas nuevas?**
+Contexto: la sección C de la muestra pone lo actual al lado de lo nuevo en botones, campos, filtros,
+etiquetas, tarjeta de producto, drawer, modal, migas, carrusel, cabecera, bloques y "Respuesta
+corta". Lo nuevo copia la referencia: esquinas rectas, bordes finos de 1 px, botones en minúscula,
+mayúsculas solo en titulares, menú, rótulos, marca y migas.
+- A) **[recomendada]** Sí, todo lo nuevo.
+- B) Lo nuevo, salvo algunos componentes (decid cuáles se quedan como ahora).
+- C) Quedarse con las formas actuales y cambiar solo colores y letra.
+
+**3. ¿Qué grosor de icono?**
+Contexto: seguimos con Phosphor (gratuito), en negro (o blanco sobre negro) y sin los colores del
+tritono. La tabla de iconos de la muestra los enseña a 36, 24, 20 y 16 px junto al tritono actual.
+- A) **[recomendada]** Regular: trazo fino que casa con los bordes de 1 px y con la referencia.
+- B) Bold: más grueso y visible, como ahora, pero pesa más que los bordes nuevos.
+
+**4. ¿Cómo se marca el foco del teclado en el botón negro?**
+Contexto: cuando alguien navega con el teclado, el elemento activo se marca con una línea. En los
+botones blancos el borde negro se engrosa; en el botón negro eso no se ve, y por eso hasta ahora era
+naranja. El naranja desaparece de la paleta. Las dos opciones cumplen la norma y se ven en la muestra
+(sección C, Botones: "Foco A" y "Foco B").
+- A) **[recomendada]** Una línea negra fina separada 2 px del botón (sigue siendo todo en negro, como
+  elegisteis en la v1.3).
+- B) Una línea verde (#198443) gruesa pegada al botón (se ve más, pero el verde es el acento de marca
+  y podría confundirse con "elegido").
+
+**5. ¿De qué color va el aviso de precio antiguo?**
+Contexto: cuando un precio se comprobó hace más de 24 horas sale un triángulo con "Hace 3 días" y la
+nota "puede haber cambiado". Hasta ahora iba en naranja oscuro (#A63A00), pero la paleta nueva es
+negro y blanco con verde, y el rojo es solo para errores.
+- A) **[recomendada]** En negro con el triángulo (el icono y el texto ya avisan).
+- B) Mantener el naranja oscuro solo para este aviso (excepción).
+
+**6. ¿Qué sustituye a los bloques verdes y naranjas?**
+Contexto: en el paso 8 aprobasteis bloques a sangre en verde o naranja con letra blanca (temporada,
+"Ideas por edad", "Cómo elegimos", "¿No sabes cuál elegir?", "Si no sabes su talla", "¿Para quién
+es?", ruleta, "Balones por talla" y la banda de "Te han compartido…"). Con la regla nueva de "nada de
+fondos de color" proponemos dos tipos de bloque: con foto de fondo oscurecida (como las categorías de
+Nike o Decathlon) o negro. En la muestra se ven los dos (sección C, Bloques destacados, y la sección D).
+- A) **[recomendada]** Con foto: temporada, "Por tipo de producto" (categorías) y "Cómo elegimos".
+  Negros: "Ideas por edad", ruleta, "¿Para quién es?", "Si no sabes su talla", "¿No sabes cuál
+  elegir?", "Balones por talla" y la banda de "Te han compartido…". Nunca dos bloques oscuros
+  seguidos.
+- B) Todos negros (sin fotos de fondo hasta tener fotos elegidas).
+- C) Otro reparto (decid cuál).
+
+**7. ¿Os vale la cabecera blanca?**
+Contexto: aprobasteis la cabecera verde oscuro del paso 8. La referencia la tiene blanca, con el logo
+a la izquierda y el menú en mayúsculas; con la paleta nueva el verde ya no se usa de fondo. En
+escritorio el menú (9 entradas) va en una segunda fila para que quepa.
+- A) **[recomendada]** Blanca en todas las páginas, como la referencia.
+- B) Negra en todas las páginas, con logo y menú en blanco.
+
+**8. ¿Usamos #111111 en lugar del negro puro?**
+Contexto: la referencia usa un negro algo suavizado para el texto (#232323). Proponemos #111111 para
+texto, botones y fondos negros: se nota poco, cansa menos la vista y sigue teniendo un contraste muy
+alto (18,9:1).
+- A) **[recomendada]** Sí, #111111.
+- B) No, negro puro #000000.
+
+**9. ¿Qué ponemos donde antes iba una ilustración?**
+Contexto: pedisteis "sin ilustraciones en ninguna parte". Había dibujos en: productos sin foto, estados
+vacíos ("No hay resultados"), las opciones del asistente (dibujos de cada campo: césped, tierra,
+pista), la ruleta (la rueda), las guías (cómo medir el pie, tallas de balón) y la imagen para compartir
+en redes.
+- A) **[recomendada]** Productos sin foto: hueco gris con el tipo ("BOTAS"); estados vacíos: solo
+  texto y botón; asistente: opciones solo con texto (fotos de banco más adelante si queréis); ruleta:
+  bloque negro donde cambian las ideas en vez de una rueda; guías: esquemas de línea negra hechos a
+  medida solo donde haga falta explicar algo (no son ilustraciones decorativas); imagen para compartir:
+  título y nombre sobre fondo negro.
+- B) Fotos de banco en todo (también una foto por cada tipo de producto y por cada opción del
+  asistente), aceptando más trabajo de selección.
+
+**10. ¿El listado sigue en filas o pasa a rejilla como la referencia?**
+Contexto: aprobasteis en el paso 8 el listado en filas (foto a la izquierda, datos a la derecha) para
+que se vean 2-3 productos en la primera pantalla del móvil con su motivo, etiqueta y precio. La
+referencia usa una rejilla de 2 columnas con tarjetas. La rejilla con tarjeta editorial se usa en la
+portada y en los carruseles en los dos casos.
+- A) **[recomendada]** Mantener las filas en el listado (estructura aprobada; más información por
+  producto) con la estética nueva.
+- B) Rejilla de 2 columnas en móvil y 4 en escritorio, como la referencia (cambia la estructura del
+  listado: habría que volver a medir la primera pantalla).
+
+**11. ¿Cómo se escribe el logo y qué va en el favicon?**
+Contexto: el logo es solo el nombre "Cortita y al pie" en la letra de la web, en negrita, y se cambia
+desde una única configuración. Se puede escribir en caja normal o todo en mayúsculas (se ven las dos en
+la muestra, sección C, Cabecera y logo). Sin dibujo, el icono de la pestaña del navegador (favicon)
+necesita algo que quepa en 16 px.
+- A) **[recomendada]** Caja normal ("Cortita y al pie"); favicon con "CyP" en blanco sobre negro.
+- B) Mayúsculas ("CORTITA Y AL PIE"); favicon igual.
+- C) Otra propuesta vuestra para el favicon.
+
+**12. ¿Mantenemos el verde para el texto "Disponible"?**
+Contexto: el verde es el único acento. Sobre blanco, como texto pequeño, solo vale el verde oscuro
+#0A6A30 (6,7:1); el verde vivo #22B35B solo se usa sobre negro. Hoy el único texto verde sobre blanco
+es "Disponible" en las ofertas.
+- A) **[recomendada]** Sí, "Disponible" en verde oscuro #0A6A30 con un check.
+- B) No: "Disponible" en negro, y el verde solo en rótulos sobre negro, reglas y barras.
+
+**13. ¿Cómo se ve el carrusel que avanza solo ("Ideas por edad")?**
+Contexto: es el único carrusel que se mueve solo (cada 5 s) y tiene botón de pausa, como aprobasteis.
+La referencia, en su portada, usa pestañas numeradas ("01 NOMBRE") con una barra fina que se llena.
+Las pestañas serían botones nuevos para saltar a cada idea.
+- A) **[recomendada]** El mismo carrusel que los demás, con posición "01 / 08", barra verde que avanza
+  y pausa (no añade controles).
+- B) Pestañas numeradas como la referencia (más parecido; añade un botón por idea).
+
+---
+
+## I.12 Aplazado (apuntado en `docs/PENDIENTES.md` §11)
+
+- Respuestas a las preguntas 1-13 de la v2.0 y aplicación en el boceto del paso 8. Origen: v2.0.
+- Elegir las fotos de banco (Unsplash, Pexels) del héroe, categorías y bloques, con licencia
+  comercial, sin marcas ni menores identificables, y guardar autor y licencia de cada una. Origen: v2.0.
+- Comprobar el velo de foto con cada foto real (≥ 4,5:1 en la zona del texto). Origen: v2.0.
+- Ajuste fino del espaciado del punto final en titulares si se elige Plus Jakarta Sans. Origen: v2.0.
+- Esquemas de línea para las guías (si se responde A a la pregunta 9). Origen: v2.0.
+- Retirar o marcar como históricos el logo dibujado (`06-logo-provisional*.svg`), la comparativa de
+  iconos en tritono y la muestra v1.4 cuando se valide la v2.0. Origen: v2.0.
+
+---
+
+## Validación del usuario (v2.0)
+
+| Versión | Fecha | Estado | Resumen |
+| --- | --- | --- | --- |
+| v1.0-v1.1 | 05-12-2026 | Aprobada | Tokens, tipografías Fredoka + Atkinson, verde y naranja, ilustración (detalle en la parte II) |
+| v1.2-v1.4 | 05-12-2026 | Aprobada | Accesibilidad del paso 7, foco negro, botones que no empujan, animaciones y drawers (parte II) |
+| v1.5 (rama `ds-v1.5-pop-sin-terminar`) | 06-12-2026 | Sin terminar, no aprobada | Traslado del paso 8 con estética "pop"; sustituida por la v2.0 (se reaprovecha su inventario atómico) |
+| **v2.0 «sport»** | 06-12-2026 | **Pendiente** | Estética nueva (parte I). Preguntas 1-13 sin respuesta |
+
+---
+---
+
+# Parte II · v1.4 (historial; vigente en comportamiento, sustituida en estética por la parte I)
+
+
+## Documento v1.4 tal como se aprobó
+
 Fecha: **05-12-2026**. Autor: design-system-agent. Versión: **v1.4**. Estado: **aprobado por el usuario el
 05-12-2026** (respuestas en "Validación del usuario", al final; prevalecen sobre el cuerpo).
 v1.2: el cuerpo recoge los cambios posteriores aprobados (foco de una sola línea en color según
