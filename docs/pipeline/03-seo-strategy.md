@@ -766,9 +766,10 @@ Disallow: /panel/
 
 Sitemap: https://{dominio}/sitemap.xml
 ```
-- Sin bloqueos específicos para rastreadores de IA (Googlebot, Bingbot, GPTBot, OAI-SearchBot,
-  ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended): aparecer en respuestas de asistentes
-  ayuda a marca y tráfico (Q13).
+- Rastreadores de IA (Q13 y CLAUDE.md): permitir los de búsqueda y respuesta (OAI-SearchBot,
+  ChatGPT-User, PerplexityBot, Claude-SearchBot, Claude-User…) y bloquear los de entrenamiento
+  (GPTBot, ClaudeBot, Google-Extended, CCBot…). Googlebot y Bingbot, permitidos. Corregido el
+  06-12-2026: el texto anterior decía "sin bloqueos específicos", en contra de Q13.
 - **Comprobación obligatoria tras publicar** (sección H del agente): pedir la portada, un hub y
   una ficha con cada user-agent anterior **desde dos orígenes** (la red del equipo y una IP de
   nube) y confirmar 200. La protección contra bots de Vercel o de un CDN puede bloquear por IP
