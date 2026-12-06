@@ -650,7 +650,25 @@ Las pestañas serían botones nuevos para saltar a cada idea.
 | v1.0-v1.1 | 05-12-2026 | Aprobada | Tokens, tipografías Fredoka + Atkinson, verde y naranja, ilustración (detalle en la parte II) |
 | v1.2-v1.4 | 05-12-2026 | Aprobada | Accesibilidad del paso 7, foco negro, botones que no empujan, animaciones y drawers (parte II) |
 | v1.5 (rama `ds-v1.5-pop-sin-terminar`) | 06-12-2026 | Sin terminar, no aprobada | Traslado del paso 8 con estética "pop"; sustituida por la v2.0 (se reaprovecha su inventario atómico) |
-| **v2.0 «sport»** | 06-12-2026 | **Pendiente** | Estética nueva (parte I). Preguntas 1-13 sin respuesta |
+| **v2.0 «sport»** | 06-12-2026 | **Aprobada con cambios** | Estética nueva (parte I), con las respuestas de abajo |
+
+Respuestas del usuario a las preguntas 1-13 (06-12-2026). Prevalecen sobre el cuerpo de la parte I:
+
+| Pregunta | Respuesta | Qué cambia |
+| --- | --- | --- |
+| 1. Tipografía | B | **Outfit** (no Plus Jakarta Sans). Comprobar cifras de precio (sin `tnum` propio: alinear con columnas o `font-variant-numeric` si lo admite) y el tamaño del texto largo |
+| 2. Formas nuevas | A, "mirar según caso" | Formas nuevas; se revisan componente a componente al aplicarlas |
+| 3. Iconos | "Cambiamos de iconos a unos más finos y modernos" | Sustituir el juego de iconos por uno más fino y moderno: **por elegir** con una comparativa |
+| 4. Foco en el botón negro | A | Línea negra fina separada 2 px |
+| 5. Aviso de precio antiguo | "Triángulo naranja; metemos el naranja como alerta, me gusta cómo combina con el verde" | Vuelve el naranja como color de **alerta** (no de fondo): triángulo naranja y texto de aviso en naranja oscuro que cumpla AA (#A63A00 para texto; icono ≥3:1, p. ej. #C84A00) |
+| 6. Bloques destacados | A | Foto oscurecida en temporada, categorías y "Cómo elegimos"; negro en el resto; nunca dos oscuros seguidos |
+| 7. Cabecera | A | Blanca |
+| 8. Negro | A | #111111 |
+| 9. Donde había ilustraciones | B | Fotos de banco en todo (también por tipo de producto y por opción del asistente) |
+| 10. Listado | A | Filas, con la estética nueva |
+| 11. Logo y favicon | C | Logo de texto; el favicon lo propone el usuario: **por concretar** |
+| 12. "Disponible" | B | En negro; el verde solo sobre negro, en reglas y barras |
+| 13. Carrusel automático | A | Como los demás: "01 / 08", barra verde que avanza y pausa |
 
 ---
 ---

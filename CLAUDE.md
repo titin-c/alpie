@@ -150,6 +150,12 @@ accesibilidad (WCAG 2.2 AA, foco visible). Cambia la estética:
 - Logo: solo el nombre, "Cortita y al pie" (sin el balón con patitas). Sin ilustraciones.
 - Formas (botones, campos, etiquetas, iconos, tarjetas): las propone design-system-agent lo más
   parecidas a bouncewear, y el usuario elige viendo la versión actual y la nueva lado a lado.
+- Validado el 06-12-2026 (detalle en 06-design-system.md, "Validación del usuario (v2.0)"):
+  tipografía Outfit; formas nuevas (esquinas rectas), revisadas caso a caso; iconos más finos y
+  modernos (juego por elegir); naranja de vuelta solo como color de alerta (aviso de precio, con
+  #A63A00 en texto); bloques destacados con foto oscurecida o negros; cabecera blanca; negro
+  #111111; fotos de banco también donde había ilustraciones; listado en filas; "Disponible" en
+  negro; favicon por concretar.
 - Las reglas de la sección siguiente sobre colores de fondo, Fredoka/Atkinson, ilustraciones, logo
   dibujado, píldoras, tritono y bloques verde/naranja quedan en revisión hasta que el usuario
   valide el design system v2.
