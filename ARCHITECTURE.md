@@ -4,10 +4,12 @@ Documento de referencia para saber **dónde vive cada cosa y por qué**. Si vas 
 y no sabes dónde ponerlo, la respuesta tiene que estar aquí; si no lo está, se pregunta y se añade
 aquí antes de crearlo (dev-agent no decide la estructura por su cuenta).
 
-- Origen: paso 9 del pipeline (architecture-agent), 06-12-2026. Informe completo, con el esquema de
-  datos y las preguntas abiertas: `docs/pipeline/09-architecture.md`.
-- Estado: **propuesta pendiente de validar por el usuario**. Hasta que se valide no se crea ninguna
-  carpeta ni archivo de código.
+- Origen: paso 9 del pipeline (architecture-agent), 06-12-2026, actualizado el mismo día con las
+  respuestas del usuario al paso 9 y con la especificación del panel (`docs/pipeline/09b-panel-ux.md`).
+  Informe completo, con el esquema de datos y las preguntas abiertas: `docs/pipeline/09-architecture.md`.
+- Estado: **validado por el usuario** (respuestas del paso 9 y del paso 9b, 06-12-2026), salvo los
+  puntos marcados *(pregunta N, 2.ª ronda)*, que dependen de las preguntas de la segunda ronda de
+  `09-architecture.md`. Las carpetas y archivos los crea dev-agent; este documento no crea código.
 - Prevalencia: `CLAUDE.md` manda sobre este documento en producto y reglas del equipo; este
   documento manda en organización del código.
 
@@ -29,7 +31,7 @@ Por qué:
 
 Qué **no** es: no es una librería publicable (los paquetes internos no se publican en npm), ni una
 API independiente (la API son funciones de Next.js y de Postgres), ni un monorepo "grande": dos
-apps y cinco paquetes pequeños. No se añade nada pensando en una escala que no existe todavía.
+apps y seis paquetes pequeños (el sexto, `agent`, solo cuando se monte el agente de contenido). No se añade nada pensando en una escala que no existe todavía.
 
 ---
 
@@ -62,20 +64,22 @@ el primer archivo que va dentro, no antes.
 │   │       │   │   ├── not-found.tsx         404
 │   │       │   │   └── error.tsx             error
 │   │       │   ├── go/[offerId]/route.ts     salida a tienda: registra el clic y redirige  →  /ir/{oferta}/
-│   │       │   ├── api/revalidate/route.ts   regenera páginas tras importar o publicar (protegida con secreto)
+│   │       │   ├── api/revalidate/route.ts   regenera páginas tras importar o publicar; la llama el panel (protegida con secreto)
+│   │       │   ├── api/preview/route.ts      activa o cierra la vista previa de una revisión sin publicar (Next.js draftMode; ver §4.4)
 │   │       │   ├── robots.ts                 robots.txt (reglas de 03-seo-strategy §7.8 y CLAUDE.md)
 │   │       │   ├── sitemap.xml/route.ts      índice de sitemaps (los hijos, junto a él, uno por tipo)
 │   │       │   └── icon.tsx                  favicon generado desde @repo/brand
 │   │       ├── components/         componentes SOLO de la web, por nivel de diseño atómico
 │   │       │   ├── atoms/
 │   │       │   ├── molecules/
-│   │       │   ├── organisms/
-│   │       │   └── templates/      una plantilla por tipo de página (HomeTemplate, ListingTemplate…)
+│   │       │   ├── organisms/      incluye cookie-banner/ (CookieBanner, ver §4.6)
+│   │       │   ├── templates/      una plantilla por tipo de página (HomeTemplate, ListingTemplate…)
+│   │       │   └── blocks/         un adaptador por tipo de bloque editable (datos del bloque → organismo existente) y BlockList, que los recorre. Sin estilos propios (§4.4)
 │   │       ├── hooks/              hooks de cliente compartidos por varios componentes de la web
 │   │       ├── lib/                código de servidor de la web, sin JSX
 │   │       │   ├── data/           consultas de lectura que usan @repo/db (una por necesidad de página)
 │   │       │   ├── seo/            metadatos, JSON-LD, hreflang, canonical
-│   │       │   └── analytics/      eventos y registro de clics *(cuando exista: depende de la pregunta 4 del paso 9)*
+│   │       │   └── analytics/      Google Analytics 4 y consentimiento: carga de gtag, modo de consentimiento, catálogo de eventos (§4.6)
 │   │       ├── i18n/               idiomas activos, rutas públicas por idioma, carga de messages/
 │   │       ├── assets/photos/      fotos de banco (Unsplash, Pexels) + credits.json con autor y licencia de cada una
 │   │       ├── styles/globals.css  entrada de Tailwind: importa los tokens de @repo/ui y nada más
@@ -83,21 +87,39 @@ el primer archivo que va dentro, no antes.
 │   │       └── proxy.ts            idioma por URL y cabecera noindex fuera de producción (middleware.ts en versiones de Next.js anteriores a la 16)
 │   │
 │   └── panel/                      PANEL INTERNO (proyecto Vercel 2). Privado, noindex, con inicio de sesión, multiusuario
+│       │                           Dirección: panel.{dominio} cuando se compre el dominio; mientras, la de Vercel (§4.4)
 │       ├── messages/               es.json (el panel solo existe en castellano, pero sus textos tampoco van en el código)
 │       ├── e2e/                    pruebas de extremo a extremo del panel
-│       ├── vercel.json             tareas programadas (importador) *(si se responde A a la pregunta 2 del paso 9)*
+│       ├── vercel.json             tareas programadas de Vercel (Vercel Cron): qué ruta de api/cron/ se llama y cada cuánto (§4.5)
 │       └── src/
-│           ├── app/
+│           ├── app/                carpetas en inglés; en el panel la URL es el nombre de la carpeta (no se traduce: es privado)
 │           │   ├── (auth)/login/   inicio de sesión
-│           │   ├── (app)/          todo lo que exige sesión; una carpeta por pantalla de la especificación del panel (§4.4)
-│           │   └── api/cron/       entradas de las tareas programadas (importador, resumen diario)
-│           ├── components/         componentes SOLO del panel (atoms/ molecules/ organisms/ si llegan a hacer falta)
+│           │   ├── (app)/          todo lo que exige sesión; una carpeta por pantalla de 09b-panel-ux.md §4
+│           │   │   ├── page.tsx              Hoy (inicio del panel)  →  /
+│           │   │   ├── review/               Revisar: la cola única; [itemId]/ = revisión de un elemento
+│           │   │   ├── pages/                Páginas: inventario; new/ y [pageId]/ = editor de página
+│           │   │   ├── products/             Productos: tabla; [productId]/ = ficha
+│           │   │   ├── product-queries/      Selecciones (consultas guardadas); [queryId]/ = editor de consulta
+│           │   │   ├── keywords/             Palabras clave (registro de frases clave)
+│           │   │   ├── gift-ideas/           Regalos (ideas seguras por edad y tramo)
+│           │   │   ├── imports/              Importaciones (feeds, resumen, pausa)
+│           │   │   ├── changes/              Registro con deshacer
+│           │   │   └── settings/             Ajustes: umbrales y límites del agente en la raíz de la carpeta
+│           │   │       ├── redirects/
+│           │   │       ├── search-synonyms/
+│           │   │       ├── navigation/       menú de la web
+│           │   │       ├── reserved-slugs/
+│           │   │       └── team/             equipo y roles (solo Administración)
+│           │   ├── api/cron/       una ruta por tarea programada: import/, publish-scheduled/, maintenance/, daily-summary/ (§4.5)
+│           │   ├── api/agent/      entrada de las herramientas del agente de contenido *(pregunta 2, 2.ª ronda; no se crea hasta montar el agente)*
+│           │   └── robots.ts       Disallow: / (además de la cabecera noindex de proxy.ts)
+│           ├── components/         componentes SOLO del panel: atoms/ molecules/ organisms/ (editor de bloques, vista de diferencias, cola…)
 │           ├── lib/
-│           │   ├── auth/           sesión, roles y permisos
+│           │   ├── auth/           sesión, roles (Administración y Edición) y permisos
 │           │   └── data/           lecturas y escrituras del panel (clave de servicio, solo en servidor)
 │           ├── styles/globals.css
 │           ├── env.ts
-│           └── proxy.ts            exige sesión en todo salvo /login
+│           └── proxy.ts            exige sesión en todo salvo /login y api/cron/ (protegida con CRON_SECRET); cabecera noindex siempre
 │
 ├── packages/                       código compartido. Ningún paquete importa nada de apps/
 │   ├── brand/                      R-MARCA: ÚNICO sitio con el nombre, dominio, logo, firma y colores de marca
@@ -112,14 +134,18 @@ el primer archivo que va dentro, no antes.
 │   │       │   └── base.css        foco, placeholder, reducir movimiento, reglas globales del design system
 │   │       └── components/         atoms/ molecules/ organisms/ (solo los compartidos, ver §4.2)
 │   ├── core/                       reglas de negocio puras (sin Next.js, sin React, sin base de datos)
-│   │   └── src/                    publication/ matching/ slugs/ categories/ indexing/ types/
+│   │   └── src/                    publication/ matching/ slugs/ categories/ indexing/ types/ y además:
+│   │       ├── content/            tipos de página, bloques permitidos, secciones fijas con o sin candado, validación del JSON de bloques, comprobaciones (09b §6, §8.2)
+│   │       └── product-query/      forma de una consulta guardada (filtros, orden, máximo) y su validación
 │   ├── db/                         acceso a Supabase: clientes, tipos generados y consultas compartidas
 │   │   └── src/
 │   │       ├── clients/            cliente de servidor con clave pública, cliente de servidor con clave de servicio, cliente de navegador
-│   │       ├── queries/            consultas que usan las dos apps o el importador
+│   │       ├── queries/            consultas que usan las dos apps, el importador o el agente (p. ej. run-product-query.ts: consulta guardada → productos con precio válido)
 │   │       └── database.types.ts   GENERADO con la CLI de Supabase; nunca se edita a mano
 │   ├── importer/                   importador de feeds: descarga, normaliza, cruza, aplica reglas, resumen diario
 │   │   └── src/                    feeds/ (un adaptador por red: awin.ts, tradedoubler.ts…) normalize/ steps/
+│   ├── agent/                      agente de contenido: herramientas, pasos del flujo de 09b §8.1 e instrucciones *(cuando se monte el agente; ver §4.7)*
+│   │   └── src/                    tools/ (una por acción permitida al agente) steps/ instructions/
 │   └── config/                     configuración compartida de herramientas
 │       ├── typescript/             tsconfig base (estricto) para apps y paquetes
 │       └── eslint/                 reglas comunes (incluida la que prohíbe valores fuera de tokens)
@@ -171,10 +197,14 @@ castellano (decididas en `docs/pipeline/03-seo-strategy.md` §7.1).
 | Tablas y columnas | `snake_case` en inglés, tablas en plural | `product_types`, `offers.checked_at` |
 | Valores fijos (enum) en base de datos y TS | `snake_case` en inglés | `size_kind: 'not_needed' \| 'by_age' \| 'must_know'` |
 | Migraciones | las nombra la CLI de Supabase: fecha + descripción en inglés | `20261210093000_create_offers.sql` |
-| Tokens CSS | `--categoría-nombre` en inglés (pendiente de la pregunta 1 del paso 9) | `--color-text`, `--color-surface-dark` |
+| Tokens CSS | En inglés, `--{categoría}-{nombre}`; la categoría es el espacio de nombres de Tailwind v4 cuando existe (`--color-`, `--font-`, `--text-`, `--spacing-`, `--radius-`, `--shadow-`, `--ease-`, `--animate-`…), para que generen clases. Los que no tienen espacio de nombres en Tailwind (capas, velos) son variables CSS normales. Equivalencias castellano ↔ inglés: tabla en `06-design-system.md` (la añade design-system-agent) | `--color-text` (`--color-texto`), `--color-surface-dark` (`--color-superficie-oscura`), `--radius-button` (`--radio-boton`) → clases `text-text`, `bg-surface-dark`, `rounded-button` |
 | Claves de textos (`messages/*.json`) | `camelCase` agrupadas por componente o pantalla | `"OfferRow": { "goToStore": "Ver en {store}" }` |
 | Variables de entorno | `MAYÚSCULAS_CON_GUIONES_BAJOS`; `NEXT_PUBLIC_` solo si el navegador las necesita | `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SITE_URL` |
 | Paquetes internos | `@repo/nombre` (ámbito neutro, sin la marca) | `@repo/ui`, `@repo/core` |
+| Tipos de bloque y de página (contenido editable) | `snake_case` en inglés, como los valores fijos de la base de datos; el componente de la web que lo pinta, `PascalCase` + `Block` | bloque `product_carousel` → `blocks/ProductCarouselBlock.tsx` |
+| Rutas de tareas programadas | `apps/panel/src/app/api/cron/{tarea}/route.ts`, `kebab-case` | `api/cron/publish-scheduled/route.ts` |
+| Eventos de analítica | `snake_case` en inglés, nombres recomendados de GA4 cuando existen; sin la marca (R-MARCA) | `select_item`, `outbound_click`, `finder_complete` |
+| Cookies y claves de almacenamiento propias | en inglés, neutras, sin la marca (05 QA, R-MARCA) | `consent` (decisión de cookies) |
 
 ### 3.1 Componentes: nombre de diseño → nombre de código
 
@@ -202,7 +232,8 @@ apps/web  ─┐
 apps/panel ┼─►  @repo/ui ─► @repo/brand
            ├─►  @repo/db
            ├─►  @repo/core
-           └─►  @repo/importer (solo apps/panel) ─► @repo/core, @repo/db
+           ├─►  @repo/importer (solo apps/panel) ─► @repo/core, @repo/db
+           └─►  @repo/agent    (solo apps/panel) ─► @repo/core, @repo/db
 ```
 
 - Un paquete **nunca** importa de `apps/`.
@@ -213,7 +244,9 @@ apps/panel ┼─►  @repo/ui ─► @repo/brand
   sin navegador ni base de datos.
 - Los componentes de la web no llaman a la base de datos: la página (componente de servidor) pide
   los datos a `src/lib/data/` y se los pasa por props.
-- La web pública **no** importa `@repo/importer` ni el cliente con clave de servicio.
+- La web pública **no** importa `@repo/importer`, `@repo/agent` ni el cliente con clave de servicio.
+- `@repo/importer` y `@repo/agent` no se importan entre sí: los dos escriben en la base de datos y
+  usan las reglas de `@repo/core`.
 
 ### 4.2 Componentes: ¿en la app o en `@repo/ui`?
 
@@ -240,28 +273,119 @@ apps/panel ┼─►  @repo/ui ─► @repo/brand
 | Tipos de la base de datos | `packages/db/src/database.types.ts` (generado) | Un solo origen; se regenera tras cada migración |
 | Consultas de la web | `apps/web/src/lib/data/` | Cada página pide solo las columnas que pinta |
 | Escrituras del panel | `apps/panel/src/lib/data/` y `actions.ts` junto a la pantalla que las usa | Las acciones de servidor viven junto a su pantalla; si las usan dos pantallas, pasan a `lib/data/` |
-| Importador | `packages/importer/`; lo llama `apps/panel/src/app/api/cron/` | La lógica no depende de dónde se programe (pregunta 2 del paso 9) |
-| Contenido editorial (guías, textos de hub y colección, legales, títulos SEO) | Base de datos, una fila por página e idioma | Se aprueba en el panel y se traduce por idioma (03 §7.5) |
+| Importador | `packages/importer/`; lo lanza la tarea programada de Vercel en `apps/panel/src/app/api/cron/import/` | Decidido en el paso 9 (P2 = A). La lógica no depende de quién la lance (§4.5) |
+| Contenido editorial (guías, textos de hub y colección, legales, títulos SEO) | Base de datos: la página y su ruta por idioma en `pages` y `page_translations`; textos, campos SEO y bloques en **revisiones** (`content_revisions`) | Una revisión publicada y otra en curso por página e idioma; se aprueba en el panel y se traduce por idioma (03 §7.5, 09b §5.1) |
+| Tipos de página, bloques permitidos, secciones fijas con candado y comprobaciones | `packages/core/src/content/` (en código, versionado; no en una tabla) | Las usan el panel (editar), la web (pintar) y el agente (escribir); una sola definición |
+| Consultas guardadas ("Selecciones") | Definición en la tabla `product_queries`; forma y validación en `packages/core/src/product-query/`; ejecución en `packages/db/src/queries/` | La consulta pasa por la vista de precio válido: un bloque nunca muestra lo que una lista no contaría |
+| Indexable o no, con motivo | Vista SQL `page_indexability` | Se calcula con las reglas de 03 §7.3; no hay casilla editable (09b §5.2) |
+| Posts | Son guías: tipo de página `guide`, en `/guias/{tema}/` | Decidido en 09b (P5 = A); no hay sección de blog ni carpeta propia |
 | Textos de interfaz ("Compartir", "Respuesta corta", errores) | `apps/*/messages/{idioma}.json` | Fuera del código y traducibles |
 | Marca (nombre, dominio por defecto, firma, perfiles, titular, frase de Amazon) | `packages/brand/src/brand.ts` | R-MARCA: un único sitio; el usuario decidió que no se cambia desde el panel (paso 5, Q3). Los textos usan `{brand}` |
 | Dominio de cada entorno | variable `NEXT_PUBLIC_SITE_URL` | Producción, vista previa y local tienen dominios distintos |
 
-### 4.4 Panel interno
+### 4.4 Panel interno y contenido por bloques
 
-La especificación de pantallas, roles y estados está **pendiente** (ux-agent, `docs/PENDIENTES.md`
-§10). Hasta tenerla, solo se fija la estructura: cada pantalla es una carpeta en
-`apps/panel/src/app/(app)/` con nombre en inglés. Las previstas por los requisitos ya aprobados
-(CLAUDE.md, 03 §7, 05 QA-12) son: `review/` (cola de revisión), `products/`, `collections/`, `pages/`
-(textos y campos SEO), `redirects/`, `search-synonyms/`, `gift-ideas/`, `imports/` (feeds y resumen
-diario), `changes/` (registro con deshacer) y `users/`. **No se crean** hasta que la especificación
-las confirme.
+Especificación: `docs/pipeline/09b-panel-ux.md` (validada por el usuario el 06-12-2026).
 
-### 4.5 Otros artefactos
+- **Dirección**: `panel.{dominio}` cuando se compre el dominio; mientras, la dirección que da Vercel.
+  Siempre con inicio de sesión, cabecera `X-Robots-Tag: noindex` en todas las respuestas
+  (`proxy.ts`) y `robots.ts` con `Disallow: /`. La cookie de sesión es del subdominio del panel
+  (nunca del dominio entero), para que la web pública no la reciba.
+- **Pantallas**: una carpeta por pantalla en `apps/panel/src/app/(app)/` (árbol en §2). Hoy es la raíz
+  del panel (`/`), no una carpeta `today/`: es el inicio y así no hace falta redirigir. Las
+  colecciones no tienen pantalla propia: son páginas (Páginas) cuyo listado principal es una
+  consulta guardada (Selecciones). Redirecciones, sinónimos, menú, slugs reservados y equipo
+  cuelgan de `settings/`.
+- **Roles**: Administración (`admin`) y Edición (`editor`), en `team_members.role`. Los permisos se
+  comprueban en `apps/panel/src/lib/auth/` y, para lo que importa, también en la base de datos
+  (permisos por fila y funciones SQL). Redacción no existe hasta que haga falta (09b, P6).
+- **Bloques**: la definición (qué tipos de página hay, qué bloques admite cada uno, en qué zonas,
+  cuáles son fijos, cuáles de los fijos llevan candado y por qué) vive en
+  `packages/core/src/content/`. El JSON de bloques de cada revisión se valida contra esa definición
+  al guardar (panel y agente) y al pintar (web). Una sección fija apagada se guarda con
+  `enabled: false`, no se borra. Qué secciones llevan candado: *pregunta 3, 2.ª ronda*.
+- **Pintar bloques en la web**: la plantilla del tipo de página (`components/templates/`) recibe la
+  lista de bloques ya resueltos y llama a `components/blocks/BlockList.tsx`, que elige el adaptador de
+  cada bloque (`ProductCarouselBlock`, `FaqBlock`…). Un adaptador solo traduce los datos del bloque a
+  las props de un organismo que ya existe (`Carousel`, `ProductGrid`, `ProductRow`, `FaqSection`…):
+  no tiene estilos ni piezas visuales propias. Los productos de cada bloque se piden en el servidor
+  (`src/lib/data/`), antes de pintar.
+- **Vista previa**: la sirve la propia web, para que el panel no duplique sus componentes. El panel
+  crea un token de un solo uso y corta duración (tabla `preview_tokens`, solo se guarda su huella) y
+  abre `web/api/preview?token=…`; la web activa el modo borrador de Next.js (`draftMode`) y lee esa
+  revisión con una función SQL que comprueba el token. La web sigue sin clave de servicio.
+  security-agent lo revisa en el paso 13.
+- **Publicar**: aprobar una revisión la marca como publicada (o programada) y el panel llama a
+  `web/api/revalidate` para regenerar la página, sus vecinas enlazadas y el sitemap.
+
+### 4.5 Tareas programadas (Vercel Cron, en el panel)
+
+Decisión del paso 9 (P2 = A): las lanza Vercel, y siempre llaman **al panel**, nunca a la web pública.
+Exige el plan **Pro** de Vercel (el gratuito no admite uso comercial; en Pro una tarea puede
+ejecutarse cada minuto y una función puede durar hasta 800 s, datos comprobados el 06-12-2026).
+
+| Tarea | Ruta | Frecuencia propuesta | Qué hace |
+| --- | --- | --- | --- |
+| Importador | `api/cron/import/` | Cada 15 min | Toma **un** feed pendiente (el que lleva más tiempo sin importar, si han pasado más de 24 h o ha cambiado) y lo importa con `@repo/importer`. Un feed por ejecución para no pasar de 800 s. Si hay una ejecución en marcha (`import_runs.status = running`), no empieza otra |
+| Publicaciones programadas | `api/cron/publish-scheduled/` | Cada 15 min | Publica las revisiones aprobadas cuya fecha `publish_at` ya ha llegado y regenera sus páginas |
+| Mantenimiento | `api/cron/maintenance/` | Una vez al día | Retirada de fichas a los 90 días con redirección (02 E9), histéresis de 30 días de colecciones (QA-16), limpieza de bloqueos de edición y tokens de vista previa caducados |
+| Resumen diario | `api/cron/daily-summary/` | Una vez al día, por la mañana (hora de Madrid) | Prepara el resumen de Hoy y lo envía por correo (proveedor de correo pendiente, `docs/PENDIENTES.md` §14) |
+
+- Las horas de `vercel.json` van en UTC: la hora de Madrid cambia con el horario de verano, así que
+  el resumen llega una hora antes o después según la época (aceptado; si molesta, se programa cada
+  hora y la ruta decide si es la hora).
+- Protección: cada ruta comprueba la cabecera `Authorization: Bearer {CRON_SECRET}` que envía
+  Vercel; `proxy.ts` deja pasar `api/cron/` sin sesión solo por eso.
+- Las tareas programadas solo corren en el despliegue de producción del panel; en local y en vista
+  previa se lanzan a mano llamando a la ruta con el secreto.
+- La duración máxima se declara en cada ruta (`export const maxDuration`). Si un feed no cabe en
+  800 s, se parte por bloques entre ejecuciones (lo mide dev-agent con feeds reales).
+- El agente de contenido **no** tiene tarea programada por ahora (09b, P3 = B): §4.7.
+
+### 4.6 Analítica y consentimiento de cookies
+
+Decisión del paso 9 (P4 = C): **Google Analytics 4** con banner de consentimiento y **modo de
+consentimiento avanzado**, pendiente de la revisión legal (`docs/PENDIENTES.md` §14).
+
+| Qué | Dónde |
+| --- | --- |
+| Banner (Aceptar y Rechazar con el mismo peso, A-12, U31) y enlace "Configurar cookies" en el pie para cambiar de opinión | `apps/web/src/components/organisms/cookie-banner/CookieBanner.tsx` *(herramienta del banner: pregunta 1, 2.ª ronda)* |
+| Estado del consentimiento (cookie propia `consent`, sin la marca) y señales del modo de consentimiento de Google (`analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization`, todas denegadas por defecto) | `apps/web/src/lib/analytics/consent.ts` |
+| Carga de GA4 (después de que la página sea interactiva, nunca bloqueando el pintado) | `apps/web/src/lib/analytics/gtag.ts` |
+| Catálogo de eventos (un solo sitio con sus nombres y parámetros) | `apps/web/src/lib/analytics/events.ts` |
+| Modo `advanced` o `basic` | Variable `NEXT_PUBLIC_CONSENT_MODE`: si la revisión legal dice que los avisos sin cookies no se pueden enviar sin consentimiento, se pasa a `basic` (GA4 no se carga hasta aceptar) sin tocar código |
+| Identificador de GA4 | Variable `NEXT_PUBLIC_GA_MEASUREMENT_ID` (solo en producción; sin ella no se carga nada) |
+| Clics a tienda | Siguen contándose en nuestro servidor al pasar por `/ir/` (`outbound_clicks`), sin cookies; además se envía el evento `outbound_click` a GA4 para cruzarlo con el origen de la visita |
+
+- El panel no lleva analítica.
+- Lo que la web carga de Google se añade a la política de seguridad de contenidos (security-agent,
+  paso 13) y entra en el presupuesto de peso (wpo-agent, paso 10).
+- Los textos del banner y de `/cookies/` son contenido (base de datos y `messages/`), no código.
+
+### 4.7 Agente de contenido
+
+Decisión del paso 9b: el agente deja las páginas listas y **una persona las aprueba** (P1 = A); como
+máximo unas 10 páginas nuevas por semana, solo con búsquedas medidas y sin canibalizar (P2); **de
+momento solo en sesiones lanzadas a mano** por alguien del equipo (P3 = B); pasar a tarea programada
+queda aplazado (`docs/PENDIENTES.md` §15).
+
+- Nada de su lógica vive en la web. Sus herramientas son las acciones que la tabla de permisos de
+  09b §3 le permite (crear borradores, proponer, mantener consultas, rellenar enlaces automáticos,
+  completar datos con fuente) y **ninguna** de aprobar o publicar: el permiso se cumple porque esa
+  herramienta no existe.
+- Cada sesión es una ejecución (`agent_runs`, con quién la lanzó) y todo lo que hace lleva su
+  `batch_id` en el registro de cambios, para deshacerla de una vez.
+- Las comprobaciones que bloquean (principal ya usada, slug reservado, falta un bloque obligatorio…)
+  son las mismas funciones de `@repo/core` que usa el editor: el agente no tiene reglas propias.
+- Cómo se conecta una sesión manual al panel: *pregunta 2, 2.ª ronda*. `packages/agent/` y
+  `apps/panel/src/app/api/agent/` se crean cuando se monte el agente, no con el esqueleto.
+
+### 4.8 Otros artefactos
 
 | Qué | Dónde |
 | --- | --- |
 | Configuración de herramientas (TypeScript, ESLint, Prettier, Next.js, Tailwind) | Raíz de cada app o paquete; lo común en `packages/config/` |
-| Variables de entorno | `.env.local` de cada app (ignorado por git); plantilla con los nombres y sin valores en `apps/*/.env.example` |
+| Variables de entorno | `.env.local` de cada app (ignorado por git); plantilla con los nombres y sin valores en `apps/*/.env.example`. Secretos compartidos entre las dos apps (`REVALIDATE_SECRET`) con el mismo nombre en ambas; los del panel (`CRON_SECRET`, clave de servicio) solo en el panel. El panel necesita la dirección de la web (`SITE_URL`) para la vista previa y la regeneración; la web no necesita la del panel |
 | Fotos de banco | `apps/web/src/assets/photos/` + `credits.json` (autor, URL, licencia). Se importan con `next/image` |
 | Fotos de producto | No se guardan: URL del feed o de Amazon (las de Amazon nunca pasan por el optimizador) |
 | Iconos | Paquete `@phosphor-icons/react`, grosor Light por defecto dentro de `Icon`; nunca SVG copiados sueltos |
@@ -279,7 +403,7 @@ las confirme.
   usar dependencias no declaradas), Yarn (sin ventaja aquí), Bun (menos probado en Vercel con
   monorepos). Motivo: pnpm es estricto (si un paquete usa algo que no declara, falla), ahorra disco
   y Vercel lo detecta solo.
-- **Sin Turborepo de momento.** Con dos apps y cinco paquetes, `pnpm --filter` basta, y Vercel ya
+- **Sin Turborepo de momento.** Con dos apps y cinco o seis paquetes, `pnpm --filter` basta, y Vercel ya
   omite el despliegue de una app cuando no cambia ni ella ni sus paquetes. Reconsiderar si la CI
   tarda más de 10 minutos.
 - **Paquetes internos sin paso de compilación**: exportan TypeScript y cada app los compila con
@@ -346,12 +470,40 @@ las confirme.
   ORM (Prisma, Drizzle): las reglas importantes (precio válido, permisos por fila) son SQL de todos
   modos, y Supabase genera los tipos de TypeScript.
 
-### 5.5 Seguridad básica de la estructura
+### 5.5 Panel, contenido y tareas programadas
+- **Definición de tipos de página y bloques en código (`@repo/core/content`), no en una tabla.**
+  Descartado guardarla en la base de datos: cada bloque necesita un componente que lo pinte, así que
+  un bloque nuevo siempre exige programar; tenerla en código la versiona con ese componente y la
+  comparten panel, web y agente sin consultas.
+- **Adaptadores de bloque en `components/blocks/`, fuera de los niveles atómicos.** Descartado
+  meterlos en `templates/` (mezcla "qué páginas hay" con "cómo se traduce un bloque") o en
+  `organisms/` (no son piezas visuales nuevas). Regla que lo mantiene limpio: un adaptador no tiene
+  estilos; si necesita uno, lo que falta es una variante del organismo.
+- **Vista previa servida por la web con token de un solo uso.** Descartado pintar la vista previa
+  en el panel (duplicaría todos los componentes de la web) y dar a la web la clave de servicio para
+  leer borradores (rompería la regla de §5.7).
+- **Hoy en la raíz del panel, URL del panel = nombre de carpeta en inglés.** El panel es privado,
+  solo en castellano y no se indexa: traducir sus URL no aporta nada y añade una capa más.
+  Descartada la carpeta `today/` de 09b §10.2 (obligaría a redirigir `/`).
+- **Tareas programadas de Vercel con una ruta por tarea y un feed por ejecución.** Descartado un
+  único cron que lo haga todo: una tarea lenta (un feed grande) no debe retrasar las publicaciones
+  programadas, y cada una tiene su propia duración máxima y su registro.
+
+### 5.6 Analítica
+- **GA4 cargado por nuestro código (`lib/analytics/`)**, con el modo de consentimiento como
+  variable de entorno. Descartado meter Google Tag Manager: es otra capa de scripts que se edita
+  fuera del repositorio, pesa más y permitiría añadir etiquetas sin revisión de rendimiento, seguridad
+  ni consentimiento. Reconsiderar si un programa de afiliación exige una etiqueta suya.
+
+### 5.7 Seguridad básica de la estructura
 - La clave de servicio de Supabase solo existe en el panel (servidor) y en el importador. La web usa
   la clave pública con permisos por fila: lee solo lo publicado y escribe solo a través de funciones
   SQL limitadas (clic de salida, "¿Te ha ayudado?", "¿El precio no coincide?", alta en la newsletter).
   security-agent lo revisa en el paso 13.
 - Claves solo en variables de entorno (CLAUDE.md). `.env.example` lleva los nombres, nunca valores.
+- Las rutas de tareas programadas solo responden con `CRON_SECRET`; la regeneración de la web, con
+  `REVALIDATE_SECRET`; la vista previa, con un token de un solo uso que caduca.
+- El agente no tiene herramienta de aprobar ni de publicar (§4.7).
 
 ---
 
@@ -367,3 +519,8 @@ las confirme.
 4. Que Tailwind v4 lee las clases de `packages/ui` (directiva `@source` en cada `globals.css`).
 5. Que la regla de lint de "solo tokens" funciona con Tailwind v4; si ningún plugin lo admite, se
    sustituye por una comprobación propia en `scripts/`.
+6. Que el proyecto del panel está en el plan Pro antes de declarar tareas programadas cada 15 min y
+   `maxDuration` por encima de 300 s; y que la duración de importar el feed más grande cabe en 800 s.
+7. Que la cookie de sesión del panel queda limitada a su subdominio.
+8. Que, con `NEXT_PUBLIC_CONSENT_MODE=basic`, GA4 no hace ninguna petición antes de aceptar (y con
+   `advanced`, que no escribe cookies antes de aceptar).

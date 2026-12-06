@@ -4,7 +4,7 @@
 "pendiente" se apunta aquí en el momento en que se decide, con su origen. Ningún agente puede
 aplazar algo sin añadirlo a este archivo. Al hacerlo, se marca con `[x]` y la fecha.
 
-Última actualización: 06-12-2026 (paso 9b, panel interno: sección 15). Antes, 06-12-2026 (paso 9, arquitectura: sección 14 y notas en la sección 9). Antes, 05-12-2026 (design system v1.2: cerrados los puntos de las secciones 11 y 12 que
+Última actualización: 06-12-2026 (paso 9 v1.1, integración de respuestas y del panel: secciones 9, 14 y 15). Antes, 06-12-2026 (paso 9b, panel interno: sección 15). Antes, 06-12-2026 (paso 9, arquitectura: sección 14 y notas en la sección 9). Antes, 05-12-2026 (design system v1.2: cerrados los puntos de las secciones 11 y 12 que
 resuelven las correcciones del paso 7; antes, sección 11 desde el design system, paso 6, y sección 9
 desde QA temprano, paso 5).
 
@@ -183,10 +183,12 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       QA-18. Propuesto en el paso 9 (06-12-2026): ARCHITECTURE.md §5.3 (`/mi-lista/`,
       `/seleccion/?ids=`, `/encuentra-tu-bota/resultado/?…`, `/comparar/?ids=`, todas noindex). Se marca
       al validarlo.
-- [ ] architecture-agent (paso 9): herramienta de analítica y gestor de consentimiento de cookies.
-      Origen: QA-22. Paso 9: planteado como pregunta 4 de docs/pipeline/09-architecture.md (pendiente
-      de respuesta del usuario).
-- [ ] ux-agent o architecture-agent (según la respuesta a Q9): especificación del panel interno
+- [x] architecture-agent (paso 9): herramienta de analítica y gestor de consentimiento de cookies.
+      Origen: QA-22. Hecho el 06-12-2026: Google Analytics 4 con modo de consentimiento (respuesta C,
+      ARCHITECTURE.md §4.6). Queda abierta la herramienta del banner (pregunta 1 de la segunda ronda,
+      sección 14) y la revisión legal del modo avanzado (sección 14).
+- [x] (06-12-2026: especificación hecha y validada, docs/pipeline/09b-panel-ux.md; integrada en
+      ARCHITECTURE.md y 09-architecture.md v1.1) ux-agent o architecture-agent (según la respuesta a Q9): especificación del panel interno
       (roles, colas, estados, auditoría). Antes del paso 9. Origen: QA-12. Nota del paso 9 (06-12-2026): no se hizo antes del paso 9; cuándo
       hacerla es la pregunta 5 de docs/pipeline/09-architecture.md. Nota del 06-12-2026: el usuario
       respondió A; propuesta hecha en docs/pipeline/09b-panel-ux.md (se marca al decidir el usuario).
@@ -375,9 +377,12 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 
 ## 14. Arquitectura (paso 9, docs/pipeline/09-architecture.md y ARCHITECTURE.md)
 
-- [ ] Usuario: responder las preguntas 1-5 del paso 9 (nombres de tokens en inglés, dónde corre el
+- [x] Usuario: responder las preguntas 1-5 del paso 9 (nombres de tokens en inglés, dónde corre el
       importador, dirección del panel, analítica y cookies, cuándo se especifica el panel).
-      Origen: paso 9, sección 9.
+      Origen: paso 9, sección 9. Respondidas el 06-12-2026 e integradas en la versión 1.1.
+- [ ] Usuario: responder las 3 preguntas de la segunda ronda del paso 9 (herramienta del banner de
+      cookies, cómo entra el agente al panel en las sesiones manuales, qué secciones fijas llevan
+      candado). Origen: docs/pipeline/09-architecture.md, "Preguntas (segunda ronda)".
 - [ ] wpo-agent [architecture] (paso 10): verificar el presupuesto de CSS de Tailwind v4 (web ≤ 12 KB
       comprimido y ≤ 50 KB sin comprimir por página; panel ≤ 25 KB comprimido) con una prueba de peso;
       si no cumple, CSS Modules con los mismos tokens. Confirmarlo con páginas reales en el paso 16.
@@ -385,12 +390,15 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] wpo-agent [architecture] (paso 10): revisar índices y consultas del esquema (09-architecture.md
       §6) y cada cuánto se regeneran las páginas en caché para que "puede haber cambiado" (24 h) y el
       JSON-LD no se queden atrás. Origen: paso 9.
-- [ ] design-system-agent: añadir a 06-design-system.md el nombre de código en inglés de cada token y
-      componente (tabla de componentes ya en ARCHITECTURE.md §3.1), según la respuesta a la pregunta 1
-      del paso 9. Origen: PRE del paso 9 (respuesta 5 del usuario).
+- [ ] design-system-agent: añadir a 06-design-system.md la tabla de equivalencias castellano ↔ inglés
+      de cada token (respuesta A a la pregunta 1 del paso 9), con los espacios de nombres de Tailwind
+      v4 (`--color-`, `--radius-`, `--font-`, `--text-`, `--spacing-`…; ARCHITECTURE.md §3), y el
+      nombre de código de cada componente (tabla ya en ARCHITECTURE.md §3.1). Origen: PRE del paso 9
+      (respuesta 5 del usuario) y pregunta 1 del paso 9.
 - [ ] Equipo: elegir proveedor de correo para la newsletter (doble confirmación, baja en un clic,
-      RGPD). Antes de programar el formulario de newsletter. Origen: paso 9, esquema §6.4.
-- [ ] Equipo: elegir plan de Vercel antes de crear los dos proyectos (web y panel). Según las
+      RGPD) y para el resumen diario del panel. Antes de programar el formulario de newsletter o el
+      resumen. Origen: paso 9, esquema §6.4; ARCHITECTURE.md §4.5.
+- [x] (06-12-2026: resuelto, hace falta Pro; ver el punto "Contratar Vercel Pro") Equipo: elegir plan de Vercel antes de crear los dos proyectos (web y panel). Según las
       condiciones de Vercel, el plan gratuito (Hobby) es para uso personal no comercial; comprobarlo,
       y también el tiempo máximo de las funciones (afecta al importador). Origen: paso 9, pregunta 2.
 - [ ] dev-agent (paso 11), al montar el esqueleto: comprobar versión LTS de Node admitida por Vercel,
@@ -403,14 +411,25 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Contratar Vercel Pro antes de publicar: el plan gratuito solo admite uso personal o no comercial
       (Términos de servicio de Vercel, comprobado el 06-12-2026). Comprobar precio actual. Origen: paso 9, P2.
 - [ ] Revisión legal: ¿puede GA4 enviar sus avisos sin cookies (modo de consentimiento avanzado) a quien
-      no acepta, según la AEPD? Si no, modo básico (sin datos de quien rechaza). Origen: paso 9, P4.
+      no acepta, según la AEPD? Si no, modo básico (sin datos de quien rechaza): se cambia la variable
+      NEXT_PUBLIC_CONSENT_MODE a `basic`, sin tocar código (ARCHITECTURE.md §4.6). Preguntar también si
+      hay que guardar prueba de cada consentimiento en el servidor. Origen: paso 9, P4.
+- [ ] security-agent (paso 13): revisar las rutas de tareas programadas (CRON_SECRET), los tokens de
+      vista previa (`preview_tokens` y función SQL que los comprueba), la cookie de sesión del panel
+      limitada a su subdominio y la política de seguridad de contenidos con los dominios de Google
+      Analytics. Origen: paso 9 v1.1, ARCHITECTURE.md §4.4-§4.6.
+- [ ] wpo-agent (paso 10): incluir GA4 y el banner de cookies en el presupuesto de peso y comprobar
+      que se cargan sin retrasar el pintado. Origen: paso 9 v1.1, ARCHITECTURE.md §4.6.
+- [ ] dev-agent (paso 11): medir cuánto tarda en importarse el feed más grande; si pasa de 800 s
+      (máximo del plan Pro), partirlo entre ejecuciones de la tarea programada. Origen: paso 9 v1.1,
+      ARCHITECTURE.md §4.5.
 
 ## 15. Panel interno, páginas por bloques y automatización (paso 9b, docs/pipeline/09b-panel-ux.md)
 
-- [ ] Usuario: responder las preguntas 1-7 del paso 9b (autonomía del agente, páginas por semana que
+- [x] (06-12-2026: respondidas, tabla al final de 09b-panel-ux.md) Usuario: responder las preguntas 1-7 del paso 9b (autonomía del agente, páginas por semana que
       se pueden aprobar, cómo trabaja el agente, libertad de edición de las landings, dónde viven los
       posts, roles del equipo, landing de silbatos frente a la de árbitro). Origen: paso 9b, sección 12.
-- [ ] architecture-agent: aplicar a 09-architecture.md §6 y a ARCHITECTURE.md los cambios propuestos
+- [x] (06-12-2026: aplicado en 09-architecture.md v1.1 §6 y §10 y en ARCHITECTURE.md §2 y §4.3-§4.7) architecture-agent: aplicar a 09-architecture.md §6 y a ARCHITECTURE.md los cambios propuestos
       (revisiones de contenido, consultas guardadas, indexación calculada con motivo, registro de frases
       clave, enlaces entre páginas, cola única, ejecuciones del agente, bloqueos de edición, tipo de
       tienda, SKU, slugs reservados de tienda, paquete packages/agent) según las respuestas. Origen:
@@ -420,7 +439,8 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       escrito por el agente. No se pudo consultar en el paso 9b: developers.google.com no estaba
       permitido en la red de la sesión. Origen: paso 9b, 8.3.
 - [ ] Comprobar el precio de la API de Claude y estimar el coste mensual del agente antes de pasarlo a
-      tarea programada (si la pregunta 3 es A o C). Origen: paso 9b, pregunta 3.
+      tarea programada (la respuesta a la pregunta 3 fue B: solo sesiones manuales por ahora; esto se
+      hace cuando se decida pasar a automático). Origen: paso 9b, pregunta 3.
 - [ ] Comprobar qué fuentes de palabras clave se pueden leer de forma automática (autocompletar, Trends,
       Search Console) y cuáles exigen exportación manual del equipo (Keyword Planner). Origen: paso 9b,
       supuesto S2.
@@ -434,3 +454,6 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       agente. Origen: paso 9b, pregunta 2.
 - [ ] Agente de contenido: pasar de sesiones lanzadas a mano a tarea programada cuando el flujo
       funcione y se conozca el coste de la API de Claude. Origen: 09b-panel-ux, pregunta 3.
+- [ ] Usuario: confirmar qué secciones fijas de las plantillas llevan candado (no se pueden apagar) por
+      reglas SEO o legales. Planteado como pregunta 3 de la segunda ronda de
+      docs/pipeline/09-architecture.md. Origen: 09b-panel-ux, respuesta a la pregunta 4.

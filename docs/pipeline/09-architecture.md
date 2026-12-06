@@ -1,6 +1,14 @@
 # Paso 9 · Arquitectura: estructura del proyecto
 
-Versión 1.0 (06-12-2026). Autor: architecture-agent. Estado: **pendiente de validar por el usuario**.
+Versión 1.1 (06-12-2026). Autor: architecture-agent. Estado: **validado por el usuario** (respuestas al
+final de este documento y de `09b-panel-ux.md`), salvo las tres preguntas de la segunda ronda (al final).
+
+Cambios de la 1.1 respecto a la 1.0: integradas las respuestas del usuario a las 5 preguntas del paso 9
+y la especificación del panel de ux-agent (`09b-panel-ux.md`, validada): esquema de datos (§6) con
+revisiones de contenido, consultas guardadas, indexación calculada, registro de frases clave, enlaces
+entre páginas, cola única, ejecuciones del agente y preparación para tienda propia; tareas programadas
+de Vercel en el panel; Google Analytics 4 con consentimiento; panel en `panel.{dominio}`; tokens en
+inglés; paquete del agente en modo manual. Detalle en §10.
 
 Entregable principal: **`ARCHITECTURE.md` en la raíz del repositorio** (documento vivo: árbol
 comentado, convenciones, dónde va cada cosa y decisiones). Este informe recoge la clasificación, el
@@ -24,7 +32,8 @@ No se ha creado ninguna carpeta ni archivo de código: eso lo hace dev-agent des
 | `07-accessibility-system.md` | Sí | Nada obliga a carpetas propias; `lang` por idioma y reglas globales de foco van en `base.css` |
 | `08-ui.md` §7 | Sí | Inventario por nivel y plantillas |
 | Respuestas del PRE (06-12-2026) | Sí | Dos apps en un repositorio, código en la raíz, TypeScript, Tailwind condicionado, nombres en inglés, sin convenciones previas |
-| **Especificación del panel interno (ux-agent)** | **No existe** | El usuario decidió en el paso 5 (Q10) que ux-agent la hiciera antes de este paso; no se hizo. Supuesto: la estructura del panel queda fijada solo a nivel de carpetas, sin pantallas. Pregunta 5 |
+| Especificación del panel interno (ux-agent, `09b-panel-ux.md`) | Sí (versión 1.1 de este informe) | Pantallas, roles, estados, bloques, consultas, agente y cambios al esquema (§6 y §10). En la 1.0 no existía (pregunta 5) |
+| Respuestas del usuario al paso 9 y al paso 9b (06-12-2026) | Sí (versión 1.1) | Tokens en inglés, importador en Vercel (plan Pro), panel en subdominio, GA4 con consentimiento, agente manual, roles, posts como guías |
 
 ---
 
@@ -67,17 +76,24 @@ está en `ARCHITECTURE.md` §2.
 │   │       ├── i18n/           idiomas y URL públicas por idioma
 │   │       ├── assets/photos/  fotos de banco + credits.json
 │   │       ├── styles/globals.css, env.ts, proxy.ts
-│   └── panel/                  panel interno (Vercel 2): privado, con sesión, multiusuario
-│       ├── messages/, e2e/, vercel.json (tareas programadas, si pregunta 2 = A)
+│   │       │               (además: components/blocks/ para pintar bloques, components/organisms/cookie-banner/,
+│   │       │               lib/analytics/ con GA4 y consentimiento, app/api/preview/ para la vista previa)
+│   └── panel/                  panel interno (Vercel 2), en panel.{dominio}: privado, noindex, con sesión, multiusuario
+│       ├── messages/, e2e/, vercel.json (tareas programadas de Vercel)
 │       └── src/
-│           ├── app/            (auth)/login, (app)/{una carpeta por pantalla de la especificación}, api/cron/
+│           ├── app/            (auth)/login; (app)/: Hoy en la raíz, review/, pages/, products/, product-queries/,
+│           │                   keywords/, gift-ideas/, imports/, changes/, settings/ (redirects/, search-synonyms/,
+│           │                   navigation/, reserved-slugs/, team/); api/cron/ (import, publish-scheduled,
+│           │                   maintenance, daily-summary); api/agent/ (cuando se monte el agente)
 │           ├── components/, lib/auth/, lib/data/, styles/, env.ts, proxy.ts
 ├── packages/
 │   ├── brand/                  R-MARCA: brand.ts, brand.css (tokens --brand-*), fonts.ts
 │   ├── ui/                     theme.css (@theme Tailwind), base.css, componentes que usan las dos apps
-│   ├── core/                   reglas de negocio puras: publicación, cruce, slugs, categoría principal, indexación, tipos
-│   ├── db/                     clientes de Supabase, consultas compartidas, database.types.ts (generado)
+│   ├── core/                   reglas de negocio puras: publicación, cruce, slugs, categoría principal, indexación, tipos,
+│   │                           content/ (tipos de página, bloques, candados, comprobaciones), product-query/
+│   ├── db/                     clientes de Supabase, consultas compartidas (incluida la ejecución de consultas guardadas), database.types.ts
 │   ├── importer/               importador de feeds (un adaptador por red)
+│   ├── agent/                  agente de contenido: herramientas e instrucciones (cuando se monte; modo manual)
 │   └── config/                 tsconfig y ESLint compartidos
 ├── supabase/                   config.toml, migrations/, tests/ (pgTAP), seed.sql
 ├── scripts/                    check-brand.mjs (R-MARCA)
@@ -101,6 +117,8 @@ está en `ARCHITECTURE.md` §2.
 | Textos visibles | `messages/{idioma}.json` o base de datos; nunca en el código | `"OfferRow": { "goToStore": "Ver en {store}" }` |
 | URL públicas | castellano (03 §7.1), declaradas en `i18n/routing.ts` o en la base de datos | carpeta `search/` → `/buscar/` |
 | Paquetes internos | `@repo/…` (sin la marca, por R-MARCA) | `@repo/ui/button` |
+| Tokens CSS | En inglés (P1 = A), con los espacios de nombres de Tailwind v4 (`--color-`, `--radius-`…) para que generen clases; equivalencias castellano ↔ inglés en `06-design-system.md` (las añade design-system-agent) | `--color-surface-dark` (antes `--color-superficie-oscura`) → `bg-surface-dark` |
+| Tipos de bloque, eventos de analítica, cookies propias | `snake_case` en inglés, sin la marca | bloque `product_carousel`, evento `outbound_click`, cookie `consent` |
 
 La tabla completa de nombres de componentes (diseño en castellano → código en inglés) está en
 `ARCHITECTURE.md` §3.1: 21 átomos, 16 moléculas, 22 organismos, 4 previstos y 6 plantillas.
@@ -131,6 +149,13 @@ La tabla completa de nombres de componentes (diseño en castellano → código e
 | 18 | Pruebas unitarias junto al archivo; recorridos en `e2e/`; base de datos en `supabase/tests/` | Carpeta `__tests__/` | La prueba se mueve con su archivo y no se olvida |
 | 19 | Nombres de sitemaps hijos en inglés (`sitemap-pages.xml`…) | Los de 03 §7.8 (`sitemap-paginas.xml`…) | El nombre del sitemap no afecta al SEO; mantiene la regla de nombres en inglés. El índice sigue en `/sitemap.xml` |
 | 20 | Fotos de banco en `apps/web/src/assets/photos/` con `credits.json` | Subirlas a Supabase Storage | Son pocas y fijas; importadas con `next/image` dan tamaño y optimización sin configurar nada |
+| 21 | Tipos de página, bloques, secciones con candado y comprobaciones en `packages/core/src/content/` (código) | Tabla en la base de datos | Un bloque nuevo exige siempre un componente que lo pinte; en código se versiona con él y lo comparten panel, web y agente |
+| 22 | Adaptadores de bloque en `apps/web/src/components/blocks/`, sin estilos propios | Dentro de `templates/` u `organisms/` | No son piezas visuales nuevas, solo traducen datos a organismos existentes; si un adaptador necesita estilo, falta una variante del organismo |
+| 23 | Vista previa servida por la web en modo borrador con token de un solo uso (`preview_tokens`) | Vista previa pintada por el panel; web con clave de servicio | No duplica componentes y la web sigue sin clave de servicio |
+| 24 | Hoy en la raíz del panel; URL del panel = carpeta en inglés, sin traducir | Carpeta `today/` (09b §10.2); URL del panel en castellano | Privado, no indexado y solo en castellano: traducir sus URL no aporta; `/` no necesita redirección |
+| 25 | Vercel Cron en el panel: una ruta por tarea (importar, publicar programadas, mantenimiento, resumen diario), un feed por ejecución cada 15 min | Un único cron para todo | Una tarea lenta no retrasa a las demás; cada una con su duración máxima (hasta 800 s en Pro) y su registro |
+| 26 | GA4 cargado por nuestro código, modo de consentimiento (`advanced` / `basic`) en una variable de entorno | Google Tag Manager | Menos peso y ninguna etiqueta añadida fuera del repositorio sin revisar; si la revisión legal no admite el modo avanzado, se cambia la variable sin tocar código |
+| 27 | Agente sin herramienta de aprobar ni publicar; cada sesión manual es una ejecución (`agent_runs`) que se deshace por lote | Permisos del agente comprobados solo con reglas | Lo que no existe no se puede saltar; cumple la regla de aprobación humana de CLAUDE.md |
 
 ---
 
@@ -139,17 +164,21 @@ La tabla completa de nombres de componentes (diseño en castellano → código e
 Guardado en la raíz: **`ARCHITECTURE.md`**. No se copia aquí entero para que no haya dos versiones
 que se desincronicen. Contiene: tipo de proyecto y motivo (§1), árbol completo comentado (§2),
 convenciones con ejemplo y tabla de nombres de componentes (§3), dónde va cada cosa: dependencias,
-componentes, datos, panel y otros artefactos (§4), decisiones y alternativas descartadas (§5) y las
-comprobaciones que dev-agent hace al montar el esqueleto (§6).
+componentes, datos, panel y bloques, tareas programadas, analítica, agente y otros artefactos (§4),
+decisiones y alternativas descartadas (§5) y las comprobaciones que dev-agent hace al montar el
+esqueleto (§6).
 
 ---
 
-## 6. Esquema de datos (R-MODELO, QA-04, QA-05, QA-08)
+## 6. Esquema de datos (R-MODELO, QA-04, QA-05, QA-08; 09b §10)
 
 `docs/PENDIENTES.md` §9 encargaba a este paso el esquema genérico. Esto es el **esquema lógico**
 (tablas, columnas clave y relaciones); los tipos exactos, índices y permisos por fila los escribe
 dev-agent como migraciones en `supabase/migrations/`, y wpo-agent revisa índices y consultas en el
 paso 10. Nombres en inglés (decisión del usuario).
+
+Versión 1.1: incorpora los cambios de `09b-panel-ux.md` §10.1 (validados con las respuestas del
+usuario). Lo nuevo o cambiado respecto a la 1.0 va marcado con **(1.1)**.
 
 ### 6.1 Catálogo
 
@@ -160,49 +189,64 @@ paso 10. Nombres en inglés (decisión del usuario).
 | `attribute_definitions` | `id`, `type_id`, `key`, `value_kind` (`enum` / `number` / `boolean` / `text`), `unit`, `filterable`, `comparable`, `in_row`, `requires_source`, `filter_presentation`, `sort_order` | Contrato de datos del design system (06 §5.0); los hereda el tipo hijo |
 | `attribute_options` (+ `_translations`) | `attribute_id`, `value`, `abbreviation`; por idioma: `label`, `help` | "Césped artificial (AG)" |
 | `brands` | `id`, `name`, `slug` | Marca de producto (no la nuestra) |
-| `products` | `id`, `type_id`, `brand_id`, `model`, `version`, `status` (`draft` / `basic` / `published` / `retired`), `indexable`, `primary_category_id`, `size_kind` (si sobreescribe al tipo), `editorial_score` (nullable), `retired_at`, `successor_id` | Producto = modelo y versión (R-MODELO 2). Valoración solo editorial propia (R-MODELO 6). Retirada a 90 días con 301 al sucesor (02 E9) |
+| `products` | `id`, `type_id`, `brand_id`, `model`, `version`, `status` (`draft` / `basic` / `published` / `retired`), `primary_category_id`, `size_kind` (si sobreescribe al tipo), `editorial_score` (nullable), `retired_at`, `successor_id`. **(1.1)** Sin `indexable`: se calcula en `page_indexability` (6.3) | Producto = modelo y versión (R-MODELO 2). Valoración solo editorial propia (R-MODELO 6). Retirada a 90 días con 301 al sucesor (02 E9). El texto propio de la ficha es una página de tipo `product` con revisiones (09b §5.3) |
 | `product_attribute_values` | `product_id`, `attribute_id`, `value`, `source`, `confidence` | Sin fuente, el campo no existe para la interfaz si `requires_source` |
-| `variants` | `id`, `product_id`, `size`, `color`, `gtin`, `asin`, `mpn` | GTIN por talla y color (QA-04) |
-| `categories` | `id`, `parent_id`, `type_id` (nullable), `kind` (`hub` / `subcategory`) | Árbol estable; la categoría principal da miga y canonical (D3) |
+| `variants` | `id`, `product_id`, `size`, `color`, `gtin`, `asin`, `mpn`, **(1.1)** `sku` (nullable, referencia propia) | GTIN por talla y color (QA-04). `sku`: preparado para una tienda propia futura (09b §7) |
+| `categories` | `id`, `parent_id`, `type_id` (nullable), `kind` (`hub` / `subcategory`) | Árbol estable; la categoría principal da miga y canonical (D3). Una marca (`/botas-de-futbol/nike/`) es una subcategoría |
 | `product_categories` | `product_id`, `category_id` | Categorías secundarias |
-| `collections` | `id`, `kind` (`rule` / `curated`), `rule` (JSON), `min_publish` (3), `min_index` (5), `below_threshold_since` | Por reglas y curadas (R-MODELO 4); histéresis de 30 días (QA-16) |
-| `collection_items` | `collection_id`, `product_id`, `position`, `reason` | Curadas: "Nuestra selección", ideas seguras de regalo, "Si no sabes cuál elegir" |
+| **(1.1)** `product_queries` | `id`, `name`, `type_id`, `filters` (JSON validado por `@repo/core/product-query`), `include_ids[]`, `exclude_ids[]`, `sort`, `max_items` | Consultas guardadas ("Selecciones", 09b §6.3). Solo cuentan productos con **precio válido** (usa la vista `offer_price_status`); Amazon sin cifra no entra en filtros de precio |
+| `collections` | `id`, `kind` (`rule` / `curated`), **(1.1)** `query_id` (sustituye a `rule` JSON; solo en las de reglas), `min_publish` (3), `min_index` (5), `below_threshold_since` | Por reglas y curadas (R-MODELO 4); histéresis de 30 días (QA-16). Una colección es una página cuyo listado principal es una consulta (por reglas) o una lista manual (curada) |
+| `collection_items` | `collection_id`, `product_id`, `position`, `reason` | Solo curadas: "Nuestra selección", ideas seguras de regalo, "Si no sabes cuál elegir" |
 | `gift_ideas` | `id`, `product_id` o `category_id`, `age_band`, `price_band`, `approved_by`, `approved_at` | Ruleta solo con más de 6 por edad y tramo (CLAUDE.md) |
 
 ### 6.2 Ofertas e importación
 
 | Tabla | Columnas clave | Regla que cumple |
 | --- | --- | --- |
-| `stores` | `id`, `name`, `network`, `max_price_age_hours` (nullable) | Umbral por tienda si un programa exige menos de 7 días (QA-25) |
-| `feeds` | `id`, `store_id`, `network`, `url`, `etag`, `last_modified`, `last_imported_at`, `active` | "Descargar solo los que han cambiado" |
+| `stores` | `id`, `name`, `network`, `max_price_age_hours` (nullable), **(1.1)** `kind` (`affiliate` / `own`) | Umbral por tienda si un programa exige menos de 7 días (QA-25). `kind`: la salida a tienda, el precio válido y los datos estructurados leen el tipo de tienda; ninguna regla da por hecho que toda oferta es de afiliado (09b §7) |
+| `feeds` | `id`, `store_id`, `network`, `url`, `etag`, `last_modified`, `last_imported_at`, `active` | "Descargar solo los que han cambiado". La tarea programada elige el siguiente feed por `last_imported_at` |
 | `offers` | `id`, `product_id`, `variant_id` (nullable si el feed no trae talla), `store_id`, `feed_id`, `store_ref`, `price_cents` (nullable: Amazon sin API), `currency`, `affiliate_url`, `availability`, `checked_at`, `last_seen_at` | R-MODELO 2; "no disponible" si desaparece del feed |
-| `settings` | `key`, `value` | Umbrales del precio válido (24 h, 7 días), límite diario de publicación, umbral de pausa por alertas |
-| vista `offer_price_status` | `offer_id`, `price_status` (`checked` / `may_have_changed` / `not_counted` / `no_price`) | **Única** regla de precio válido (QA-08): la usan listas, filtros, orden, "desde", asistente, tabla de ofertas y JSON-LD |
-| `import_runs` | `id`, `feed_id`, `started_at`, `finished_at`, `stats` (JSON), `paused_reason` | Resumen diario y pausa automática |
+| `settings` | `key`, `value` | Umbrales del precio válido (24 h, 7 días), límite diario de publicación de fichas, umbral de pausa por alertas. **(1.1)** Del agente: límite semanal de páginas nuevas (10 al empezar, 09b P2), límite diario de publicaciones, pausa del agente, número de rechazos seguidos que lo pausa |
+| vista `offer_price_status` | `offer_id`, `price_status` (`checked` / `may_have_changed` / `not_counted` / `no_price`) | **Única** regla de precio válido (QA-08): la usan listas, filtros, orden, "desde", asistente, tabla de ofertas, consultas guardadas y JSON-LD |
+| `import_runs` | `id`, `feed_id`, `started_at`, `finished_at`, **(1.1)** `status` (`running` / `done` / `failed` / `paused`), `stats` (JSON), `paused_reason` | Resumen diario y pausa automática. `status = running` impide que la tarea programada arranque otra importación a la vez |
 | `match_candidates` | `id`, `import_run_id`, `raw` (JSON), `suggested_product_id`, `match_key` (`gtin` / `asin` / `mpn` / `store_ref`), `status` | Cruce en cascada; solo lo dudoso va a revisión (R-MODELO 3) |
 
-### 6.3 Páginas, SEO e idiomas
+### 6.3 Páginas, revisiones, SEO e idiomas
 
 | Tabla | Columnas clave | Regla que cumple |
 | --- | --- | --- |
-| `pages` | `id`, `kind` (`home` / `hub` / `subcategory` / `collection` / `gift` / `player` / `guide` / `static` / `product`), `entity_id`, `parent_page_id` | Identificador común por página (03 §7.5) |
-| `page_translations` | `page_id`, `locale`, `path`, `title`, `description`, `h1`, `commercial_title`, `body`, `review_status`, `robots`, `canonical`, `reviewed_at`, `date_modified` | Fila por idioma; de aquí salen URL, hreflang y sitemap. `path` único por idioma |
-| `reserved_slugs` | `locale`, `scope` (hub o raíz), `slug` | 03 §7.1 + rutas fijas de la app (`buscar`, `comparar`, `producto`, `ir`, `encuentra-tu-bota`, `mi-lista`, `seleccion`, `mi-cuenta`) |
-| `redirects` | `from_path`, `to_path`, `status_code` (301 / 308 / 410), `created_by` | Tabla editable en el panel (03 §7.9) |
-| `search_synonyms` | `locale`, `term`, `synonyms[]` | "bambas", "pelota", "canilleras"… (02 §3.5) |
-| `navigation_items` | `locale`, `menu`, `label`, `page_id`, `position` | Menú y accesos como datos (QA-05) |
+| `pages` | `id`, `kind` (`home` / `hub` / `subcategory` / `collection` / `gift` / `player` / `guide` / `static` / `product`), `entity_id`, `parent_page_id`, **(1.1)** `retired_at` | Identificador común por página (03 §7.5). Los "posts" son `guide` en `/guias/{tema}/` (09b P5); no hay tipo `post` ni `blog`. Retirar = redirección o 410, nunca borrar (09b D-P14) |
+| `page_translations` | `page_id`, `locale`, `path`, `canonical`, `date_modified`, **(1.1)** `published_revision_id`, `index_override` (`none` / `force_noindex` / `indexable_by_text`), `override_reason`. **(1.1)** Ya no lleva `title`, `description`, `h1`, `commercial_title`, `body`, `review_status` ni `robots` | Fila por idioma; de aquí salen URL, hreflang y sitemap. `path` único por idioma. Los textos viven en las revisiones; la indexación se calcula |
+| **(1.1)** `content_revisions` | `id`, `page_translation_id`, `number`, `seo` (JSON: title, description, H1, título comercial, imagen para compartir), `blocks` (JSON validado por `@repo/core/content`: tipo, orden, `enabled` en las secciones fijas, propiedades, `query_id`, motivos por producto), `status` (`draft` / `in_review` / `changes_requested` / `approved` / `published` / `superseded` / `discarded`), `author_kind` (`person` / `agent`), `author_id`, `reviewed_by`, `reviewed_at`, `publish_at`, `agent_run_id` | Como máximo una publicada y una en curso por página e idioma (09b §5.1); deshacer = restaurar una anterior. Una sección fija apagada se guarda con `enabled: false`; las que llevan candado no se pueden apagar (pregunta 3, 2.ª ronda) |
+| **(1.1)** `preview_tokens` | `token_hash`, `revision_id`, `created_by`, `expires_at`, `used_at` | Vista previa de una revisión sin publicar servida por la web sin clave de servicio (ARCHITECTURE.md §4.4) |
+| **(1.1)** vista `page_indexability` | `page_id`, `locale`, `indexable`, `reason` | Indexación calculada con motivo (03 §7.3, 09b §5.2). Sustituye a `products.indexable` y al `robots` editable. Tiene en cuenta `index_override` |
+| **(1.1)** `seo_keywords` | `id`, `locale`, `phrase`, `volume_range`, `source`, `source_date`, `intent`, `page_id`, `role` (`primary` / `secondary`), `status` (`proposed` / `assigned` / `waiting_products` / `discarded`), `reason`. Único (`locale`, `phrase`) | Registro de frases clave (03 §6). Una sola principal por frase e idioma: bloquea principales duplicadas. Regla del usuario (09b P2): el agente solo propone páginas con `volume_range` y `source` rellenos y sin choque con otra página |
+| **(1.1)** `page_links` | `from_page_id`, `to_page_id`, `locale`, `anchor`, `kind` (`text` / `auto_block` / `nav`) | Se rellena al publicar. Huérfanas (< 3 enlaces entrantes), enlaces a páginas no indexables o retiradas, enlazado al publicar (09b §6.4) |
+| `reserved_slugs` | `locale`, `scope` (hub o raíz), `slug` | 03 §7.1 + rutas fijas de la app (`buscar`, `comparar`, `producto`, `ir`, `encuentra-tu-bota`, `mi-lista`, `seleccion`, `mi-cuenta`) + **(1.1)** los de una tienda propia futura (`carrito`, `pedido`) |
+| `redirects` | `from_path`, `to_path`, `status_code` (301 / 308 / 410), `created_by`, **(1.1)** `source` (`manual` / `slug_change` / `retirement`) | Tabla editable en el panel (03 §7.9). Redirección automática al cambiar un slug o retirar una página |
+| `search_synonyms` | `locale`, `term`, `synonyms[]` | "bambas", "pelota", "canilleras"… (02 §3.5). Se edita en Ajustes |
+| `navigation_items` | `locale`, `menu`, `label`, `page_id`, `position` | Menú y accesos como datos (QA-05). Se edita en Ajustes |
 
-### 6.4 Equipo, auditoría y señales de la web
+### 6.4 Equipo, revisión, agente y auditoría
 
 | Tabla | Columnas clave | Regla que cumple |
 | --- | --- | --- |
-| `team_members` | `user_id` (Supabase Auth), `role`, `active` | Panel multiusuario; roles exactos según la especificación (pregunta 5) |
-| `review_queue` | `id`, `kind`, `entity`, `entity_id`, `reason`, `status`, `assigned_to` | Cola de revisión |
-| `change_log` | `id`, `entity`, `entity_id`, `before` (JSON), `after` (JSON), `actor` (persona o `importer`/`agent`), `created_at`, `undone_at` | Registro de cada cambio con deshacer (CLAUDE.md) |
-| `outbound_clicks` | `offer_id`, `page_path`, `created_at` | Clic de salida por `/ir/`, sin datos personales |
+| `team_members` | `user_id` (Supabase Auth), `role` **(1.1)** (`admin` / `editor`), `active` | Panel multiusuario, cada persona con su cuenta (09b §3, P6 = A). No se puede desactivar ni degradar al último `admin` |
+| `review_queue` | `id`, **(1.1)** `kind` cerrado (`page_revision` / `match_candidate` / `price_report` / `gift_idea` / `agent_proposal` / `import_alert`), `entity`, `entity_id`, `reason`, `status`, `assigned_to`, **(1.1)** `priority`, `due_at`, `created_by_kind` (`person` / `agent` / `importer` / `web`) | Una sola cola (pantalla Revisar, 09b D-P3). `due_at` para las fechas estacionales |
+| **(1.1)** `review_comments` | `queue_item_id`, `author_id`, `text`, `created_at` | "Pedir cambios" con comentario obligatorio |
+| **(1.1)** `agent_runs` | `id`, `kind` (`keywords` / `draft` / `refresh`), `trigger` (`manual` / `scheduled`; hoy solo `manual`, 09b P3 = B), `launched_by` (persona que abrió la sesión), `started_at`, `finished_at`, `stats` (JSON), `status`, `paused_reason` | Límites, pausa y deshacer por lote. `trigger` deja preparado el paso a tarea programada sin cambiar la tabla |
+| `change_log` | `id`, `entity`, `entity_id`, `before` (JSON), `after` (JSON), `actor`, `created_at`, `undone_at`, **(1.1)** `actor_kind` (`person` / `agent` / `importer`), `batch_id` (una publicación, una importación o una ejecución del agente), `undo_of` | Registro de cada cambio con deshacer (CLAUDE.md), también por lote y deshacer de un deshacer |
+| **(1.1)** `edit_locks` | `entity`, `entity_id`, `held_by`, `since`, `expires_at` | Aviso de edición simultánea (09b D-P10); los caducados los limpia la tarea de mantenimiento |
+| `outbound_clicks` | `offer_id`, `page_path`, `created_at` | Clic de salida por `/ir/`, sin datos personales ni cookies. **(1.1)** El mismo clic se envía a GA4 como evento `outbound_click` para cruzarlo con el origen de la visita (ARCHITECTURE.md §4.6) |
 | `page_feedback` | `page_path`, `helpful` (sí/no), `created_at` | "¿Te ha ayudado esta página?" (02 §9.1) |
 | `price_reports` | `offer_id`, `created_at` | "¿El precio no coincide?" → cola de revisión (02 E8) |
 | newsletter | según el proveedor que se elija (pendiente) | Doble confirmación (02 §9.1) |
+
+Sin tabla, a propósito: el consentimiento de cookies (se guarda en la cookie `consent` del propio
+navegador; si la revisión legal pide guardar prueba del consentimiento en el servidor, se añade
+entonces) y la analítica (vive en GA4).
+
+Sin cambios respecto a la 1.0 en el resto del catálogo, las ofertas y la importación salvo lo marcado.
 
 ---
 
@@ -210,10 +254,10 @@ paso 10. Nombres en inglés (decisión del usuario).
 
 | Criterio | Resultado |
 | --- | --- |
-| Alguien nuevo ubica cualquier archivo nuevo leyendo solo `ARCHITECTURE.md` | Sí para web, paquetes, base de datos y pruebas. **Parcial en el panel**: falta saber qué pantallas tiene (pregunta 5) |
+| Alguien nuevo ubica cualquier archivo nuevo leyendo solo `ARCHITECTURE.md` | Sí para web, panel (pantallas de 09b), paquetes, bloques, tareas programadas, analítica, base de datos y pruebas. Abierto solo cómo entra el agente al panel (pregunta 2, 2.ª ronda), que no se crea con el esqueleto |
 | La estructura encaja con el tipo real (monorepo de dos apps) y no con una plantilla | Sí: dos apps, paquetes con reglas de dependencia, carpetas de rutas pensadas para URL traducibles y contenido desde base de datos |
 | Cada decisión tiene motivo | Sí (§4 y `ARCHITECTURE.md` §5) |
-| Ninguna carpeta "por si acaso" | Sí: `mi-cuenta`, `analytics/` y las pantallas del panel no se crean hasta que haga falta |
+| Ninguna carpeta "por si acaso" | Sí: `mi-cuenta` no se crea (fase 2); `packages/agent/` y `api/agent/` esperan a que se monte el agente; no hay carpeta de blog ni de tienda |
 | No anticipa escala | Sí: sin Turborepo, sin compilar paquetes, componentes en la app salvo los compartidos |
 | Respeta CLAUDE.md | Sí: claves en variables de entorno, marca en un único sitio, textos fuera del código, idiomas sin reestructurar, sin WordPress |
 
@@ -229,13 +273,19 @@ Tailwind v4 sobre `packages/ui` y la regla de lint de solo tokens con Tailwind v
   Modules) y revisar índices y consultas del esquema de §6.
 - wpo-agent, paso 10: cada cuánto se regeneran las páginas para que el aviso "puede haber cambiado"
   (24 h) no se quede atrás en una página en caché.
-- design-system-agent: añadir la columna de nombre de código en inglés a los tokens y al inventario
-  (según la respuesta a la pregunta 1).
+- design-system-agent: tabla de equivalencias castellano ↔ inglés de los tokens (respuesta A a la
+  pregunta 1), usando los espacios de nombres de Tailwind v4, y nombre de código de cada componente.
 - Equipo: elegir proveedor de correo para la newsletter (doble confirmación, baja en un clic).
-- Equipo: plan de Vercel. Según las condiciones de Vercel, el plan gratuito (Hobby) es para uso
-  personal no comercial; una web con ingresos de afiliación probablemente necesite el de pago.
-  Comprobarlo antes de crear los proyectos (también afecta al tiempo máximo de las tareas
-  programadas, pregunta 2).
+- Equipo: contratar Vercel Pro antes de publicar (comprobado: el plan gratuito no admite uso
+  comercial; las tareas programadas cada 15 min y los 800 s por ejecución también lo exigen).
+- Revisión legal: modo de consentimiento avanzado de GA4 en España; si no se admite,
+  `NEXT_PUBLIC_CONSENT_MODE=basic`. Y si hace falta guardar prueba del consentimiento en el servidor.
+- security-agent, paso 13: rutas de tareas programadas, tokens de vista previa, cookie del panel
+  limitada a su subdominio, política de seguridad de contenidos con los dominios de Google Analytics.
+- wpo-agent, paso 10: peso y momento de carga de GA4 y del banner de cookies dentro del presupuesto.
+- dev-agent: medir cuánto tarda en importarse el feed más grande; si pasa de 800 s, partirlo entre
+  ejecuciones.
+- Proveedor de correo: además de la newsletter, envía el resumen diario del panel.
 - testing-agent, paso 12: la comprobación de marca (`scripts/check-brand.mjs`) busca "Cortita",
   "cortitayalpie" y "ALPIE" en todo salvo `packages/brand/` y `docs/`.
 
@@ -307,8 +357,6 @@ y varias personas con su acceso.
 
 ## Validación del usuario
 
-(Pendiente.)
-
 Respuestas del usuario (06-12-2026):
 
 | Pregunta | Respuesta literal | Decisión |
@@ -318,3 +366,81 @@ Respuestas del usuario (06-12-2026):
 | 3. Dirección del panel | "a" | A: `panel.{dominio}` cuando se compre el dominio; mientras, la dirección de Vercel con inicio de sesión y `noindex`. |
 | 4. Analítica | "c me da igual si son visitas anonimas que eso si permite sin cockies" | C: Google Analytics 4 con banner de consentimiento y modo de consentimiento avanzado. Matiz comprobado en la ayuda de Google: sin aceptar cookies, GA4 envía avisos sin cookies (con agente de usuario, resolución e IP) y Google *estima* esas visitas; no se ven una a una. Que esos avisos puedan enviarse sin consentimiento en España (AEPD) no está confirmado: decidirlo en la revisión legal (PENDIENTES §14). |
 | 5. Especificación del panel | "a piensa, recomienda y decido. piensa que ha de ser escalable a tienda online…" (texto completo en 02-ux.md, anexo del panel) | A: ux-agent la hace ahora, antes del paso 10, incluyendo landings editables con bloques y consultas de productos, escalabilidad a tienda online y automatización de palabras clave, posts y landings. Propuesta con opciones; decide el usuario. |
+
+---
+
+## 10. Cambios de la versión 1.1 (integración de respuestas y del panel)
+
+Qué se ha aplicado, y dónde, con las respuestas de arriba y las de `09b-panel-ux.md`:
+
+| Origen | Qué cambia | Dónde |
+| --- | --- | --- |
+| Paso 9, P1 = A | Tokens en inglés con los espacios de nombres de Tailwind v4; tabla de equivalencias a cargo de design-system-agent | `ARCHITECTURE.md` §3; §3 de este informe |
+| Paso 9, P2 = A | Vercel Cron en el panel: cuatro rutas (`import`, `publish-scheduled`, `maintenance`, `daily-summary`), un feed por ejecución cada 15 min, `CRON_SECRET`, plan Pro | `ARCHITECTURE.md` §2, §4.5, §5.5, §6; `import_runs.status` en §6.2 |
+| Paso 9, P3 = A | Panel en `panel.{dominio}`; mientras, la dirección de Vercel; noindex por cabecera y `robots.ts`; cookie de sesión solo del subdominio | `ARCHITECTURE.md` §2, §4.4 |
+| Paso 9, P4 = C | GA4 con banner y modo de consentimiento avanzado, conmutable a básico por variable de entorno tras la revisión legal; clics de `/ir/` en servidor y como evento | `ARCHITECTURE.md` §2, §4.6, §5.6; §6.4 |
+| Paso 9, P5 = A y 09b validado | Pantallas del panel, roles `admin` / `editor`, revisiones, consultas guardadas, indexación calculada, registro de frases clave, enlaces, cola única, bloqueos de edición, preparación para tienda propia | `ARCHITECTURE.md` §2, §4.3, §4.4; §6 completo |
+| 09b P1 = A, P2 = B, P3 = B | Agente sin herramienta de publicar; límite de 10 páginas nuevas por semana en ajustes; solo sesiones manuales (`agent_runs.trigger = manual`); `packages/agent/` cuando se monte | `ARCHITECTURE.md` §4.7; §6.2 y §6.4 |
+| 09b P4 = A con secciones fijas activables | `enabled` en las secciones fijas del JSON de bloques; candados definidos en `@repo/core/content` | `ARCHITECTURE.md` §4.4; §6.3. Cuáles llevan candado: pregunta 3 de abajo |
+| 09b P5 = A | Posts = guías (`kind = guide`, `/guias/{tema}/`); sin blog | `ARCHITECTURE.md` §4.3; §6.3 |
+| 09b P7 | Nada de silbatos: `/material-de-arbitro/` sigue como en el plan SEO. Una marca es una subcategoría | §6.1 |
+
+Diferencias con lo que proponía `09b-panel-ux.md` §10.2, y por qué:
+- Hoy va en la raíz del panel (`/`), no en `today/`: es el inicio y así no hace falta redirigir.
+- Se añade `settings/reserved-slugs/`, porque 09b §4 pone los slugs reservados en Ajustes.
+- Los bloques se pintan desde `apps/web/src/components/blocks/` (09b lo dejaba a este paso).
+- Vista previa con token de un solo uso en la tabla `preview_tokens` (09b decía "enlace secreto"
+  sin concretar), para que la web siga sin clave de servicio.
+
+---
+
+## Preguntas (segunda ronda)
+
+**Pregunta 1. ¿Con qué se hace el banner de cookies?**
+Contexto: decidiste Google Analytics 4 con banner de consentimiento. Falta elegir **quién pinta el
+banner y guarda la decisión de cada visitante**. El design system ya tiene diseñado el banner
+(`CookieBanner`: "Aceptar" y "Rechazar" del mismo peso, usable con teclado, una sola capa abajo en
+el móvil). La web solo usará cookies de Google Analytics (ni publicidad ni otras herramientas por
+ahora). Los precios y condiciones de las herramientas comerciales hay que comprobarlos en su web.
+- **A) [recomendada]** Banner propio con nuestro componente: guarda la decisión en una cookie propia
+  y avisa a Google con su modo de consentimiento. Sin coste, sin scripts de terceros que pesen o
+  rompan la accesibilidad, y con el diseño ya aprobado. El texto de `/cookies/` se mantiene a mano
+  (con una sola herramienta, es corto). La revisión legal confirma si basta.
+- B) Herramienta comercial de consentimiento (tipo Cookiebot o CookieYes): escanea las cookies,
+  genera la política y guarda prueba de cada consentimiento. Cuesta dinero al mes, añade un script
+  externo y su banner no sigue nuestro diseño ni lo controlamos en accesibilidad.
+- C) Banner propio ahora y pasar a una herramienta comercial si algún día se añaden publicidad u
+  otras herramientas con cookies.
+
+**Pregunta 2. ¿Cómo trabaja el agente con el panel en las sesiones lanzadas a mano?**
+Contexto: decidiste que, de momento, el agente de contenido funcione solo cuando alguien del equipo
+abre una sesión de Claude Code (no como tarea automática), "con las mismas herramientas del panel".
+Falta decidir cómo escribe esa sesión en el panel. El agente nunca puede aprobar ni publicar: sus
+borradores van a la cola de revisión.
+- **A) [recomendada]** El panel ofrece al agente un acceso propio y protegido (una entrada para
+  herramientas de IA, tipo servidor MCP) con **solo** las acciones permitidas al agente: crear
+  borradores, proponer palabras clave, mantener consultas. Quien abre la sesión se conecta con un
+  código personal que se puede revocar. Es el mismo acceso que usará la tarea automática el día que
+  llegue, así que no se rehace nada. La clave maestra de la base de datos nunca sale del panel.
+- B) Scripts en el repositorio que la sesión ejecuta en el ordenador de quien la lanza, conectados
+  directamente a la base de datos. Más rápido de montar, pero la clave maestra tiene que estar en
+  ese ordenador y los límites del agente dependen de que nadie use el script de otra forma.
+- C) El agente no escribe en el panel: genera archivos (textos y bloques) que una persona sube al
+  panel a mano. Lo más seguro, pero cada página exige un paso manual más.
+
+**Pregunta 3. ¿Qué secciones fijas de las plantillas no se pueden apagar?**
+Contexto: dijiste que las secciones fijas de cada plantilla se puedan activar o desactivar. Algunas
+son las que hacen que la página cumpla las reglas de SEO o legales; si se apagan, la página deja de
+cumplirlas (por ejemplo, sin listado de productos una colección nunca llega a 5 productos y no se
+indexa; sin aviso de afiliación se incumplen las condiciones de los programas). Las secciones con
+candado se verían en el editor con un candado y el motivo.
+- **A) [recomendada]** Con candado: el título de página (H1), el aviso de afiliación donde haya
+  enlaces a tiendas, el listado principal en hubs, subcategorías, colecciones y regalos, y la firma
+  con fecha en guías y colecciones. Se pueden apagar todas las demás (Respuesta corta, preguntas
+  frecuentes, enlaces a otras páginas, Nuestra selección…), y el panel avisa si apagarlas hace que
+  la página deje de ser indexable.
+- B) Con candado solo el título (H1) y el aviso de afiliación. Todo lo demás se puede apagar; las
+  páginas que se queden sin listado se publican como no indexables.
+- C) Con candado todas las secciones fijas (como lo planteaba ux-agent al principio); solo se
+  añaden y quitan los bloques opcionales.
+
