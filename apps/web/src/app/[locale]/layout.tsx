@@ -25,7 +25,14 @@ export function generateStaticParams() {
 }
 
 /** Textos que necesitan los componentes de cliente (el resto se queda en el servidor). */
-const CLIENT_NAMESPACES = ['Price', 'SaveButton', 'Error'] as const;
+const CLIENT_NAMESPACES = [
+  'Common',
+  'Price',
+  'SaveButton',
+  'Error',
+  'Listing',
+  'SharePanel',
+] as const;
 
 /**
  * Layout de la web pública (ARCHITECTURE.md §2): <html lang>, fuente, SiteHeader y SiteFooter.

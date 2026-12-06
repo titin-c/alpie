@@ -94,7 +94,10 @@
     "finderText": "Responde 4 preguntas y te decimos cuáles le van bien.",
     "finderCta": "Encuentra su bota",
     "relatedTitle": "También te puede servir",
-    "faqTitle": "Preguntas frecuentes"
+    "faqTitle": "Preguntas frecuentes",
+    "seeMore": "Ver más {plural}",
+    "seeMoreStatus": "Se muestran {shown} de {total}.",
+    "allProductsTitle": "Todas las {plural} de esta página"
   },
   "ShortAnswer": {
     "title": "Respuesta corta",

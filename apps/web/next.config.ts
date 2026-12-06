@@ -1,7 +1,14 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
-const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+const withNextIntl = createNextIntlPlugin({
+  requestConfig: './src/i18n/request.ts',
+  experimental: {
+    // Mensajes ICU precompilados al compilar: el navegador no descarga el intérprete de ICU
+    // (~12 KB gzip), necesario para caber en el presupuesto de JS (10-wpo §3).
+    messages: { format: 'json', path: './messages', locales: 'infer', precompile: true },
+  },
+});
 
 const config: NextConfig = {
   // Barra final siempre (03 §7.1): la versión sin barra redirige a la canónica.

@@ -19,7 +19,8 @@
     "./divider": "./src/components/atoms/Divider.tsx",
     "./checkbox": "./src/components/atoms/Checkbox.tsx",
     "./inline-alert": "./src/components/molecules/InlineAlert.tsx",
-    "./drawer": "./src/components/organisms/Drawer.tsx"
+    "./drawer": "./src/components/organisms/Drawer.tsx",
+    "./chip": "./src/components/atoms/Chip.tsx"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

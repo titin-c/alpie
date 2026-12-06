@@ -12,6 +12,7 @@ import type {
   NavLink,
   OfferView,
   ProductPageData,
+  RedirectResult,
   ProductSummary,
   SummaryPrice,
 } from './catalog-types';
@@ -347,6 +348,10 @@ const budget: CollectionLinkData[] = [
   ),
 ];
 
+const exampleRedirects: Record<string, RedirectResult> = {
+  'botas-de-futbol/nino': { toPath: 'botas-de-futbol/ninos', statusCode: 301 },
+};
+
 // --- Páginas de catálogo -------------------------------------------------------------------
 
 function countOptions(
@@ -365,6 +370,7 @@ const kidsBoots = ['a', 'b', 'c', 'd', 'e'];
 const bootFilters = (keys: string[]): FilterGroup[] => [
   {
     key: 'surface',
+    param: 'superficie',
     label: 'Tipo de campo',
     control: 'checkbox',
     options: countOptions(keys, 'surface', [
@@ -378,6 +384,7 @@ const bootFilters = (keys: string[]): FilterGroup[] => [
   },
   {
     key: 'closure',
+    param: 'cierre',
     label: 'Cierre',
     control: 'checkbox',
     options: countOptions(keys, 'closure', [
@@ -388,6 +395,7 @@ const bootFilters = (keys: string[]): FilterGroup[] => [
   },
   {
     key: 'audience',
+    param: 'publico',
     label: 'Para quién',
     control: 'checkbox',
     options: countOptions(keys, 'audience', [
@@ -684,7 +692,8 @@ export const exampleCatalogSource: CatalogSource = {
     const key = productBySlug.get(slug);
     return key ? productPage(key) : null;
   },
-  async findRedirect() {
-    return null;
+  async findRedirect(_locale, path) {
+    // La misma redirección de ejemplo que supabase/seed.sql.
+    return exampleRedirects[path] ?? null;
   },
 };

@@ -16,7 +16,7 @@ export async function SiteFooter({ columns }: { columns: NavigationData['footerC
     <footer className="mt-16 bg-surface-dark text-text-on-dark dark-context lg:mt-24">
       <div className="mx-auto max-w-page px-4 py-12 lg:px-8 lg:py-16">
         <p className="m-0 text-title-sm font-semibold tracking-logo">{brand.name}</p>
-        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
           {columns.map((column) => (
             <div key={column.title}>
               <Overline as="h2" className="mb-2 text-accent-on-dark">

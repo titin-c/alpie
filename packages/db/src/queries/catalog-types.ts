@@ -73,6 +73,8 @@ export type FilterOption = { value: string; label: string; count: number };
 
 export type FilterGroup = {
   key: string;
+  /** Nombre del parámetro en la URL (en el idioma de la web: `superficie`), que proxy.ts marca noindex. */
+  param: string;
   label: string;
   /** Texto entre paréntesis junto al nombre del grupo ("solo si la tienda nos la da"). */
   labelNote?: string;
