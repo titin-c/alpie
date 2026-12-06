@@ -162,8 +162,13 @@ el campo queda vacío).
   (hueco del icono reservado). Es solo para botones: NO es una regla general de "nada se mueve".
 - Animaciones y carruseles: bienvenidos, sobre todo en móvil (con pausa si se mueven solos más de
   5 s y respetando "reducir movimiento").
-- Acciones en drawer que entra de derecha a izquierda (también en móvil); avisos en modal con
-  fondo oscuro.
+- Acciones en drawer que entra de derecha a izquierda (también en móvil); excepción: los filtros,
+  en un drawer que entra de izquierda a derecha (usuario, 06-12-2026, "estoy acostumbrado a ver
+  los filtros a la izquierda"). Avisos en modal con fondo oscuro.
+- Paso 8 validado (06-12-2026, respuestas en docs/pipeline/08-ui.md): cabecera verde oscuro con
+  el logo "sobre verde"; respuestas del asistente y lo aplicado como etiquetas en una línea, con el
+  icono de ajustes pegado a ellas (no al extremo derecho en escritorio); Compartir con "Copiar
+  enlace", WhatsApp y correo.
 - Pantallas (feedback del 06-12-2026): menos sosas (probar cabecera verde; fondo negro para algo
   especial como los modales); alternar fondos de bloque (blanco lo principal, algunos en verde y
   otros en naranja); botones siempre en una línea (más pequeños o texto más corto); grupos sí/no

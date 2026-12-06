@@ -310,3 +310,13 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       Decathlon"): decidir en el paso 10 (wpo-agent [architecture]) si las imágenes de los feeds se
       sirven optimizadas en AVIF con WebP/JPEG de respaldo (next/image) y qué cuesta en Vercel; las de
       Amazon se sirven desde Amazon tal cual (no se reconvierten). Origen: prueba de fotos del paso 8.
+- [ ] Paso 8, por aclarar con el usuario (06-12-2026): (a) opciones de "Ordenar" (propuestas:
+      "Nuestro orden", "Precio: de menor a mayor", "Precio: de mayor a menor"); (b) botón de pausa de
+      los carruseles ("no me gusta, pero si es por accesibilidad debería estar en todos"); (c) qué
+      debe indicar "Compartir" con WhatsApp y correo ("b, pero que lo indique"); (d) si el panel
+      "Cambiar respuestas" del asistente entra por la izquierda como los filtros. Origen: validación
+      del paso 8.
+- [ ] Vista previa en Vercel (opción C elegida por el usuario el 06-12-2026): conectar el repo a
+      Vercel cuando exista la web en Next.js (a partir del paso 9/11). Hasta entonces, los bocetos
+      se publican como página privada en claude.ai (opción A). Origen: pregunta "¿puedo visualizar
+      la web en la nube?".

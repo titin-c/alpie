@@ -483,6 +483,7 @@ html.reducir-mov .heroe-ilus{animation:none}
 .velo[hidden],.drawer[hidden],.aviso[hidden]{display:none}
 .drawer{position:absolute;z-index:41;top:0;bottom:0;right:0;width:min(var(--ancho-panel),calc(100% - var(--esp-12)));display:flex;flex-direction:column;background:var(--color-fondo);border-left:var(--borde-grueso) solid var(--color-texto);transform:translateX(100%);transition:transform var(--dur-lenta) var(--curva-entrada-salida)} /* v2: entra de derecha a izquierda también en móvil; en móvil queda una franja de velo de 48 px a la izquierda */
 .drawer.abierto{transform:none;transition-timing-function:var(--curva-salida)}
+.drawer--izq{right:auto;left:0;border-left:0;border-right:var(--borde-grueso) solid var(--color-texto);transform:translateX(-100%)} /* v3.1 (usuario, 06-12-2026): los filtros entran de izquierda a derecha; el resto de acciones, de derecha a izquierda */
 .drawer--pantalla{width:100%;border-left:0}
 .drawer-cab{display:flex;align-items:center;justify-content:space-between;gap:var(--esp-3);padding:var(--esp-3) var(--esp-4);border-bottom:var(--borde-fino) solid var(--color-separador-fuerte);flex:none}
 .drawer-t{font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-md);line-height:1.1;margin:0}
@@ -935,6 +936,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
 .fila,.oferta,.esq-fila,.casilla,.si-no li,.desplegable,.faq details,.datos dt,.datos dd,.menu-lista a,.tabla th,.tabla td,.accesos li{border-bottom-width:var(--borde-linea)}
 .accesos{border-top-width:var(--borde-linea)}
 .drawer{border-left-width:var(--borde-linea)}
+.drawer--izq{border-right-width:var(--borde-linea)}
 .drawer-pie{border-top-width:var(--borde-linea)}
 .capa-inferior{border-top-width:var(--borde-linea)}
 .respuesta-corta{border-left-width:var(--borde-linea)}
@@ -1004,7 +1006,9 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
 .chip--secundario:hover{background:var(--color-fondo-sutil)}
 .chip--secundario:focus-visible{outline:3px solid var(--color-foco)}
 .aplicado{display:flex;align-items:center;gap:var(--esp-2);margin:var(--esp-2) 0 0}
-.aplicado-lista{flex:1;min-width:0;margin:0;white-space:nowrap;overflow-x:auto;scrollbar-width:none;font-size:var(--texto-sm);font-weight:600;padding:var(--esp-1) 0}
+.aplicado-lista{flex:0 1 auto;min-width:0;margin:0;white-space:nowrap;overflow-x:auto;scrollbar-width:none;font-size:var(--texto-sm);font-weight:600;padding:var(--esp-1) 0} /* v3.1: no ocupa todo el ancho, así el icono de ajustes va pegado a lo aplicado y no se pierde a la derecha en escritorio */
+.aplicado-lista--etqs{display:flex;gap:4px;font-weight:400;list-style:none;padding-inline:0}
+.aplicado-lista--etqs .etq{flex:none;white-space:nowrap}
 .aplicado-lista::-webkit-scrollbar{display:none}
 .aplicado-lista:focus-visible{outline:3px solid var(--color-foco);outline-offset:2px}
 .asis .asis-res-t{font-size:var(--titulo-md)}
@@ -1378,7 +1382,7 @@ html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;he
     <div data-incluir="pie"></div>
   </div>
   <div class="capas">
-    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="fil-t" data-capa="filtros" hidden>
+    <div class="drawer drawer--izq" role="dialog" aria-modal="true" aria-labelledby="fil-t" data-capa="filtros" hidden>
       <div class="drawer-cab"><h2 class="drawer-t" id="fil-t" tabindex="-1" data-foco-inicial>Filtrar</h2><button class="boton-icono boton-cerrar" type="button" aria-label="Cerrar" data-cierra><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
       <form class="drawer-cuerpo" onsubmit="return false" data-filtros>
         <p class="nota u-m0 u-mb4"><span class="ejemplo">Ejemplo</span> Grupos y recuentos de ejemplo.</p>
@@ -2486,7 +2490,7 @@ function initAsistente(d){
   function resultado(modo,mover=true){
     paso='res';volver.setAttribute('data-oculto','');
     /* v3: las respuestas ocupan una sola línea; el botón de icono abre el drawer para cambiarlas */
-    const resumen=`<div class="aplicado"><p class="aplicado-lista" tabindex="0" role="region" aria-label="Tus respuestas">${['p1','p2','p3','p4'].map(k=>`<span>${texto(k,r[k])||'—'}</span>`).join('<span aria-hidden="true"> · </span>')}</p><button class="boton-icono" type="button" data-abre="respuestas" aria-haspopup="dialog" aria-label="Cambiar respuestas">${ico('ajustes')}</button></div>`;
+    const resumen=`<div class="aplicado"><ul class="aplicado-lista aplicado-lista--etqs" tabindex="0" role="region" aria-label="Tus respuestas">${['p1','p2','p3','p4'].map(k=>`<li class="etq etq--motivo">${texto(k,r[k])||'—'}</li>`).join('')}</ul><button class="boton-icono" type="button" data-abre="respuestas" aria-haspopup="dialog" aria-label="Cambiar respuestas">${ico('ajustes')}</button></div>`;
     pintarRespuestas();
     const acciones=(g)=>`<div class="fila-acciones u-mt6">${g==='Guardar'?`<button class="boton-icono" type="button" aria-pressed="false" aria-label="Guardar en mi lista" data-guardar-res><svg class="icono icono-corazon icono--24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-corazon"/></svg></button>`:`<button class="btn btn--secundario btn--m" type="button" aria-pressed="false" data-guardar-res><span class="btn-t">${g}</span>${ico('corazon','btn-ico')}</button>`}<button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir">${ico('compartir')}</button></div>`;
     let h='';
