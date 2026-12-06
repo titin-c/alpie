@@ -572,3 +572,49 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Repasar todas las pantallas quitando textos obvios y ruido visual ("hay demasiada info"), con el
       usuario. Decidir dónde va el aviso de plazos de entrega ("¿Es para Reyes?", quitado de regalos):
       quizá en la tabla de ofertas en temporada. Origen: usuario, 06-12-2026.
+
+## 16. Desarrollo: esqueleto y primeras pantallas (paso 11, docs/pipeline/11-dev.md)
+
+- [ ] Crear el proyecto de Supabase (región UE), aplicar `supabase/migrations/` y generar
+      `packages/db/src/database.types.ts` (`pnpm db:types`). Origen: paso 11, sin cuentas.
+- [ ] Probar las migraciones con `supabase db reset` (Supabase CLI + Docker). En el paso 11 se
+      validaron en un Postgres 16 local con `scripts/check-db.mjs` y una imitación mínima de Supabase,
+      porque no había Docker. Origen: paso 11.
+- [ ] Programar la fuente real `supabaseCatalogSource` (hoy lanza un error si se configura Supabase) y
+      su paso de la ficha por id (etiqueta `product:{id}`). Origen: paso 11.
+- [ ] Resto del esquema de 09 §6 que no entró en el paso 11: `people` ya está; faltan `preview_tokens`,
+      `seo_keywords`, `page_links`, `search_synonyms`, `bestseller_rankings`, `gift_ideas`,
+      `match_candidates`, equipo y revisión (`team_members`, `review_queue`, `review_comments`,
+      `agent_runs`, `change_log`, `edit_locks`), `outbound_clicks`, `page_feedback`, `price_reports`.
+      Origen: paso 11 (alcance: catálogo, ofertas, precio válido y páginas mínimas).
+- [ ] Regla de "oferta" en `offer_deal_status`: hoy ninguna oferta es "oferta" hasta responder T1.
+      Origen: paso 11 (ver la pregunta T1 en §14).
+- [ ] Confirmar con el usuario que una oferta agotada no cuenta para el "desde" aunque su precio sea
+      reciente (decisión provisional del paso 11 en `offer_price_status.counts`). Origen: paso 11.
+- [ ] Filtros del listado: hoy se filtra en el navegador sobre las filas de la página (provisional).
+      Decidir cómo funcionan con más de 24 productos (pregunta en 11-dev.md). Falta el filtro de precio
+      y el de talla (los datos de ejemplo no tienen cifras ni tallas). Origen: paso 11.
+- [ ] Pantallas y piezas sin programar del boceto: Comparar (botón y bandeja), Elegir talla, "Qué más
+      suele hacer falta", "¿Te ha ayudado?", "¿El precio no coincide?", galería con varias fotos,
+      esqueletos de carga. Origen: paso 11.
+- [ ] Salida a tienda `/ir/{oferta}/` con `after()` y `outbound_clicks`; hasta entonces los botones de
+      las ofertas de ejemplo están desactivados. Origen: paso 11.
+- [ ] Páginas enlazadas que aún no existen (dan 404): guías, regalos, "Para ti", hubs que no son botas,
+      buscar, asistente, legales, "Cómo elegimos". Origen: paso 11.
+- [ ] Hub `/botas-de-futbol/`: hoy usa la plantilla del listado (no tiene pantalla propia en el boceto).
+      Origen: paso 11.
+- [ ] Banner de cookies propio y GA4 con `lib/analytics/events.ts` (el atributo `data-track-id` ya está
+      en todos los elementos clicables con la forma `{zona}:{destino}`). Origen: paso 11.
+- [ ] Panel: acceso real con Supabase Auth, cookie limitada a su subdominio y `team_members`; hoy el
+      proxy deja a todo el mundo en /login (falla cerrado). Origen: paso 11.
+- [ ] 410 de `redirects` desde un resolutor (Next no lo permite desde una página; hoy sale 404) y 301
+      que sale como 308. Origen: ARCHITECTURE.md §6.1, punto 14.
+- [ ] `/es/` redirige a `/` con 307 (next-intl): valorar 308. Origen: paso 11.
+- [ ] og:type "product" en las fichas: los metadatos de Next no lo admiten; hoy "website". Origen: paso 11.
+- [ ] Región `fra1` de Vercel provisional hasta elegir la de Supabase. Origen: paso 11.
+- [ ] Fotos de portada desde `apps/web/src/assets/photos` (no desde la API de Unsplash); revisar
+      `credits.json` (campo `visibleBrandsToReview`) antes de publicar. Origen: paso 11.
+- [ ] JSON-LD: pasar el Rich Results Test y el Schema Markup Validator al tener vista previa. Origen:
+      ARCHITECTURE.md §6.1, punto 10.
+- [ ] CI: el presupuesto de JS está al límite en el listado (≈171 de 175 KB); cada isla nueva debe
+      medirse con `pnpm check:budgets`. Origen: paso 11.

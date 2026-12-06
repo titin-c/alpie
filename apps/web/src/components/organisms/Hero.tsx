@@ -22,14 +22,14 @@ export function Hero({ h1, commercialTitle, intro, photo }: HeroProps) {
       className="relative flex min-h-hero items-end header-scrim lg:min-h-hero-lg dark-context photo-context"
     >
       <Photo photo={photo} scrim priority sizes="100vw" position="hero" />
-      <div className="relative z-10 mx-auto w-full max-w-page px-4 pt-hero-text pb-8 lg:px-8 lg:pb-12">
+      <div className="relative z-10 mx-auto w-full max-w-page px-4 pt-hero-offset pb-8 lg:px-8 lg:pb-12">
         <hgroup className="max-w-hero-text">
           <h1 className="m-0 text-xs font-light uppercase tracking-kicker lg:text-md">{h1}</h1>
           <p className="mt-3 mb-0 text-display font-semibold uppercase tracking-display lg:text-display-lg">
             {commercialTitle}
           </p>
         </hgroup>
-        <p className="mt-3 mb-0 max-w-hero-text text-md">{intro}</p>
+        <p className="mt-3 mb-0 max-w-measure text-md">{intro}</p>
       </div>
       <PhotoCredit photo={photo} placement="bottom" />
     </div>

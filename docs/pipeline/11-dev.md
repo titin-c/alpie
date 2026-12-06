@@ -1,0 +1,197 @@
+# Paso 11 — Desarrollo: esqueleto y primeras pantallas (dev-agent)
+
+Fecha: 06-12-2026. Encargo: opción A aprobada por el usuario ("montar el esqueleto del proyecto (las
+dos aplicaciones, las piezas compartidas, el design system en código y la base de datos en local) y
+programar las primeras pantallas del boceto con productos de ejemplo"). Sin cuentas, sin claves y sin
+despliegue: todo queda en GitHub (rama `main`).
+
+Entradas usadas: CLAUDE.md, ARCHITECTURE.md, 09-architecture §6, 06-design-system v3.0 (§9.2),
+10-wpo-architecture, 03-seo-strategy v2.1 (URLs y §7.6), 08-ui.md y el boceto `08-ui-pantallas.html`.
+Estructura seguida: la de ARCHITECTURE.md (no se usó la plantilla por defecto).
+
+---
+
+## 1. Qué se ha hecho
+
+### 1.1 Esqueleto (commit `7f13fb0`)
+
+- **Monorepo con pnpm**: `apps/web` (web pública) y `apps/panel` (panel interno), Next.js 16.5 con
+  App Router y TypeScript; paquetes `@repo/brand`, `@repo/ui`, `@repo/core`, `@repo/db` y `@repo/config`.
+- **Marca en un solo sitio** (`packages/brand`): nombre, dominio, colores de marca, firma, frase de
+  Amazon y la fuente. `scripts/check-brand.mjs` falla si el nombre aparece en otro sitio.
+- **Design system en código**: Tailwind v4 con el tema por defecto vaciado y solo los tokens de 06 v3.0
+  (`packages/ui/src/styles/theme.css`); utilidades propias (foco, velos, contexto oscuro) en `base.css`.
+  Componentes de `@repo/ui`: Button, IconButton, Icon, TextLink, Tag, Divider, Checkbox, Chip,
+  InlineAlert y Drawer.
+- **Plus Jakarta Sans** autoalojada con `next/font` (solo `latin`, `display: swap`).
+- **next-intl** en castellano sin prefijo en la URL, sin detección de idioma ni cookie; rutas
+  traducidas (`/producto/`, `/guias/`, `/encuentra-tu-bota/`, `/buscar/`) preparadas para más idiomas.
+- **Lint y formato**: ESLint 10 + typescript-eslint + reglas de React y Next; `better-tailwindcss`
+  prohíbe clases desconocidas y valores arbitrarios (`[…]`); `scripts/check-tokens.mjs` prohíbe
+  colores, px/rem y estilos en línea fuera de los tokens. Prettier.
+- **Scripts de comprobación**: `check-brand`, `check-tokens`, `check-budgets` (CSS y JS comprimidos por
+  página), `check-static-routes` (las páginas públicas siguen siendo estáticas) y `check-db`.
+- **CI** (`.github/workflows/ci.yml`): instalación, tipos, lint, marca, formato, base de datos,
+  compilación, rutas estáticas y presupuestos.
+- **Panel**: solo esqueleto. `proxy.ts` manda todo a `/login` (falla cerrado: aún no hay acceso real),
+  `X-Robots-Tag: noindex, nofollow` en todas las respuestas y `robots.txt` que lo bloquea todo.
+- **Web**: `proxy.ts` añade `X-Robots-Tag: noindex, follow` fuera de producción y en cualquier URL con
+  filtros; `robots.txt` según 03 §7.8 (y todo bloqueado fuera de producción); favicon del balón
+  (Phosphor Light); 404 y error provisionales.
+
+### 1.2 Base de datos (commit `15313fa`)
+
+- `supabase/migrations/`: catálogo (tipos jerárquicos, atributos, marcas, modelos, productos,
+  variantes, categorías, consultas guardadas, colecciones), ofertas (tiendas, feeds, ofertas,
+  historial de precios, ajustes, ejecuciones del importador), páginas mínimas (páginas, traducciones
+  con ruta comprobada por sección, revisiones con bloques, slugs reservados, redirecciones, menú) y
+  permisos por fila (la clave pública solo lee lo publicado). Índices de 10-wpo §2.3.
+- **Una sola regla de precio válido**: la vista `offer_price_status` (24 h y 7 días leídos de
+  `settings`, y el umbral propio de cada tienda). `product_price_summary` es solo una copia, rellenada
+  por `refresh_product_price_summary()`. `offer_deal_status` existe pero no marca ninguna oferta hasta
+  que se responda T1.
+- `supabase/seed.sql`: datos **de ejemplo** (`is_example = true`, "Ejemplo: … modelo A", tiendas en
+  dominios `.example`) con céntimos simbólicos (0,01-0,05 €) en vez de precios.
+- `supabase/tests/`: precio válido, umbral por tienda, historial, rutas, revisiones, indexación y
+  permisos de la clave pública.
+
+### 1.3 Pantallas (commits `ae203bc` y `ab19e4f`, y la portada en `7f13fb0`)
+
+Todas con los datos de ejemplo, detrás de la misma interfaz que usará la base de datos
+(`packages/db/src/queries/catalog-source.ts`): sin las variables de Supabase se usan los de ejemplo.
+
+| Pantalla | URL | Qué lleva |
+| --- | --- | --- |
+| Portada | `/` | Héroe con foto y cabecera transparente, accesos, temporada sobre foto, "Por tipo de producto", "Ideas por edad" en negro con avance automático y pausa, "Nuestra selección", "Por presupuesto", "Cómo elegimos" |
+| Listado | `/botas-de-futbol/ninos/` (y `/botas-de-futbol/`) | Migas, H1, Filtrar (drawer izquierdo) y Ordenar (drawer derecho), contador, Compartir, filtros activos, estado vacío, bloque hacia el asistente, Respuesta corta con firma, "También te puede servir", preguntas frecuentes |
+| Ficha | `/producto/ejemplo-bota-multitacos-nino-modelo-a/` | Migas, imagen, H1 con Guardar y Compartir, etiquetas, Respuesta corta, tabla de ofertas (comprobadas arriba; sin comprobar, Amazon y agotadas tras "Ver 3 tiendas más"), afiliación, "Plazos y cambios", "¿Para quién es?", "Datos y fuentes", otras versiones, alternativas, "También está en" |
+
+SEO en las tres: title, description, canonical, robots (todo `noindex` mientras sean datos de ejemplo),
+Open Graph, migas visibles y `BreadcrumbList` desde la misma función, y JSON-LD por tipo (03 §7.6):
+WebSite + Organization + WebPage en la portada; CollectionPage + ItemList + FAQPage en el listado;
+ItemPage + Product en la ficha, sin ofertas en los datos de ejemplo.
+
+Además: todos los elementos clicables llevan `data-track-id="{zona}:{destino}"`, calculado del propio
+destino (si cambia el destino, cambia el identificador); "Mi lista" guarda los corazones en el
+dispositivo; el precio relativo ("Hace 3 días", "hoy a las 9:40") se calcula en el navegador, en hora de
+Madrid, para que el HTML de la caché no dependa de la hora en que se generó.
+
+---
+
+## 2. Cómo arrancarlo
+
+```bash
+pnpm install
+pnpm dev:web      # http://localhost:3000
+pnpm dev:panel    # http://localhost:3001 (todo redirige a /login)
+```
+
+Base de datos: con Supabase CLI y Docker, `supabase start` y `pnpm db:reset`. Sin Docker, en un Postgres
+local: `DATABASE_URL=postgres://usuario:clave@localhost:5432/postgres pnpm db:check` (crea una base de
+usar y tirar, aplica migraciones, seed y tests, y la borra).
+
+Presupuestos: `pnpm build`, `pnpm --filter @repo/web start` y, en otra terminal, `pnpm check:budgets`.
+
+---
+
+## 3. Comprobaciones (resultado)
+
+| Comprobación | Resultado |
+| --- | --- |
+| Instalación limpia (`node_modules` borrados, `--frozen-lockfile`) | OK |
+| `pnpm typecheck` (7 paquetes) | 0 errores |
+| `pnpm lint` (ESLint + tokens) y `check:brand` | 0 errores |
+| `pnpm format:check` | OK |
+| `pnpm build` (web y panel) | OK |
+| `check:static` | Portada, `/botas-de-futbol/` y `/botas-de-futbol/ninos/` estáticas; fichas con regeneración bajo demanda |
+| `db:check` (Postgres 16 local) | 4 migraciones, seed y 3 archivos de tests: OK |
+| Playwright a 375 y 1280 px en portada, listado y ficha | 0 errores de consola, sin desbordamiento horizontal, foco visible en los 40 primeros tabuladores de cada página, todos con `data-track-id` |
+| Filtros en el navegador | Filtrar → "Velcro" → "Ver 1 bota" → URL `?cierre=velcro`, contador y foco de vuelta en "Filtrar (1)"; Ordenar → `&orden=precio-desc` |
+| Capturas frente al boceto | Portada, listado y ficha coinciden en estructura, orden, tipografía y colores a 375 y 1280 px (diferencias en §5) |
+| Redirección antes del 404 | `/botas-de-futbol/nino/` → 308 a `/botas-de-futbol/ninos/` |
+| Panel | `/` → 307 a `/login`; `X-Robots-Tag: noindex, nofollow`; `robots.txt` Disallow |
+
+**Presupuestos** (gzip, servidor de producción local):
+
+| Página | CSS (límite 12 KB) | JS (límite 175 KB) | HTML |
+| --- | --- | --- | --- |
+| `/` | 7,5 KB | 161,6 KB | 20,8 KB |
+| `/botas-de-futbol/ninos/` | 7,5 KB | 170,7 KB | 17,7 KB |
+| `/producto/ejemplo-…-modelo-a/` | 7,5 KB | 166,1 KB | 19,5 KB |
+
+Los polyfills con `noModule` (39 KB) no cuentan: los navegadores actuales no los descargan. Para
+entrar en el límite hubo que (a) cargar el Drawer (Radix, ~16 KB) solo al abrirlo y (b) precompilar
+los mensajes de next-intl (quita ~12 KB del intérprete ICU). El listado queda a 4 KB del límite.
+
+---
+
+## 4. Lo que falta (todo apuntado en `docs/PENDIENTES.md` §16)
+
+- Proyecto de Supabase, tipos generados y la fuente real (`supabaseCatalogSource` falla a propósito si
+  se configura antes de programarla).
+- Probar las migraciones con `supabase db reset` (aquí no había Docker).
+- El resto del esquema de 09 §6 (equipo, revisión, agente, registro, clics, opiniones…).
+- Comparar, Elegir talla, "Qué más suele hacer falta", "¿Te ha ayudado?", "¿El precio no coincide?",
+  galería con varias fotos, esqueletos de carga, salida a tienda `/ir/`, banner de cookies y GA4.
+- Las páginas a las que enlazan el menú y la portada (guías, regalos, otros hubs, buscador, asistente,
+  legales): hoy dan 404.
+- Acceso real al panel.
+
+---
+
+## 5. Desviaciones y por qué
+
+| Desviación | Motivo |
+| --- | --- |
+| Componentes nuevos: `ExampleTag`, `ProductTags`, `SaveButton`, `StatusMessage`, `IndexLink`, `LazyDrawer`, `ListingProducts` | Piezas que el boceto usa sin nombre propio en 08-ui §7 o que pide el rendimiento. Añadidos a ARCHITECTURE.md §3.1 como provisionales |
+| Las plantillas son fijas; aún no se pintan con la lista de bloques | Los datos de ejemplo no traen bloques; la tabla `content_revisions.blocks` ya existe |
+| El hub `/botas-de-futbol/` usa la plantilla del listado | No tiene pantalla propia en el boceto |
+| Filtros en el navegador sobre las filas de la página, estado en la URL | Mantiene la página estática (ARCHITECTURE.md §4.9). Provisional: ver pregunta 2 |
+| Sin filtro de precio ni de talla | Los datos de ejemplo no tienen cifras ni tallas |
+| Los botones de las ofertas de ejemplo están desactivados, con la nota "Enlace de ejemplo" | No hay tiendas reales ni `/ir/` |
+| 301 sale como 308; el 410 sale como 404 | Next no da 301 ni 410 desde una página (ARCHITECTURE.md §6.1, punto 14) |
+| `og:type` de la ficha es `website` | Los metadatos de Next no admiten `product` |
+| Mobile: las migas muestran solo "‹ nivel anterior" (el boceto, todas) | Lo pide 06 §7.3 ("una línea siempre") |
+| Columnas `from_price_status`, `from_checked_at`, `has_no_price_offer` en `product_price_summary` y `is_example` en productos, tiendas, ofertas y páginas | Las filas necesitan el estado y la fecha del "desde" y saber si hay Amazon sin cifra; `is_example` marca los datos de ejemplo y los deja fuera de la indexación |
+| Caché en la forma clásica (`unstable_cache` + `revalidate`), no Cache Components | Decisión del punto 11 de ARCHITECTURE.md §6; anotada en §6.1 |
+| Fotos de portada desde `apps/web/src/assets/photos` | Sin cuenta de Unsplash; créditos en `credits.json` |
+| `vercel.json` con `fra1` | Provisional hasta elegir la región de Supabase |
+
+---
+
+## 6. Preguntas para el usuario
+
+**1. Versión de Node.** Hoy el proyecto pide Node 24 (`.nvmrc`), que es una versión con soporte largo y
+la que seguro admite Vercel. Node 26 pasa a ser la versión de soporte largo activa este otoño, pero no
+hemos comprobado si Vercel ya la admite.
+- A) Quedarnos en Node 24 hasta crear el proyecto en Vercel y entonces subir si lo admite. **(Recomendada)**
+- B) Subir ya a Node 26.
+- C) Otra versión.
+
+**2. Filtros cuando una categoría tenga más de 24 productos.** Hoy la página trae todos sus productos y
+se filtran en el navegador: es rápido y la página sigue saliendo de la caché, pero con cientos de
+productos la página pesaría demasiado. Con filtros, la URL no se indexa (ya está así).
+- A) Seguir igual: la página trae todos los productos de la categoría y se filtra en el navegador.
+  Sirve mientras ninguna categoría pase de unos 100 productos.
+- B) La página trae los 24 primeros; al filtrar o pedir "Ver más", el navegador pide los resultados a
+  una dirección propia que también se guarda en caché. La página sigue siendo estática y no pesa más
+  aunque la categoría crezca. **(Recomendada)**
+- C) Cada combinación de filtros es una página generada en el servidor. Más simple de programar, pero
+  esas páginas no salen de la caché y cada filtro tarda más.
+
+**3. Ofertas agotadas y el precio "desde".** Una tienda puede tener precio reciente pero el producto
+agotado. Hoy esa oferta se ve en su grupo "Agotado" pero no cuenta para el "desde", las listas ni los
+filtros por precio.
+- A) Que no cuente (como ahora): el "desde" siempre es un precio que se puede comprar. **(Recomendada)**
+- B) Que cuente igualmente.
+
+**4. Página principal de cada sección (hub), por ejemplo `/botas-de-futbol/`.** El boceto no tiene
+pantalla de hub; hoy se pinta igual que el listado de niños.
+- A) Dejarla con la plantilla del listado hasta que ui-agent diseñe la del hub. **(Recomendada)**
+- B) Pedir ya a ui-agent la pantalla del hub antes de seguir con más páginas.
+
+**5. Identificadores para la analítica en los botones y enlaces.** Cada botón y enlace lleva un
+atributo con su zona y su destino (por ejemplo, `product-row:product-ejemplo-bota…`), que servirá para
+los eventos de Google Analytics cuando se programen (sin Tag Manager, ya decidido).
+- A) Mantenerlos con esta forma y usarlos cuando se programe GA4. **(Recomendada)**
+- B) Quitarlos hasta entonces y decidir la forma con los eventos.

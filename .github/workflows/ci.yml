@@ -1,0 +1,42 @@
+# Comprobaciones de cada cambio (ARCHITECTURE.md §5.2 y §6). Sin claves: usa los datos de ejemplo.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm check:brand
+      - run: pnpm format:check
+      - name: Migraciones, seed y tests SQL
+        run: pnpm db:check
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+      - run: pnpm build
+      - run: pnpm check:static
+      - name: Presupuestos de CSS y JS
+        run: |
+          pnpm --filter @repo/web start &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/ >/dev/null && break; sleep 2; done
+          pnpm check:budgets

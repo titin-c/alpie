@@ -237,6 +237,7 @@ componentes en castellano. En código se llaman así (la columna de la derecha e
 | Átomos | Boton → `Button` · BotonIcono → `IconButton` · BotonInfo → `InfoButton` · Icono → `Icon` · Enlace → `TextLink` · EnlaceAccion → `ActionLink` · EnlaceRotulo → `OverlineLink` · Etiqueta → `Tag` · Campo → `TextField` · Buscador → `SearchField` · Nota → `Tooltip` · Logo → `Logo` · Linea → `Divider` · Precio → `Price` · Chip → `Chip` · Tramo → `RangeToggle` · Casilla → `Checkbox` · Talla → `SizeOption` · OpcionAsistente → `FinderOption` · Rotulo → `Overline` · Foto → `Photo` |
 | Moléculas | FilaOferta → `OfferRow` · GrupoOfertas → `OfferGroup` · Segmentado → `SegmentedControl` · Migas → `Breadcrumbs` · TituloPagina → `PageTitle` · AvisoPrecio → `PriceCheck` · ItemCarrusel → `CarouselItem` · Tesela → `ProductTile` · Coleccion → `CollectionLink` · Acceso → `EntryLink` · Desplegable → `Disclosure` · NotaEmergente → `Toggletip` · RespuestaCorta → `ShortAnswer` · Firma → `Byline` · AvisoLinea → `InlineAlert` |
 | Organismos | Cabecera → `SiteHeader` · Pie → `SiteFooter` · Carrusel → `Carousel` · Drawer → `Drawer` · Modal → `Modal` · FilaProducto → `ProductRow` · TablaOfertas → `OfferTable` · BloqueDestacado → `FeatureBlock` · ResumenAplicado → `AppliedSummary` · Compartir → `SharePanel` · BandejaComparar → `CompareTray` · Ruleta → `GiftRoulette` · PreguntaAsistente → `FinderQuestion` · SeccionFAQ → `FaqSection` · Heroe → `Hero` · Categorias → `CategoryBlock` · RejillaProductos → `ProductGrid` · EstadoVacio → `EmptyState` · EstadoError → `ErrorState` · Esqueleto → `Skeleton` · Accesos → `EntryLinks` · TablaGuia → `GuideTable` |
+| Añadidos en el paso 11 (dev-agent; provisionales hasta que design-system-agent los lleve al 06) | Etiqueta "Ejemplo" → `ExampleTag` (átomo; marca los datos de ejemplo) · Etiquetas de producto → `ProductTags` (molécula; agrupa `Tag` de talla y atributos) · Guardar → `SaveButton` (átomo de cliente; corazón con `aria-pressed`) · Estado de página → `StatusMessage` (molécula; 404 y error mientras no haya `EmptyState`/`ErrorState` con pantalla aprobada) · Enlace de índice → `IndexLink` (molécula; "También está en") · Drawer bajo demanda → `LazyDrawer` (organismo de la web; carga `Drawer` al abrirlo, por el presupuesto de JS) · Listado interactivo → `ListingProducts` (isla de cliente de `ListingTemplate`: filtros, orden, chips y estado vacío; el panel de filtros y el de orden viven dentro, no como componentes sueltos) |
 | Previstos (PENDIENTES §13) | Comparador → `ComparisonTable` · BuscadorAbierto → `SearchSuggestions` · BannerCookies → `CookieBanner` · Newsletter → `NewsletterForm` |
 | Plantillas | PlantillaPortada → `HomeTemplate` · PlantillaListado → `ListingTemplate` · PlantillaFicha → `ProductTemplate` · PlantillaRegalos → `GiftTemplate` · PlantillaAsistente → `FinderTemplate` · PlantillaGuia → `GuideTemplate` |
 
@@ -732,3 +733,22 @@ después, §4.6).
 14. Cómo devuelve un resolutor el código de `redirects` (301, 308 o 410) desde una página; si el 410
     exige otra pieza (p. ej. una ruta aparte), se anota aquí antes de crearla.
 15. Que `vercel.json` de cada app fija la región, con el nombre exacto de la región de Supabase elegida.
+
+### 6.1 Resultado de las comprobaciones (paso 11, 06-12-2026)
+
+| # | Resultado |
+| --- | --- |
+| 1 | `.nvmrc` = 24 y `engines` `>=22.12 <25`. Provisional: el entorno de trabajo tiene Node 22; la LTS activa que admita Vercel se confirma al crear el proyecto (pregunta en 11-dev.md). |
+| 2 | Next.js 16.5.0: `proxy.ts`. |
+| 3 | `next/font` funciona desde `packages/brand/src/fonts.ts` con `transpilePackages` (las dos apps compilan). |
+| 4 | Tailwind v4 lee `packages/ui` con `@source` en cada `globals.css`. |
+| 5 | Lint de "solo tokens": `eslint-plugin-better-tailwindcss` (`no-unknown-classes` con el tema vaciado y `no-restricted-classes` que prohíbe los valores arbitrarios `[…]`) + `scripts/check-tokens.mjs` (colores, px/rem y estilos en línea fuera de los tokens). |
+| 6-8 | Sin comprobar: aún no hay tareas programadas, sesión del panel ni GA4 (PENDIENTES §16). |
+| 9 | Sin comprobar: aún no hay página de guía. `/guias/{slug}/` da 404 hoy (PENDIENTES §16). |
+| 10 | Sin comprobar con las herramientas de Google (no hay web publicada). Los constructores siguen 03 §7.6; los datos de ejemplo no llevan ofertas en el JSON-LD. |
+| 11 | **Forma clásica**: `unstable_cache` con etiquetas (`listing`, `redirects`) y `revalidate` por ruta (1 h). No Cache Components. |
+| 12 | `scripts/check-static-routes.mjs` tras `pnpm build`: portada, hub y subcategoría estáticas; fichas con regeneración bajo demanda. |
+| 13 | `localeDetection: false` y `localeCookie: false`: ni cabecera `Accept-Language` ni cookie. `/es/` redirige a `/` con 307 (next-intl). |
+| 14 | Desde una página, Next solo da 307 (`redirect`) y 308 (`permanentRedirect`): un 301 de `redirects` sale como 308 (Google los trata igual) y el 410 sale como 404 hasta tener una pieza aparte (PENDIENTES §16). |
+| 15 | `vercel.json` de las dos apps con `fra1` (Fráncfort), provisional hasta elegir la región de Supabase. |
+

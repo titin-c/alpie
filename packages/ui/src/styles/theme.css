@@ -142,7 +142,7 @@
   --spacing-button-min: 240px; /* ancho mínimo del botón que es la acción del bloque (escritorio) */
   --spacing-hero: 560px; /* Héroe de portada con cabecera transparente, móvil (boceto, ronda 8) */
   --spacing-hero-lg: 680px; /* ídem en escritorio */
-  --spacing-hero-text: 180px; /* aire sobre el texto del héroe para la cabecera transparente */
+  --spacing-hero-offset: 180px; /* aire sobre el texto del héroe para la cabecera transparente */
   --spacing-header-fade: 220px; /* alto del oscurecido bajo la cabecera transparente */
 
   --container-panel: 440px;
