@@ -164,80 +164,38 @@ accesibilidad (WCAG 2.2 AA, foco visible). Cambia la estética:
   asistente en MAYÚSCULAS 700; botones 400; menú 14 px 700. Colecciones en bloques oscuros sin imagen.
   Tipografía definitiva (usuario, 06-12-2026, tras probarla en el boceto; sustituye a Outfit y a los
   grosores anteriores): Plus Jakarta Sans; títulos seminegrita 600; menú 500; texto fino 300.
-- Las reglas de la sección siguiente sobre colores de fondo, Fredoka/Atkinson, ilustraciones, logo
-  dibujado, píldoras, tritono y bloques verde/naranja quedan en revisión hasta que el usuario
-  valide el design system v2.
 
-## Design system (paso 6, aprobado el 05-12-2026)
+## Design system (v3.0, 06-12-2026; detalle en docs/pipeline/06-design-system.md)
 
-- Detalle en docs/pipeline/06-design-system.md. Blanco y negro; verde #22B35B y naranja #FF6A13
-  solo en ilustración y rellenos (texto: #0A6A30 y #A63A00); rojo #B42318 solo para errores.
-- Tipografías: Fredoka (títulos) + Atkinson Hyperlegible Next (texto).
-- Títulos: H1 de SEO arriba como antetítulo y título comercial debajo, en grande, sin etiqueta de
-  encabezado. Ambos los aprueba el usuario.
-- Ilustraciones: bocetos pulidos con agentes y revisión humana de originalidad.
-- Logo provisional por probar: el dibujo de la portada "Fútbol sin rodeos.": en grande con el fondo naranja, en pequeño solo el balón con sus patitas (descartado con el rediseño sport; el archivo se borró el 06-12-2026 y queda en el historial de git).
-- Sin modo oscuro en el lanzamiento.
-- Botones redondeados (con borde o fondo negro); etiquetas redondeadas sin borde, solo relleno.
-- Iconos: Phosphor (MIT), en tritono por piezas: la pieza mayor (o la única) en blanco, solo las
-  pequeñas en naranja o verde, siempre separadas por línea negra; sin diagonales; mejor poco color.
-  En botones y tamaños pequeños, solo línea negra.
-- Logo pequeño: dibujo propio simplificado con el mismo grosor de trazo que el texto bold; nunca
-  la versión grande reducida.
-- Botones con icono a la derecha según el contexto (flecha, carrito,
-  rueda dentada…), visible al pasar el ratón o enfocar y siempre en móvil.
-- Campos (buscador, formularios) en píldora como los botones; al enfocarlos el fondo se tiñe de
-  muy claro: verde #F3FBF6 (buscar y filtrar) o naranja #FFF7F2 (formularios).
-- Foco: una sola línea, sin doble raya: el borde se engrosa a 4 px. Negro en todo (el verde y el
-  naranja se confundían con éxito y aviso). Excepciones: botón negro, foco naranja #C84A00;
-  campo con error, foco rojo #B42318 y fondo rojo muy claro #FBF3F2.
-- Icono de botón: el texto se desliza y el icono entra por la derecha (con movimiento), dentro de
-  un hueco siempre reservado: el botón nunca cambia de tamaño ni empuja nada.
-- Regla de los botones (usuario, 05-12-2026): un botón nunca crece ni empuja lo que tiene al lado
-  (hueco del icono reservado). Es solo para botones: NO es una regla general de "nada se mueve".
-- Animaciones y carruseles: bienvenidos, sobre todo en móvil (con pausa si se mueven solos más de
-  5 s y respetando "reducir movimiento").
-- Acciones en drawer que entra de derecha a izquierda (también en móvil); excepción: los filtros,
-  en un drawer que entra de izquierda a derecha (usuario, 06-12-2026, "estoy acostumbrado a ver
-  los filtros a la izquierda"). Avisos en modal con fondo oscuro.
-- Paso 8 validado (06-12-2026, respuestas en docs/pipeline/08-ui.md): cabecera verde oscuro con
-  el logo "sobre verde"; respuestas del asistente y lo aplicado como etiquetas en una línea, con el
-  icono de ajustes pegado a ellas (no al extremo derecho en escritorio); el panel "Cambiar
-  respuestas" entra por la izquierda, como los filtros; Compartir con "Copiar enlace", WhatsApp y
-  correo, cada uno con su icono y su nombre a la vista; botón de pausa solo en el carrusel que
-  avanza solo.
-- Pantallas (feedback del 06-12-2026): menos sosas (probar cabecera verde; fondo negro para algo
-  especial como los modales); alternar fondos de bloque (blanco lo principal, algunos en verde y
-  otros en naranja); botones siempre en una línea (más pequeños o texto más corto); grupos sí/no
-  pegados; los productos deben verse en la primera pantalla del móvil; menos información a
-  primera vista (el resto tras una interacción); migas, etiquetas y metadatos más pequeños.
-  Textos secundarios (migas, etiquetas, metadatos): 12-13 px, peso ligero, gris #595959; siguen
-  cumpliendo AA (decisión A del usuario, 06-12-2026: todo el texto cumple AA).
-- Fondos de bloque (06-12-2026): nada de tintes claritos verdes o naranjas, sobre todo en
-  secciones grandes y de productos. Bloques destacados en color con letra blanca: verde #198443 y
-  naranja #C84A00 (blanco 4,75:1 y 4,73:1, cumplen AA); los vivos solo en ilustración y detalles.
-- Botones en varios tamaños; los controles de carrusel (flechas, pausa) pequeños.
-- Todos los carruseles usan el mismo componente y la misma animación de entrada.
-- Composición (06-12-2026): un único criterio de márgenes para todos los bloques; nunca un bloque
-  naranja junto a uno verde (siempre uno blanco entre medias; ante la duda, blanco); footer negro;
-  sin iconos ni logo dentro de círculos blancos; líneas del mismo grosor que el trazo de las
-  flechas de los iconos; sin líneas bajo los títulos ni en el menú principal; en carruseles, línea
-  vertical a la izquierda de cada item.
-- Logo: un solo SVG con variantes por fondo (colores con variables CSS; sin invertir ni poner
-  círculo): sobre verde, contorno negro con rellenos blanco y naranja; sobre blanco o naranja,
-  contorno negro con adornos verdes; sobre negro, sin contorno, cara y piernas blancas, ojos y
-  boca negros, zapatos verdes.
-- En escritorio, botones con el ancho de su texto (nada de botones a todo el ancho).
-- Palabras sustituibles por icono ("Cerrar" → X) se sustituyen, con nombre accesible y tooltip.
-  Etiquetas que no aportan, fuera o como icono + tooltip; textos informativos largos, acortados o
-  icono + tooltip (que también se abra con el dedo y con el teclado).
-- Un solo elemento de navegación hacia atrás: las migas de pan (pequeñas, una línea; en móvil,
-  si no caben, solo "‹ nivel anterior"). Sin enlace "Volver a…" aparte.
-
-- Componentización (usuario, 06-12-2026): diseño atómico (átomos, moléculas, organismos,
-  plantillas). Todo lo que se repita 2 o más veces en la web es un componente; ningún estilo
-  suelto. Cambiar un componente o un token del design system lo cambia en todas partes. Se avanza
-  y se ajusta después sobre los componentes.
+- Sustituye al design system pop del paso 6 (05-12-2026); el historial está en git y en el anexo B
+  de 06-design-system.md.
+- Referencia visual: el boceto aprobado docs/pipeline/08-ui-pantallas.html. Tokens en inglés en el
+  código (tabla de equivalencias en 06-design-system.md, sección 9.2).
+- Tipografía: Plus Jakarta Sans. Títulos 600, menú 500, botones 400, texto 300. Escala, tamaños y
+  mayúsculas como bouncewear: título comercial, títulos de página y de sección, preguntas del
+  asistente, menú, rótulos y migas en MAYÚSCULAS (siempre con CSS); logo, nombres de producto,
+  botones y párrafos en caja normal.
+- Color: negro #111111 y blanco. Verde como único acento (regla de "Respuesta corta", progreso,
+  barra del carrusel automático, rótulos del pie sobre negro). Naranja solo para alerta (aviso de
+  precio: icono #C84A00, texto #A63A00) y corazones de Guardar. Rojo #B42318 solo para errores.
+  Texto pequeño (12-13 px: migas, metadatos) en negro, no en gris ("si no da para aa hacerlo negro").
+- Formas: esquinas rectas, líneas de 1 px, sin sombras. Foco de una sola línea: borde de 4 px en
+  controles de contorno; anillo separado 2 px en lo relleno de negro; blanco sobre negro o foto.
+- Iconos Phosphor Light (negro, o blanco sobre negro). Favicon: balón (soccer-ball) Light. Logo: solo
+  el nombre configurado, en texto. Sin ilustraciones.
+- Fotos de banco (Unsplash, Pexels) de acción en el campo, con jugadoras y niñas, sin marcas, con
+  crédito y con velo oscuro bajo el texto.
+- Composición: fondo blanco; bloques destacados a sangre, negros o con foto, nunca dos oscuros
+  pegados. Portada: Regalos sobre foto, "Por tipo de producto" sobre blanco, "Ideas por edad" en
+  negro. Colecciones en bloques oscuros sin imagen. Listado en filas. Productos en bloques del panel:
+  carrusel, rejilla o filas (09b, pregunta 4). Pie negro.
+- Drawers por la derecha; filtros y "Cambiar respuestas" por la izquierda. Avisos en modal negro.
+  Un botón nunca crece ni empuja a sus vecinos; en escritorio, con el ancho de su texto. Migas como
+  único "volver". Un solo carrusel, con pausa solo en el que avanza solo. Sin modo oscuro al lanzar.
+- Títulos: el H1 de SEO arriba como antetítulo y el título comercial debajo, en grande, sin
+  etiqueta de encabezado; los dos los aprueba el usuario.
+- Componentización (usuario, 06-12-2026): diseño atómico; todo lo que se repite 2 o más veces es
+  componente y ningún estilo va suelto; cambiar un componente o token lo cambia en todas partes.
 
 ## Calidad y legal
 
