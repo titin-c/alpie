@@ -169,6 +169,8 @@ export type ProductFact = { label: string; value: string; sourceUrl: string | nu
 
 export type ProductPageData = {
   pageId: string;
+  /** Id del producto (el mismo que ProductSummary.id: "Mi lista" lo comparte con las filas). */
+  productId: string;
   slug: string;
   name: string;
   brandName: string | null;

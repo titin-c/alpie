@@ -571,6 +571,7 @@ function productPage(key: string): ProductPageData | null {
   );
   return {
     pageId: `example-page-product-${key}`,
+    productId: `example-${key}`,
     slug: p.slug,
     name: p.name,
     brandName: null,
