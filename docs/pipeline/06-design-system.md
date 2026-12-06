@@ -140,8 +140,7 @@ cada foto real se mide el texto contra su píxel más claro (≥ 4,5:1).
 
 **Plus Jakarta Sans** (SIL OFL, Google Fonts), una sola familia variable. En código, autoalojada con
 `next/font` (`packages/brand/src/fonts.ts`), subconjuntos latin y latin-ext, `display: swap` con
-métricas de respaldo ajustadas. Pesos que se cargan: 300, 400, 500, 600 y 700 (700 solo mientras se
-decide la pregunta 1). Cifras tabulares (`tnum`) en todos los precios.
+métricas de respaldo ajustadas. Pesos que se cargan: 300, 400, 500 y 600 (sin 700: pregunta 1 = A). Cifras tabulares (`tnum`) en todos los precios.
 
 ### 3.2 Grosores (usuario: "seminegrita titulos / media menu / texto fina"; botones 400)
 
@@ -151,7 +150,7 @@ decide la pregunta 1). Cifras tabulares (`tnum`) en todos los precios.
 | `peso-normal` | 400 | Botones, migas, nota (tooltip) |
 | `peso-medio` | 500 | Menú (escritorio y móvil), tramos de precio, salidas del asistente |
 | `peso-seminegrita` | 600 | Títulos de todo nivel, logo, nombres de producto, precios, etiquetas, tienda de la oferta |
-| `peso-negrita` | 700 | **En revisión (pregunta 1)**: hoy en el boceto en antetítulo H1, rótulos, énfasis (pregunta frecuente, opción del asistente, leyenda de filtro), posición del carrusel y precio del resumen de ofertas |
+| — | — | Sin 700: grosor máximo 600 en toda la web (pregunta 1 = A, 06-12-2026: "a aunque luego revisamos porque 600 me gusta para titulo el resto no lo se"). Antetítulo H1, rótulos, énfasis, posición del carrusel y precio del resumen de ofertas pasan a 600. Revisar con el usuario el grosor de lo que no es título (PENDIENTES §11) |
 
 ### 3.3 Escala (medida en el boceto aprobado; "como bouncewear todo, grosores, tamaños y mayúsculas")
 
@@ -579,9 +578,9 @@ accesos.
 **Panel interno**: mismos tokens, controles, foco y tamaños táctiles; sin título comercial, sin fotos
 de banco y con densidad mayor (filas de 40 px con objetivos de 44 px). No participa de la cascada (8).
 
-**Previstos, sin uso en las pantallas aprobadas** (pregunta 2): `TarjetaEditorial` (negra, rótulo
-verde, título blanco, botón blanco; intercalada en rejillas) y `RejillaProductos` (2 columnas en móvil,
-4 en escritorio).
+**Rejilla de productos** (`RejillaProductos`): 2 columnas en móvil, 4 en escritorio, con `Tesela`. No
+sale en las pantallas aprobadas, pero es uno de los tres formatos del bloque de productos del panel
+(carrusel, rejilla o filas; 09b, pregunta 4 = A). La tarjeta editorial se quita (pregunta 2 = A).
 
 ### 7.5 Comportamiento común
 
@@ -760,7 +759,7 @@ Tokens del boceto que **no** pasan a código (sobran): `--esp-10`, `--borde-fino
 
   --font-sans: var(--brand-font), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-weight-light: 300; --font-weight-normal: 400; --font-weight-medium: 500;
-  --font-weight-semibold: 600; --font-weight-bold: 700;   /* bold: pregunta 1 */
+  --font-weight-semibold: 600;   /* sin bold: máximo 600 (pregunta 1 = A) */
 
   --text-display-lg: 4.125rem;       --text-display-lg--line-height: .92;
   --text-display: 2.5rem;            --text-display--line-height: .92;
@@ -892,6 +891,8 @@ nombre de marca corto y largo; checklist de 8.2 en cada revisión.
 ---
 
 ## 12. Preguntas para el usuario
+
+**Respondidas el 06-12-2026**: 1 = A ("a aunque luego revisamos porque 600 me gusta para titulo el resto no lo se"); 2 = A para la tarjeta editorial ("a"); la rejilla se mantiene porque el usuario ya la aprobó como formato del bloque de productos (09b, pregunta 4).
 
 **1. ¿Dejamos 600 (seminegrita) como grosor máximo en toda la web?**
 Contexto: elegiste Plus Jakarta Sans con títulos en seminegrita (600), menú en media (500), texto

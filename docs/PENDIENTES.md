@@ -531,3 +531,6 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       transversales. Origen: 03 §7.7 v2.1.
 - [ ] seo-agent: revisar la SERP de "nike fútbol", "adidas fútbol" y "outlet fútbol" (posibles
       navegacionales) antes de redactar `/nike/`, `/adidas/` y `/ofertas/`. Origen: 03 §13.
+- [ ] Revisar con el usuario el grosor de lo que no es título (antetítulo, rótulos, énfasis, precios del
+      resumen): hoy todo a 600 como máximo; "600 me gusta para titulo el resto no lo se". Origen: design
+      system v3.0, pregunta 1 (06-12-2026).
