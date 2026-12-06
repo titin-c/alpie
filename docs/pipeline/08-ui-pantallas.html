@@ -786,6 +786,23 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
 }
 .ficha .galeria-img{aspect-ratio:4/3}
 @container (min-width: 900px){.ficha .galeria-img{aspect-ratio:1}}
+/* v2 (usuario): un solo elemento de navegación de vuelta: las migas, en una línea, discretas.
+   Si no caben (JS añade .migas--corta), solo el nivel anterior precedido de "‹". */
+.migas ol{flex-wrap:nowrap;white-space:nowrap;overflow:hidden;padding:var(--esp-1);margin:calc(-1 * var(--esp-1));font-weight:400;color:var(--color-texto-secundario)}
+.migas a{color:var(--color-texto-secundario);text-decoration-thickness:1px}
+.migas a:hover{color:var(--color-texto);text-decoration-thickness:1px}
+.migas--corta li:not(.anterior){display:none}
+.migas--corta li.anterior::before{content:"‹";margin-right:var(--esp-1)}
+.titulo-acciones > .info{flex:none}
+.drawer-pie .enlace-accion{font-size:var(--texto-sm);flex:none}
+.drawer-pie .btn{padding-inline:var(--esp-4)}
+.cabeza--compacta .titulo-pag{font-size:var(--titulo-sm)}
+.cabeza--compacta .titulo-pag--ficha{font-size:var(--titulo-md)}
+.heroe--compacto{padding-top:0}
+@container (min-width: 900px){.cabeza--compacta .titulo-pag{font-size:var(--titulo-lg)}}
+.drawer-pie{flex-wrap:wrap}
+.drawer-pie .btn{flex:1 0 auto}
+@media (max-width:407px){.lienzos > .lienzo-movil{width:calc(100% + 2 * var(--esp-4));max-width:none}}
 </style>
 </head>
 <body>
@@ -1040,8 +1057,9 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
     <div data-incluir="cabecera" data-actual="Botas"></div>
     <main>
       <div class="cabeza cabeza--compacta">
-        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Botas de fútbol</a></li><li><a href="#p2" aria-current="page">Para niños y niñas</a></li></ol></nav>
-        <div class="titulo-acciones"><h1 class="titulo-pag">Botas de fútbol para niños y niñas</h1><button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="width:24px;height:24px"><use href="#i-compartir"/></svg></button></div>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://{dominio}/"}, {"@type": "ListItem", "position": 2, "name": "Botas de fútbol", "item": "https://{dominio}/botas-de-futbol/"}, {"@type": "ListItem", "position": 3, "name": "Para niños y niñas", "item": "https://{dominio}/botas-de-futbol/ninos/"}]}</script>
+        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li class="anterior"><a href="#pendiente">Botas de fútbol</a></li><li><a href="#p2" aria-current="page">Para niños y niñas</a></li></ol></nav>
+        <h1 class="titulo-pag">Botas de fútbol para niños y niñas</h1>
       </div>
 
       <section class="bloque" aria-labelledby="li-todas-t" style="padding-top:0">
@@ -1053,7 +1071,7 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
             <button class="btn btn--secundario btn--compacto" type="button" aria-pressed="false" data-modo-comparar><span class="btn-t">Comparar</span></button>
           </div>
         </div>
-        <p class="contador nota" role="status" data-contador><span class="ejemplo">Ejemplo</span> 24 botas · nuestro orden</p>
+        <div class="titulo-acciones" style="align-items:center"><p class="contador nota" role="status" data-contador style="margin:0"><span class="ejemplo">Ejemplo</span> 24 botas · nuestro orden</p><button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" style="width:24px;height:24px"><use href="#i-compartir"/></svg></button></div>
         <ul class="chips" aria-label="Filtros activos" data-chips></ul>
         <p class="coincide nota" data-coincide hidden>Ver la selección: <a href="#pendiente">Botas de fútbol para césped artificial</a></p>
 
@@ -1073,8 +1091,8 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
           <h3 class="vacio-t">No hay botas con estos filtros.</h3>
           <p>Quita uno para ver más:</p>
           <ul class="quitar-lista">
-            <li><button class="enlace-accion" type="button">Quitar «Velcro» <span class="nota">&nbsp;(<span class="ejemplo">Ejemplo</span> 12 botas)</span></button></li>
-            <li><button class="enlace-accion" type="button">Quitar «Pista o pabellón (IC)» <span class="nota">&nbsp;(<span class="ejemplo">Ejemplo</span> 4 botas)</span></button></li>
+            <li><button class="enlace-accion" type="button">Quitar «Velcro»</button> <span class="nota">(<span class="ejemplo">Ejemplo</span> 12 botas)</span></li>
+            <li><button class="enlace-accion" type="button">Quitar «Pista o pabellón»</button> <span class="nota">(<span class="ejemplo">Ejemplo</span> 4 botas)</span></li>
           </ul>
           <button class="btn btn--secundario" type="button"><span class="btn-t">Quitar filtros</span></button>
         </div>
@@ -1178,14 +1196,13 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
     <div data-incluir="cabecera" data-actual="Botas"></div>
     <main>
       <div class="cabeza cabeza--compacta">
-        <a class="volver" href="#p2" data-estados="normal cargando error talla e5 sintalla agotado descatalogado previa"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-atras"/></svg>Volver a la lista</a>
-        <a class="volver" href="#p4" data-estados="regalo"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-atras"/></svg>Volver a los regalos</a>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://{dominio}/"}, {"@type": "ListItem", "position": 2, "name": "Botas de fútbol", "item": "https://{dominio}/botas-de-futbol/"}, {"@type": "ListItem", "position": 3, "name": "Para niños y niñas", "item": "https://{dominio}/botas-de-futbol/ninos/"}, {"@type": "ListItem", "position": 4, "name": "Ejemplo: Bota multitacos de niño, modelo A", "item": "https://{dominio}/{ruta-de-la-ficha}/"}]}</script>
+        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Botas de fútbol</a></li><li class="anterior"><a href="#p2">Para niños y niñas</a></li></ol></nav>
       </div>
       <div class="ficha">
         <div class="ficha-galeria"><div data-gen="carr:fi-gal"></div></div>
 
         <div class="ficha-compra">
-          <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Botas de fútbol</a></li><li><a href="#p2">Para niños y niñas</a></li></ol></nav>
           <div class="titulo-acciones">
             <h1 class="titulo-pag titulo-pag--ficha"><span class="ejemplo">Ejemplo</span> Bota multitacos de niño, modelo A</h1>
             <div class="fila-acciones" style="flex-wrap:nowrap;gap:0">
@@ -1385,7 +1402,7 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
         </div>
         <p class="mensaje-estado" role="status" data-talla-aviso></p>
       </div>
-      <div class="drawer-pie"><button class="enlace-accion" type="button" data-sin-talla>Ver todas las tallas</button><button class="btn btn--primario" type="button" data-aplicar-talla><span class="btn-t">Ver esta talla</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button></div>
+      <div class="drawer-pie"><button class="enlace-accion" type="button" data-sin-talla>Todas las tallas</button><button class="btn btn--primario" type="button" data-aplicar-talla><span class="btn-t">Ver esta talla</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button></div>
     </div>
 
     <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="pr-t" data-capa="precio" hidden>
@@ -1423,7 +1440,8 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
         <a class="btn btn--secundario" href="#p4"><span class="btn-t">Haz tu propia lista</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
       </section>
       <div class="cabeza cabeza--compacta">
-        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Regalos de fútbol</a></li><li><a href="#p4" aria-current="page">Para niños de 11 y 12 años</a></li></ol></nav>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://{dominio}/"}, {"@type": "ListItem", "position": 2, "name": "Regalos de fútbol", "item": "https://{dominio}/regalos-de-futbol/"}, {"@type": "ListItem", "position": 3, "name": "Para niños de 11 y 12 años", "item": "https://{dominio}/regalos-de-futbol/ninos-11-y-12-anos/"}]}</script>
+        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li class="anterior"><a href="#pendiente">Regalos de fútbol</a></li><li><a href="#p4" aria-current="page">Para niños de 11 y 12 años</a></li></ol></nav>
       </div>
       <div class="heroe heroe--compacto">
         <div class="titulo-acciones">
@@ -1462,8 +1480,8 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
         </div>
       </div>
 
-      <section class="bloque" aria-labelledby="re-si-t" data-estados="normal tramo sinruleta compartida" style="padding-top:var(--esp-3)">
-        <h2 class="seccion-t seccion-t--sm" id="re-si-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-1)">Si no sabes cuál elegir</h2>
+      <section class="bloque" aria-labelledby="re-si-t" data-estados="normal tramo sinruleta compartida" style="padding-top:var(--esp-2)">
+        <h2 class="tramos-t" id="re-si-t" style="border-bottom:var(--borde-grueso) solid var(--color-separador-fuerte);padding-bottom:var(--esp-1);margin:0">Si no sabes cuál elegir</h2>
         <ul class="filas" data-gen="filas:segura"></ul>
       </section>
       <div class="bloque" data-estados="normal tramo sinruleta compartida" style="padding-top:var(--esp-6)"><div data-gen="carr:re-casa"></div></div>
@@ -1563,7 +1581,8 @@ html:not(.cab-blanca) .cab .boton-icono:hover{background:var(--color-destacado-1
     <div data-incluir="cabecera" data-actual="Guías"></div>
     <main>
       <div class="cabeza cabeza--compacta">
-        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#pendiente">Guías</a></li><li><a href="#p6" aria-current="page">Talla de balón</a></li></ol></nav>
+        <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://{dominio}/"}, {"@type": "ListItem", "position": 2, "name": "Guías", "item": "https://{dominio}/guias/"}, {"@type": "ListItem", "position": 3, "name": "Talla de balón", "item": "https://{dominio}/guias/tallas-de-balon-de-futbol/"}]}</script>
+        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li class="anterior"><a href="#pendiente">Guías</a></li><li><a href="#p6" aria-current="page">Talla de balón</a></li></ol></nav>
       </div>
       <div class="bloque rejilla-7-5 guia" style="padding-top:0">
         <article>
@@ -2288,6 +2307,11 @@ document.addEventListener('keydown',e=>{
   const b=e.target.closest&&e.target.closest('[data-desplegar][aria-expanded="true"]');
   if(b){b.setAttribute('aria-expanded','false');b.closest('.dispositivo').querySelector('#'+b.getAttribute('aria-controls')).hidden=true;}
 });
+
+/* ---------- Migas en una línea: si no caben, solo el nivel anterior ---------- */
+function ajustarMigas(){document.querySelectorAll('.migas').forEach(m=>{if(!m.offsetParent) return;m.classList.remove('migas--corta');const ol=m.querySelector('ol');if(ol.scrollWidth>ol.clientWidth+1) m.classList.add('migas--corta');});}
+ajustarMigas();window.addEventListener('resize',ajustarMigas);document.fonts&&document.fonts.ready.then(ajustarMigas);
+document.addEventListener('click',e=>{if(e.target.closest('.estados-ctl')) setTimeout(ajustarMigas,0);});
 
 /* ---------- Controles del documento ---------- */
 const cabBtn=document.getElementById('toggle-cab');

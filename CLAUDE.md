@@ -171,6 +171,11 @@ el campo queda vacío).
   primera vista (el resto tras una interacción); migas, etiquetas y metadatos más pequeños.
   Textos secundarios (migas, etiquetas, metadatos): 12-13 px, peso ligero, gris #595959; siguen
   cumpliendo AA (decisión A del usuario, 06-12-2026: todo el texto cumple AA).
+- Fondos de bloque (06-12-2026): nada de tintes claritos verdes o naranjas, sobre todo en
+  secciones grandes y de productos. Bloques destacados en color con letra blanca: verde #198443 y
+  naranja #C84A00 (blanco 4,75:1 y 4,73:1, cumplen AA); los vivos solo en ilustración y detalles.
+- Botones en varios tamaños; los controles de carrusel (flechas, pausa) pequeños.
+- Todos los carruseles usan el mismo componente y la misma animación de entrada.
 - Un solo elemento de navegación hacia atrás: las migas de pan (pequeñas, una línea; en móvil,
   si no caben, solo "‹ nivel anterior"). Sin enlace "Volver a…" aparte.
 
