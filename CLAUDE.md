@@ -192,6 +192,11 @@ el campo queda vacío).
 - Un solo elemento de navegación hacia atrás: las migas de pan (pequeñas, una línea; en móvil,
   si no caben, solo "‹ nivel anterior"). Sin enlace "Volver a…" aparte.
 
+- Componentización (usuario, 06-12-2026): diseño atómico (átomos, moléculas, organismos,
+  plantillas). Todo lo que se repita 2 o más veces en la web es un componente; ningún estilo
+  suelto. Cambiar un componente o un token del design system lo cambia en todas partes. Se avanza
+  y se ajusta después sobre los componentes.
+
 ## Calidad y legal
 
 - Accesibilidad: WCAG 2.2 nivel AA.

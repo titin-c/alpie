@@ -914,14 +914,21 @@ html,body,.pantalla{overflow-anchor:none}
 /* 4. Sin círculos blancos detrás de iconos e ilustraciones; logo blanco en la cabecera verde */
 :is(.fondo-verde,.fondo-naranja,.temporada,.banda) :is(.coleccion-ilus,.temporada-ilus,.vacio-ilus,.asis-lado > svg,.guia-ilus,.rueda){background:none;padding:0;border-radius:0}
 .aviso .aviso-ilus{background:none;padding:0;border-radius:0}
-.logo-simbolo .logo-blanco{display:none}
+/* Logo pequeño: variantes por fondo con variables CSS (PROPUESTO, ver 08-ui.md §4) */
+.logo--sobre-blanco,.logo--sobre-naranja{--logo-contorno:#000;--logo-piernas:#000;--logo-cara:var(--color-fondo);--logo-ojos:#000;--logo-boca:#000;--logo-zapatos:var(--color-destacado-1)}
+.logo--sobre-verde{--logo-contorno:#000;--logo-piernas:#000;--logo-cara:var(--color-fondo);--logo-ojos:#000;--logo-boca:#000;--logo-zapatos:var(--color-destacado-2)}
+.logo--sobre-negro{--logo-contorno:none;--logo-piernas:var(--color-fondo);--logo-cara:var(--color-fondo);--logo-ojos:#000;--logo-boca:#000;--logo-zapatos:var(--color-destacado-1)}
+.logo--cab{--logo-contorno:#000;--logo-piernas:#000;--logo-cara:var(--color-fondo);--logo-ojos:#000;--logo-boca:#000;--logo-zapatos:var(--color-destacado-1)}
+html:not(.cab-blanca) .cab .logo--cab{--logo-zapatos:var(--color-destacado-2)} /* cabecera verde = variante sobre verde */
 html:not(.cab-blanca) .cab .logo-simbolo{background:none;padding:0;width:37px;height:44px;border-radius:0}
-html:not(.cab-blanca) .cab .logo-simbolo .logo-color{display:none}
-html:not(.cab-blanca) .cab .logo-simbolo .logo-blanco{display:inline}
+.pie-marca{display:flex;align-items:center;gap:var(--esp-2);font-family:var(--fuente-display);font-weight:700;font-size:var(--titulo-sm);margin:0}
 .doc-logo{margin:0;display:grid;gap:var(--esp-2)}
 .doc-logo-muestras{display:flex;flex-wrap:wrap;gap:var(--esp-4)}
-.doc-logo-m{display:flex;align-items:center;gap:var(--esp-4);padding:var(--esp-4) var(--esp-6);outline:var(--borde-linea) solid var(--color-texto);font-family:var(--fuente-display);font-weight:700;font-size:3.75rem;line-height:1} /* 3 × 20 px, para comparar el trazo con el del nombre */
+.doc-logo-m{display:flex;align-items:center;gap:var(--esp-3);padding:var(--esp-3) var(--esp-4);outline:var(--borde-linea) solid var(--color-texto);font-size:var(--texto-sm);font-weight:700}
+.doc-logo-m .logo-simbolo{flex:none}
+.doc-logo-m--naranja{background:var(--color-bloque-naranja);color:var(--color-sobre-accion);outline:0}
 .doc-logo-m--verde{background:var(--color-bloque-verde);color:var(--color-sobre-accion);outline:0}
+.doc-logo-m--negro{background:var(--color-accion);color:var(--color-sobre-accion);outline:0}
 
 /* 5. Todas las líneas con el mismo grosor (--borde-linea) */
 .cab,html:not(.cab-blanca) .cab{border-bottom:0}
@@ -1004,6 +1011,15 @@ html:not(.cab-blanca) .cab .logo-simbolo .logo-blanco{display:inline}
 .asis .asis-ayuda:empty{display:none}
 .opcion{border-bottom-width:var(--borde-linea);border-left-width:var(--borde-linea)}
 .desplegable--aplicado{margin-top:var(--esp-2)}.desplegable--aplicado > summary{font-size:var(--texto-sm)}
+
+/* Escritorio: los botones no ocupan todo el ancho; su ancho sale del texto (mínimo 240 px). En móvil siguen a todo el ancho cuando son la acción del bloque. */
+@container (min-width: 900px){
+  .btn--ancho{width:auto;min-width:240px;align-self:start;justify-self:start}
+  .segmentado--ancho{display:inline-flex;width:auto}
+  .segmentado--ancho > .btn{flex:none;min-width:120px}
+}
+/* Ruleta: antes de girar, ilustración de espera en lugar de un recuadro vacío (el hueco queda reservado) */
+.ruleta-resultado.en-espera .ruleta-img{background:none}
 </style>
 </head>
 <body>
@@ -1024,19 +1040,6 @@ html:not(.cab-blanca) .cab .logo-simbolo .logo-blanco{display:inline}
     <symbol id="i-carrito" viewBox="0 0 256 256"><path d="M233.21,56.31A12,12,0,0,0,224,52H66L60.53,21.85A12,12,0,0,0,48.73,12H24a12,12,0,0,0,0,24H38.71L63.62,173a28,28,0,0,0,4.07,10.21A32,32,0,1,0,123,196h34a32,32,0,1,0,31-24H91.17a4,4,0,0,1-3.93-3.28L84.92,156H196.1a28,28,0,0,0,27.55-23l12.16-66.86A12,12,0,0,0,233.21,56.31ZM100,204a8,8,0,1,1-8-8A8,8,0,0,1,100,204Zm88,8a8,8,0,1,1,8-8A8,8,0,0,1,188,212Zm12-83.28A4,4,0,0,1,196.1,132H80.56L70.38,76H209.62Z"/></symbol>
 
     <symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol>
-    <!-- v3: logo pequeño en blanco para la cabecera verde. Mismo dibujo; trazo de 3,9 unidades = 3,6 px a 37 × 44 px,
-         el grosor medido de la Fredoka bold del nombre a 20 px. Botas rellenas de blanco, cara sin relleno (se ve el verde). -->
-    <symbol id="sym-logo-peq-blanco" viewBox="0 0 40 48">
-      <g stroke="#fff" stroke-width="3.9" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M14 32 L 11.5 39 M26 32 L 28.5 39" fill="none"/>
-        <path d="M4 39 L 15 38.5 L 16 46 L 3.5 46 Z" fill="#fff"/>
-        <path d="M25 38.5 L 36 39 L 36.5 46 L 24 46 Z" fill="#fff"/>
-        <path d="M20.5 2.5 C 29.5 2.5, 36.5 9, 36 18 C 35.5 26.5, 28.5 33, 20 32.8 C 11 32.5, 4.2 26, 4.5 17.5 C 4.8 9, 11.5 2.5, 20.5 2.5 Z" fill="none"/>
-        <circle cx="16.5" cy="14.5" r="2.2" fill="#fff" stroke="none"/>
-        <circle cx="26" cy="14" r="2.2" fill="#fff" stroke="none"/>
-        <path d="M14.5 20.5 Q 21 26 28 20" fill="none"/>
-      </g>
-    </symbol>
     <symbol id="i-izq" viewBox="0 0 256 256"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></symbol>
     <symbol id="i-der" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></symbol>
     <symbol id="i-pausa" viewBox="0 0 256 256"><path d="M200,28H160a20,20,0,0,0-20,20V208a20,20,0,0,0,20,20h40a20,20,0,0,0,20-20V48A20,20,0,0,0,200,28Zm-4,176H164V52h32ZM96,28H56A20,20,0,0,0,36,48V208a20,20,0,0,0,20,20H96a20,20,0,0,0,20-20V48A20,20,0,0,0,96,28ZM92,204H60V52H92Z"/></symbol>
@@ -1074,8 +1077,8 @@ html:not(.cab-blanca) .cab .logo-simbolo .logo-blanco{display:inline}
 <div class="doc">
   <header class="doc-cabecera">
     <h1 class="doc-titulo">Boceto de pantallas</h1>
-    <p class="doc-nota"><strong>Solo para revisión, no es la web.</strong> Paso 8 del pipeline (ui-agent), v3.0, 06-12-2026 (v2.0: color con letra blanca, botones en una línea y menos información a primera vista; v1.0 del 05-12-2026: primera versión, más sobria). Seis pantallas, cada una en un marco de móvil (375 × 667 px: lo que se ve sin desplazar; diseñado primero) y otro de escritorio (1280 px). v3: todos los bloques de color a sangre con el contenido en la misma rejilla, nunca un bloque naranja junto a uno verde, pie negro, logo blanco en la cabecera verde sin círculo, una sola grosura de línea (2 px, la del trazo de la flecha), sin líneas bajo los títulos, carruseles con una línea vertical a la izquierda de cada elemento, palabras cambiadas por iconos con nombre accesible y nota al pasar el ratón o con el teclado, comprobaciones de precio como icono con nota que se abre al tocar, preguntas frecuentes al final y lo aplicado (filtros o respuestas) en una sola línea. Dentro de cada marco la página se desplaza como en un dispositivo; los drawers y los modales se abren dentro del marco. Pulsar los controles no mueve esta página: los enlaces de los marcos solo avisan de adónde llevarían. Lo único que mueve la página es el índice de pantallas. Todo lo marcado <span class="ejemplo">Ejemplo</span> es inventado para enseñar la forma (productos, tiendas, recuentos, textos de criterio); ningún precio es real ("00,00 €"). Los títulos comerciales y los antetítulos H1 son ejemplos pendientes de aprobación del usuario. CSS, iconos e ilustraciones copiados del boceto del design system (v1.4); especificación completa en <code>docs/pipeline/08-ui.md</code>.</p>
-    <figure class="doc-logo"><div class="doc-logo-muestras"><div class="doc-logo-m doc-logo-m--verde"><svg viewBox="0 0 40 48" width="111" height="132" aria-hidden="true"><use href="#sym-logo-peq-blanco"/></svg><span>Cortita y al pie</span></div><div class="doc-logo-m"><svg viewBox="0 0 40 48" width="111" height="132" aria-hidden="true"><use href="#sym-logo-peq"/></svg><span>Cortita y al pie</span></div></div><figcaption class="doc-nota">Propuesta v3: logo pequeño en blanco (izquierda, sobre el verde de la cabecera) junto al original (derecha), a 3 aumentos. El trazo blanco mide lo mismo que el de la letra bold del nombre (3,6 px a tamaño real).</figcaption></figure>
+    <p class="doc-nota"><strong>Solo para revisión, no es la web.</strong> Paso 8 del pipeline (ui-agent), v3.0, 06-12-2026 (v2.0: color con letra blanca, botones en una línea y menos información a primera vista; v1.0 del 05-12-2026: primera versión, más sobria). Seis pantallas, cada una en un marco de móvil (375 × 667 px: lo que se ve sin desplazar; diseñado primero) y otro de escritorio (1280 px). v3: todos los bloques de color a sangre con el contenido en la misma rejilla, nunca un bloque naranja junto a uno verde, pie negro, logo pequeño con variantes por fondo (un solo SVG con variables CSS), una sola grosura de línea (2 px, la del trazo de la flecha), sin líneas bajo los títulos, carruseles con una línea vertical a la izquierda de cada elemento, palabras cambiadas por iconos con nombre accesible y nota al pasar el ratón o con el teclado, comprobaciones de precio como icono con nota que se abre al tocar, preguntas frecuentes al final y lo aplicado (filtros o respuestas) en una sola línea. Dentro de cada marco la página se desplaza como en un dispositivo; los drawers y los modales se abren dentro del marco. Pulsar los controles no mueve esta página: los enlaces de los marcos solo avisan de adónde llevarían. Lo único que mueve la página es el índice de pantallas. Todo lo marcado <span class="ejemplo">Ejemplo</span> es inventado para enseñar la forma (productos, tiendas, recuentos, textos de criterio); ningún precio es real ("00,00 €"). Los títulos comerciales y los antetítulos H1 son ejemplos pendientes de aprobación del usuario. CSS, iconos e ilustraciones copiados del boceto del design system (v1.4); especificación completa en <code>docs/pipeline/08-ui.md</code>.</p>
+    <figure class="doc-logo"><div class="doc-logo-muestras"><div class="doc-logo-m doc-logo-m--blanco"><svg class="logo-simbolo logo--sobre-blanco" viewBox="0 0 40 48" width="37" height="44" aria-hidden="true"><use href="#sym-logo-peq"/></svg><svg class="logo-simbolo logo--sobre-blanco" viewBox="0 0 40 48" width="13" height="16" style="width:13px;height:16px" aria-hidden="true"><use href="#sym-logo-peq"/></svg><span>Sobre blanco</span></div><div class="doc-logo-m doc-logo-m--naranja"><svg class="logo-simbolo logo--sobre-naranja" viewBox="0 0 40 48" width="37" height="44" aria-hidden="true"><use href="#sym-logo-peq"/></svg><svg class="logo-simbolo logo--sobre-naranja" viewBox="0 0 40 48" width="13" height="16" style="width:13px;height:16px" aria-hidden="true"><use href="#sym-logo-peq"/></svg><span>Sobre naranja</span></div><div class="doc-logo-m doc-logo-m--verde"><svg class="logo-simbolo logo--sobre-verde" viewBox="0 0 40 48" width="37" height="44" aria-hidden="true"><use href="#sym-logo-peq"/></svg><svg class="logo-simbolo logo--sobre-verde" viewBox="0 0 40 48" width="13" height="16" style="width:13px;height:16px" aria-hidden="true"><use href="#sym-logo-peq"/></svg><span>Sobre verde</span></div><div class="doc-logo-m doc-logo-m--negro"><svg class="logo-simbolo logo--sobre-negro" viewBox="0 0 40 48" width="37" height="44" aria-hidden="true"><use href="#sym-logo-peq"/></svg><svg class="logo-simbolo logo--sobre-negro" viewBox="0 0 40 48" width="13" height="16" style="width:13px;height:16px" aria-hidden="true"><use href="#sym-logo-peq"/></svg><span>Sobre negro</span></div></div><figcaption class="doc-nota">Logo pequeño v3: un solo SVG; los colores cambian con variables CSS según el fondo, sin círculo ni colores invertidos. A tamaño real (44 px de alto) y a 16 px (favicon, lista). Sobre verde: botas naranja; sobre blanco y naranja: botas verdes; sobre negro: sin contorno, cara blanca, ojos y boca negros, piernas blancas, botas verdes.</figcaption></figure>
     <div class="doc-controles" role="group" aria-label="Controles del boceto">
       <button class="btn btn--secundario" type="button" id="cambiar-marca"><span class="btn-t">Probar otro nombre de marca</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button>
       <button class="btn btn--secundario" type="button" id="toggle-rm" aria-pressed="false"><span class="btn-t">Simular "reducir movimiento"</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-ajustes"/></svg></button>
@@ -1159,7 +1162,7 @@ html:not(.cab-blanca) .cab .logo-simbolo .logo-blanco{display:inline}
 <template id="inc-cabecera">
   <header class="cab">
     <div class="cab-fila">
-      <a class="logo" href="#p1"><svg class="logo-simbolo" viewBox="0 0 40 48" aria-hidden="true"><use class="logo-color" href="#sym-logo-peq"/><use class="logo-blanco" href="#sym-logo-peq-blanco"/></svg><span class="logo-nombre"><span data-marca>Cortita y al pie</span><span class="sr">, inicio</span></span></a>
+      <a class="logo" href="#p1"><svg class="logo-simbolo logo--cab" viewBox="0 0 40 48" aria-hidden="true"><use href="#sym-logo-peq"/></svg><span class="logo-nombre"><span data-marca>Cortita y al pie</span><span class="sr">, inicio</span></span></a>
       <form class="buscador buscador-escritorio" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-e">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-e" type="search" placeholder="Busca botas, balones…"></form>
       <div class="cab-acciones"><button class="boton-icono boton-buscar" type="button" aria-label="Buscar" aria-haspopup="dialog" data-abre="buscar"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" style="width:24px;height:24px"><use href="#i24-buscar"/></svg></button><button class="boton-icono boton-menu" type="button" aria-label="Menú" aria-haspopup="dialog" data-abre="menu"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true" style="width:26px;height:26px"><use href="#i24-menu"/></svg></button></div>
     </div>
@@ -1172,6 +1175,7 @@ html:not(.cab-blanca) .cab .logo-simbolo .logo-blanco{display:inline}
 
 <template id="inc-pie">
   <footer class="pie">
+    <p class="pie-marca"><svg class="logo-simbolo logo--sobre-negro" viewBox="0 0 40 48" aria-hidden="true"><use href="#sym-logo-peq"/></svg><span data-marca>Cortita y al pie</span></p>
     <div class="pie-cols">
       <div><h2>Regalos</h2><ul><li><a href="#p4">Para niños de 11 y 12 años</a></li><li><a href="#pendiente">Regalos de fútbol baratos</a></li><li><a href="#pendiente">Para su entrenador</a></li></ul></div>
       <div><h2>Productos</h2><ul><li><a href="#p2">Botas para niños y niñas</a></li><li><a href="#pendiente">Balones de fútbol</a></li><li><a href="#pendiente">Guantes de portero</a></li></ul></div>
@@ -1715,7 +1719,7 @@ html:not(.cab-blanca) .cab .logo-simbolo .logo-blanco{display:inline}
           </div>
           <button class="btn btn--primario btn--ancho" type="button" data-girar><span class="btn-t">Ruleta de regalos</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-regalo"/></svg></button>
           <div class="ruleta-resultado en-espera" data-ru-res>
-            <div class="ruleta-img" data-ru-img></div>
+            <div class="ruleta-img" data-ru-img><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#sym-regalo"/></svg></div>
             <div class="ruleta-idea">
               <p class="ruleta-idea-t" tabindex="-1" data-ru-t>Pulsa «Ruleta de regalos» y aquí te damos una idea.</p>
               <p class="ruleta-motivo" data-ru-m></p>
@@ -1868,14 +1872,17 @@ html:not(.cab-blanca) .cab .logo-simbolo .logo-blanco{display:inline}
   <defs>
     <!-- Héroe: balón con cara y patas, sobre mancha naranja con trama -->
     <symbol id="sym-logo-peq" viewBox="0 0 40 48">
-      <g stroke="#000" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M14 32 L 11.5 39 M26 32 L 28.5 39" fill="none"/>
-        <path d="M4 39 L 15 38.5 L 16 46 L 3.5 46 Z" fill="#22B35B"/>
-        <path d="M25 38.5 L 36 39 L 36.5 46 L 24 46 Z" fill="#22B35B"/>
-        <path d="M20.5 2.5 C 29.5 2.5, 36.5 9, 36 18 C 35.5 26.5, 28.5 33, 20 32.8 C 11 32.5, 4.2 26, 4.5 17.5 C 4.8 9, 11.5 2.5, 20.5 2.5 Z" fill="#fff"/>
-        <circle cx="16.5" cy="14.5" r="2" fill="#000" stroke="none"/>
-        <circle cx="26" cy="14" r="2" fill="#000" stroke="none"/>
-        <path d="M14.5 20.5 Q 21 26 28 20" fill="none"/>
+      <!-- v3: un solo dibujo; los colores salen de variables CSS (.logo--sobre-blanco, --sobre-verde, --sobre-naranja, --sobre-negro).
+           Valores por defecto = versión original (contorno negro, cara blanca, botas verdes).
+           Trazo de 3,9 unidades = 3,6 px a 37 × 44 px: el grosor medido de la Fredoka bold del nombre a 20 px (CLAUDE.md). -->
+      <g stroke-width="3.9" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M14 32 L 11.5 39 M26 32 L 28.5 39" fill="none" style="stroke:var(--logo-piernas,#000)"/>
+        <path d="M4 39 L 15 38.5 L 16 46 L 3.5 46 Z" style="fill:var(--logo-zapatos,#22B35B);stroke:var(--logo-contorno,#000)"/>
+        <path d="M25 38.5 L 36 39 L 36.5 46 L 24 46 Z" style="fill:var(--logo-zapatos,#22B35B);stroke:var(--logo-contorno,#000)"/>
+        <path d="M20.5 2.5 C 29.5 2.5, 36.5 9, 36 18 C 35.5 26.5, 28.5 33, 20 32.8 C 11 32.5, 4.2 26, 4.5 17.5 C 4.8 9, 11.5 2.5, 20.5 2.5 Z" style="fill:var(--logo-cara,#fff);stroke:var(--logo-contorno,#000)"/>
+        <circle cx="16.5" cy="14.5" r="2" stroke="none" style="fill:var(--logo-ojos,#000)"/>
+        <circle cx="26" cy="14" r="2" stroke="none" style="fill:var(--logo-ojos,#000)"/>
+        <path d="M14.5 20.5 Q 21 26 28 20" fill="none" style="stroke:var(--logo-boca,#000)"/>
       </g>
     </symbol>
 
@@ -2556,7 +2563,10 @@ document.addEventListener('keydown',e=>{
   const abierta=[...document.querySelectorAll('.dispositivo > .pista-burbuja:not([hidden])')];
   if(abierta.length){abierta.forEach(b=>ocultarPista(b.parentElement));e.stopImmediatePropagation();e.preventDefault();}
 },true);
-document.addEventListener('scroll',e=>{if(e.target.classList&&(e.target.classList.contains('pantalla')||e.target.classList.contains('carrusel-pista')||e.target.classList.contains('drawer-cuerpo'))) ocultarPista(e.target.closest('.dispositivo'));},true);
+/* Al desplazar la pantalla o un carrusel, la nota sigue a su control; si el control sale de la vista, se cierra */
+document.addEventListener('scroll',e=>{const t=e.target;if(!t.closest||!t.closest('.dispositivo')) return;const d=t.closest('.dispositivo'),b=d.querySelector(':scope > .pista-burbuja');if(!b||b.hidden||!b._de) return;
+  const r=b._de.getBoundingClientRect(),c=(b._de.closest('.pantalla,.drawer-cuerpo')||d).getBoundingClientRect();
+  if(r.bottom<c.top||r.top>c.bottom) ocultarPista(d); else mostrarPista(b._de,b._fija);},true);
 
 /* ---------- Por marco ---------- */
 document.querySelectorAll('.dispositivo[data-pantalla]').forEach(d=>{
