@@ -457,6 +457,22 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Usuario: confirmar qué secciones fijas de las plantillas llevan candado (no se pueden apagar) por
       reglas SEO o legales. Planteado como pregunta 3 de la segunda ronda de
       docs/pipeline/09-architecture.md. Origen: 09b-panel-ux, respuesta a la pregunta 4.
-- [ ] URLs (decidido 06-12-2026: catálogo en /{categoria}/… y /producto/{slug}/; todo el contenido en
-      /guias/{slug}/): aplicarlo a 03-seo-strategy y ARCHITECTURE.md. Afecta a 03-seo-strategy y
-      ARCHITECTURE.md. Origen: usuario, 06-12-2026, tras el paso 9.
+- [x] URLs (decidido 06-12-2026: catálogo en /{categoria}/… y /producto/{slug}/; todo el contenido en
+      /guias/{slug}/): aplicado el 06-12-2026 en docs/pipeline/03-seo-strategy.md v2 (§3, §6 C18, §7.1,
+      §7.6, §7.7, §7.8 y tabla de cambios en §12), ARCHITECTURE.md (§2, §4.3, §4.6, §5.3, §6) y
+      docs/pipeline/09-architecture.md v1.2 (§6 y §11). Origen: usuario, 06-12-2026, tras el paso 9.
+- [ ] Usuario: responder las preguntas U1-U6 de URLs ("Preguntas (URLs)", al final de
+      docs/pipeline/03-seo-strategy.md): página principal de regalos; páginas de "baratas"; "ofertas" y
+      "más vendidas"; líneas de botas y balones de competición; páginas de jugador; calendario de
+      adviento. Hasta entonces las tablas muestran la opción recomendada marcada [PENDIENTE Un].
+      Origen: seo-agent, 06-12-2026, al aplicar la separación catálogo / contenido.
+- [ ] seo-agent / dev-agent: comprobar en la documentación vigente de Google (Search Central) lo que
+      03-seo-strategy §7.6 marca "por comprobar": autor como organización frente a la firma visible
+      "Equipo …", marcado de variantes (ProductGroup + hasVariant) para fragmentos de producto,
+      carruseles de producto en el Espacio Económico Europeo, resultado de FAQ, migas que no siguen la
+      URL, tamaño mínimo del logo y cuadro de búsqueda. No se pudo abrir developers.google.com desde la
+      sesión (sin acceso de red). Origen: seo-agent, 06-12-2026, datos estructurados v2.
+- [ ] Revisión nativa de los prefijos de carpeta en gallego y euskera (`/gl/guias/`, `/eu/gidak/`,
+      `/gl/produto/`, `/eu/produktua/`) antes de abrir cada idioma. Origen: 03-seo-strategy §7.5 v2.
+- [ ] Si U4 = A: añadir al modelo de datos los atributos "línea" (botas) y "competición oficial"
+      (balones), con fuente, para que esas páginas de catálogo se rellenen solas. Origen: 03 U4.

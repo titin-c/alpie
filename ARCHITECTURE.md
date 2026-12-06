@@ -10,6 +10,8 @@ aquí antes de crearlo (dev-agent no decide la estructura por su cuenta).
 - Estado: **validado por el usuario** (respuestas del paso 9 y del paso 9b, 06-12-2026), salvo los
   puntos marcados *(pregunta N, 2.ª ronda)*, que dependen de las preguntas de la segunda ronda de
   `09-architecture.md`. Las carpetas y archivos los crea dev-agent; este documento no crea código.
+- Actualizado el 06-12-2026 (tarde): rutas con catálogo y contenido separados (`/guias/{slug}/`) y
+  dónde se generan los datos estructurados (03-seo-strategy v2, §7.1, §7.6 y §7.8).
 - Prevalencia: `CLAUDE.md` manda sobre este documento en producto y reglas del equipo; este
   documento manda en organización del código.
 
@@ -52,8 +54,11 @@ el primer archivo que va dentro, no antes.
 │   │       │   ├── [locale]/       todo lo que se traduce. Castellano sin prefijo en la URL (ver §5.3)
 │   │       │   │   ├── layout.tsx            <html lang>, fuente, SiteHeader y SiteFooter
 │   │       │   │   ├── page.tsx              portada  →  /
-│   │       │   │   ├── [...path]/            contenido editorial resuelto por la base de datos: hubs, subcategorías, colecciones,
-│   │       │   │   │                         regalos, jugadores, guías, "Cómo elegimos" y legales  →  /botas-de-futbol/ninos/, /guias/…
+│   │       │   │   ├── [...path]/            CATÁLOGO y páginas de servicio, resueltos por la base de datos: hubs, filtros fijos
+│   │       │   │   │                         (1 o 2 segmentos), "Cómo elegimos" y legales  →  /botas-de-futbol/, /botas-de-futbol/ninos/
+│   │       │   │   ├── guides/               CONTENIDO (03 §7.1 v2): una sola carpeta pública, sin subcarpetas
+│   │       │   │   │   ├── page.tsx          índice de todo el contenido  →  /guias/
+│   │       │   │   │   └── [slug]/           guía, lista, landing, regalos, jugador, página sobre marca o producto  →  /guias/{slug}/
 │   │       │   │   ├── product/[slug]/       ficha  →  /producto/{slug}/
 │   │       │   │   ├── boot-finder/          asistente "Encuentra tu bota"  →  /encuentra-tu-bota/
 │   │       │   │   │   └── result/           resultado compartible  →  /encuentra-tu-bota/resultado/?…
@@ -67,7 +72,7 @@ el primer archivo que va dentro, no antes.
 │   │       │   ├── api/revalidate/route.ts   regenera páginas tras importar o publicar; la llama el panel (protegida con secreto)
 │   │       │   ├── api/preview/route.ts      activa o cierra la vista previa de una revisión sin publicar (Next.js draftMode; ver §4.4)
 │   │       │   ├── robots.ts                 robots.txt (reglas de 03-seo-strategy §7.8 y CLAUDE.md)
-│   │       │   ├── sitemap.xml/route.ts      índice de sitemaps (los hijos, junto a él, uno por tipo)
+│   │       │   ├── sitemap.xml/route.ts      índice de sitemaps; hijos junto a él, uno por sección: catálogo, contenido y productos (§5.3)
 │   │       │   └── icon.tsx                  favicon generado desde @repo/brand
 │   │       ├── components/         componentes SOLO de la web, por nivel de diseño atómico
 │   │       │   ├── atoms/
@@ -78,9 +83,10 @@ el primer archivo que va dentro, no antes.
 │   │       ├── hooks/              hooks de cliente compartidos por varios componentes de la web
 │   │       ├── lib/                código de servidor de la web, sin JSX
 │   │       │   ├── data/           consultas de lectura que usan @repo/db (una por necesidad de página)
-│   │       │   ├── seo/            metadatos, JSON-LD, hreflang, canonical
+│   │       │   ├── seo/            metadatos, hreflang, canonical, migas (breadcrumbs.ts: miga visible y BreadcrumbList de una sola función)
+│   │       │   │   └── json-ld/    un constructor por tipo de página (03 §7.6): reciben los mismos datos que pinta la página, nunca consultan aparte
 │   │       │   └── analytics/      Google Analytics 4 y consentimiento: carga de gtag, modo de consentimiento, catálogo de eventos (§4.6)
-│   │       ├── i18n/               idiomas activos, rutas públicas por idioma, carga de messages/
+│   │       ├── i18n/               idiomas activos, rutas públicas por idioma (routing.ts: rutas fijas y prefijos /guias/ y /producto/ por idioma), carga de messages/
 │   │       ├── assets/photos/      fotos de banco (Unsplash, Pexels) + credits.json con autor y licencia de cada una
 │   │       ├── styles/globals.css  entrada de Tailwind: importa los tokens de @repo/ui y nada más
 │   │       ├── env.ts              lectura y validación de variables de entorno de la web
@@ -278,7 +284,8 @@ apps/panel ┼─►  @repo/ui ─► @repo/brand
 | Tipos de página, bloques permitidos, secciones fijas con candado y comprobaciones | `packages/core/src/content/` (en código, versionado; no en una tabla) | Las usan el panel (editar), la web (pintar) y el agente (escribir); una sola definición |
 | Consultas guardadas ("Selecciones") | Definición en la tabla `product_queries`; forma y validación en `packages/core/src/product-query/`; ejecución en `packages/db/src/queries/` | La consulta pasa por la vista de precio válido: un bloque nunca muestra lo que una lista no contaría |
 | Indexable o no, con motivo | Vista SQL `page_indexability` | Se calcula con las reglas de 03 §7.3; no hay casilla editable (09b §5.2) |
-| Posts | Son guías: tipo de página `guide`, en `/guias/{tema}/` | Decidido en 09b (P5 = A); no hay sección de blog ni carpeta propia |
+| Posts y todo el contenido | Tipos de página de contenido (`guide`, `collection`, `gift`, `player`), todos en `/guias/{slug}/`, sin subcarpetas; el catálogo (`hub`, `subcategory`) en `/{categoria}/…` | 09b (P5 = A) y decisión del usuario del 06-12-2026 (03 §7.1 v2). La sección (`catalog` / `content` / `product`) se deriva del tipo (`pages.section`) |
+| Datos estructurados (JSON-LD) | `apps/web/src/lib/seo/json-ld/`, un constructor por tipo de página; las migas en `lib/seo/breadcrumbs.ts` | Reglas y tabla por tipo en 03 §7.6. Una sola fuente por dato: reciben lo mismo que la plantilla pinta (revisión publicada, consulta, `offer_price_status`); marca y firma desde `@repo/brand` |
 | Textos de interfaz ("Compartir", "Respuesta corta", errores) | `apps/*/messages/{idioma}.json` | Fuera del código y traducibles |
 | Marca (nombre, dominio por defecto, firma, perfiles, titular, frase de Amazon) | `packages/brand/src/brand.ts` | R-MARCA: un único sitio; el usuario decidió que no se cambia desde el panel (paso 5, Q3). Los textos usan `{brand}` |
 | Dominio de cada entorno | variable `NEXT_PUBLIC_SITE_URL` | Producción, vista previa y local tienen dominios distintos |
@@ -355,6 +362,7 @@ consentimiento avanzado**, pendiente de la revisión legal (`docs/PENDIENTES.md`
 | Catálogo de eventos (un solo sitio con sus nombres y parámetros) | `apps/web/src/lib/analytics/events.ts` |
 | Modo `advanced` o `basic` | Variable `NEXT_PUBLIC_CONSENT_MODE`: si la revisión legal dice que los avisos sin cookies no se pueden enviar sin consentimiento, se pasa a `basic` (GA4 no se carga hasta aceptar) sin tocar código |
 | Identificador de GA4 | Variable `NEXT_PUBLIC_GA_MEASUREMENT_ID` (solo en producción; sin ella no se carga nada) |
+| Sección de la página (`catalog` / `content` / `product` / `static`) | Parámetro `page_section` en cada página vista (y en `outbound_click`), leído de `pages.section`: permite agrupar en GA4 sin depender de la URL cuando haya idiomas con otro prefijo (`/ca/guies/`) |
 | Clics a tienda | Siguen contándose en nuestro servidor al pasar por `/ir/` (`outbound_clicks`), sin cookies; además se envía el evento `outbound_click` a GA4 para cruzarlo con el origen de la visita |
 
 - El panel no lleva analítica.
@@ -444,19 +452,41 @@ queda aplazado (`docs/PENDIENTES.md` §15).
   Ninguna carpeta se mueve.
 - **Librería: next-intl** (prefijo "solo si hace falta", rutas traducidas, textos en el servidor).
   Descartada una solución propia: repetiría lo mismo con más código que mantener.
-- **Un solo resolutor para el contenido editorial** (`[...path]`): hubs, subcategorías, colecciones,
-  regalos, jugadores y guías tienen slugs distintos por idioma guardados en la base de datos; la ruta
-  busca la ruta pública en la tabla de traducciones y elige la plantilla según el tipo de página.
-  Descartado: una carpeta por hub (`botas-de-futbol/`, `regalos-de-futbol/`…), porque los slugs son
-  datos en castellano que se traducen y porque añadir un tipo de producto no debe exigir programar
-  (R-MODELO). Las rutas fijas de la app tienen prioridad; sus slugs (`buscar`, `producto`, `ir`…) van
-  en la lista de slugs reservados que el panel no deja usar.
+- **Tres resolutores, uno por sección** (03 §7.1 v2, decisión del usuario del 06-12-2026: catálogo y
+  contenido separados en la URL):
+  - `[...path]` → **catálogo** (hubs y filtros fijos, 1 o 2 segmentos) y páginas de servicio. Busca la
+    ruta pública en `page_translations` y elige la plantilla según el tipo (`hub`, `subcategory`,
+    `static`). Si la ruta no es de esos tipos, 404.
+  - `guides/[slug]` → **contenido**, en `/guias/{slug}/` (sin subcarpetas). Busca `guias/{slug}` del
+    idioma y elige la plantilla según el tipo (`guide`, `collection`, `gift`, `player`). `guides/page.tsx`
+    es el índice `/guias/`.
+  - `product/[slug]` → **fichas**, en `/producto/{slug}/`.
+  Los slugs son datos en castellano que se traducen y se guardan en la base de datos; añadir un tipo de
+  producto o de contenido no exige programar (R-MODELO). Descartado: una carpeta por hub o por tipo de
+  contenido (`botas-de-futbol/`, `regalos/`…), y descartado que `[...path]` resolviera también
+  `/guias/`: con una ruta propia, el contenido no puede chocar con un slug de catálogo y su prefijo se
+  traduce en un solo sitio.
+- **`i18n/routing.ts`** declara las rutas fijas y los **prefijos de sección por idioma**: contenido
+  `guias` (es) · `guies` (ca) · `guias` (gl) · `gidak` (eu); fichas `producto` · `producte` · `produto`
+  · `produktua` (las formas gallega y vasca, por comprobar con revisión nativa al abrir cada idioma).
+  next-intl traduce la URL pública a la carpeta interna (`/ca/guies/x/` → `guides/[slug]`).
+- **Slugs reservados** (tabla `reserved_slugs`, pantalla `settings/reserved-slugs/` del panel): en la
+  raíz, `guias`, `producto`, los hubs, las rutas fijas (`buscar`, `comparar`, `ir`, `encuentra-tu-bota`,
+  `mi-lista`, `seleccion`, `mi-cuenta`, `api`, `carrito`, `pedido`), las páginas de servicio y legales y
+  las entradas de portada, cada uno en su forma por idioma; bajo cada hub, los segmentos de sus filtros
+  fijos. Dentro de `/guias/`, el slug es único por idioma para todos los tipos de contenido. Las rutas
+  fijas de la app tienen prioridad sobre `[...path]`.
+- **Migas**: en catálogo y fichas siguen las categorías (categoría principal en las fichas); en
+  contenido, la cadena de página padre (`pages.parent_page_id`), aunque no coincida con la URL
+  (03 §7.1.2). La miga visible y el `BreadcrumbList` salen de `lib/seo/breadcrumbs.ts`.
 - **Vistas compartidas** (QA-18): `/mi-lista/` (lista local, fase 1), `/seleccion/?ids=…` (selección
   compartida, solo lectura), `/encuentra-tu-bota/resultado/?…` (respuestas en la URL) y
   `/comparar/?ids=…`. Todas `noindex, follow` y con imagen para compartir generada sin precios.
   `/mi-cuenta/` es fase 2: su carpeta no se crea ahora.
-- Nombres de los sitemaps hijos en inglés (`sitemap-pages.xml`, `sitemap-guides.xml`,
-  `sitemap-products-1.xml`): el nombre de un sitemap no influye en el SEO.
+- Sitemaps hijos, uno por sección (03 §7.8): `sitemap-catalog.xml` (portada, hubs, filtros fijos y
+  páginas de servicio indexables), `sitemap-content.xml` (`/guias/`) y `sitemap-products-{n}.xml`
+  (cada 10.000); al abrir un idioma, los mismos con sufijo (`sitemap-content-ca.xml`). Nombres en
+  inglés: el nombre de un sitemap no influye en el SEO.
 
 ### 5.4 Organización del código
 - **Por tipo de pieza (componentes / lib / hooks) y no por funcionalidad (`features/`)**. Motivo: el
@@ -524,3 +554,9 @@ queda aplazado (`docs/PENDIENTES.md` §15).
 7. Que la cookie de sesión del panel queda limitada a su subdominio.
 8. Que, con `NEXT_PUBLIC_CONSENT_MODE=basic`, GA4 no hace ninguna petición antes de aceptar (y con
    `advanced`, que no escribe cookies antes de aceptar).
+9. Que next-intl traduce el prefijo de contenido (`/guias/` → carpeta `guides/`) sin que `[...path]`
+   capture antes `/guias/{slug}/`; si no, `[...path]` devuelve 404 para cualquier ruta que empiece por
+   el prefijo de contenido del idioma y se anota aquí la solución.
+10. Que el JSON-LD de una muestra de cada tipo de página pasa el Rich Results Test y el Schema Markup
+    Validator, y que precio, número de productos y migas coinciden con lo visible (03 §7.6). Lo que
+    03 §7.6 marca "por comprobar" se revisa en la documentación vigente de Google antes de programarlo.

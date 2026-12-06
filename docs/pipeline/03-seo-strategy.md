@@ -1,7 +1,10 @@
 # ALPIE: estrategia SEO (paso 3 del pipeline)
 
-Fecha: **05-12-2026**. Autor: seo-agent, modo **[strategy]**. Estado: **propuesta pendiente de
-validación del usuario**.
+Fecha: **05-12-2026**. Autor: seo-agent, modo **[strategy]**. Estado: **aprobado** (validación al
+final).
+**Versión 2 (06-12-2026)**: catálogo y contenido separados en la URL (decisión del usuario) y datos
+estructurados cerrados por tipo de página. Cambios en 3, 6 (C18), 7.1, 7.2, 7.3, 7.5, 7.6, 7.7, 7.8
+y 8; tabla URL antigua → nueva en la sección 12; casos sin decidir en "Preguntas (URLs)", al final.
 Entrada: `CLAUDE.md`, `docs/pipeline/01-research.md` (research v2 aprobado),
 `docs/pipeline/02-ux.md` (UX v2 aprobado, decisiones finales al final del documento),
 `docs/data/*.tsv` (Keyword Planner, España, español, nov-2025 a oct-2026) y respuestas del
@@ -105,6 +108,17 @@ aprobadas en el UX + ampliación A4: balones, camisetas, botas por jugador), **P
 tanda (cuando haya feeds y catálogo), **P3** más adelante o según Search Console.
 Formato del title: plantilla de la sección 7.4; máximo ~60 caracteres incluido " | ALPIE".
 
+**v2 (06-12-2026): catálogo y contenido separados en la URL** (decisión del usuario; detalle en 7.1,
+cambios en la sección 12). Cómo leer las tablas:
+- URL que empieza por `/{categoria}/` = **catálogo**: listados que salen solos de los productos (hub
+  y sus filtros fijos: público, superficie, cierre, talla, marca…). `/producto/{slug}/` = ficha.
+- URL que empieza por `/guias/` = **contenido**: todo lo que lleva texto o selección editorial y se
+  hace en el panel con plantillas de bloques (guías, listas "las X mejores", "por menos de X €",
+  landings, regalos, jugadores, páginas sobre una marca o un producto). Una sola carpeta, sin
+  subcarpetas.
+- **[PENDIENTE U1…U6]**: caso fronterizo sin decidir; la tabla muestra la opción recomendada, que
+  se aplica solo si el usuario la confirma (preguntas al final del documento, "Preguntas (URLs)").
+
 ### 3.1 Portada y páginas de entrada
 
 | Prio | URL | Principal | Rango (archivo) | Secundarias | Intención | Title de ejemplo | H1 de ejemplo |
@@ -129,24 +143,24 @@ clases, juegos). Se reevalúa con Search Console.
 | P1 | `/botas-de-futbol/multitacos/` | botas multitacos | "botas de futbol multitacos" 5.000 (G) | multitacos 5.000 (G); botas multitaco 5.000 (G); zapatillas multitacos 5.000 (G); botas de futbol turf 500 (G); botas turf hombre 500 (G) | Comercial | Botas multitacos (turf): para qué campo sirven \| ALPIE | Botas de fútbol multitacos |
 | P1 | `/botas-de-futbol/cesped-natural/` | botas FG | "botas fg" 500 (G) | botas de futbol fg 500 (G); botas de futbol cesped 500 (G); botas futbol cesped 500 (G); botas de futbol mg 500 (G) | Comercial | Botas FG para césped natural: cuáles elegir \| ALPIE | Botas de fútbol para césped natural |
 | P1 | `/botas-de-futbol/mujer/` | botas de fútbol mujer | 500 (G) | botas futbol mujer 500 (G); botas de futbol mujer cesped artificial / baratas (AC) | Comercial | Botas de fútbol de mujer: modelos y tallas \| ALPIE | Botas de fútbol de mujer |
-| P1 | `/botas-de-futbol/baratas/` | botas de fútbol baratas | 5.000 (G, PRE) | botas futbol baratas 500 (G); botas de futbol economicas 50 (PRE); botas de futbol calidad precio 50 (PRE); botas de futbol baratas niño (AC) | Comercial | Botas de fútbol baratas: las mejores por precio \| ALPIE | Botas de fútbol baratas (y que aguantan) |
-| P1 | `/botas-de-futbol/por-menos-de-30-euros/` | botas de fútbol por menos de 30 euros | 50 (PRE, FE-N2) | botas de futbol 30 euros 50 (FE-N2); "por menos de 20 €" (AC) | Comercial (lista) | Las {N} mejores botas de fútbol por menos de 30 € \| ALPIE | Las {N} mejores botas de fútbol por menos de 30 € |
-| P1 | `/botas-de-futbol/por-menos-de-50-euros/` | botas de fútbol por menos de 50 euros | 50 (G, PRE) | botas de futbol 50 euros / por 50 euros 50 (FE-N2); mejores botas por menos de 50 euros (AC) | Comercial (lista) | Las {N} mejores botas de fútbol por menos de 50 € \| ALPIE | Igual al title sin marca |
-| P1 | `/botas-de-futbol/por-menos-de-100-euros/` | botas de fútbol por menos de 100 euros | "botas de futbol 100 euros" 50 (FE-N2) | botas de futbol gama media 500 (G); mejores botas por menos de 100 euros (AC) | Comercial (lista) | Las {N} mejores botas de fútbol por menos de 100 € \| ALPIE | Igual al title sin marca |
-| P1 | `/botas-de-futbol/mejores/` | mejores botas de fútbol | 500 (G, PRE) | las mejores botas de futbol 500 (G); mejores botas de futbol para niños / multitaco / cesped artificial (AC); comparativa botas futbol 50 (PRE) | Comercial-investigación (ranking) | Mejores botas de fútbol {año}: selección por perfil \| ALPIE | Las mejores botas de fútbol de {año}, por perfil |
-| P1 | `/botas-de-futbol/mas-vendidas/` | botas de fútbol más vendidas | 50 (PRE) | - | Comercial | Botas de fútbol más vendidas en Amazon ({mes} {año}) \| ALPIE | Las botas de fútbol más vendidas (fuente y fecha) |
-| P1 | `/botas-de-futbol/jugadores/` | botas de jugadores (hub) | Sin dato propio; suma de las páginas de jugador | - | Comercial / fan | Botas de los jugadores: qué llevan y alternativas \| ALPIE | Botas de jugadores |
-| P1 | `/botas-de-futbol/jugadores/lamine-yamal/` | botas lamine yamal | 5.000 (JUG) | botas lamine yamal niño / 2026 / f50 (AC) | Comercial / fan | Botas de Lamine Yamal: cuáles lleva y versión niño \| ALPIE | Botas de Lamine Yamal |
-| P1 | `/botas-de-futbol/jugadores/mbappe/` | botas mbappe | 5.000 (G) | botas de mbappe 500; botas de futbol mbappe 500; botas kylian mbappé 500; botas nike mbappe 500 (G); botas mbappe niño (AC) | Comercial / fan | Botas de Mbappé: modelo actual y versión niño \| ALPIE | Botas de Mbappé |
-| P1 | `/botas-de-futbol/jugadores/bellingham/` | botas bellingham | 5.000 (JUG) | bellingham botas 500; botas de bellingham 500 (JUG) | Comercial / fan | Botas de Bellingham: modelo y alternativas \| ALPIE | Botas de Bellingham |
-| P2 | `/botas-de-futbol/jugadores/{messi, cristiano-ronaldo, vinicius, pedri, haaland, neymar, griezmann}/` | botas {jugador} | 500 cada una (G, JUG, PRE) | botas cr7 500; botas de futbol messi 500; botas vini jr 500… | Comercial / fan | Botas de {Jugador}: modelo y alternativas \| ALPIE | Botas de {Jugador} |
-| P1 | `/botas-de-futbol/jugadores/alexia-putellas/` | botas alexia putellas | 500 (G, JUG) | - | Comercial / fan | Botas de Alexia Putellas: modelo y alternativas \| ALPIE | Botas de Alexia Putellas |
+| P1 | `/guias/botas-de-futbol-baratas/` [PENDIENTE U2] | botas de fútbol baratas | 5.000 (G, PRE) | botas futbol baratas 500 (G); botas de futbol economicas 50 (PRE); botas de futbol calidad precio 50 (PRE); botas de futbol baratas niño (AC) | Comercial | Botas de fútbol baratas: las mejores por precio \| ALPIE | Botas de fútbol baratas (y que aguantan) |
+| P1 | `/guias/botas-de-futbol-por-menos-de-30-euros/` | botas de fútbol por menos de 30 euros | 50 (PRE, FE-N2) | botas de futbol 30 euros 50 (FE-N2); "por menos de 20 €" (AC) | Comercial (lista) | Las {N} mejores botas de fútbol por menos de 30 € \| ALPIE | Las {N} mejores botas de fútbol por menos de 30 € |
+| P1 | `/guias/botas-de-futbol-por-menos-de-50-euros/` | botas de fútbol por menos de 50 euros | 50 (G, PRE) | botas de futbol 50 euros / por 50 euros 50 (FE-N2); mejores botas por menos de 50 euros (AC) | Comercial (lista) | Las {N} mejores botas de fútbol por menos de 50 € \| ALPIE | Igual al title sin marca |
+| P1 | `/guias/botas-de-futbol-por-menos-de-100-euros/` | botas de fútbol por menos de 100 euros | "botas de futbol 100 euros" 50 (FE-N2) | botas de futbol gama media 500 (G); mejores botas por menos de 100 euros (AC) | Comercial (lista) | Las {N} mejores botas de fútbol por menos de 100 € \| ALPIE | Igual al title sin marca |
+| P1 | `/guias/mejores-botas-de-futbol/` | mejores botas de fútbol | 500 (G, PRE) | las mejores botas de futbol 500 (G); mejores botas de futbol para niños / multitaco / cesped artificial (AC); comparativa botas futbol 50 (PRE) | Comercial-investigación (ranking) | Mejores botas de fútbol {año}: selección por perfil \| ALPIE | Las mejores botas de fútbol de {año}, por perfil |
+| P1 | `/botas-de-futbol/mas-vendidas/` [PENDIENTE U3] | botas de fútbol más vendidas | 50 (PRE) | - | Comercial | Botas de fútbol más vendidas en Amazon ({mes} {año}) \| ALPIE | Las botas de fútbol más vendidas (fuente y fecha) |
+| P1 | `/guias/botas-de-jugadores/` [PENDIENTE U5] | botas de jugadores (hub) | Sin dato propio; suma de las páginas de jugador | - | Comercial / fan | Botas de los jugadores: qué llevan y alternativas \| ALPIE | Botas de jugadores |
+| P1 | `/guias/botas-lamine-yamal/` [PENDIENTE U5] | botas lamine yamal | 5.000 (JUG) | botas lamine yamal niño / 2026 / f50 (AC) | Comercial / fan | Botas de Lamine Yamal: cuáles lleva y versión niño \| ALPIE | Botas de Lamine Yamal |
+| P1 | `/guias/botas-mbappe/` [PENDIENTE U5] | botas mbappe | 5.000 (G) | botas de mbappe 500; botas de futbol mbappe 500; botas kylian mbappé 500; botas nike mbappe 500 (G); botas mbappe niño (AC) | Comercial / fan | Botas de Mbappé: modelo actual y versión niño \| ALPIE | Botas de Mbappé |
+| P1 | `/guias/botas-bellingham/` [PENDIENTE U5] | botas bellingham | 5.000 (JUG) | bellingham botas 500; botas de bellingham 500 (JUG) | Comercial / fan | Botas de Bellingham: modelo y alternativas \| ALPIE | Botas de Bellingham |
+| P2 | `/guias/botas-{messi, cristiano-ronaldo, vinicius, pedri, haaland, neymar, griezmann}/` [PENDIENTE U5] | botas {jugador} | 500 cada una (G, JUG, PRE) | botas cr7 500; botas de futbol messi 500; botas vini jr 500… | Comercial / fan | Botas de {Jugador}: modelo y alternativas \| ALPIE | Botas de {Jugador} |
+| P1 | `/guias/botas-alexia-putellas/` [PENDIENTE U5] | botas alexia putellas | 500 (G, JUG) | - | Comercial / fan | Botas de Alexia Putellas: modelo y alternativas \| ALPIE | Botas de Alexia Putellas |
 | P2 | `/botas-de-futbol/hombre/` | botas de fútbol hombre | 500 (G) | botas futbol hombre 500; botas cesped artificial hombre 500; botas multitaco hombre 500 (G) | Comercial | Botas de fútbol de hombre por campo y precio \| ALPIE | Botas de fútbol de hombre |
 | P2 | `/botas-de-futbol/nike/` (y `/adidas/`, `/puma/`, `/new-balance/`, `/joma/`) | botas de fútbol nike | 50.000 (G); adidas 5.000, puma 5.000, new balance 5.000, under armour 5.000, joma 500 (G) | nike botas de futbol 50.000 (G) | Comercial (marca) | Botas de fútbol Nike: Mercurial, Phantom y Tiempo \| ALPIE | Botas de fútbol Nike |
-| P2 | `/botas-de-futbol/adidas-predator/` (y líneas: `nike-mercurial`, `nike-phantom`, `adidas-f50`, `adidas-copa`, `puma-future`) | adidas predator | 50.000 (FE-N1, posible agrupación); botas de futbol predator 5.000 (G) | predator botas 5.000; adidas predator pro 5.000; adidas predator ag 5.000 (G/FE-N1) | Comercial (modelo) | adidas Predator: qué versión elegir y precios \| ALPIE | adidas Predator: versiones y para quién es cada una |
-| P2 | `/botas-de-futbol/ofertas/` | ofertas botas de fútbol | 500 (G) | outlet botas de futbol 500; botas de futbol rebajas 500; botas de futbol black friday 500 (G); botas de futbol alta gama baratas 500 (PRE) | Comercial (oferta) | Ofertas de botas de fútbol con precio comprobado \| ALPIE | Ofertas de botas de fútbol |
+| P2 | `/botas-de-futbol/adidas-predator/` [PENDIENTE U4] (y líneas: `nike-mercurial`, `nike-phantom`, `adidas-f50`, `adidas-copa`, `puma-future`) | adidas predator | 50.000 (FE-N1, posible agrupación); botas de futbol predator 5.000 (G) | predator botas 5.000; adidas predator pro 5.000; adidas predator ag 5.000 (G/FE-N1) | Comercial (modelo) | adidas Predator: qué versión elegir y precios \| ALPIE | adidas Predator: versiones y para quién es cada una |
+| P2 | `/botas-de-futbol/ofertas/` [PENDIENTE U3] | ofertas botas de fútbol | 500 (G) | outlet botas de futbol 500; botas de futbol rebajas 500; botas de futbol black friday 500 (G); botas de futbol alta gama baratas 500 (PRE) | Comercial (oferta) | Ofertas de botas de fútbol con precio comprobado \| ALPIE | Ofertas de botas de fútbol |
 | P3 | `/botas-de-futbol/tacos-aluminio/` | botas de tacos de aluminio | 500 (G) | botas aluminio 500 (FE-N1) | Comercial | - | - |
-| P3 | `/botas-de-futbol/porteros/` | botas de fútbol para porteros | 500 (FE-AG) | - | Comercial | - | - |
+| P3 | `/guias/botas-de-futbol-para-porteros/` (sin atributo "para portero" con fuente es selección editorial; si al activarla existe ese atributo, pasa a `/botas-de-futbol/porteros/`) | botas de fútbol para porteros | 500 (FE-AG) | - | Comercial | - | - |
 | P3 | `/botas-de-futbol/pie-ancho/` | botas de fútbol para pie ancho | 500 (FE-N2) | mejores botas para pie ancho (AC) | Comercial | Solo si hay datos de horma con fuente (regla del UX) | - |
 
 `/botas-de-futbol/sala/` **no existe**: "botas de futbol sala" (5.000, G) va como secundaria
@@ -160,7 +174,7 @@ de `/zapatillas-futbol-sala/` (sección 6, caso C3).
 | P1 | `/zapatillas-futbol-sala/ninos/` | zapatillas fútbol sala niño | AC (KP: "zapatillas futbol sala infantil" 50, G/INF) | zapatillas futbol sala niño velcro (AC); zapatillas futbol sala velcro 500 (G); zapatillas futbol sala sin cordones 500 (G); botas de futbol sala junior 50 (G) | Comercial | Zapatillas de fútbol sala para niños y niñas \| ALPIE | Zapatillas de fútbol sala para niños y niñas |
 | P1 | `/zapatillas-futbol-sala/mujer/` | zapatillas fútbol sala mujer | 500 (G) | - | Comercial | Zapatillas de fútbol sala de mujer \| ALPIE | Zapatillas de fútbol sala de mujer |
 | P2 | `/zapatillas-futbol-sala/hombre/` | zapatillas fútbol sala hombre | 5.000 (G) | botas de futbol sala hombre 500; zapatillas futbol sala hombre baratas 500 (G) | Comercial | Zapatillas de fútbol sala de hombre \| ALPIE | Zapatillas de fútbol sala de hombre |
-| P2 | `/zapatillas-futbol-sala/baratas/` | zapatillas fútbol sala baratas | 500 (G) | zapatillas futbol sala oferta 500; outlet 500 (G) | Comercial | Zapatillas de fútbol sala baratas \| ALPIE | Zapatillas de fútbol sala baratas |
+| P2 | `/guias/zapatillas-futbol-sala-baratas/` [PENDIENTE U2] | zapatillas fútbol sala baratas | 500 (G) | zapatillas futbol sala oferta 500; outlet 500 (G) | Comercial | Zapatillas de fútbol sala baratas \| ALPIE | Zapatillas de fútbol sala baratas |
 
 ### 3.4 Balones
 
@@ -171,11 +185,11 @@ de `/zapatillas-futbol-sala/` (sección 6, caso C3).
 | P1 | `/balones-de-futbol/talla-4/` | balón talla 4 | 500 (INF, FE-BAL) | balon futbol talla 4 500; balon futbol 7 talla 500 (FE-BAL); balones talla 4 baratos 50 (INF) | Comercial | Balón de fútbol talla 4 (fútbol 7): cuál elegir \| ALPIE | Balones de fútbol talla 4 |
 | P1 | `/balones-de-futbol/talla-3/` | balón talla 3 | 500 (FE-BAL) | balon futbol talla 3 500 (FE-BAL); balon de futbol para niños de 5 años (AC) | Comercial | Balón de fútbol talla 3 para los más pequeños \| ALPIE | Balones de fútbol talla 3 |
 | P1 | `/balones-de-futbol/futbol-sala/` | balón fútbol sala | 5.000 (G) | balon de futbol sala 500; balon futsal 500; balones de futbol sala 500; talla balon futbol sala 500 (FE-BAL) | Comercial | Balones de fútbol sala: talla y modelos \| ALPIE | Balones de fútbol sala |
-| P1 | `/balones-de-futbol/balon-del-mundial/` | balón Mundial 2026 | 50.000 (JUG) | balon del mundial 5.000 (G); balon del mundial 2026 5.000 (G); pelota del mundial 5.000 (G); balon mundial 5.000 (PRE); balon oficial del mundial 500 (G) | Comercial / fan | Balón del Mundial 2026 (Trionda): versiones y precios \| ALPIE | Balón del Mundial 2026 |
-| P1 | `/balones-de-futbol/champions/` | balón Champions | 5.000 (G) | balon de la champions 5.000; balon champions league 500 (G) | Comercial / fan | Balón de la Champions League: versiones y precios \| ALPIE | Balón de la Champions |
-| P1 | `/balones-de-futbol/liga/` | balón de la Liga | 5.000 (G) | balon futbol liga 26 27 (AC) | Comercial / fan | Balón de LaLiga {temporada}: versiones y precios \| ALPIE | Balón de LaLiga |
+| P1 | `/balones-de-futbol/balon-del-mundial/` [PENDIENTE U4] | balón Mundial 2026 | 50.000 (JUG) | balon del mundial 5.000 (G); balon del mundial 2026 5.000 (G); pelota del mundial 5.000 (G); balon mundial 5.000 (PRE); balon oficial del mundial 500 (G) | Comercial / fan | Balón del Mundial 2026 (Trionda): versiones y precios \| ALPIE | Balón del Mundial 2026 |
+| P1 | `/balones-de-futbol/champions/` [PENDIENTE U4] | balón Champions | 5.000 (G) | balon de la champions 5.000; balon champions league 500 (G) | Comercial / fan | Balón de la Champions League: versiones y precios \| ALPIE | Balón de la Champions |
+| P1 | `/balones-de-futbol/liga/` [PENDIENTE U4] | balón de la Liga | 5.000 (G) | balon futbol liga 26 27 (AC) | Comercial / fan | Balón de LaLiga {temporada}: versiones y precios \| ALPIE | Balón de LaLiga |
 | P2 | `/balones-de-futbol/personalizados/` | balón de fútbol personalizado | 500 (G) | balon personalizado 500; balon futbol personalizado 500 (G) | Comercial / regalo | Balones de fútbol personalizados \| ALPIE | Balones de fútbol personalizados |
-| P2 | `/balones-de-futbol/baratos/` | balones de fútbol baratos | 500 (G, PRE) | balones baratos de fútbol 500 (PRE) | Comercial | Balones de fútbol baratos que aguantan \| ALPIE | Balones de fútbol baratos |
+| P2 | `/guias/balones-de-futbol-baratos/` [PENDIENTE U2] | balones de fútbol baratos | 500 (G, PRE) | balones baratos de fútbol 500 (PRE) | Comercial | Balones de fútbol baratos que aguantan \| ALPIE | Balones de fútbol baratos |
 | P3 | `/balones-de-futbol/real-madrid/` (y otros clubes) | balón del Real Madrid | 5.000 (G) | real madrid balon 5.000 (G) | Comercial / fan | - | - |
 
 Aviso de la SERP de "pelota de futbol": el AC devuelve "dibujo", "png", "para colorear", "para
@@ -188,7 +202,7 @@ página.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P1 | `/guantes-de-portero/` | guantes de portero | 5.000 (G) | guantes portero 5.000 (G); guantes de futbol 500; guantes de portero de fútbol 500; mejores guantes de portero 500 (G, PRE); guantes de portero profesionales 500; guantes de portero fútbol sala 500 (G); guantes de arquero 500 (G, término latinoamericano) | Comercial | Guantes de portero: cómo elegirlos y precios \| ALPIE | Guantes de portero |
 | P1 | `/guantes-de-portero/ninos/` | guantes de portero niño | "guantes portero nino" 5.000 (G) | guantes de portero infantil 50; guantes portero infantil 50 (G, INF); guantes de portero niño 4 / 5 / 8 años (AC) | Comercial | Guantes de portero para niños: talla y modelos \| ALPIE | Guantes de portero para niños |
-| P2 | `/guantes-de-portero/baratos/` | guantes de portero baratos | 500 (G, PRE) | guantes baratos de portero 500 (FE-N1); ofertas guantes de portero 500 (G) | Comercial | Guantes de portero baratos \| ALPIE | Guantes de portero baratos |
+| P2 | `/guias/guantes-de-portero-baratos/` [PENDIENTE U2] | guantes de portero baratos | 500 (G, PRE) | guantes baratos de portero 500 (FE-N1); ofertas guantes de portero 500 (G) | Comercial | Guantes de portero baratos \| ALPIE | Guantes de portero baratos |
 
 ### 3.6 Espinilleras
 
@@ -201,23 +215,27 @@ página.
 
 ### 3.7 Regalos
 
+v2: todas las páginas de regalos son **contenido** (selección editorial de ideas, no un tipo de
+producto) y viven en `/guias/` sin subcarpeta. La página principal y el calendario de adviento,
+pendientes de U1 y U6.
+
 | Prio | URL | Principal | Rango (archivo) | Secundarias | Intención | Title de ejemplo | H1 de ejemplo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P1 | `/regalos-de-futbol/` | regalos de fútbol | 500 (G, REG) | regalos futbol 500; regalos fútbol originales 500; cosas de futbol para regalar 500; regalos para futboleros 500; regalos para futbolistas 500 (G, REG); regalos navidad futbol (AC) | Comercial / regalo | Regalos de fútbol originales por edad y precio \| ALPIE. **Nov-ene:** Regalos de fútbol para Navidad y Reyes {año} \| ALPIE | Regalos de fútbol (en temporada: "…para Navidad y Reyes") |
-| P1 | `/regalos-de-futbol/ninos-5-a-7-anos/` | regalos de fútbol para niños de 5, 6 y 7 años | Sin dato KP (retirado por edad); AC: 5, 6 y 7 años | regalos futboleros para niños (AC) | Regalo | Regalos de fútbol para niños de 5, 6 y 7 años \| ALPIE | Regalos de fútbol para niños de 5 a 7 años |
-| P1 | `/regalos-de-futbol/ninos-8-a-10-anos/` | … de 8, 9 y 10 años | Sin dato KP; AC: 8, 9 y 10 | - | Regalo | Regalos de fútbol para niños de 8, 9 y 10 años \| ALPIE | Regalos de fútbol para niños de 8 a 10 años |
-| P1 | `/regalos-de-futbol/ninos-11-y-12-anos/` | … de 11 y 12 años | Sin dato KP; AC: 11 y 12 | regalos para niños de 11 / 10 años futboleros (AC research) | Regalo | Regalos de fútbol para niños de 11 y 12 años \| ALPIE | Regalos de fútbol para niños de 11 y 12 años |
-| P1 | `/regalos-de-futbol/adolescentes/` | regalos para adolescentes futboleros | AC | - | Regalo | Regalos para adolescentes futboleros \| ALPIE | Regalos para adolescentes futboleros |
-| P1 | `/regalos-de-futbol/ninas-futboleras/` | regalos para niñas futboleras | "regalos para niñas futbolistas" 50 (G) | regalo para jugadora de futbol (AC) | Regalo | Regalos para niñas futboleras y jugadoras \| ALPIE | Regalos para niñas futboleras |
-| P1 | `/regalos-de-futbol/entrenador/` | regalos para entrenadores de fútbol | 500 (G, REG) | regalo personalizado entrenador futbol 50; regalo original entrenadores de futbol 50 (REG); regalos para entrenadores de futbol de niños / sala (AC) | Regalo | Regalos para entrenadores de fútbol por precio \| ALPIE | Regalos para entrenadores de fútbol |
-| P1 | `/regalos-de-futbol/arbitro/` | regalo para un árbitro de fútbol | AC | - | Regalo | Regalos para un árbitro de fútbol \| ALPIE | Regalos para árbitros |
-| P1 | `/regalos-de-futbol/calendario-de-adviento/` | calendario de adviento de fútbol | 500 (REG) | calendario adviento futbol 500; calendarios de adviento futbol 500 (REG); calendario de adviento futbol {año} / niños (AC) | Comercial (estacional) | Calendarios de adviento de fútbol {año} \| ALPIE | Calendarios de adviento de fútbol |
-| P1 | `/regalos-de-futbol/baratos/` (sustituye a las 5 páginas por presupuesto del UX) | regalos de fútbol baratos | 50 (G, REG) | regalo amigo invisible futbol 50; ideas amigo invisible futbol 50 (REG) | Regalo | Regalos de fútbol baratos: hasta 10, 20 y 40 € \| ALPIE | Regalos de fútbol baratos |
-| P2 | `/regalos-de-futbol/comunion/` | regalo de comunión futbolero | "regalo comunion futbol" 50 (REG) | balones para regalar comunion 50 (REG); regalo comunion niño futbol (AC) | Regalo (estacional) | Regalos de comunión para niños futboleros \| ALPIE | Regalos de comunión para futboleros |
-| P2 | `/regalos-de-futbol/dia-del-padre/` | regalo día del padre futbolero | "dia del padre futbolero" 50 (REG) | regalo dia del padre futbol (AC) | Regalo (estacional) | Regalos del Día del Padre para futboleros \| ALPIE | Regalos del Día del Padre futbolero |
-| P2 | `/regalos-de-futbol/hombre/` | regalos para hombres futboleros | AC | regalo de futbol para mi novio 50; ideas regalos para mi novio futbolista 50 (G, REG); regalos para padres futboleros (AC) | Regalo | Regalos para hombres futboleros por precio \| ALPIE | Regalos para hombres futboleros |
-| P2 | `/regalos-de-futbol/{atletico-de-madrid, betis, barcelona}/` | regalos atlético de madrid | 500 cada uno (G, REG) | cosas del betis para regalar 500 (G) | Regalo / fan | Regalos del Atlético de Madrid \| ALPIE | Regalos del Atlético de Madrid |
-| P3 | `/regalos-de-futbol/mujer/` | regalos de fútbol para mujer | AC | - | Regalo | - | - |
+| P1 | `/guias/regalos-de-futbol/` [PENDIENTE U1] | regalos de fútbol | 500 (G, REG) | regalos futbol 500; regalos fútbol originales 500; cosas de futbol para regalar 500; regalos para futboleros 500; regalos para futbolistas 500 (G, REG); regalos navidad futbol (AC) | Comercial / regalo | Regalos de fútbol originales por edad y precio \| ALPIE. **Nov-ene:** Regalos de fútbol para Navidad y Reyes {año} \| ALPIE | Regalos de fútbol (en temporada: "…para Navidad y Reyes") |
+| P1 | `/guias/regalos-de-futbol-ninos-5-a-7-anos/` | regalos de fútbol para niños de 5, 6 y 7 años | Sin dato KP (retirado por edad); AC: 5, 6 y 7 años | regalos futboleros para niños (AC) | Regalo | Regalos de fútbol para niños de 5, 6 y 7 años \| ALPIE | Regalos de fútbol para niños de 5 a 7 años |
+| P1 | `/guias/regalos-de-futbol-ninos-8-a-10-anos/` | … de 8, 9 y 10 años | Sin dato KP; AC: 8, 9 y 10 | - | Regalo | Regalos de fútbol para niños de 8, 9 y 10 años \| ALPIE | Regalos de fútbol para niños de 8 a 10 años |
+| P1 | `/guias/regalos-de-futbol-ninos-11-y-12-anos/` | … de 11 y 12 años | Sin dato KP; AC: 11 y 12 | regalos para niños de 11 / 10 años futboleros (AC research) | Regalo | Regalos de fútbol para niños de 11 y 12 años \| ALPIE | Regalos de fútbol para niños de 11 y 12 años |
+| P1 | `/guias/regalos-para-adolescentes-futboleros/` | regalos para adolescentes futboleros | AC | - | Regalo | Regalos para adolescentes futboleros \| ALPIE | Regalos para adolescentes futboleros |
+| P1 | `/guias/regalos-para-ninas-futboleras/` | regalos para niñas futboleras | "regalos para niñas futbolistas" 50 (G) | regalo para jugadora de futbol (AC) | Regalo | Regalos para niñas futboleras y jugadoras \| ALPIE | Regalos para niñas futboleras |
+| P1 | `/guias/regalos-para-entrenadores-de-futbol/` | regalos para entrenadores de fútbol | 500 (G, REG) | regalo personalizado entrenador futbol 50; regalo original entrenadores de futbol 50 (REG); regalos para entrenadores de futbol de niños / sala (AC) | Regalo | Regalos para entrenadores de fútbol por precio \| ALPIE | Regalos para entrenadores de fútbol |
+| P1 | `/guias/regalos-para-arbitros-de-futbol/` | regalo para un árbitro de fútbol | AC | - | Regalo | Regalos para un árbitro de fútbol \| ALPIE | Regalos para árbitros |
+| P1 | `/guias/calendarios-de-adviento-de-futbol/` [PENDIENTE U6] | calendario de adviento de fútbol | 500 (REG) | calendario adviento futbol 500; calendarios de adviento futbol 500 (REG); calendario de adviento futbol {año} / niños (AC) | Comercial (estacional) | Calendarios de adviento de fútbol {año} \| ALPIE | Calendarios de adviento de fútbol |
+| P1 | `/guias/regalos-de-futbol-baratos/` (sustituye a las 5 páginas por presupuesto del UX) | regalos de fútbol baratos | 50 (G, REG) | regalo amigo invisible futbol 50; ideas amigo invisible futbol 50 (REG) | Regalo | Regalos de fútbol baratos: hasta 10, 20 y 40 € \| ALPIE | Regalos de fútbol baratos |
+| P2 | `/guias/regalos-de-comunion-futboleros/` | regalo de comunión futbolero | "regalo comunion futbol" 50 (REG) | balones para regalar comunion 50 (REG); regalo comunion niño futbol (AC) | Regalo (estacional) | Regalos de comunión para niños futboleros \| ALPIE | Regalos de comunión para futboleros |
+| P2 | `/guias/regalos-dia-del-padre-futbolero/` | regalo día del padre futbolero | "dia del padre futbolero" 50 (REG) | regalo dia del padre futbol (AC) | Regalo (estacional) | Regalos del Día del Padre para futboleros \| ALPIE | Regalos del Día del Padre futbolero |
+| P2 | `/guias/regalos-para-hombres-futboleros/` | regalos para hombres futboleros | AC | regalo de futbol para mi novio 50; ideas regalos para mi novio futbolista 50 (G, REG); regalos para padres futboleros (AC) | Regalo | Regalos para hombres futboleros por precio \| ALPIE | Regalos para hombres futboleros |
+| P2 | `/guias/regalos-{atletico-de-madrid, betis, barcelona}/` | regalos atlético de madrid | 500 cada uno (G, REG) | cosas del betis para regalar 500 (G) | Regalo / fan | Regalos del Atlético de Madrid \| ALPIE | Regalos del Atlético de Madrid |
+| P3 | `/guias/regalos-de-futbol-para-mujer/` | regalos de fútbol para mujer | AC | - | Regalo | - | - |
 
 ### 3.8 Camisetas y ropa
 
@@ -226,7 +244,7 @@ página.
 | P1 | `/camisetas-de-futbol/` | camisetas de fútbol | 50.000 (ROPA) | camiseta de futbol 50.000; camisetas futbol 50.000; mejores camisetas de futbol 5.000 (ROPA) | Comercial | Camisetas de fútbol: versiones, tallas y precios \| ALPIE | Camisetas de fútbol |
 | P1 | `/camisetas-de-futbol/mujer/` | camiseta fútbol mujer | 500 (ROPA, MUJ) | camisetas futbol femenino 500; camisetas mujer fútbol 500; camiseta barça femenino 500; camiseta real madrid femenino / chica 500; camiseta atletico de madrid mujer 500; camiseta betis mujer 500 (MUJ/ROPA) | Comercial | Camisetas de fútbol de mujer: clubes y selección \| ALPIE | Camisetas de fútbol de mujer |
 | P1 | `/camisetas-de-futbol/seleccion-espanola/` | camiseta selección española | 50.000 (ROPA) | camiseta españa mundial 50.000 (JUG); camiseta de la selección española 5.000; equipacion seleccion española 5.000; nueva camiseta seleccion española 5.000 (ROPA); camiseta seleccion española femenina 500 (ROPA, MUJ); camiseta españa mundial mujer 500 (JUG) | Comercial / fan | Camiseta de la selección española: versiones y precios \| ALPIE | Camiseta de la selección española |
-| P2 | `/camisetas-de-futbol/jugadores/{lamine-yamal, …}/` | camiseta lamine yamal | 5.000 (JUG) | camiseta mbappe 5.000; camiseta pedri españa 5.000; camiseta alexia putellas 500 (ROPA) | Comercial / fan | Camiseta de Lamine Yamal: versiones y tallas \| ALPIE | Camiseta de Lamine Yamal |
+| P2 | `/guias/camiseta-{lamine-yamal, …}/` [PENDIENTE U5] | camiseta lamine yamal | 5.000 (JUG) | camiseta mbappe 5.000; camiseta pedri españa 5.000; camiseta alexia putellas 500 (ROPA) | Comercial / fan | Camiseta de Lamine Yamal: versiones y tallas \| ALPIE | Camiseta de Lamine Yamal |
 | P2 | `/camisetas-de-futbol/personalizadas/` | camisetas de fútbol personalizadas | 5.000 (ROPA) | camisetas futbol personalizadas 5.000 (ROPA) | Comercial | - | - |
 | P3 [PROVISIONAL] | `/camisetas-de-futbol/retro/` | camisetas retro de fútbol | 50.000 (ROPA) | camiseta futbol vintage 5.000 (ROPA) | Comercial | Solo con tiendas que vendan retro con licencia (riesgo de réplicas, Q7) | - |
 | P2 | `/ropa-de-futbol/` | ropa de fútbol | 500 (FE-ESP) | ropa futbol 500 (FE-ESP) | Comercial | Ropa de fútbol: medias, calcetines y más \| ALPIE | Ropa de fútbol |
@@ -248,17 +266,20 @@ página.
 
 ### 3.10 Guías (contenido informativo con salida al producto)
 
+v2: siguen en `/guias/`; dos slugs cambian para llevar la búsqueda principal (`tacos-fg-ag-mg-tf`,
+`camisetas-de-futbol-baratas-y-fiables`).
+
 | Prio | URL | Principal | Rango (archivo) | Secundarias | Enlaza a | Title de ejemplo | H1 de ejemplo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P1 | `/guias/tallas-de-balon-de-futbol/` | talla de balón de fútbol | "talla balones de futbol" 500 (FE-BAL) | tallas balones futbol 500; talla balon futbol 11 500; talla balon futbol sala 500 (FE-BAL); que talla de balon se usa en futbol 7 / 11 / sala (AC) | `/balones-de-futbol/talla-3/4/5/` | Qué talla de balón de fútbol usar según edad y categoría \| ALPIE | Qué talla de balón de fútbol necesitas |
 | P1 | `/guias/talla-de-guantes-de-portero/` | talla de guantes de portero | 500 (G) | talla guantes portero 500 (G); talla de guantes de portero para niño de 5…14 años (AC) | `/guantes-de-portero/ninos/` | Talla de guantes de portero: cómo medir la mano \| ALPIE | Talla de guantes de portero |
 | P1 | `/guias/talla-de-botas-de-futbol/` | qué talla de botas de fútbol | AC ("botas de futbol que talla escoger"); tallas sueltas 50 (FE-N2) | botas de futbol talla 39 500 (G) | `/botas-de-futbol/ninos/`, fichas | Qué talla de botas de fútbol elegir (niños y adultos) \| ALPIE | Cómo acertar con la talla de las botas |
-| P1 | `/guias/tipos-de-tacos/` | tacos FG, AG, MG y TF | "tacos fg" 500; "suela fg" 500; "tacos mg" 500 (G, FE-N2) | diferencia entre botas ag y fg 50; diferencia tacos y multitacos 50; botas fg significado 50; botas multitaco para que sirven 50 (G, FE-N3, FE-AG) | Páginas de superficie | Tacos FG, AG, MG y TF: qué significa cada suela \| ALPIE | Tipos de tacos de las botas de fútbol |
+| P1 | `/guias/tacos-fg-ag-mg-tf/` | tacos FG, AG, MG y TF | "tacos fg" 500; "suela fg" 500; "tacos mg" 500 (G, FE-N2) | diferencia entre botas ag y fg 50; diferencia tacos y multitacos 50; botas fg significado 50; botas multitaco para que sirven 50 (G, FE-N3, FE-AG) | Páginas de superficie | Tacos FG, AG, MG y TF: qué significa cada suela \| ALPIE | Tipos de tacos de las botas de fútbol |
 | P1 | `/guias/talla-de-espinilleras/` | talla de espinilleras | AC ("como saber que talla de espinilleras usar") | - | `/espinilleras/ninos/` | Talla de espinilleras: cómo elegirla \| ALPIE | Qué talla de espinilleras necesitas |
 | P1 | `/guias/primeras-botas-de-futbol/` | primeras botas de fútbol | Sin dato (guía pedida en CLAUDE.md) | botas de fútbol para niños de 3…6 años (AC) | `/botas-de-futbol/ninos/` | Primeras botas de fútbol: qué comprar y qué no \| ALPIE | Las primeras botas de fútbol |
 | P2 | `/guias/medidas-porteria-de-futbol/` | cuánto mide una portería de fútbol | Sin dato KP; TR: búsqueda relacionada principal de "porteria de futbol" | medidas portería fútbol 7 / sala (research) | `/porterias-de-futbol/` | Medidas de una portería de fútbol (11, 7 y sala) \| ALPIE | Cuánto mide una portería de fútbol |
-| P2 | `/guias/balones-de-los-mundiales/` | balones de todos los mundiales | 500 (G, FE-BAL) | balon mundial 2010 5.000; balon del mundial 1994 / 1998 / 2002 / 2006 / 2014 / 2018 / 2022 500 cada uno (G) | `/balones-de-futbol/balon-del-mundial/` | Los balones de todos los Mundiales, de 1970 a 2026 \| ALPIE | Balones de los Mundiales |
-| P2 | `/guias/camisetas-de-futbol-originales/` | camisetas de fútbol baratas y fiables | "camisetas de fútbol baratas páginas fiables" 5.000 (ROPA) | camisetas de fútbol oficiales baratas 500 (ROPA) | `/camisetas-de-futbol/` | Camisetas de fútbol baratas y fiables: cómo distinguirlas \| ALPIE | Cómo comprar camisetas de fútbol sin llevarte una falsa |
+| P2 | `/guias/balones-de-los-mundiales/` | balones de todos los mundiales | 500 (G, FE-BAL) | balon mundial 2010 5.000; balon del mundial 1994 / 1998 / 2002 / 2006 / 2014 / 2018 / 2022 500 cada uno (G) | `/balones-de-futbol/balon-del-mundial/` [PENDIENTE U4] | Los balones de todos los Mundiales, de 1970 a 2026 \| ALPIE | Balones de los Mundiales |
+| P2 | `/guias/camisetas-de-futbol-baratas-y-fiables/` | camisetas de fútbol baratas y fiables | "camisetas de fútbol baratas páginas fiables" 5.000 (ROPA) | camisetas de fútbol oficiales baratas 500 (ROPA) | `/camisetas-de-futbol/` | Camisetas de fútbol baratas y fiables: cómo distinguirlas \| ALPIE | Cómo comprar camisetas de fútbol sin llevarte una falsa |
 | P2 | `/guias/cuidar-botas-de-futbol/` | cómo cuidar las botas de fútbol | Sin dato (guía pedida en CLAUDE.md) | - | `/botas-de-futbol/` | - | - |
 
 Las guías llevan el criterio "talla después": si la equivalencia edad-talla no tiene fuente
@@ -380,10 +401,10 @@ necesitan aprobación humana (CLAUDE.md); los agentes pueden redactar borradores
 | --- | --- | --- | --- |
 | Botas (`/botas-de-futbol/`) | Tipos de tacos; talla de botas; primeras botas; cuidar botas; botas para pie ancho (si hay datos) | tacos fg (500), botas de futbol que talla escoger (AC) | "botas de fútbol para césped artificial", "botas multitacos", "botas de fútbol para niños" |
 | Balones (`/balones-de-futbol/`) | Tallas de balón; balones de los Mundiales | talla balones de futbol (500); balones de todos los mundiales (500) | "balón talla 4", "balón del Mundial 2026" |
-| Porteros (`/guantes-de-portero/`) | Talla de guantes; cómo cuidar los guantes (AC research: spray, pegamento en aumento, TR) | talla de guantes de portero (500) | "guantes de portero para niños" |
+| Porteros (`/guantes-de-portero/`) | Talla de guantes; cómo cuidar los guantes (AC research: spray, pegamento en aumento, TR), en `/guias/cuidar-guantes-de-portero/` (slug provisional, sin volumen medido) | talla de guantes de portero (500) | "guantes de portero para niños" |
 | Camisetas (`/camisetas-de-futbol/`) | Camisetas originales y fiables; diferencias entre versión jugador y aficionado [PROVISIONAL] | camisetas de fútbol baratas páginas fiables (5.000) | "camiseta de la selección española", "camisetas de fútbol de mujer" |
-| Regalos (`/regalos-de-futbol/`) | Las landings por edad y receptor son el contenido; no hacen falta artículos aparte | - | - |
-| Entrenador (`/material-de-entrenamiento/`) | Material básico para entrenar a un equipo de fútbol base [PROVISIONAL, sin volumen] | material para entrenar futbol infantil 50 (ENT) | "pizarras tácticas", "conos de entrenamiento" |
+| Regalos (`/guias/regalos-de-futbol/` [PENDIENTE U1]) | Las landings por edad y receptor son el contenido; no hacen falta artículos aparte | - | - |
+| Entrenador (`/material-de-entrenamiento/`) | Material básico para entrenar a un equipo de fútbol base [PROVISIONAL, sin volumen], en `/guias/material-para-entrenar-futbol-infantil/` | material para entrenar futbol infantil 50 (ENT) | "pizarras tácticas", "conos de entrenamiento" |
 
 Regla para cada pieza nueva: comprobar en el registro de frases clave (hoja del mapa, sección
 7.8) que el tema no existe; si existe, actualizar. Nunca dos URL con la misma principal.
@@ -398,16 +419,16 @@ llevan año** y **no se borran** fuera de temporada (siguen publicadas y enlazad
 | Fecha límite (publicar o actualizar) | Páginas | Pico que cubre | Nota |
 | --- | --- | --- | --- |
 | **Al lanzar (diciembre 2026)** | Hub de regalos (title de Navidad y Reyes), regalos por edad, entrenador, calendario de adviento, guantes niño, espinilleras, balones | Navidad y Reyes 2026 (TR: pico en diciembre de guantes, espinilleras, balón, sala y regalos) | Para esta campaña es tarde en orgánico; se publica igual para que estén indexadas en 2027 |
-| 15-01-2027 | `/botas-de-futbol/ofertas/` (si hay precio original en el feed) | Rebajas de enero ("botas de futbol rebajas" 500, G) | P2 |
-| 01-02-2027 | `/regalos-de-futbol/dia-del-padre/` | Día del Padre (19 de marzo en la mayor parte de España) | Bloque de temporada de portada en marzo (UX) |
-| 01-03-2027 | `/regalos-de-futbol/comunion/` | Comuniones abril-junio; pico de "regalos de futbol" en mayo (TR; atribución a comuniones sin confirmar, P6) | Bloque de portada abril-mayo |
-| 15-04-2027 | `/regalos-de-futbol/entrenador/` (versión fin de temporada), pizarras tácticas | Fin de temporada (TR: "pizarra tactica futbol" pico mayo-junio) | Regalo colectivo de familias (UX Escenario 2b) |
+| 15-01-2027 | `/botas-de-futbol/ofertas/` [PENDIENTE U3] (si hay precio original en el feed) | Rebajas de enero ("botas de futbol rebajas" 500, G) | P2 |
+| 01-02-2027 | `/guias/regalos-dia-del-padre-futbolero/` | Día del Padre (19 de marzo en la mayor parte de España) | Bloque de temporada de portada en marzo (UX) |
+| 01-03-2027 | `/guias/regalos-de-comunion-futboleros/` | Comuniones abril-junio; pico de "regalos de futbol" en mayo (TR; atribución a comuniones sin confirmar, P6) | Bloque de portada abril-mayo |
+| 15-04-2027 | `/guias/regalos-para-entrenadores-de-futbol/` (versión fin de temporada), pizarras tácticas | Fin de temporada (TR: "pizarra tactica futbol" pico mayo-junio) | Regalo colectivo de familias (UX Escenario 2b) |
 | 15-04-2027 [PROVISIONAL] | `/camisetas-de-futbol/seleccion-espanola/` (sección femenina) y `/camisetas-de-futbol/mujer/` | Mundial femenino 2027 (Brasil, junio-julio de 2027: **verificar fechas**) | TR: camisetas con pico junio-julio |
-| 01-06-2027 | `/camisetas-de-futbol/`, `/balones-de-futbol/liga/` | Nuevas equipaciones y balón de la temporada 27/28 (TR: camisetas jun-jul) | Actualizar temporada en title |
+| 01-06-2027 | `/camisetas-de-futbol/`, `/balones-de-futbol/liga/` [PENDIENTE U4] | Nuevas equipaciones y balón de la temporada 27/28 (TR: camisetas jun-jul) | Actualizar temporada en title |
 | **01-07-2027** | Botas (hub, niños, sin cordones, césped artificial, multitacos, baratas, por menos de X €), espinilleras, guantes, guías de talla | Vuelta a los entrenamientos: pico de botas en agosto-septiembre (TR) | El refresco más importante del año en botas |
 | 15-09-2027 | Hub de regalos, regalos por edad, calendario de adviento | Calendario de adviento (pico noviembre) y Navidad | El adviento empieza el 1 de diciembre: la búsqueda sube en octubre-noviembre |
-| 15-10-2027 | `/botas-de-futbol/ofertas/` con bloque Black Friday | Black Friday ("botas de futbol black friday" 500, G) | Misma URL todos los años |
-| Mundial 2026 | `/balones-de-futbol/balon-del-mundial/` y `/camisetas-de-futbol/seleccion-espanola/` | El evento ya pasó (junio-julio de 2026); la demanda de 2025-2026 está inflada por él | URL sin año para reutilizar en Eurocopa 2028 y Mundial 2030 (España es coanfitriona) |
+| 15-10-2027 | `/botas-de-futbol/ofertas/` [PENDIENTE U3] con bloque Black Friday | Black Friday ("botas de futbol black friday" 500, G) | Misma URL todos los años |
+| Mundial 2026 | `/balones-de-futbol/balon-del-mundial/` [PENDIENTE U4] y `/camisetas-de-futbol/seleccion-espanola/` | El evento ya pasó (junio-julio de 2026); la demanda de 2025-2026 está inflada por él | URL sin año para reutilizar en Eurocopa 2028 y Mundial 2030 (España es coanfitriona) |
 
 ---
 
@@ -415,23 +436,24 @@ llevan año** y **no se borran** fuera de temporada (siguen publicadas y enlazad
 
 | # | Choque | Riesgo | Resolución |
 | --- | --- | --- | --- |
-| C1 | "botas de fútbol baratas" vs "por menos de 30 / 50 / 100 €" | Cuatro listas de botas baratas con productos solapados (lo que cuesta menos de 30 € también cuesta menos de 50 €) | `/baratas/` es el hub de precio: explica tramos y enlaza a las tres listas. Cada lista tiene su principal y **no usa "baratas" en title ni H1**. Contenido diferenciado por tramo: ≤30 € gama de entrada e infantil; ≤50 € gamas "Club/Play" de adulto; ≤100 € gama media ("botas de futbol gama media" 500 va a ≤100). Regla de selección: un producto aparece como **destacado** solo en el tramo más bajo que le corresponde; en los superiores puede salir en el listado, no en el top. Si Search Console muestra a `/baratas/` y `/por-menos-de-30-euros/` alternándose en la misma búsqueda, se fusiona ≤30 en `/baratas/` con 301 |
+| C1 | "botas de fútbol baratas" vs "por menos de 30 / 50 / 100 €" | Cuatro listas de botas baratas con productos solapados (lo que cuesta menos de 30 € también cuesta menos de 50 €) | La página de "botas de fútbol baratas" (`/guias/botas-de-futbol-baratas/` si U2 = B) es el hub de precio: explica tramos y enlaza a las tres listas. Cada lista tiene su principal y **no usa "baratas" en title ni H1**. Contenido diferenciado por tramo: ≤30 € gama de entrada e infantil; ≤50 € gamas "Club/Play" de adulto; ≤100 € gama media ("botas de futbol gama media" 500 va a ≤100). Regla de selección: un producto aparece como **destacado** solo en el tramo más bajo que le corresponde; en los superiores puede salir en el listado, no en el top. Si Search Console muestra a la de baratas y a la de ≤30 € alternándose en la misma búsqueda, se fusiona ≤30 en la de baratas con 301 |
 | C2 | "balón" vs "pelota" | Dos páginas para el mismo producto | Una sola: `/balones-de-futbol/`. "Pelota" en description, en un H2 ("¿Balón o pelota?") y en el texto. No se crea `/pelotas/` |
 | C3 | "zapatillas fútbol sala" vs "bambas" vs "botas de fútbol sala" | El hub de botas podría competir por "botas de fútbol sala" | Todo a `/zapatillas-futbol-sala/`. El hub de botas no incluye sala en su listado ni en su title; tiene un bloque "¿Juegas en pista? Necesitas zapatillas de sala" con enlace. "Bambas de fútbol" sale en el texto de los dos hubs (AC: completa con sala y con botas) y no es principal de ninguno |
-| C4 | `/botas-de-futbol/` vs `/botas-de-futbol/mejores/` | El hub con "Nuestra selección" podría competir por "mejores botas" | El hub apunta a la categoría ("botas de fútbol") y **no usa "mejores"** en title ni H1; su bloque se llama "Nuestra selección". El ranking editorial va en `/mejores/` |
-| C5 | Niños vs sin cordones vs ≤30 € | Mucha oferta infantil en las tres | `/ninos/` principal "botas de fútbol para niños" con velcro como secundaria; "sin cordones niño" va a `/sin-cordones/` (que tiene sección niño y adulto); `/por-menos-de-30-euros/` no menciona niños en title. Enlaces cruzados con texto exacto de la principal de cada una |
+| C4 | `/botas-de-futbol/` vs `/guias/mejores-botas-de-futbol/` | El hub con "Nuestra selección" podría competir por "mejores botas" | El hub apunta a la categoría ("botas de fútbol") y **no usa "mejores"** en title ni H1; su bloque se llama "Nuestra selección". El ranking editorial va en `/mejores/` |
+| C5 | Niños vs sin cordones vs ≤30 € | Mucha oferta infantil en las tres | `/ninos/` principal "botas de fútbol para niños" con velcro como secundaria; "sin cordones niño" va a `/sin-cordones/` (que tiene sección niño y adulto); `/guias/botas-de-futbol-por-menos-de-30-euros/` no menciona niños en title. Enlaces cruzados con texto exacto de la principal de cada una |
 | C6 | "espinilleras pequeñas" vs espinilleras de niño | "Pequeñas" puede ser talla infantil o la tendencia "mini" (adultos). Amazon las separa (research 4.4) | **[PROVISIONAL]** hasta revisar la SERP (Q10). Si la SERP muestra mini espinilleras: `/pequenas/` = mini y `/ninos/` = talla infantil, con enlace mutuo. Si muestra espinilleras infantiles: `/pequenas/` se fusiona en `/ninos/` (301) y "mini" queda como sección de `/espinilleras/` |
-| C7 | Hub de regalos vs Navidad vs "futboleros/futbolistas" | Tres páginas para la misma búsqueda de diciembre | Una sola: `/regalos-de-futbol/` con title de temporada en noviembre-enero. No se crea `/regalos/navidad/` (cambio respecto al UX). "Regalos para futboleros" y "para futbolistas" son secundarias del hub |
-| C8 | Regalos por presupuesto (5 URL del UX) | Páginas casi iguales a las de edad, sin búsqueda medida ("regalos de futbol baratos" 50) | Los tramos son **filtro** dentro de cada landing (noindex). Una sola página indexable `/regalos-de-futbol/baratos/` |
+| C7 | Hub de regalos vs Navidad vs "futboleros/futbolistas" | Tres páginas para la misma búsqueda de diciembre | Una sola: `/guias/regalos-de-futbol/` [PENDIENTE U1] con title de temporada en noviembre-enero. No se crea `/regalos/navidad/` (cambio respecto al UX). "Regalos para futboleros" y "para futbolistas" son secundarias del hub |
+| C8 | Regalos por presupuesto (5 URL del UX) | Páginas casi iguales a las de edad, sin búsqueda medida ("regalos de futbol baratos" 50) | Los tramos son **filtro** dentro de cada landing (noindex). Una sola página indexable `/guias/regalos-de-futbol-baratos/` |
 | C9 | Regalo de entrenador vs material de entrenamiento | Mismos productos (pizarras, conos) | Intenciones distintas (regalar vs equipar). La de regalo prioriza "detalle" y personalizados y enlaza a la de material; la de material no usa "regalo" en title |
 | C10 | Guías de talla vs subcategorías por talla | "talla balón" informativa vs "balón talla 4" comercial | La guía responde "qué talla según edad y categoría" y enlaza a cada página; las páginas de talla no explican la tabla completa (resumen + enlace) |
 | C11 | Guía de tacos vs páginas de superficie | "botas fg" vs "tacos fg" | Comercial ("botas fg", "botas multitacos", "botas ag") → subcategorías. Informativa ("tacos fg", "suela fg", "diferencia ag y fg", "para qué sirven multitacos") → guía |
 | C12 | Balón del Mundial vs guía de balones de los Mundiales | "balón del mundial" | Comercial (2026 y versiones a la venta) → `/balon-del-mundial/`. Histórica ("balón mundial 2010", "todos los mundiales") → guía |
-| C13 | Jugador vs línea de modelo vs ficha | "botas mbappe" vs "nike mercurial" vs "nike mercurial vapor 16 elite fg" | Jugador → `/jugadores/{j}/`; línea → `/botas-de-futbol/{marca-linea}/` (P2); modelo exacto → ficha. Cada nivel enlaza al siguiente |
+| C13 | Jugador vs línea de modelo vs ficha | "botas mbappe" vs "nike mercurial" vs "nike mercurial vapor 16 elite fg" | Jugador → `/guias/botas-{jugador}/` (U5); línea → `/botas-de-futbol/{marca-linea}/` (P2, U4); modelo exacto → ficha. Cada nivel enlaza al siguiente |
 | C14 | Selección española vs camisetas de mujer | "camiseta selección española femenina" | Va a `/seleccion-espanola/` (sección femenina). `/camisetas-de-futbol/mujer/` la enlaza y apunta a "camiseta fútbol mujer" y clubes femeninos |
 | C15 | Mujer vs hub (sala y botas) | La subcategoría incluye unisex adulto (regla del UX) | Title y H1 con "mujer"; selección y texto propios (horma, tallas pequeñas de adulto) |
 | C16 | Fichas de versiones (niño / adulto, FG / TF / sala) | Títulos casi iguales | Una ficha por versión con EAN distinto; el title incluye suela y público; bloque "Otras versiones". Tallas y colores nunca son URL |
 | C17 | Páginas de entrada de portada vs hubs | `/para-ninos-y-ninas/` vs `/botas-de-futbol/ninos/` | Páginas de entrada en noindex, follow |
+| C18 (v2) | **Catálogo vs contenido con la misma búsqueda** (p. ej. `/botas-de-futbol/nike/` frente a una guía sobre Nike; `/botas-de-futbol/?precio=30` frente a `/guias/botas-de-futbol-por-menos-de-30-euros/`) | Desde la v2 el contenido vive en `/guias/` y el catálogo en `/{categoria}/`: dos URL pueden tratar el mismo tema sin que la carpeta lo delate | Regla de qué gana (sección 7.1.1): **gana el catálogo** cuando la búsqueda pide comprar un conjunto definido por atributos (tipo + público, superficie, marca, talla, línea); **gana el contenido** cuando pide criterio, orden o selección ("mejores", "las X mejores", "por menos de X €", "regalos…", "botas de {jugador}", "cómo/qué/cuál"). La que pierde apunta a otra búsqueda (p. ej. la guía de Nike a "nike mercurial o phantom" o "qué botas nike elegir") y enlaza a la ganadora con su principal como texto. El filtro equivalente del catálogo se queda como parámetro `noindex` con el enlace rastreable a la página de contenido (7.2). El registro de frases clave lo bloquea igual que entre dos páginas del mismo tipo. En auditoría: si alternan en Search Console, primero reenfocar la que pierde; si las dos muestran el mismo conjunto de productos, fusionar en la que gana (301) |
 
 Registro de frases clave: hoja de cálculo (o tabla `seo_keywords` en Supabase) con una fila por
 URL y mercado: principal, secundarias, rango, archivo, fecha. El panel interno debe **bloquear**
@@ -441,29 +463,81 @@ guardar una principal que ya use otra URL del mismo idioma.
 
 ## 7. Implementación (requisitos para ux, ui, architecture y dev)
 
-### 7.1 Patrón de URL definitivo
+### 7.1 Patrón de URL definitivo (v2, 06-12-2026: catálogo y contenido separados)
+
+Decisión del usuario (06-12-2026, no se reabre): **catálogo** en `/{categoria}/…` y
+`/producto/{slug}/`; **todo el contenido** en una sola carpeta sin subcarpetas, `/guias/{slug}/`.
+Motivo aceptado: la carpeta no influye en el posicionamiento, pero una carpeta común permite filtrar
+el contenido en Search Console y Analytics con "la URL contiene /guias/"; sin subcarpetas, la URL no
+cambia si una página cambia de tipo o de tema.
 
 | Regla | Valor |
 | --- | --- |
 | Idioma | Castellano en la raíz, sin prefijo. Otros idiomas: `/ca/`, `/gl/`, `/eu/` (D19) |
 | Formato del slug | Minúsculas, guiones, sin tildes ni ñ (`ninos`, `pequenas`, `espanola`), sin palabras vacías salvo si forman parte del término (`botas-de-futbol`, `por-menos-de-30-euros`) |
 | Barra final | Siempre (`/botas-de-futbol/`). La versión sin barra, en mayúsculas o con dobles barras redirige con **308/301** a la canónica. En Next.js: `trailingSlash: true` |
-| Hubs (nivel 1) | Slug = palabra clave principal: `/botas-de-futbol/`, `/zapatillas-futbol-sala/`, `/balones-de-futbol/`, `/guantes-de-portero/`, `/espinilleras/`, `/camisetas-de-futbol/`, `/ropa-de-futbol/`, `/regalos-de-futbol/`, `/material-de-entrenamiento/`, `/porterias-de-futbol/`, `/material-de-arbitro/`, `/guias/` |
-| Subcategorías y colecciones (nivel 2) | Slug = solo el modificador: `/botas-de-futbol/cesped-artificial/`, `/regalos-de-futbol/ninos-8-a-10-anos/`, `/balones-de-futbol/talla-4/` |
-| Nivel 3 (único caso) | Jugadores: `/botas-de-futbol/jugadores/{jugador}/`, `/camisetas-de-futbol/jugadores/{jugador}/` |
-| Profundidad máxima | 3 segmentos. Nada más profundo |
-| Fichas | `/producto/{slug}/`, **una sola URL** por producto, independiente de categorías y colecciones (D3). Slug `{marca}-{modelo}-{version}-{suela}-{publico}`; estable: si cambia el nombre, el slug antiguo redirige con 301 |
-| Guías | `/guias/{slug}/` |
-| Slugs reservados | Bajo cada hub, los segmentos `jugadores`, `mejores`, `mas-vendidas`, `baratas`, `ofertas`, `ninos`, `mujer`, `hombre`, marcas y líneas forman una lista de slugs reservados en la base de datos: el panel no deja crear una colección con un slug que ya existe en ese hub |
+| **Catálogo, nivel 1 (hub)** | Slug = palabra clave principal: `/botas-de-futbol/`, `/zapatillas-futbol-sala/`, `/balones-de-futbol/`, `/guantes-de-portero/`, `/espinilleras/`, `/camisetas-de-futbol/`, `/ropa-de-futbol/`, `/material-de-entrenamiento/`, `/porterias-de-futbol/`, `/material-de-arbitro/`. Un hub = un tipo de producto (o grupo de tipos) del modelo de datos |
+| **Catálogo, nivel 2 (filtro fijo)** | Slug = solo el modificador: `/botas-de-futbol/ninos/`, `/botas-de-futbol/cesped-artificial/`, `/botas-de-futbol/nike/`, `/balones-de-futbol/talla-4/`. Es un filtro de atributos **con nombre y URL fija**, elegido en este plan (tiene principal en el registro de frases clave). Cualquier otra combinación de filtros es parámetro `noindex` (7.2), nunca una URL nueva |
+| Catálogo, profundidad | 2 segmentos como máximo (`/hub/filtro/`). No hay nivel 3: combinaciones como "niños + césped artificial" son filtros con parámetro |
+| **Fichas** | `/producto/{slug}/`, **una sola URL** por producto, independiente de categorías y colecciones (D3). Slug `{marca}-{modelo}-{version}-{suela}-{publico}`; estable: si cambia el nombre, el slug antiguo redirige con 301 |
+| **Contenido** | `/guias/{slug}/` para **todos** los tipos de contenido: guía, lista ("las X mejores", "por menos de X €"), landing, regalos, jugador, página sobre una marca o un producto. Sin subcarpetas (nada de `/guias/regalos/…`). Índice de todo el contenido en `/guias/` |
+| Slug de contenido | Lleva la **búsqueda principal** de la página (`/guias/regalos-para-entrenadores-de-futbol/`, `/guias/botas-lamine-yamal/`, `/guias/tacos-fg-ag-mg-tf/`), sin palabras de relleno ni el tipo de página (`lista-`, `landing-`), sin fechas, años, temporadas ni números que caduquen (`las-10-mejores-…`, `-2026`). Los números que **son** la búsqueda y no caducan se quedan: tramos de edad (`ninos-8-a-10-anos`), umbrales de precio que forman parte de la búsqueda medida (`por-menos-de-30-euros`) y siglas (`fg`) |
+| Slug único | En contenido el slug es único dentro de `/guias/` por idioma (todos los tipos comparten carpeta); el panel no deja guardar uno repetido |
+| Estabilidad | Cambiar el tipo de una página de contenido (p. ej. de guía a lista) o su tema padre **no cambia su URL**. Cambiar un slug crea un 301 automático (tabla de redirecciones) |
 | Fechas en la URL | Nunca (ni año ni temporada). El año va en title y texto |
 | Mayúsculas de marca | En la URL nunca; en title y H1 sí ("adidas" en minúscula como escribe la marca, "Nike", "Puma") |
+| Páginas de servicio | En la raíz, fuera de las dos carpetas: `/encuentra-tu-bota/`, `/como-elegimos/`, `/quienes-somos/`, legales, `/buscar`, `/comparar`, `/ir/`, entradas de portada. No son catálogo ni contenido a efectos de filtros |
+
+**Slugs reservados** (tabla `reserved_slugs`; el panel no deja crear una página con ellos):
+- En la raíz: `guias`, `producto`, los hubs, las rutas fijas de la app (`buscar`, `comparar`, `ir`,
+  `encuentra-tu-bota`, `mi-lista`, `seleccion`, `mi-cuenta`, `api`, `carrito`, `pedido`), las páginas
+  de servicio y legales (`como-elegimos`, `quienes-somos`, `aviso-legal`, `privacidad`, `cookies`,
+  `afiliacion`, `autenticidad-camisetas`, `newsletter`, `mas-vendidos`) y las entradas de portada
+  (`para-ninos-y-ninas`, `para-regalar`, `para-mi`). Cada uno con su versión por idioma.
+- Bajo cada hub: los segmentos de sus filtros fijos (`ninos`, `mujer`, `hombre`, superficies,
+  tallas, marcas, líneas…). **Ya no** se reservan bajo los hubs `jugadores`, `mejores`,
+  `por-menos-de-*` ni los de regalos: son contenido y viven en `/guias/`. `baratas`, `ofertas` y
+  `mas-vendidas` dependen de U2 y U3.
+
+#### 7.1.1 ¿Catálogo o contenido? Regla para páginas nuevas
+
+| Pregunta | Si la respuesta es sí | Ejemplos |
+| --- | --- | --- |
+| ¿El listado sale **entero** de un filtro de atributos con fuente (tipo, público, superficie, cierre, talla, marca, línea), sin selección, orden ni texto que no se derive de esos atributos? | **Catálogo** (`/{hub}/{filtro}/`), con texto de hub o subcategoría (5.1) | `/botas-de-futbol/multitacos/`, `/balones-de-futbol/talla-4/`, `/botas-de-futbol/nike/` |
+| ¿Hay selección o ranking editorial, motivo por producto, ideas que no son un tipo de producto, una persona o un tema? | **Contenido** (`/guias/{slug}/`) | "Las mejores botas…", regalos por edad, "Botas de Lamine Yamal", tallas de balón |
+| ¿Las dos cosas a la vez (p. ej. un conjunto por atributo y además un ranking)? | Dos páginas con **búsquedas distintas**: la de compra del conjunto en catálogo y la de criterio en contenido (C18) | `/botas-de-futbol/` ("botas de fútbol") y `/guias/mejores-botas-de-futbol/` ("mejores botas de fútbol") |
+| ¿No encaja en ninguna? | Pregunta al usuario antes de crearla (como U1-U6) | — |
+
+#### 7.1.2 Migas de pan (ya no coinciden con la URL en el contenido)
+
+- **Catálogo y fichas**: la miga sigue la jerarquía de categorías. Hub y filtro: `Inicio › Botas de
+  fútbol › Para niños` (coincide con la URL). Ficha: `Inicio › {hub} › {categoría principal} ›
+  {producto}` por su **categoría principal** (D3), aunque su URL sea `/producto/…`.
+- **Contenido**: la miga es **temática**, no la de la URL. Se construye con la cadena de "página
+  padre" (`pages.parent_page_id`) que se elige en el panel al crear la página:
+  `Inicio › {padre del padre} › {padre} › {nombre corto de la página}`.
+  - Padre por defecto según el tipo: listas y guías de un producto → el hub o filtro fijo del que
+    tratan (`Inicio › Botas de fútbol › Por menos de 30 €`); regalos → la página de regalos
+    (`Inicio › Regalos de fútbol › Para niños de 8 a 10 años`); jugadores → el índice de jugadores
+    (`Inicio › Botas de fútbol › Botas de jugadores › Lamine Yamal`); página sobre una marca → el
+    filtro de esa marca (`Inicio › Botas de fútbol › Nike › Mercurial o Phantom`); sin tema de
+    catálogo → el índice de contenido (`Inicio › Guías › Medidas de una portería`).
+  - "Guías" no aparece en la miga salvo en ese último caso: el padre temático ya sitúa la página.
+  - Como máximo 4 niveles con Inicio. El padre debe estar publicado e indexable; si no, se salta al
+    siguiente de la cadena. El panel no deja crear ciclos.
+  - El texto de cada miga es el "nombre corto" de la página (campo de su revisión, traducible), no
+    el H1 entero.
+- La miga visible y el `BreadcrumbList` salen de la misma función (7.6). Que la miga no coincida con
+  la URL es correcto: lo que se marca es el recorrido de navegación, no la ruta **[por comprobar en
+  la documentación vigente de Google sobre migas al implementar; no se ha podido abrir desde este
+  entorno]**.
 
 ### 7.2 Filtros, parámetros y paginación
 
 | Caso | Ejemplo | Tratamiento |
 | --- | --- | --- |
 | Filtros | `?publico=nina&superficie=ag&cierre=velcro&precio=30&marca=adidas&talla=33` | `noindex, follow`; los controles de filtro son botones o casillas que actualizan la URL por JavaScript (**no** enlaces `<a href>` rastreables), para que Google no rastree combinaciones. Sin `rel=canonical` hacia otra URL (no mezclar señales con noindex) |
-| Filtro que coincide con una colección | `/botas-de-futbol/?precio=30` | Se muestra el enlace rastreable "Ver la selección: Botas por menos de 30 €" (UX 3.4). La colección es la URL indexable |
+| Filtro que coincide con una página de contenido o un filtro fijo | `/botas-de-futbol/?precio=30`, `/botas-de-futbol/?publico=nino` | Se muestra el enlace rastreable a la URL indexable: "Ver la selección: Botas por menos de 30 €" → `/guias/botas-de-futbol-por-menos-de-30-euros/` (UX 3.4; C18) o "Botas para niños" → `/botas-de-futbol/ninos/` |
 | Orden | `?orden=precio` | Igual que filtros |
 | Paginación | `?pagina=2` | Indexable, `canonical` a sí misma (no a la página 1), enlaces `<a href>` rastreables a páginas anterior/siguiente, title con " – página 2", fuera del sitemap. Preferible listas cortas: 24 productos por página |
 | Campañas | `?utm_*`, `?ref=` | Canonical a la URL limpia; nunca en enlaces internos |
@@ -476,15 +550,19 @@ guardar una principal que ya use otra URL del mismo idioma.
 
 | Tipo | Indexable si… | Si no cumple |
 | --- | --- | --- |
-| Hub y subcategoría estable | Siempre que tenga texto propio (5.1) y ≥ 6 productos activos | Con menos: se mantiene publicada e indexable si el texto aporta (criterio y guía); si queda en 0 productos más de 30 días, `noindex, follow` hasta que vuelva |
-| Colección por reglas (precio, más vendidas, regalos) | ≥ **5** productos que cumplen la regla + criterio visible + fecha | Publicable con 3-4 (mínimo del UX, E11) pero `noindex, follow`. Con < 3, no se publica (UX). Si una colección publicada baja de 3 durante más de 30 días: `noindex`, nunca 404 |
-| Estacionales | Todo el año (URL estable) | Fuera de temporada, texto "vuelve en…" y selección del año anterior **sin precio caducado**; nunca se borran |
+| **Catálogo**: hub y filtro fijo | Siempre que tenga texto propio (5.1) y ≥ 6 productos activos | Con menos: se mantiene publicada e indexable si el texto aporta (criterio y guía); si queda en 0 productos más de 30 días, `noindex, follow` hasta que vuelva |
+| **Contenido con listado principal** (listas "las X mejores" y "por menos de X €", regalos, landings; más vendidas y ofertas según U3) | ≥ **5** productos que cumplen la regla + criterio visible + fecha | Publicable con 3-4 (mínimo del UX, E11) pero `noindex, follow`. Con < 3, no se publica (UX). Si una colección publicada baja de 3 durante más de 30 días: `noindex`, nunca 404 |
+| Estacionales (todas son contenido: regalos de Navidad, comunión, Día del Padre, calendario de adviento según U6) | Todo el año (URL estable) | Fuera de temporada, texto "vuelve en…" y selección del año anterior **sin precio caducado**; nunca se borran |
 | Página de jugador | Fuente fechada de qué bota lleva + ≥ 3 productos (versión adulto, niño o alternativa) | `noindex` hasta tener fuente |
 | Ficha | Texto propio (veredicto, para quién sí/no, mínimo ~80 palabras) **y** al menos una oferta activa o el botón de Amazon | Las "fichas básicas" que publica el importador sin texto propio van en `noindex, follow` hasta que se completen. Evita cientos de páginas iguales a las de otros afiliados con la misma descripción del feed |
 | Ficha sin ofertas (E6b, E9) | Sigue indexable hasta 90 días (decisión del UX) | A los 90 días: 301 al sucesor si existe; si no, a su categoría principal |
-| Guías, cómo elegimos, quiénes somos, afiliación | Siempre | - |
+| Contenido sin listado principal (guías, páginas sobre una marca o un producto), cómo elegimos, quiénes somos, afiliación | Siempre | - |
+| Índice de contenido `/guias/` | Siempre (como antes, sin principal propia); paginado como los listados (7.2) | - |
 | Entrada de portada, más vendidos (índice), legales salvo afiliación, newsletter, cuenta | Nunca (`noindex, follow`) | - |
 | Idiomas distintos del castellano | Solo páginas traducidas y revisadas | Ver 7.5 |
+
+Los umbrales dependen del **tipo de página**, no de la carpeta: mover una lista a `/guias/` no cambia
+su umbral (sigue siendo ≥ 5 para indexar y ≥ 3 para publicar).
 
 `canonical` absoluto y a sí misma en toda página indexable; nunca hacia otra página salvo
 duplicados técnicos (mayúsculas, parámetros de campaña).
@@ -537,65 +615,141 @@ Requisitos para dev-agent (metadatos):
 | Tema | Decisión |
 | --- | --- |
 | Estructura | Raíz = castellano; `/ca/`, `/gl/`, `/eu/` del mismo dominio (D19) |
-| Slugs | **Traducidos** en categorías, colecciones y guías (`/ca/botes-de-futbol/gespa-artificial/`, `/ca/pilotes-de-futbol/`). En fichas se traduce el prefijo y se mantiene el slug del producto (`/ca/producte/adidas-predator-club-fg-mg-nino/` → el sufijo de público sí se traduce si el equipo lo prefiere; decidirlo una vez) |
+| Slugs | **Traducidos** en categorías, filtros fijos y contenido (`/ca/botes-de-futbol/gespa-artificial/`, `/ca/pilotes-de-futbol/`). En fichas se traduce el prefijo y se mantiene el slug del producto (`/ca/producte/adidas-predator-club-fg-mg-nino/` → el sufijo de público sí se traduce si el equipo lo prefiere; decidirlo una vez) |
+| Prefijos de carpeta por idioma (v2) | Contenido: `/guias/` (es), `/ca/guies/`, `/gl/guias/`, `/eu/gidak/`. Fichas: `/producto/` (es), `/ca/producte/`, `/gl/produto/`, `/eu/produktua/`. **[por comprobar]** las formas gallega y vasca con revisión nativa antes de abrir cada idioma (la catalana `producte` ya estaba en el plan). Se declaran una vez en `apps/web/src/i18n/routing.ts`. El slug de cada página de contenido también se traduce (`/guias/regalos-para-entrenadores-de-futbol/` ↔ `/ca/guies/regals-per-a-entrenadors-de-futbol/`, ejemplo sin medir: el slug catalán lleva la búsqueda medida en catalán) |
+| Filtrar el contenido con varios idiomas | Con un solo idioma basta "la URL contiene `/guias/`". Con varios, expresión regular en Search Console y Analytics: `/(guias\|guies\|gidak)/` (gallego comparte `guias`). Alternativa más simple: el informe por "agrupación de contenido" de Analytics con el tipo de sección (`content` / `catalog` / `product`), que la web envía en cada página vista (ARCHITECTURE.md §4.6) |
+| hreflang entre catálogo y contenido | Siempre entre la **misma página** en otro idioma (mismo `page_id`), nunca entre una página de catálogo y una de contenido. Una página de contenido traducida puede tener un slug que no se parece al castellano: el enlace sale de la tabla de traducciones, no de la URL |
 | Modelo de datos | Cada página tiene un identificador común y una fila por idioma (slug, title, description, H1, textos, estado de revisión). El mapa hreflang se genera de esa tabla |
 | hreflang | En el `<head>` de cada versión: todas las versiones existentes **incluida ella misma**, recíprocas, con `es-ES`, `ca-ES`, `gl-ES`, `eu-ES` y `x-default` → versión en castellano. Mientras solo exista castellano, no hace falta hreflang (se puede emitir `es-ES` + `x-default` a sí misma sin efecto negativo). Una sola fuente de hreflang (HTML **o** sitemap, no las dos con datos distintos); recomendación: HTML |
 | Si falta la traducción | La página **no existe** en ese idioma (404 normal si alguien escribe la URL): no se sirve castellano bajo `/ca/`, no se emite hreflang hacia ella, y el selector de idioma en esa página lleva a la portada del idioma o se oculta (selector solo con idiomas completos, D19) |
 | Publicación | Por bloques completos (UX: "no ofrecer catalán a medias"): por ejemplo, primero catalán con regalos, camisetas y balones de club (research 6: la demanda en catalán está en clubes, "samarreta del barça", "pilota… del barça"), después el resto |
 | Traducción | Localización, no traducción literal: vocabulario medido en cada idioma (`botes`, `pilota`, `canyelleres`, `guants de porter`, `samarreta`). Traducción automática permitida como borrador; publicación con revisión humana (textos en nombre de la marca, CLAUDE.md) |
 | Palabras clave por idioma | Lista propia por idioma medida en su Google (Keyword Planner con idioma catalán; para gallego y euskera, comprobar si Keyword Planner los ofrece; si no, Search Console tras publicar). Nunca reutilizar los rangos del castellano |
-| Sitemaps | Uno por idioma dentro del índice |
+| Sitemaps | Uno por sección (catálogo, contenido, productos) e idioma dentro del índice (7.8) |
 | Datos estructurados | `inLanguage` en WebPage y Article; Organization única para todos los idiomas |
 
-### 7.6 Datos estructurados (JSON-LD, generado en servidor)
+### 7.6 Datos estructurados (JSON-LD, generado en servidor) — v2, cerrado el 06-12-2026
 
-| Tipo de página | Tipos schema.org | Contenido obligatorio | Restricciones |
-| --- | --- | --- | --- |
-| Portada | `WebSite` + `Organization` | WebSite: `name: "ALPIE"`, `alternateName: ["Cortita y al pie", "cortitayalpie.com"]`, `url`, `inLanguage`, `potentialAction` SearchAction hacia `/buscar?q={search_term_string}` (opcional: Google retiró en 2024 el cuadro de búsqueda en resultados; no aporta rich result pero no molesta). Organization: `name`, `alternateName`, `url`, `logo` (≥112×112, fondo visible), `slogan: "Cortita y al pie"`, `sameAs` (perfiles sociales reales), `contactPoint` o `email` | El `name` del WebSite debe coincidir con el title de portada y `og:site_name` (sección 9) |
-| Todas salvo portada | `BreadcrumbList` | Miga de la **categoría principal** (D3), igual a la visible | - |
-| Hub, subcategoría, colección, regalo | `CollectionPage` + `ItemList` | `ItemList` con `ListItem` (`position`, `url` de la ficha, `name`) en el orden visible; `numberOfItems` real | Sin `Product` completo dentro del listado al lanzar. **P2 [PROVISIONAL]**: Google tiene en el Espacio Económico Europeo (España incluida) carruseles en beta para listas de productos con `ItemList` + `Product` completo; probarlo en listas "por menos de X €" tras revisar la documentación vigente |
-| Ranking "mejores" / "por menos de X €" | `ItemList` (como arriba) + `Article` si tiene autoría y fecha visibles | `dateModified` = fecha visible de actualización | - |
-| Ficha | `Product` + `AggregateOffer` (o `Offer` si solo hay una tienda con precio) | `name`, `brand` (`Brand`), `gtin13` (EAN del feed), `sku` si existe, `image` (URL del feed), `description` **propia**, `offers`: `lowPrice`, `highPrice`, `priceCurrency: EUR`, `offerCount` (solo ofertas con precio), `availability` | Precio igual al visible en ese momento (se regenera con cada importación). **Amazon sin precio** (fase SiteStripe, decisión A2) **no entra** en `offers` ni en `offerCount`; si la única oferta es Amazon, el Product va sin `offers` (no habrá rich result de precio; correcto). `priceValidUntil` **no se inventa**: se omite. La fecha y hora de comprobación va visible en la página (no hay propiedad schema para ella) |
-| Ficha con valoración editorial | `Review` dentro de `Product` | Solo si la página muestra una puntuación editorial de ALPIE con criterio publicado; `author` = Organization ALPIE (o persona, Q9) | **Nunca `AggregateRating`** al lanzar: no hay opiniones de usuarios en ALPIE. **Nunca** copiar valoraciones ni número de reseñas de Amazon o de tiendas a los datos estructurados (Google lo considera marcado engañoso). `AggregateRating` solo en fase 3, con opiniones propias y el aviso Ómnibus del UX (9.3) |
-| Guía | `Article` (o `BlogPosting`) | `headline`, `author`, `publisher` (Organization), `datePublished`, `dateModified`, `image` (OG propia), `inLanguage` | Autor real; si es la organización, "Equipo ALPIE" (Q9) |
-| FAQ visibles (hubs, guías) | `FAQPage` | Solo preguntas y respuestas visibles en la página | Desde 2023 Google solo muestra el rich result de FAQ a webs oficiales y de salud: aquí **no dará rich result**; se mantiene porque describe el contenido y es barato. Nunca FAQ ocultas |
-| Página de jugador | `CollectionPage` + `ItemList` + `BreadcrumbList`; opcional `about` → `Person` con `name` y `sameAs` a su Wikipedia | - | Sin fotos del jugador (no hay derechos) |
-| Cómo elegimos / quiénes somos | `AboutPage` + `Organization` | - | No revelar número de personas del equipo (CLAUDE.md) |
+Lo pidió el usuario con la separación catálogo / contenido ("y los schemas, que no se olvide"). Se
+genera en servidor (`apps/web/src/lib/seo/json-ld/`, ARCHITECTURE.md §4.3), un constructor por tipo
+de página, con un solo `<script type="application/ld+json">` por página que contiene un `@graph`.
 
-Validación: Rich Results Test y Schema Markup Validator en el QA del paso 15; informe de
-"Fragmentos de producto" y "Rutas de exploración" en Search Console tras publicar.
+**Fuente oficial**: la documentación de datos estructurados de Google Search Central y schema.org
+**no se ha podido abrir desde este entorno** (sin acceso de red a developers.google.com). Todo lo
+que depende de cómo Google usa hoy un tipo (qué resultados enriquecidos da, qué campos exige) va
+marcado **[por comprobar]** y se verifica antes de implementar (dev-agent) y en el QA del paso 15.
+
+#### 7.6.1 Reglas comunes (todas las páginas)
+
+1. **Una sola fuente por dato**: el JSON-LD se construye en el mismo render y con los **mismos
+   datos** que la parte visible (misma revisión publicada, misma consulta de productos, misma vista de
+   precio). Nunca hay campos aparte "para SEO" que puedan decir otra cosa que la página. Si un dato no
+   se ve en la página, no va en el JSON-LD.
+2. **Marca**: nombre, logo, URL, perfiles (`sameAs`) y firma salen de `@repo/brand` (R-MARCA), nunca
+   escritos en plantillas. Nombre del sitio: "Cortita y al pie" (Q1 = C; donde este documento dice
+   "ALPIE" en datos estructurados, léase "Cortita y al pie").
+3. **Autor**: la firma visible es "Equipo Cortita y al pie" (CLAUDE.md, Q9). En `Article`, `author`
+   = la `Organization` del sitio (referencia por `@id`), igual que `publisher`. Nunca personas ni
+   número de personas. **[por comprobar]** si Google pide que `author.name` coincida literalmente con
+   la firma visible ("Equipo …") o le basta con la organización; si lo pide, `author` pasa a
+   `Organization` con `name` = firma completa y `url` = `/quienes-somos/`.
+4. **Precio válido** (CLAUDE.md, vista `offer_price_status`): en `offers` entran solo las ofertas en
+   estado `checked` (≤ 24 h) o `may_have_changed` (> 24 h y ≤ 7 días; visibles con "puede haber
+   cambiado"). `not_counted` (> 7 días) y `no_price` (Amazon sin API) **no entran** ni en precios ni
+   en `offerCount`. Si no queda ninguna, el `Product` va **sin `offers`**. `priceValidUntil` no se
+   inventa: se omite. El JSON-LD se regenera con cada importación (revalidación, 7.9).
+5. **Nada de `AggregateRating`** al lanzar (no hay opiniones de usuarios). Nunca copiar valoraciones
+   ni número de reseñas de Amazon o de tiendas. `Review` solo con puntuación editorial propia visible
+   y criterio publicado (fase 3: opiniones propias con el aviso Ómnibus, UX 9.3).
+6. **Migas**: `BreadcrumbList` en todas las páginas salvo la portada, generado por la misma función
+   que la miga visible (7.1.2). En catálogo y fichas sigue las categorías; en contenido, la cadena de
+   página padre, **aunque no coincida con la URL `/guias/…`**. Cada `ListItem` lleva `position`,
+   `name` (nombre corto visible) e `item` (URL canónica del padre); el último puede ir sin `item`.
+7. **FAQPage** solo con preguntas y respuestas visibles en la página (bloque `FaqSection`). Desde 2023
+   Google limita el resultado enriquecido de FAQ a webs oficiales y de salud **[por comprobar que
+   sigue igual]**: no dará fragmento, se mantiene porque describe el contenido.
+8. **Página web** de cada URL: un nodo `WebPage` (o su subtipo de la tabla) con `@id` = URL canónica +
+   `#webpage`, `url`, `name` (title), `inLanguage`, `isPartOf` → `WebSite` (`@id`), `breadcrumb` →
+   `BreadcrumbList`. `WebSite` y `Organization` se describen completos en la portada; en el resto, solo
+   por `@id`.
+9. **Sin precio** en title, description ni `name`; **sin fotos de jugadores**; `image` de páginas =
+   la imagen para compartir generada (sin precios); `image` de productos = URL del feed o de Amazon
+   tal como se muestra.
+10. Páginas `noindex` (fichas básicas, filtros, entradas de portada, vistas compartidas): llevan el
+    mismo JSON-LD que tendrían indexadas (no estorba y evita dos caminos de código); comparador,
+    búsqueda y resultado del asistente no llevan.
+
+#### 7.6.2 Tabla por tipo de página
+
+| Sección | Tipo de página (`pages.kind`) | Ejemplo de URL | Tipos schema.org | Campos y de dónde salen (base de datos) | Restricciones |
+| --- | --- | --- | --- | --- | --- |
+| Raíz | Portada (`home`) | `/` | `WebSite` + `Organization` + `WebPage` | `@repo/brand`: `name` "Cortita y al pie", `alternateName` (["cortitayalpie.com"], ampliable desde brand), `url` (`NEXT_PUBLIC_SITE_URL`), `logo` (≥ 112×112 **[por comprobar]**), `sameAs` (perfiles reales), `email` o `contactPoint`. `inLanguage` del idioma. `SearchAction` hacia `/buscar?q={search_term_string}` opcional | `name` del WebSite = title de portada = `og:site_name` (sección 9). Google retiró el cuadro de búsqueda en resultados en 2024 **[por comprobar]**: no aporta, no molesta |
+| Catálogo | Hub (`hub`) | `/botas-de-futbol/` | `CollectionPage` + `ItemList` + `BreadcrumbList` (+ `FAQPage` si hay preguntas visibles) | Revisión publicada (`content_revisions.seo`): `name`, `description`. Listado principal (`product_queries` vía `run-product-query`): `ItemList.itemListElement` = `ListItem` con `position`, `url` de la ficha y `name` del producto, en el orden visible de **esa página** del listado; `numberOfItems` = los productos de esa página. Miga: `Inicio › Hub` | Sin `Product` completo dentro del listado. **P2 [por comprobar]**: carruseles de producto en el Espacio Económico Europeo con `ItemList` + `Product` completo (estaban en beta); probar primero en listas de contenido |
+| Catálogo | Filtro fijo (`subcategory`) | `/botas-de-futbol/ninos/`, `/botas-de-futbol/nike/` | Igual que hub | Igual que hub. Filtro de marca: `about` → `Brand` (`brands.name`, `brands.same_as` si lo hay) | Miga: `Inicio › Hub › Filtro` (coincide con la URL) |
+| Producto | Ficha (`product`) | `/producto/adidas-predator-club-fg-mg-nino/` | `Product` (+ `AggregateOffer` u `Offer`) + `WebPage` (`ItemPage`) + `BreadcrumbList` | `products` + `brands`: `name` (marca + modelo + versión), `brand` → `Brand`; `image` (de la oferta mostrada: feed o Amazon); `description` = veredicto **propio** de la revisión publicada (nunca la del feed); `url`; `offers` desde `offers` + `offer_price_status` (regla 4): `AggregateOffer` con `lowPrice`, `highPrice`, `offerCount`, `priceCurrency: EUR`, `availability`; `Offer` con `price`, `priceCurrency`, `availability` si solo hay una oferta con precio (sin `url` hacia `/ir/`, que está bloqueada en robots.txt). Miga por `products.primary_category_id` | **GTIN** (cambio v2): el GTIN es **por variante** (talla y color, QA-04) y una ficha tiene muchas. No se elige uno al azar: `gtin13` solo si el producto tiene un único GTIN; si tiene varios, al lanzar **sin GTIN** en el `Product`. **P2 [por comprobar]**: marcado de variantes de Google (`ProductGroup` + `hasVariant` + `variesBy`, un `Product` con `gtin13` y su oferta por variante); comprobar si sirve para fragmentos de producto y no solo para fichas de comercio. `Review` solo si se ve `products.editorial_score` con criterio publicado; `author` = Organization. Nunca `AggregateRating` |
+| Contenido | Guía (`guide`) | `/guias/tacos-fg-ag-mg-tf/` | `Article` + `WebPage` + `BreadcrumbList` (+ `FAQPage`) | Revisión publicada: `headline` = H1, `description`; `author` y `publisher` = Organization (regla 3); `datePublished` = `page_translations.date_published` (nuevo v2); `dateModified` = `page_translations.date_modified` (cambia con el texto o la selección, no con los precios); `image` = imagen para compartir; `inLanguage`. Miga temática (7.1.2) | `Article` porque la guía lleva firma y fecha visibles (bloque con candado). `BlogPosting` no: no hay blog |
+| Contenido | Guía sobre una marca o un producto (`guide` con `about`) | `/guias/nike-mercurial-o-phantom/` (ejemplo de forma, sin medir) | Como guía + `about` | `about` → `Brand` (`pages.about_brand_id` → `brands`) o → el `Product` de su ficha por `@id` (`pages.about_product_id` → URL de la ficha + `#product`), sin repetir ofertas aquí | Las ofertas solo en la ficha (una sola fuente). Canibalización con el filtro de marca: C18 |
+| Contenido | Lista "las X mejores", "por menos de X €" (`collection`) | `/guias/botas-de-futbol-por-menos-de-30-euros/` | `CollectionPage` + `ItemList` + `Article` + `BreadcrumbList` (+ `FAQPage`) | `ItemList` del listado principal (consulta guardada o lista curada `collection_items`), en el orden visible del ranking; `numberOfItems` real (E11; el {N} del title sale del mismo recuento). `Article` como en guía: firma y fecha con candado. Miga temática (`Inicio › Botas de fútbol › Por menos de 30 €`) | Mismo **[por comprobar]** de carruseles que en hub (P2). "Mejores" solo si de verdad hay orden editorial (7.4) |
+| Contenido | Landing (`collection` sin ranking: selección temática o estacional) | `/guias/calendarios-de-adviento-de-futbol/` (si U6 = B) | `CollectionPage` + `ItemList` + `BreadcrumbList` (+ `FAQPage`); `Article` solo si muestra firma y fecha | Como lista | Fuera de temporada, selección sin precio caducado (7.3): en `ItemList` no hay precios, así que no cambia nada |
+| Contenido | Regalos (`gift`) | `/guias/regalos-de-futbol-ninos-8-a-10-anos/` | `CollectionPage` + `ItemList` + `BreadcrumbList` (+ `FAQPage`) | `ItemList` del listado principal (productos); las ideas de regalo que son una categoría y no un producto (`gift_ideas.category_id`) no entran en `ItemList` (no son producto). Miga `Inicio › Regalos de fútbol › Para niños de 8 a 10 años` | Sin `Article`: la plantilla de regalo no lleva firma (09b §6.2). El título de temporada (Navidad) cambia `name`, nunca la URL |
+| Contenido | Jugador (`player`) | `/guias/botas-lamine-yamal/` | `CollectionPage` + `ItemList` + `BreadcrumbList` + `about` → `Person` | `about.Person`: `name` y `sameAs` (Wikipedia o Wikidata) de la tabla nueva `people` (`pages.about_person_id`). La fuente fechada de "qué bota lleva" va **visible** en la página (no hay propiedad schema para ella) | Sin `image` del jugador (no hay derechos). Sin `Article` salvo que la plantilla muestre firma y fecha (hoy no) |
+| Contenido | Índice de contenido | `/guias/` | `CollectionPage` + `BreadcrumbList` | Revisión publicada | Sin `ItemList` de productos |
+| Raíz | Cómo elegimos, quiénes somos | `/como-elegimos/` | `AboutPage` + referencia a `Organization` | Revisión publicada | No revelar cuántas personas forman el equipo (CLAUDE.md) |
+| Raíz | Asistente, afiliación | `/encuentra-tu-bota/`, `/afiliacion/` | `WebPage` + `BreadcrumbList` | Revisión publicada | — |
+
+Validación: Rich Results Test y Schema Markup Validator en el QA del paso 15; informes de
+"Fragmentos de producto" y "Rutas de exploración" en Search Console tras publicar. Comprobación
+automática (testing-agent, paso 12): para una muestra de cada tipo, el precio, el número de
+productos y las migas del JSON-LD coinciden con lo visible.
 
 ### 7.7 Enlazado interno
 
 1. **Menú** (UX 3.4): Regalos · Botas · Sala · Balones · Porteros · Espinilleras · Entrenador y
-   árbitro · Más (porterías, ropa, camisetas) · Guías. Enlaces a los hubs con su principal como
-   texto o etiqueta corta equivalente ("Botas" → `/botas-de-futbol/`).
-2. **Hub → hijos**: cada hub enlaza a todas sus subcategorías y colecciones indexables con el
-   texto de su principal ("Botas para césped artificial", "Las mejores botas por menos de 30 €").
-3. **Hijos → hub y laterales**: miga de pan + bloque lateral fijo (UX 3.4): por edad ↔ por
-   presupuesto ↔ por superficie ↔ guía de talla ↔ regalos de esa edad.
-4. **Ficha → colecciones**: bloque "**También está en**" con las colecciones a las que pertenece
-   (texto = principal de cada colección), "Otras versiones" y "Alternativas más baratas".
-5. **Guía ↔ categoría**: cada guía enlaza en el primer párrafo útil a su página comercial con su
-   principal como texto; cada categoría enlaza a su guía ("¿Qué talla de balón necesita?").
-6. **Regalos ↔ producto**: las landings de regalo enlazan a fichas y a la subcategoría útil
-   (espinilleras personalizadas, balón talla 4…), y las subcategorías regalables enlazan a la
-   landing de regalo de su edad.
-7. **Jugador → línea → fichas**: la página del jugador enlaza a la línea (P2) y a las fichas
+   árbitro · Más (porterías, ropa, camisetas) · Guías. Enlaces a los hubs del catálogo con su
+   principal como texto o etiqueta corta equivalente ("Botas" → `/botas-de-futbol/`). "Regalos" →
+   la página principal de regalos (`/guias/regalos-de-futbol/` si U1 = A). "Guías" → `/guias/`
+   (índice de todo el contenido, agrupado por tema). La URL no cambia nada del menú: el menú enlaza
+   igual a catálogo y a contenido.
+2. **Hub → hijos**: cada hub enlaza a todos sus filtros fijos indexables y a las páginas de
+   **contenido** cuyo padre temático es ese hub o uno de sus filtros (7.1.2), con el texto de su
+   principal ("Botas para césped artificial", "Las mejores botas por menos de 30 €"). Es el bloque
+   automático "Enlaces a otras páginas" (09b §6.4): con la separación, se rellena por la cadena de
+   página padre, no por la carpeta de la URL.
+3. **Hijos → hub y laterales**: miga de pan temática (7.1.2) + bloque lateral fijo (UX 3.4): por
+   edad ↔ por presupuesto ↔ por superficie ↔ guía de talla ↔ regalos de esa edad, mezclando
+   catálogo y contenido.
+4. **Ficha → listas**: bloque "**También está en**" con los filtros fijos y las páginas de
+   contenido cuyo **listado principal** la incluye (texto = principal de cada una), "Otras
+   versiones" y "Alternativas más baratas".
+5. **Contenido ↔ catálogo**: cada página de contenido enlaza en el primer párrafo útil a la página
+   de catálogo de su tema con la principal de esta como texto; cada hub o filtro enlaza a sus guías
+   ("¿Qué talla de balón necesita?"). Regla de C18: la página que pierde una búsqueda enlaza a la
+   que gana.
+6. **Regalos ↔ producto**: las páginas de regalo enlazan a fichas y al filtro de catálogo útil
+   (espinilleras personalizadas, balón talla 4…), y los filtros regalables enlazan a la página de
+   regalo de su edad.
+7. **Jugador → línea → fichas**: la página del jugador enlaza a la línea (P2, U4) y a las fichas
    adulto / niño.
-8. **Portada**: enlaces a los 9 hubs, a 4-6 colecciones de temporada (bloque estacional del UX) y
-   a guías de talla. Nada de nubes de enlaces en el pie.
+8. **Portada**: enlaces a los hubs, a 4-6 páginas de temporada (bloque estacional del UX, casi
+   siempre contenido) y a guías de talla. Nada de nubes de enlaces en el pie.
 9. **Sin huérfanas**: toda URL indexable recibe al menos 3 enlaces internos rastreables; el QA del
-   paso 15 lo comprueba con un rastreo.
+   paso 15 lo comprueba con un rastreo. En contenido cuenta especialmente: `/guias/` no tiene
+   jerarquía de carpetas que la enlace sola; los enlaces le llegan del índice `/guias/`, de su padre
+   temático y de los bloques automáticos.
 10. Enlaces internos sin UTM, sin `nofollow`, siempre a la URL canónica con barra final.
 11. Enlaces a tienda: `rel="sponsored nofollow"`; nunca cuentan como enlazado interno.
 
 ### 7.8 Sitemap y robots
 
-**Sitemaps** (generados desde la base de datos en cada publicación o importación):
-- `/sitemap.xml` (índice) → `sitemap-paginas.xml` (portada, hubs, subcategorías, colecciones,
-  regalos, jugadores), `sitemap-guias.xml`, `sitemap-productos.xml` (troceado cada 10.000) y, más
-  adelante, uno por idioma.
+**Sitemaps** (generados desde la base de datos en cada publicación o importación), **uno por
+sección** para ver la indexación de cada una por separado en Search Console:
+- `/sitemap.xml` (índice) →
+  - `sitemap-catalog.xml`: portada, hubs, filtros fijos y páginas de servicio indexables (cómo
+    elegimos, quiénes somos, afiliación, asistente; son pocas y no justifican un archivo propio).
+  - `sitemap-content.xml`: todo `/guias/` (índice incluido).
+  - `sitemap-products-{n}.xml`: fichas indexables, troceado cada 10.000 URL.
+  - Al abrir un idioma, los mismos tres por idioma (`sitemap-content-ca.xml`…).
+  (Nombres en inglés como en ARCHITECTURE.md §5.3; el nombre de un sitemap no influye en el SEO.)
 - Solo URL **indexables y canónicas**, con `<lastmod>` = `dateModified` real (7.4). Sin páginas
   2+, sin filtros, sin noindex.
 - Enviar en Search Console y Bing Webmaster Tools.
@@ -639,6 +793,9 @@ Sitemap: https://{dominio}/sitemap.xml
 
 ### 7.10 Cambios respecto al UX (para validar)
 
+Nota v2: las URL de esta tabla son las de la v1. Las que pasan a contenido (regalos, jugadores,
+listas) cambian otra vez en la v2: manda la tabla de la sección 12.
+
 | UX v2 | Esta estrategia | Motivo |
 | --- | --- | --- |
 | `/botas/`, `/balones/`, `/guantes-portero/`, `/porterias/`, `/ropa/`, `/regalos/` | `/botas-de-futbol/`, `/balones-de-futbol/`, `/guantes-de-portero/`, `/porterias-de-futbol/`, `/ropa-de-futbol/`, `/regalos-de-futbol/` | El dominio no contiene "fútbol": el slug del hub recoge la principal completa |
@@ -662,8 +819,10 @@ Herramientas: las gratuitas del proyecto (CLAUDE.md). No hay herramienta de posi
 1. **Search Console**: propiedad de dominio (verificación DNS) en cuanto se compre el dominio;
    propiedades de prefijo por idioma (`/ca/`…) cuando existan. Enviar sitemaps. Lo mismo en
    **Bing Webmaster Tools** (también alimenta a varios asistentes de IA).
-2. **Etiquetado**: en la hoja del mapa, cada URL con tipo (hub, subcategoría, lista, regalo,
-   jugador, guía, ficha) y grupo (botas, sala, balones…). Exportación mensual de Search Console
+2. **Etiquetado**: en la hoja del mapa, cada URL con sección (catálogo, contenido, producto), tipo
+   (hub, filtro fijo, lista, regalo, jugador, guía, ficha) y grupo (botas, sala, balones…). La
+   sección se filtra directamente en Search Console y Analytics: "la URL contiene `/guias/`"
+   (contenido), "contiene `/producto/`" (fichas), el resto es catálogo y servicio. Exportación mensual de Search Console
    por página y consulta, cruzada con esa hoja.
 3. **Seguimiento de posiciones sin herramienta de pago**: lista fija de 40 consultas (las
    principales P1 + marca) revisada en Search Console (posición media por consulta y página).
@@ -924,3 +1083,179 @@ revisar? Con eso ajusto el orden de publicación.
 - **Q15:** las páginas que hagan falta.
 
 **PASO 3 APROBADO.**
+
+---
+
+## 12. Cambios de la versión 2 (06-12-2026): catálogo y contenido en la URL
+
+Decisión del usuario (06-12-2026, no se reabre): catálogo en `/{categoria}/…` y `/producto/{slug}/`;
+todo el contenido en `/guias/{slug}/`, sin subcarpetas. La web **no está publicada**: estos cambios
+son del plan y no necesitan redirecciones 301. Los informes anteriores (02-ux, 04-usability,
+05-qa-early, 08-ui) conservan las URL antiguas como historia; **manda este documento**.
+
+### 12.1 URL antigua → nueva
+
+Sin cambios (catálogo): todos los hubs salvo regalos, sus filtros fijos (`/ninos/`, `/mujer/`,
+`/hombre/`, `/sin-cordones/`, superficies, tallas de balón, marcas, `/pequenas/`,
+`/personalizadas/`…), las páginas de material, porterías, árbitro y ropa, y las fichas
+`/producto/{slug}/`. Las guías conservan su URL salvo las dos de la tabla.
+
+| URL v1 | URL v2 | Sección | Motivo |
+| --- | --- | --- | --- |
+| `/botas-de-futbol/por-menos-de-30-euros/` | `/guias/botas-de-futbol-por-menos-de-30-euros/` | Contenido | Lista "las X mejores" con selección y motivo por producto |
+| `/botas-de-futbol/por-menos-de-50-euros/` | `/guias/botas-de-futbol-por-menos-de-50-euros/` | Contenido | Ídem |
+| `/botas-de-futbol/por-menos-de-100-euros/` | `/guias/botas-de-futbol-por-menos-de-100-euros/` | Contenido | Ídem |
+| `/botas-de-futbol/mejores/` | `/guias/mejores-botas-de-futbol/` | Contenido | Ranking editorial; el slug lleva la principal "mejores botas de fútbol" |
+| `/botas-de-futbol/baratas/` | `/guias/botas-de-futbol-baratas/` **[PENDIENTE U2]** | Contenido (recomendado) | Ver U2 |
+| `/zapatillas-futbol-sala/baratas/` | `/guias/zapatillas-futbol-sala-baratas/` **[PENDIENTE U2]** | Contenido (recomendado) | Ver U2 |
+| `/balones-de-futbol/baratos/` | `/guias/balones-de-futbol-baratos/` **[PENDIENTE U2]** | Contenido (recomendado) | Ver U2 |
+| `/guantes-de-portero/baratos/` | `/guias/guantes-de-portero-baratos/` **[PENDIENTE U2]** | Contenido (recomendado) | Ver U2 |
+| `/botas-de-futbol/ofertas/`, `/botas-de-futbol/mas-vendidas/` | Sin cambio **[PENDIENTE U3]** | Catálogo (recomendado) | Ver U3 |
+| `/botas-de-futbol/adidas-predator/` (y líneas) | Sin cambio **[PENDIENTE U4]** | Catálogo (recomendado) | Ver U4 |
+| `/balones-de-futbol/balon-del-mundial/`, `/champions/`, `/liga/` | Sin cambio **[PENDIENTE U4]** | Catálogo (recomendado) | Ver U4 |
+| `/botas-de-futbol/jugadores/` | `/guias/botas-de-jugadores/` **[PENDIENTE U5]** | Contenido (recomendado) | Ver U5 |
+| `/botas-de-futbol/jugadores/lamine-yamal/` (y `mbappe`, `bellingham`, `alexia-putellas`, P2: `messi`…) | `/guias/botas-lamine-yamal/` (`botas-mbappe`, `botas-bellingham`, `botas-alexia-putellas`, `botas-messi`…) **[PENDIENTE U5]** | Contenido (recomendado) | Página sobre un jugador; slug = principal "botas {jugador}" |
+| `/camisetas-de-futbol/jugadores/{jugador}/` (P2) | `/guias/camiseta-{jugador}/` **[PENDIENTE U5]** | Contenido (recomendado) | Ídem; principal "camiseta {jugador}" |
+| `/botas-de-futbol/porteros/` (P3) | `/guias/botas-de-futbol-para-porteros/` | Contenido | No hay atributo "para portero" con fuente (7.1.1); si al activarla lo hay, vuelve a catálogo |
+| `/regalos-de-futbol/` | `/guias/regalos-de-futbol/` **[PENDIENTE U1]** | Contenido (recomendado) | Ver U1 |
+| `/regalos-de-futbol/ninos-5-a-7-anos/` | `/guias/regalos-de-futbol-ninos-5-a-7-anos/` | Contenido | Página de regalos; la edad no caduca |
+| `/regalos-de-futbol/ninos-8-a-10-anos/` | `/guias/regalos-de-futbol-ninos-8-a-10-anos/` | Contenido | Ídem |
+| `/regalos-de-futbol/ninos-11-y-12-anos/` | `/guias/regalos-de-futbol-ninos-11-y-12-anos/` | Contenido | Ídem |
+| `/regalos-de-futbol/adolescentes/` | `/guias/regalos-para-adolescentes-futboleros/` | Contenido | Slug = principal |
+| `/regalos-de-futbol/ninas-futboleras/` | `/guias/regalos-para-ninas-futboleras/` | Contenido | Slug = principal |
+| `/regalos-de-futbol/entrenador/` | `/guias/regalos-para-entrenadores-de-futbol/` | Contenido | Slug = principal |
+| `/regalos-de-futbol/arbitro/` | `/guias/regalos-para-arbitros-de-futbol/` | Contenido | Slug = principal |
+| `/regalos-de-futbol/calendario-de-adviento/` | `/guias/calendarios-de-adviento-de-futbol/` **[PENDIENTE U6]** | Contenido (recomendado) | Ver U6 |
+| `/regalos-de-futbol/baratos/` | `/guias/regalos-de-futbol-baratos/` | Contenido | Slug = principal |
+| `/regalos-de-futbol/comunion/` (P2) | `/guias/regalos-de-comunion-futboleros/` | Contenido | Slug = H1 "Regalos de comunión para futboleros" |
+| `/regalos-de-futbol/dia-del-padre/` (P2) | `/guias/regalos-dia-del-padre-futbolero/` | Contenido | Slug = principal |
+| `/regalos-de-futbol/hombre/` (P2) | `/guias/regalos-para-hombres-futboleros/` | Contenido | Slug = principal |
+| `/regalos-de-futbol/{atletico-de-madrid, betis, barcelona}/` (P2) | `/guias/regalos-{atletico-de-madrid, betis, barcelona}/` | Contenido | Slug = principal "regalos {club}" |
+| `/regalos-de-futbol/mujer/` (P3) | `/guias/regalos-de-futbol-para-mujer/` | Contenido | Slug = principal |
+| `/guias/tipos-de-tacos/` | `/guias/tacos-fg-ag-mg-tf/` | Contenido | El slug lleva la búsqueda principal ("tacos fg", "tacos mg") |
+| `/guias/camisetas-de-futbol-originales/` | `/guias/camisetas-de-futbol-baratas-y-fiables/` | Contenido | Ídem ("camisetas de fútbol baratas páginas fiables") |
+| (nuevas, sin URL en v1) | `/guias/cuidar-guantes-de-portero/`, `/guias/material-para-entrenar-futbol-infantil/` | Contenido | Piezas de 5.2 que no tenían URL |
+
+### 12.2 Qué más cambia
+
+| Tema | v1 | v2 | Dónde |
+| --- | --- | --- | --- |
+| Profundidad | Hasta 3 segmentos (jugadores) | 2: `/hub/filtro/`, `/guias/slug/`, `/producto/slug/` | 7.1 |
+| Slugs reservados bajo hubs | `jugadores`, `mejores`, `mas-vendidas`, `baratas`, `ofertas`… | Solo filtros fijos (los de precio y ventas, según U2/U3); `guias` y `producto` reservados en la raíz | 7.1 |
+| Migas | Iguales a la categoría principal | Catálogo y fichas: categorías. Contenido: cadena de página padre, no la URL | 7.1.2 |
+| Canibalización | Entre páginas del mismo tipo | Más C18: qué gana entre catálogo y contenido | 6, 7.1.1 |
+| Umbrales | Por tipo | Igual, por tipo (no por carpeta) | 7.3 |
+| Idiomas | Slugs traducidos | Además, prefijos `/ca/guies/`, `/gl/guias/`, `/eu/gidak/` y de ficha **[por comprobar gl y eu]** | 7.5 |
+| Sitemaps | Páginas, guías, productos | Catálogo, contenido, productos (y por idioma) | 7.8 |
+| Datos estructurados | Tabla por tipo | Tabla cerrada por tipo de catálogo y contenido, reglas comunes, campos y fuentes; GTIN por variante | 7.6 |
+| Datos nuevos en la base de datos | — | `page_translations.date_published`; nombre corto de miga en la revisión; `pages.about_*`; tabla `people`; `brands.same_as` (09-architecture §6, versión 1.2) | 7.6, 7.1.2 |
+
+---
+
+## Preguntas (URLs)
+
+Casos fronterizos entre catálogo y contenido. Mientras no se respondan, las tablas muestran la opción
+recomendada con la marca **[PENDIENTE Un]**. Regla aplicada (7.1.1): **catálogo** = listado que sale
+entero de filtros de atributos de los productos, sin selección editorial; **contenido** = lo que
+lleva selección, orden, motivo por producto o texto que no sale de los atributos, y se hace en el
+panel con plantillas de bloques. La carpeta no cambia el posicionamiento; lo que cambia es **cómo se
+mantiene la página** (sola o a mano) y que salga en el filtro "la URL contiene /guias/".
+
+**U1. ¿Dónde va la página principal de regalos, la que está en el menú?**
+Contexto: "regalos de fútbol" (rango 500, Keyword Planner) es la página que el menú enlaza como
+"Regalos" y la que en noviembre-enero cambia el título a Navidad y Reyes. Todas las demás páginas de
+regalos (por edad, entrenador, árbitro, comunión…) ya van a `/guias/` porque son selección editorial
+de ideas, no un tipo de producto. "Regalo" no es una categoría de producto en el modelo de datos.
+- **A) [recomendada]** `/guias/regalos-de-futbol/`, como el resto de regalos. Motivo: es selección
+  editorial (ideas seguras, ruleta, "Si no sabes cuál elegir"); todo regalos se filtra junto con
+  "/guias/" y la URL no cambia si un día se reorganiza. El menú enlaza ahí igual.
+- B) `/regalos-de-futbol/` en la raíz, como excepción: la única página de regalos fuera de `/guias/`.
+  Más corta y "de sección", pero rompe la regla y el filtro de contenido no la incluye.
+- C) Una carpeta propia de regalos (`/regalos-de-futbol/…`) con todas sus páginas. Contradice la
+  decisión de "una sola carpeta para todo el contenido"; solo si queréis medir regalos aparte por URL.
+
+**U2. Las páginas de "baratas" (botas, zapatillas de sala, balones, guantes de portero): ¿catálogo o
+contenido?**
+Contexto: "botas de fútbol baratas" tiene rango 5.000; "zapatillas fútbol sala baratas", "balones de
+fútbol baratos" y "guantes de portero baratos", rango 500 (Keyword Planner). En el plan, la de botas
+es el "hub de precio" que explica los tramos y enlaza a las listas "por menos de 30 / 50 / 100 €"
+(que ya son contenido). "Barata" no es un atributo del producto: haría falta un umbral de precio que
+no está decidido, y Amazon sin precio nunca entra en listas de precio (CLAUDE.md).
+- A) Catálogo con un umbral fijo (p. ej. `/botas-de-futbol/baratas/` = precio válido por debajo de X
+  €): se mantiene sola, pero hay que decidir X para cada tipo y la página solo muestra lo más barato,
+  sin criterio de "que aguante".
+- **B) [recomendada]** Contenido: `/guias/botas-de-futbol-baratas/` (y `zapatillas-futbol-sala-baratas`,
+  `balones-de-futbol-baratos`, `guantes-de-portero-baratos`). Motivo: el title aprobado promete
+  criterio ("las mejores por precio", "y que aguantan"), que es selección editorial; queda junto a
+  las listas por precio que ya están en `/guias/`, y el filtro de precio del catálogo sigue
+  existiendo como parámetro no indexable que enlaza a ella (C18).
+- C) Catálogo ordenado por precio de menor a mayor, sin umbral, con texto: se mantiene sola, pero se
+  parece mucho al hub ordenado por precio y competiría con él.
+
+**U3. "Ofertas" y "más vendidas" de botas: ¿catálogo o contenido?**
+Contexto: `/botas-de-futbol/ofertas/` ("ofertas botas de fútbol", rango 500; P2, con bloque de Black
+Friday y rebajas) y `/botas-de-futbol/mas-vendidas/` ("botas de fútbol más vendidas", rango 50) salen
+de un dato automático (bajada sobre el precio original del feed; ranking de ventas de una fuente
+válida), no de una selección del equipo. Las "más vendidas" no se publican hasta tener fuente
+(CLAUDE.md).
+- **A) [recomendada]** Catálogo, sin cambio de URL: `/botas-de-futbol/ofertas/` y
+  `/botas-de-futbol/mas-vendidas/`. Motivo: el listado sale solo de los datos (como un filtro fijo),
+  se actualiza sin que nadie lo toque y su URL es estable todos los años; el texto de temporada (Black
+  Friday) es texto de categoría.
+- B) Contenido: `/guias/ofertas-botas-de-futbol/` y `/guias/botas-de-futbol-mas-vendidas/`. Coherente
+  si queréis medir en "/guias/" todo lo que es "lista", pero son listas automáticas, no editoriales.
+- C) Ofertas en catálogo y más vendidas en contenido (si el ranking lo elabora el equipo a partir de
+  varias fuentes en vez de copiar uno).
+
+**U4. Páginas de una línea o un balón concreto (adidas Predator, Nike Mercurial…; balón del Mundial,
+de la Champions, de LaLiga): ¿catálogo o contenido?**
+Contexto: "adidas predator" (rango 50.000, posible agrupación de Keyword Planner) y otras líneas (P2)
+reúnen todas las versiones de un modelo (Club, League, Pro, Elite) y explican cuál elegir. "Balón
+Mundial 2026" (rango 50.000, inflado por el Mundial ya pasado), "balón Champions" y "balón de la
+Liga" (5.000) reúnen las versiones del balón oficial. El usuario incluyó en contenido las "páginas
+sobre una marca o un producto"; pero estas búsquedas son de compra del conjunto de versiones, que
+puede salir solo de un atributo ("línea" o "competición oficial", con fuente).
+- **A) [recomendada]** Catálogo, sin cambio de URL (`/botas-de-futbol/adidas-predator/`,
+  `/balones-de-futbol/balon-del-mundial/`…), con el texto de "qué versión elegir" como texto de
+  filtro fijo. Motivo: la búsqueda es de compra (gana catálogo, C18); el listado se completa solo
+  cuando entra una versión nueva o el balón del Mundial 2030. Lo que es opinión o comparación ("Nike
+  Mercurial o Phantom", historia de los balones de los Mundiales) va en `/guias/` y enlaza aquí.
+  Requiere los atributos "línea" y "competición oficial" con fuente en el modelo de datos.
+- B) Contenido: `/guias/adidas-predator/`, `/guias/balon-del-mundial/`… Más libertad de texto y
+  selección, pero hay que añadir a mano cada versión nueva.
+- C) Líneas de botas en catálogo y balones de competición en contenido (por su parte de "fan" y de
+  evento).
+
+**U5. Páginas de jugador (botas y camisetas de un jugador) y su índice: ¿contenido, como dijo el
+usuario, o catálogo?**
+Contexto: "botas lamine yamal", "botas mbappe", "botas bellingham" (rango 5.000 cada una), "botas
+alexia putellas" (500); "camiseta lamine yamal" (5.000, P2). La página dice qué bota lleva el
+jugador **con fuente y fecha**, ofrece la misma línea por presupuesto y la versión de niño. El
+usuario puso "páginas sobre un jugador" en contenido; el caso se marcó como dudoso porque también
+podría verse como un filtro del catálogo.
+- **A) [recomendada]** Contenido: `/guias/botas-lamine-yamal/`, `/guias/camiseta-lamine-yamal/` e
+  índice `/guias/botas-de-jugadores/`. Motivo: qué lleva cada jugador cambia y necesita fuente
+  fechada; no hay un atributo de producto "jugador" que lo resuelva solo. Es exactamente "una página
+  sobre un jugador".
+- B) Catálogo: `/botas-de-futbol/lamine-yamal/` como filtro fijo con un atributo "jugador" en el
+  producto. Se mantendría solo, pero exige asignar jugadores a productos con fuente y mezcla personas
+  con atributos técnicos.
+- C) Contenido para las botas y catálogo para las camisetas (la camiseta con nombre y dorsal sí puede
+  ser un atributo del producto).
+
+**U6. El calendario de adviento de fútbol: ¿página de regalos (contenido) o tipo de producto
+(catálogo)?**
+Contexto: "calendario de adviento de fútbol" (rango 500, muy estacional: pico en noviembre). Estaba
+dentro de regalos. Es a la vez un tipo de producto (saldría solo de los productos de ese tipo) y una
+página estacional que no se borra fuera de temporada. En catálogo, un listado con 0 productos más de
+30 días pasa a no indexable (7.3); en contenido, una página estacional sigue indexable todo el año
+con la selección del año anterior sin precios.
+- A) Catálogo: tipo de producto propio con URL en la raíz (`/calendarios-de-adviento-de-futbol/`).
+  Coherente con la regla, pero perdería la indexación cada primavera y tendría que recuperarla en
+  otoño.
+- **B) [recomendada]** Contenido: `/guias/calendarios-de-adviento-de-futbol/`, con padre "Regalos de
+  fútbol" en la miga. Motivo: la regla de estacionales (indexable todo el año, URL estable) es la que
+  protege su posicionamiento; el listado se puede seguir alimentando con una consulta del tipo de
+  producto.
+- C) Las dos: tipo de producto en catálogo (no indexable) y página de contenido indexable. Más trabajo
+  sin ventaja clara.

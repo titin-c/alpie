@@ -1,7 +1,10 @@
 # Paso 9 · Arquitectura: estructura del proyecto
 
-Versión 1.1 (06-12-2026). Autor: architecture-agent. Estado: **validado por el usuario** (respuestas al
+Versión 1.2 (06-12-2026). Autor: architecture-agent; la 1.2 la aplica seo-agent por encargo del usuario. Estado: **validado por el usuario** (respuestas al
 final de este documento y de `09b-panel-ux.md`), salvo las tres preguntas de la segunda ronda (al final).
+
+Cambios de la 1.2: rutas con catálogo y contenido separados (`/guias/{slug}/`) y campos para los datos
+estructurados (§6, marcados **(1.2)**; detalle en §11). Fuente: `03-seo-strategy.md` v2.
 
 Cambios de la 1.1 respecto a la 1.0: integradas las respuestas del usuario a las 5 preguntas del paso 9
 y la especificación del panel de ux-agent (`09b-panel-ux.md`, validada): esquema de datos (§6) con
@@ -65,7 +68,7 @@ está en `ARCHITECTURE.md` §2.
 │   │   ├── e2e/                recorridos y accesibilidad (Playwright + axe)
 │   │   └── src/
 │   │       ├── app/
-│   │       │   ├── [locale]/   portada, [...path] (contenido editorial desde la base de datos), product/[slug],
+│   │       │   ├── [locale]/   portada, [...path] (catálogo y servicio; 1.2), guides/[slug] (contenido en /guias/; 1.2), product/[slug],
 │   │       │   │               boot-finder/ y result/, search/, compare/, my-list/, shared-selection/, 404 y error
 │   │       │   ├── go/[offerId]/route.ts     /ir/{oferta}/ (clic de salida)
 │   │       │   ├── api/revalidate/           regenerar páginas tras importar o publicar
@@ -140,7 +143,7 @@ La tabla completa de nombres de componentes (diseño en castellano → código e
 | 9 | Tailwind CSS v4 limitado a tokens, **con presupuesto: ≤ 12 KB comprimido y ≤ 50 KB sin comprimir por página en la web** (panel ≤ 25 KB comprimido) | CSS Modules | Decisión del usuario, condicionada al peso. Referencia medida: el CSS del boceto de las 6 pantallas pesa 86 KB sin comprimir y 18 KB con gzip. **wpo-agent [architecture] lo verifica en el paso 10**; si no cumple, CSS Modules con los mismos tokens |
 | 10 | Carpetas de rutas en inglés y URL en castellano declaradas en un solo archivo (`i18n/routing.ts`) | Carpetas con el nombre en castellano (`buscar/`) | Cumple "nombres de código en inglés" y permite traducir la URL por idioma sin mover carpetas |
 | 11 | next-intl, castellano sin prefijo y `[locale]` en todas las páginas | Solución propia; añadir `[locale]` más adelante | Abrir catalán, gallego o euskera no mueve ninguna carpeta (decisión de idiomas de CLAUDE.md) |
-| 12 | Un resolutor `[...path]` para todo el contenido editorial, con slugs por idioma en la base de datos | Una carpeta por hub (`botas-de-futbol/`…) | Los slugs son datos que se traducen; añadir un tipo de producto no debe exigir programar (R-MODELO) |
+| 12 | Un resolutor `[...path]` para todo el contenido editorial, con slugs por idioma en la base de datos | Una carpeta por hub (`botas-de-futbol/`…) | Los slugs son datos que se traducen; añadir un tipo de producto no debe exigir programar (R-MODELO) **(1.2)** Sustituida: tres resolutores (catálogo, contenido en `/guias/`, fichas); ver §11. |
 | 13 | Ficha en ruta propia (`product/[slug]` → `/producto/{slug}/`) | Ficha dentro del resolutor editorial | Prefijo fijo traducible (`/ca/producte/`), datos y regeneración distintos al resto |
 | 14 | Vistas compartidas: `/mi-lista/`, `/seleccion/?ids=`, `/encuentra-tu-bota/resultado/?…`, `/comparar/?ids=`, todas `noindex, follow` con imagen generada sin precios; `/mi-cuenta/` en fase 2 sin carpeta | Guardar la selección en la base de datos con un código corto | Fase 1 es sin cuenta (02 §9.1) y QA-18 pide los datos en la URL; no añade tablas ni datos personales |
 | 15 | Precio válido como una función/vista SQL, umbrales en tabla de ajustes | Función TypeScript en `core` | Listas, filtros, orden, "desde" y JSON-LD son consultas: con la regla en TypeScript habría dos copias (QA-08 pide una sola) |
@@ -188,7 +191,8 @@ usuario). Lo nuevo o cambiado respecto a la 1.0 va marcado con **(1.1)**.
 | `product_type_translations` | `type_id`, `locale`, `name_singular`, `name_plural` | Textos fuera del código, por idioma |
 | `attribute_definitions` | `id`, `type_id`, `key`, `value_kind` (`enum` / `number` / `boolean` / `text`), `unit`, `filterable`, `comparable`, `in_row`, `requires_source`, `filter_presentation`, `sort_order` | Contrato de datos del design system (06 §5.0); los hereda el tipo hijo |
 | `attribute_options` (+ `_translations`) | `attribute_id`, `value`, `abbreviation`; por idioma: `label`, `help` | "Césped artificial (AG)" |
-| `brands` | `id`, `name`, `slug` | Marca de producto (no la nuestra) |
+| `brands` | `id`, `name`, `slug`, **(1.2)** `same_as[]` (opcional: web oficial o Wikidata, con fuente) | Marca de producto (no la nuestra). `same_as` alimenta `Brand.sameAs` del JSON-LD (03 §7.6) |
+| **(1.2)** `people` | `id`, `name`, `slug`, `same_as[]` (Wikipedia o Wikidata) | Jugadores y jugadoras de las páginas de jugador: `about` → `Person` del JSON-LD (03 §7.6). Sin fotos (no hay derechos). Qué bota lleva va en el texto con fuente fechada, no aquí |
 | `products` | `id`, `type_id`, `brand_id`, `model`, `version`, `status` (`draft` / `basic` / `published` / `retired`), `primary_category_id`, `size_kind` (si sobreescribe al tipo), `editorial_score` (nullable), `retired_at`, `successor_id`. **(1.1)** Sin `indexable`: se calcula en `page_indexability` (6.3) | Producto = modelo y versión (R-MODELO 2). Valoración solo editorial propia (R-MODELO 6). Retirada a 90 días con 301 al sucesor (02 E9). El texto propio de la ficha es una página de tipo `product` con revisiones (09b §5.3) |
 | `product_attribute_values` | `product_id`, `attribute_id`, `value`, `source`, `confidence` | Sin fuente, el campo no existe para la interfaz si `requires_source` |
 | `variants` | `id`, `product_id`, `size`, `color`, `gtin`, `asin`, `mpn`, **(1.1)** `sku` (nullable, referencia propia) | GTIN por talla y color (QA-04). `sku`: preparado para una tienda propia futura (09b §7) |
@@ -215,14 +219,14 @@ usuario). Lo nuevo o cambiado respecto a la 1.0 va marcado con **(1.1)**.
 
 | Tabla | Columnas clave | Regla que cumple |
 | --- | --- | --- |
-| `pages` | `id`, `kind` (`home` / `hub` / `subcategory` / `collection` / `gift` / `player` / `guide` / `static` / `product`), `entity_id`, `parent_page_id`, **(1.1)** `retired_at` | Identificador común por página (03 §7.5). Los "posts" son `guide` en `/guias/{tema}/` (09b P5); no hay tipo `post` ni `blog`. Retirar = redirección o 410, nunca borrar (09b D-P14) |
-| `page_translations` | `page_id`, `locale`, `path`, `canonical`, `date_modified`, **(1.1)** `published_revision_id`, `index_override` (`none` / `force_noindex` / `indexable_by_text`), `override_reason`. **(1.1)** Ya no lleva `title`, `description`, `h1`, `commercial_title`, `body`, `review_status` ni `robots` | Fila por idioma; de aquí salen URL, hreflang y sitemap. `path` único por idioma. Los textos viven en las revisiones; la indexación se calcula |
-| **(1.1)** `content_revisions` | `id`, `page_translation_id`, `number`, `seo` (JSON: title, description, H1, título comercial, imagen para compartir), `blocks` (JSON validado por `@repo/core/content`: tipo, orden, `enabled` en las secciones fijas, propiedades, `query_id`, motivos por producto), `status` (`draft` / `in_review` / `changes_requested` / `approved` / `published` / `superseded` / `discarded`), `author_kind` (`person` / `agent`), `author_id`, `reviewed_by`, `reviewed_at`, `publish_at`, `agent_run_id` | Como máximo una publicada y una en curso por página e idioma (09b §5.1); deshacer = restaurar una anterior. Una sección fija apagada se guarda con `enabled: false`; las que llevan candado no se pueden apagar (pregunta 3, 2.ª ronda) |
+| `pages` | `id`, `kind` (`home` / `hub` / `subcategory` / `collection` / `gift` / `player` / `guide` / `static` / `product`), `entity_id`, `parent_page_id`, **(1.1)** `retired_at`, **(1.2)** `section` (generada desde `kind`: `catalog` = `hub`, `subcategory`; `content` = `guide`, `collection`, `gift`, `player`; `product`; `static` = `home`, `static`), `about_person_id` → `people`, `about_brand_id` → `brands`, `about_product_id` → `products` (nullable; como máximo uno) | Identificador común por página (03 §7.5). Los "posts" son `guide` (09b P5); no hay tipo `post` ni `blog`. Retirar = redirección o 410, nunca borrar (09b D-P14). **(1.2)** `section` decide la ruta (`/{categoria}/…`, `/guias/{slug}/`, `/producto/{slug}/`), el sitemap y el parámetro de analítica. `parent_page_id` es **obligatorio en contenido**: da la miga temática y el bloque automático de enlaces del padre (03 §7.1.2, §7.7); sin ciclos; en catálogo coincide con la categoría padre. `about_*` alimenta `about` del JSON-LD (jugador, marca, producto) |
+| `page_translations` | `page_id`, `locale`, `path`, `canonical`, `date_modified`, **(1.2)** `date_published` (primera publicación; `datePublished` del JSON-LD), **(1.1)** `published_revision_id`, `index_override` (`none` / `force_noindex` / `indexable_by_text`), `override_reason`. **(1.1)** Ya no lleva `title`, `description`, `h1`, `commercial_title`, `body`, `review_status` ni `robots` | Fila por idioma; de aquí salen URL, hreflang y sitemap. `path` único por idioma. **(1.2)** Forma del `path` según `pages.section`: catálogo `{hub}/` o `{hub}/{filtro}/`; contenido `{prefijo}/{slug}/` con el prefijo del idioma (`guias`, `guies`, `gidak`), slug único en contenido por idioma; fichas `{prefijo}/{slug}/` (`producto`…). Una comprobación en la base de datos impide un `path` que no case con su sección. Los textos viven en las revisiones; la indexación se calcula |
+| **(1.1)** `content_revisions` | `id`, `page_translation_id`, `number`, `seo` (JSON: title, description, H1, título comercial, imagen para compartir, **(1.2)** nombre corto para la miga), `blocks` (JSON validado por `@repo/core/content`: tipo, orden, `enabled` en las secciones fijas, propiedades, `query_id`, motivos por producto), `status` (`draft` / `in_review` / `changes_requested` / `approved` / `published` / `superseded` / `discarded`), `author_kind` (`person` / `agent`), `author_id`, `reviewed_by`, `reviewed_at`, `publish_at`, `agent_run_id` | Como máximo una publicada y una en curso por página e idioma (09b §5.1); deshacer = restaurar una anterior. Una sección fija apagada se guarda con `enabled: false`; las que llevan candado no se pueden apagar (pregunta 3, 2.ª ronda) |
 | **(1.1)** `preview_tokens` | `token_hash`, `revision_id`, `created_by`, `expires_at`, `used_at` | Vista previa de una revisión sin publicar servida por la web sin clave de servicio (ARCHITECTURE.md §4.4) |
 | **(1.1)** vista `page_indexability` | `page_id`, `locale`, `indexable`, `reason` | Indexación calculada con motivo (03 §7.3, 09b §5.2). Sustituye a `products.indexable` y al `robots` editable. Tiene en cuenta `index_override` |
 | **(1.1)** `seo_keywords` | `id`, `locale`, `phrase`, `volume_range`, `source`, `source_date`, `intent`, `page_id`, `role` (`primary` / `secondary`), `status` (`proposed` / `assigned` / `waiting_products` / `discarded`), `reason`. Único (`locale`, `phrase`) | Registro de frases clave (03 §6). Una sola principal por frase e idioma: bloquea principales duplicadas. Regla del usuario (09b P2): el agente solo propone páginas con `volume_range` y `source` rellenos y sin choque con otra página |
 | **(1.1)** `page_links` | `from_page_id`, `to_page_id`, `locale`, `anchor`, `kind` (`text` / `auto_block` / `nav`) | Se rellena al publicar. Huérfanas (< 3 enlaces entrantes), enlaces a páginas no indexables o retiradas, enlazado al publicar (09b §6.4) |
-| `reserved_slugs` | `locale`, `scope` (hub o raíz), `slug` | 03 §7.1 + rutas fijas de la app (`buscar`, `comparar`, `producto`, `ir`, `encuentra-tu-bota`, `mi-lista`, `seleccion`, `mi-cuenta`) + **(1.1)** los de una tienda propia futura (`carrito`, `pedido`) |
+| `reserved_slugs` | `locale`, `scope` (hub o raíz), `slug` | 03 §7.1 + rutas fijas de la app (`buscar`, `comparar`, `producto`, `ir`, `encuentra-tu-bota`, `mi-lista`, `seleccion`, `mi-cuenta`) + **(1.1)** los de una tienda propia futura (`carrito`, `pedido`) + **(1.2)** `guias` (y su forma por idioma) en la raíz; bajo los hubs ya no se reservan `jugadores`, `mejores` ni `por-menos-de-*` (son contenido) |
 | `redirects` | `from_path`, `to_path`, `status_code` (301 / 308 / 410), `created_by`, **(1.1)** `source` (`manual` / `slug_change` / `retirement`) | Tabla editable en el panel (03 §7.9). Redirección automática al cambiar un slug o retirar una página |
 | `search_synonyms` | `locale`, `term`, `synonyms[]` | "bambas", "pelota", "canilleras"… (02 §3.5). Se edita en Ajustes |
 | `navigation_items` | `locale`, `menu`, `label`, `page_id`, `position` | Menú y accesos como datos (QA-05). Se edita en Ajustes |
@@ -459,3 +463,28 @@ Console y Analytics por "la URL contiene", y que la carpeta no influye en el pos
 **catálogo** en `/{categoria}/…` y `/producto/{slug}/`; **todo el contenido** (guías, listas "las X
 mejores", landings, regalos, páginas sobre una marca o un producto) en una sola carpeta, sin
 subcarpetas: `/guias/{slug}/` ("me gusta más guías", 06-12-2026).
+
+---
+
+## 11. Cambios de la versión 1.2 (06-12-2026): URLs de catálogo y contenido, y datos estructurados
+
+Aplica la decisión del usuario del 06-12-2026 (respuesta de arriba) y su petición de cerrar los datos
+estructurados ("y los schemas, que no se olvide"). Detalle SEO en `03-seo-strategy.md` v2 (§7.1,
+§7.1.2, §7.6, §7.8 y sección 12). No reabre ninguna otra decisión.
+
+| Qué cambia | Dónde |
+| --- | --- |
+| Tres resolutores: `[...path]` (catálogo y servicio), `guides/[slug]` (contenido en `/guias/`), `product/[slug]` (fichas); prefijos por idioma en `i18n/routing.ts` | `ARCHITECTURE.md` §2 y §5.3 |
+| `pages.section` (generada), `parent_page_id` obligatorio en contenido, `about_person_id` / `about_brand_id` / `about_product_id` | §6.3 |
+| Tabla `people`; `brands.same_as[]` | §6.1 |
+| `page_translations.date_published`; forma del `path` según la sección | §6.3 |
+| Nombre corto para la miga en `content_revisions.seo` | §6.3 |
+| Slugs reservados: `guias` en la raíz; fuera `jugadores`, `mejores`, `por-menos-de-*` bajo los hubs | §6.3; `ARCHITECTURE.md` §5.3 |
+| JSON-LD en `apps/web/src/lib/seo/json-ld/` y migas en `lib/seo/breadcrumbs.ts` | `ARCHITECTURE.md` §2 y §4.3 |
+| Sitemaps por sección (`sitemap-catalog.xml`, `sitemap-content.xml`, `sitemap-products-{n}.xml`) | `ARCHITECTURE.md` §5.3 |
+| Parámetro `page_section` en GA4 | `ARCHITECTURE.md` §4.6 |
+
+Sin decidir (preguntas U1-U6 al final de `03-seo-strategy.md`): si la página principal de regalos,
+las de "baratas", "ofertas" y "más vendidas", las de línea y balón de competición, las de jugador y
+el calendario de adviento son catálogo o contenido. No cambian el esquema: solo el `kind` (y con él
+la `section`) de esas páginas.
