@@ -169,6 +169,8 @@ el campo queda vacío).
   otros en naranja); botones siempre en una línea (más pequeños o texto más corto); grupos sí/no
   pegados; los productos deben verse en la primera pantalla del móvil; menos información a
   primera vista (el resto tras una interacción); migas, etiquetas y metadatos más pequeños.
+  Textos secundarios (migas, etiquetas, metadatos): 12-13 px, peso ligero, gris #595959; siguen
+  cumpliendo AA (decisión A del usuario, 06-12-2026: todo el texto cumple AA).
 
 ## Calidad y legal
 
