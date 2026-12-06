@@ -397,3 +397,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] testing-agent (paso 12): la comprobación de marca (scripts/check-brand.mjs) busca "Cortita",
       "cortitayalpie" y "ALPIE" en todo el repositorio salvo packages/brand/ y docs/. Origen: R-MARCA,
       paso 9.
+- [ ] Contratar Vercel Pro antes de publicar: el plan gratuito solo admite uso personal o no comercial
+      (Términos de servicio de Vercel, comprobado el 06-12-2026). Comprobar precio actual. Origen: paso 9, P2.
+- [ ] Revisión legal: ¿puede GA4 enviar sus avisos sin cookies (modo de consentimiento avanzado) a quien
+      no acepta, según la AEPD? Si no, modo básico (sin datos de quien rechaza). Origen: paso 9, P4.

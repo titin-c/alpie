@@ -308,3 +308,13 @@ y varias personas con su acceso.
 ## Validación del usuario
 
 (Pendiente.)
+
+Respuestas del usuario (06-12-2026):
+
+| Pregunta | Respuesta literal | Decisión |
+| --- | --- | --- |
+| 1. Tokens en inglés | "a" | A: tokens en inglés con tabla de equivalencias castellano ↔ inglés en el documento de diseño (la añade design-system-agent). |
+| 2. Importador diario | "de vercel y el plan gratuito no tengo ni idea de sus limitaciones si tu lo sabes adelante si no la b" | A: tarea programada de Vercel que llama al panel. Datos comprobados el 06-12-2026 en vercel.com: el plan gratuito (Hobby) solo se permite para uso personal o no comercial (Términos de servicio), así que esta web necesita el plan Pro de todos modos; en Hobby además las tareas programadas van como mucho una vez al día y cada ejecución dura como máximo 300 s; en Pro, hasta 800 s y cada minuto. Precio del plan Pro: comprobarlo en vercel.com antes de contratar (PENDIENTES §14). |
+| 3. Dirección del panel | "a" | A: `panel.{dominio}` cuando se compre el dominio; mientras, la dirección de Vercel con inicio de sesión y `noindex`. |
+| 4. Analítica | "c me da igual si son visitas anonimas que eso si permite sin cockies" | C: Google Analytics 4 con banner de consentimiento y modo de consentimiento avanzado. Matiz comprobado en la ayuda de Google: sin aceptar cookies, GA4 envía avisos sin cookies (con agente de usuario, resolución e IP) y Google *estima* esas visitas; no se ven una a una. Que esos avisos puedan enviarse sin consentimiento en España (AEPD) no está confirmado: decidirlo en la revisión legal (PENDIENTES §14). |
+| 5. Especificación del panel | "a piensa, recomienda y decido. piensa que ha de ser escalable a tienda online…" (texto completo en 02-ux.md, anexo del panel) | A: ux-agent la hace ahora, antes del paso 10, incluyendo landings editables con bloques y consultas de productos, escalabilidad a tienda online y automatización de palabras clave, posts y landings. Propuesta con opciones; decide el usuario. |
