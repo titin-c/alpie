@@ -2340,7 +2340,7 @@ document.addEventListener('click',e=>{
   const dh=e.target.closest('[data-deshacer]');
   if(dh){const z=dh.closest('.ficha-compra,.ruleta-oculto');const b=z.querySelector('[data-guardar-ficha]');b.setAttribute('aria-pressed','false');z.querySelector('[data-msg-guardar]').textContent='Quitado de tu lista.';b.focus({preventScroll:true});return;}
   const cp=e.target.closest('[data-copiar]');
-  if(cp){const z=cp.closest('.drawer');const ok=()=>z.querySelector('[data-copiado]').textContent='Enlace copiado';
+  if(cp){const z=cp.closest('.drawer');const ok=()=>z.querySelector('[data-copiado]').textContent='Enlace copiado en el portapapeles';
     try{navigator.clipboard.writeText(z.querySelector('input').value).then(ok,ok);}catch(err){ok();}return;}
   const s=e.target.closest('.btn-salida');
   if(s){e.preventDefault();if(s.getAttribute('aria-disabled')==='true')return;

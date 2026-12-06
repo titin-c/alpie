@@ -312,9 +312,8 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       Amazon se sirven desde Amazon tal cual (no se reconvierten). Origen: prueba de fotos del paso 8.
 - [x] Paso 8, aclarado el 06-12-2026: Ordenar (A), pausa solo en el carrusel que se mueve solo (A),
       Compartir con icono y nombre (A), "Cambiar respuestas" por la izquierda (A). Ver 08-ui.md.
-- [ ] Paso 8: dónde y cómo aparece el aviso al copiar el enlace (el usuario escribió "que aparezca
-      url copiada en" y la frase quedó cortada). Hoy: "Enlace copiado" bajo el campo. Origen:
-      validación del paso 8.
+- [x] Paso 8: aviso al copiar (06-12-2026, opción A): "Enlace copiado en el portapapeles", bajo el
+      campo del enlace y anunciado al lector de pantalla.
 - [ ] Vista previa en Vercel (opción C elegida por el usuario el 06-12-2026): conectar el repo a
       Vercel cuando exista la web en Next.js (a partir del paso 9/11). Hasta entonces, los bocetos
       se publican como página privada en claude.ai (opción A). Origen: pregunta "¿puedo visualizar
