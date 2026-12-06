@@ -167,8 +167,10 @@ el campo queda vacío).
   los filtros a la izquierda"). Avisos en modal con fondo oscuro.
 - Paso 8 validado (06-12-2026, respuestas en docs/pipeline/08-ui.md): cabecera verde oscuro con
   el logo "sobre verde"; respuestas del asistente y lo aplicado como etiquetas en una línea, con el
-  icono de ajustes pegado a ellas (no al extremo derecho en escritorio); Compartir con "Copiar
-  enlace", WhatsApp y correo.
+  icono de ajustes pegado a ellas (no al extremo derecho en escritorio); el panel "Cambiar
+  respuestas" entra por la izquierda, como los filtros; Compartir con "Copiar enlace", WhatsApp y
+  correo, cada uno con su icono y su nombre a la vista; botón de pausa solo en el carrusel que
+  avanza solo.
 - Pantallas (feedback del 06-12-2026): menos sosas (probar cabecera verde; fondo negro para algo
   especial como los modales); alternar fondos de bloque (blanco lo principal, algunos en verde y
   otros en naranja); botones siempre en una línea (más pequeños o texto más corto); grupos sí/no
