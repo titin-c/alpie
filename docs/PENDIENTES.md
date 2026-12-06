@@ -306,3 +306,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       nota C-10 (botones de icono e iconos de información de precio), el doble Escape (nota y luego
       drawer), la fila de chips y la línea de respuestas desplazables, y el drawer "Tus respuestas".
       Origen: paso 8 v3.
+- [ ] Formato de imagen (pregunta del usuario, 06-12-2026: "¿AVIF es mejor que WebP? Lo usa
+      Decathlon"): decidir en el paso 10 (wpo-agent [architecture]) si las imágenes de los feeds se
+      sirven optimizadas en AVIF con WebP/JPEG de respaldo (next/image) y qué cuesta en Vercel; las de
+      Amazon se sirven desde Amazon tal cual (no se reconvierten). Origen: prueba de fotos del paso 8.
