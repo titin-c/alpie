@@ -10,7 +10,7 @@
 <!-- Solo para este boceto: en la app las fuentes se autoalojan con next/font. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 /* =========================================================================
@@ -33,7 +33,7 @@
   --brand-acento-texto:#0A6A30;    /* verde para texto sobre claro: 6,74:1 */
   --brand-alerta:#C84A00;          /* naranja de alerta (usuario, 06-12-2026): solo el triángulo del aviso de precio; 4,73:1 */
   --brand-alerta-texto:#A63A00;    /* naranja de alerta para texto: 6,5:1 sobre blanco */
-  --brand-fuente:"Outfit";
+  --brand-fuente:"Plus Jakarta Sans";
 
   /* --- funcionales: color --- */
   --color-fondo:var(--brand-paper);
@@ -1204,7 +1204,7 @@ svg.icono,svg.btn-ico,svg.acceso-flecha{fill:currentColor}
 .display{font-size:2.5rem;line-height:.92;letter-spacing:-.02em}
 :is(.seccion-t,.temporada-t,.ruleta-t,.asis-res-t,.aviso-t){font-size:1.375rem;line-height:1.05;letter-spacing:-.01em}
 :is(.drawer-t){font-size:1.25rem;letter-spacing:-.01em}
-:is(.titulo-pag,.asis-pregunta,.vacio-t,.h1-seo:not(.antetitulo)){line-height:1.05;font-weight:700;letter-spacing:-.02em;text-transform:uppercase}
+:is(.titulo-pag,.asis-pregunta,.vacio-t,.h1-seo:not(.antetitulo)){line-height:1.05;font-weight:var(--peso-titulo);letter-spacing:-.02em;text-transform:uppercase}
 :is(.titulo-pag,.asis-pregunta){font-size:1.75rem}
 .h1-seo.antetitulo{font-size:.8125rem;line-height:1.35;text-transform:uppercase;letter-spacing:.1em}
 .h1-seo:not(.antetitulo){font-weight:700}
@@ -1213,7 +1213,7 @@ svg.icono,svg.btn-ico,svg.acceso-flecha{fill:currentColor}
 .precio{font-weight:600}
 .rotulo{font-weight:600;letter-spacing:.12em}
 .btn{font-weight:400}
-.nav a{font-size:.875rem;font-weight:700}
+.nav a{font-size:.875rem;font-weight:500}
 :is(.coleccion-t,.acceso-t){font-weight:700;letter-spacing:-.005em}
 .logo-nombre{font-weight:700}
 @container (min-width: 900px){
@@ -1228,21 +1228,12 @@ svg.icono,svg.btn-ico,svg.acceso-flecha{fill:currentColor}
 .bloque.sin-foto .bloque-foto-cont{padding:0 var(--esp-4)}
 /* v4.1 (usuario, 06-12-2026): el naranja también en los corazones de Guardar */
 .icono-corazon{color:#C84A00}
-/* Probador de fuentes (solo boceto, 06-12-2026): el usuario cree que Outfit es más gruesa de lo que pensaba */
-html[data-fuente="jakarta"]{--brand-fuente:"Plus Jakarta Sans"}
-html[data-fuente="urbanist"]{--brand-fuente:"Urbanist"}
-html[data-peso="600"] :is(.display,.seccion-t,.temporada-t,.ruleta-t,.asis-res-t,.aviso-t,.drawer-t,.titulo-pag,.asis-pregunta,.vacio-t,.h1-seo,.coleccion-t,.acceso-t,.logo-nombre,.ficha-titulo,.menu-lista a,.nav a){font-weight:600}
-html[data-peso="500"] :is(.display,.seccion-t,.temporada-t,.ruleta-t,.asis-res-t,.aviso-t,.drawer-t,.titulo-pag,.asis-pregunta,.vacio-t,.h1-seo,.coleccion-t,.acceso-t,.logo-nombre,.ficha-titulo,.menu-lista a,.nav a){font-weight:500}
-html[data-texto="300"] body{font-weight:300}
-.probador{position:fixed;right:12px;bottom:12px;z-index:9999;background:#fff;color:#111;border:1px solid #111;padding:10px 12px;font:400 14px/1.35 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.18);max-width:260px}
-.probador[hidden]{display:none}
-.probador fieldset{border:0;margin:0 0 8px;padding:0}
-.probador legend{font-weight:700;padding:0;margin-bottom:2px}
-.probador label{display:flex;gap:6px;align-items:center;min-height:28px;cursor:pointer}
-.probador input{accent-color:#111;width:16px;height:16px;margin:0}
-.probador-t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}
-.probador-t button{font:inherit;border:1px solid #111;background:#fff;min-height:28px;padding:0 8px;cursor:pointer}
-.probador-abrir{position:fixed;right:12px;bottom:12px;z-index:9999;font:700 14px system-ui,sans-serif;border:1px solid #111;background:#111;color:#fff;min-height:40px;padding:0 14px;cursor:pointer}
+/* Tipografía elegida por el usuario en el probador (06-12-2026): Plus Jakarta Sans; títulos seminegrita 600,
+   menú 500, texto 300 ("plus jakarta sans / seminegrita titulos / media menu / texto fina") */
+:root{--peso-titulo:600}
+:is(.display,.seccion-t,.temporada-t,.ruleta-t,.asis-res-t,.aviso-t,.drawer-t,.titulo-pag,.asis-pregunta,.vacio-t,.h1-seo,.coleccion-t,.acceso-t,.logo-nombre,.ficha-titulo,.doc-titulo,.doc-h2){font-weight:600}
+:is(.nav a,.menu-lista a){font-weight:500}
+body{font-weight:300}
 </style>
 </head>
 <body>
@@ -2685,35 +2676,6 @@ const nombres=['Cortita y al pie','CyP','Nombre de marca bastante más largo de 
 document.getElementById('cambiar-marca').addEventListener('click',()=>{iMarca=(iMarca+1)%nombres.length;document.querySelectorAll('[data-marca]').forEach(e=>e.textContent=nombres[iMarca]);document.getElementById('marca-actual').textContent='Nombre de marca probado: '+nombres[iMarca];});
 const rmBtn=document.getElementById('toggle-rm');
 rmBtn.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('reducir-mov');rmBtn.setAttribute('aria-pressed',String(on));});
-</script>
-<div class="probador" id="probador" role="region" aria-label="Probador de fuentes">
-  <div class="probador-t"><span>Probar fuentes</span><button type="button" id="probador-cerrar" aria-label="Ocultar el probador">Ocultar</button></div>
-  <fieldset><legend>Fuente</legend>
-    <label><input type="radio" name="pf" value="outfit"> Outfit (la elegida)</label>
-    <label><input type="radio" name="pf" value="jakarta"> Plus Jakarta Sans</label>
-    <label><input type="radio" name="pf" value="urbanist"> Urbanist</label>
-  </fieldset>
-  <fieldset><legend>Grosor de títulos y menú</legend>
-    <label><input type="radio" name="pp" value="700"> Negrita (700, la actual)</label>
-    <label><input type="radio" name="pp" value="600"> Seminegrita (600)</label>
-    <label><input type="radio" name="pp" value="500"> Media (500)</label>
-  </fieldset>
-  <fieldset><legend>Grosor del texto</legend>
-    <label><input type="radio" name="pt" value="400"> Normal (400, el actual)</label>
-    <label><input type="radio" name="pt" value="300"> Fino (300)</label>
-  </fieldset>
-</div>
-<button class="probador-abrir" type="button" id="probador-abrir" hidden>Probar fuentes</button>
-<script>
-{ const H=document.documentElement,K='probador-fuentes',d=Object.assign({pf:'outfit',pp:'700',pt:'400'},JSON.parse(localStorage.getItem(K)||'{}'));
-  const ap=()=>{H.dataset.fuente=d.pf;H.dataset.peso=d.pp;H.dataset.texto=d.pt;localStorage.setItem(K,JSON.stringify(d));};
-  for(const n of ['pf','pp','pt']){const i=document.querySelector(`.probador input[name="${n}"][value="${d[n]}"]`);if(i)i.checked=true;}
-  document.getElementById('probador').addEventListener('change',e=>{d[e.target.name]=e.target.value;ap();});
-  const pr=document.getElementById('probador'),ab=document.getElementById('probador-abrir');
-  document.getElementById('probador-cerrar').addEventListener('click',()=>{pr.hidden=true;ab.hidden=false;ab.focus();});
-  ab.addEventListener('click',()=>{pr.hidden=false;ab.hidden=true;});
-  ap();
-}
 </script>
 </body>
 </html>

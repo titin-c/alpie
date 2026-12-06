@@ -1489,3 +1489,9 @@ feeds"). Amazon sin API nunca entra (no hay precio).
   ofertas tardan 30 días en aparecer).
 - C) Oferta = solo nuestro historial (bajada sobre el precio más bajo que hemos visto en 30 días), sin
   usar el precio anterior del feed. Lo más fiable, pero aparecen muy pocas ofertas.
+
+### Respuesta del usuario a T1 (06-12-2026)
+
+"t1 b" → Oferta = precio anterior que da la tienda en el feed **y** nuestro historial confirma un
+precio más alto en esa tienda durante los 30 días anteriores, con descuento mínimo del 10 % (cifra
+propuesta, ajustable). Obliga a guardar el historial de precios desde la primera importación.
