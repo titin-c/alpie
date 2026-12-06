@@ -348,8 +348,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       las que muestran marcas o personas reconocibles (sobre todo 120, niñas y niños con logos y
       patrocinador, y 103, nombre del balón). Detalle en docs/pipeline/fotos/LEEME.md. Origen:
       selección de fotos del 06-12-2026.
-- [ ] Favicon: el balón de Phosphor; a 16 px el grosor Light no se lee. Provisional en Bold solo
-      para el favicon hasta que el usuario elija (Light, Regular o Bold). Origen: design system v2.
+- [x] Favicon: el balón de Phosphor en grosor Light, elegido por el usuario (06-12-2026). Origen: design system v2.
 - [ ] Usuario (paso 8 v4, 06-12-2026): bloques oscuros seguidos en la portada (temporada con foto →
       "Por tipo de producto" con foto → "Ideas por edad" en negro, y "Cómo elegimos" antes del pie
       negro). Hoy los separa un hueco blanco. A) Dejarlo así (recomendada); B) "Por tipo de

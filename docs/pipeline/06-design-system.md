@@ -676,7 +676,7 @@ Segunda ronda (06-12-2026):
 | Tema | Respuesta | Qué cambia |
 | --- | --- | --- |
 | Juego de iconos (pregunta 3) | A, Phosphor Light | Se mantiene Phosphor (MIT) en su grosor Light, en negro, sin tritono. Comparativa: `06-iconos-v2-comparativa.html` |
-| Favicon (pregunta 11) | "Un balón, el icono mismo" | Favicon = icono `soccer-ball` de Phosphor. A 16 px el grosor Light se pierde: comprobar y, si hace falta, usar el mismo icono en Regular o Bold solo para el favicon (**por confirmar con el usuario viéndolo**) |
+| Favicon (pregunta 11) | "Un balón, el icono mismo" | Favicon = icono `soccer-ball` de Phosphor. A 16 px el grosor Light se pierde: comprobar y, si hace falta, usar el mismo icono en Regular o Bold solo para el favicon. **Usuario, 06-12-2026, viendo los tres a 16/32/48 px: "fino" → Light** |
 | Estilo de fotos | "El estilo de la 10, 11 y 12 me gusta más; la 31 puede valer; las primeras (estadios) no; que salgan mujeres y niñas; que muestren acción" | Fotos de acción en el campo, nítidas y con movimiento (como las paradas de portero 10-12 de la primera tanda), con presencia de jugadoras y niñas; nada de estadios vacíos ni posados. Candidatas en `docs/data/fotos-unsplash-tanda1.json` y `-tanda2.json` |
 
 ---
