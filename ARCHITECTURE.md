@@ -12,6 +12,9 @@ aquí antes de crearlo (dev-agent no decide la estructura por su cuenta).
   `09-architecture.md`. Las carpetas y archivos los crea dev-agent; este documento no crea código.
 - Actualizado el 06-12-2026 (tarde): rutas con catálogo y contenido separados (`/guias/{slug}/`) y
   dónde se generan los datos estructurados (03-seo-strategy v2, §7.1, §7.6 y §7.8).
+- Actualizado el 06-12-2026 (noche): secciones de catálogo por marca, ofertas y más vendidos, filtros
+  propios de cada tipo de producto y modelo de producto como dato (03-seo-strategy v2.1;
+  09-architecture v1.3, §12).
 - Prevalencia: `CLAUDE.md` manda sobre este documento en producto y reglas del equipo; este
   documento manda en organización del código.
 
@@ -55,7 +58,8 @@ el primer archivo que va dentro, no antes.
 │   │       │   │   ├── layout.tsx            <html lang>, fuente, SiteHeader y SiteFooter
 │   │       │   │   ├── page.tsx              portada  →  /
 │   │       │   │   ├── [...path]/            CATÁLOGO y páginas de servicio, resueltos por la base de datos: hubs, filtros fijos
-│   │       │   │   │                         (1 o 2 segmentos), "Cómo elegimos" y legales  →  /botas-de-futbol/, /botas-de-futbol/ninos/
+│   │       │   │   │                         (1 o 2 segmentos), secciones de marca, ofertas y más vendidos (1 segmento),
+│   │       │   │   │                         "Cómo elegimos" y legales  →  /botas-de-futbol/, /botas-de-futbol/ninos/, /nike/, /ofertas/
 │   │       │   │   ├── guides/               CONTENIDO (03 §7.1 v2): una sola carpeta pública, sin subcarpetas
 │   │       │   │   │   ├── page.tsx          índice de todo el contenido  →  /guias/
 │   │       │   │   │   └── [slug]/           guía, lista, landing, regalos, jugador, página sobre marca o producto  →  /guias/{slug}/
@@ -282,9 +286,11 @@ apps/panel ┼─►  @repo/ui ─► @repo/brand
 | Importador | `packages/importer/`; lo lanza la tarea programada de Vercel en `apps/panel/src/app/api/cron/import/` | Decidido en el paso 9 (P2 = A). La lógica no depende de quién la lance (§4.5) |
 | Contenido editorial (guías, textos de hub y colección, legales, títulos SEO) | Base de datos: la página y su ruta por idioma en `pages` y `page_translations`; textos, campos SEO y bloques en **revisiones** (`content_revisions`) | Una revisión publicada y otra en curso por página e idioma; se aprueba en el panel y se traduce por idioma (03 §7.5, 09b §5.1) |
 | Tipos de página, bloques permitidos, secciones fijas con candado y comprobaciones | `packages/core/src/content/` (en código, versionado; no en una tabla) | Las usan el panel (editar), la web (pintar) y el agente (escribir); una sola definición |
+| **Oferta** (qué producto está "de oferta") | Vista SQL `offer_deal_status` (como el precio válido), sobre `offers.list_price_cents` y `offer_price_history` | Una sola regla para `/ofertas/`, `/{hub}/ofertas/`, filtros y fichas; la regla exacta depende de la pregunta T1 de 03 |
+| **Filtros por tipo de producto** (03 §7.2, v2.1) | Definición en `attribute_definitions` (`filterable`, heredado por el tipo hijo); construcción del panel de filtros en `packages/core/src/product-query/` | En listados que mezclan tipos (`/nike/`, `/ofertas/`, `/mas-vendidos/`, búsqueda), primero "Categoría"; al elegirla aparecen los filtros de ese tipo. Añadir un tipo o un atributo no exige programar (R-MODELO) |
 | Consultas guardadas ("Selecciones") | Definición en la tabla `product_queries`; forma y validación en `packages/core/src/product-query/`; ejecución en `packages/db/src/queries/` | La consulta pasa por la vista de precio válido: un bloque nunca muestra lo que una lista no contaría |
 | Indexable o no, con motivo | Vista SQL `page_indexability` | Se calcula con las reglas de 03 §7.3; no hay casilla editable (09b §5.2) |
-| Posts y todo el contenido | Tipos de página de contenido (`guide`, `collection`, `gift`, `player`), todos en `/guias/{slug}/`, sin subcarpetas; el catálogo (`hub`, `subcategory`) en `/{categoria}/…` | 09b (P5 = A) y decisión del usuario del 06-12-2026 (03 §7.1 v2). La sección (`catalog` / `content` / `product`) se deriva del tipo (`pages.section`) |
+| Posts y todo el contenido | Tipos de página de contenido (`guide`, `collection`, `gift`, `player`), todos en `/guias/{slug}/`, sin subcarpetas (también las guías con consulta de un modelo o balón oficial); el catálogo (`hub`, `subcategory`, y las secciones `brand`, `deals`, `bestsellers`) en `/{categoria}/…` o en la raíz | 09b (P5 = A) y decisión del usuario del 06-12-2026 (03 §7.1 v2). La sección (`catalog` / `content` / `product`) se deriva del tipo (`pages.section`) |
 | Datos estructurados (JSON-LD) | `apps/web/src/lib/seo/json-ld/`, un constructor por tipo de página; las migas en `lib/seo/breadcrumbs.ts` | Reglas y tabla por tipo en 03 §7.6. Una sola fuente por dato: reciben lo mismo que la plantilla pinta (revisión publicada, consulta, `offer_price_status`); marca y firma desde `@repo/brand` |
 | Textos de interfaz ("Compartir", "Respuesta corta", errores) | `apps/*/messages/{idioma}.json` | Fuera del código y traducibles |
 | Marca (nombre, dominio por defecto, firma, perfiles, titular, frase de Amazon) | `packages/brand/src/brand.ts` | R-MARCA: un único sitio; el usuario decidió que no se cambia desde el panel (paso 5, Q3). Los textos usan `{brand}` |
@@ -454,9 +460,12 @@ queda aplazado (`docs/PENDIENTES.md` §15).
   Descartada una solución propia: repetiría lo mismo con más código que mantener.
 - **Tres resolutores, uno por sección** (03 §7.1 v2, decisión del usuario del 06-12-2026: catálogo y
   contenido separados en la URL):
-  - `[...path]` → **catálogo** (hubs y filtros fijos, 1 o 2 segmentos) y páginas de servicio. Busca la
-    ruta pública en `page_translations` y elige la plantilla según el tipo (`hub`, `subcategory`,
-    `static`). Si la ruta no es de esos tipos, 404.
+  - `[...path]` → **catálogo** (hubs y filtros fijos, 1 o 2 segmentos; secciones transversales de marca,
+    ofertas y más vendidos, 1 segmento) y páginas de servicio. Busca la ruta pública en
+    `page_translations` y elige la plantilla según el tipo (`hub`, `subcategory`, `brand`, `deals`,
+    `bestsellers`, `static`). Si la ruta no es de esos tipos, 404. Si llega un parámetro que equivale
+    exactamente a una URL fija (`/nike/?categoria=botas` → `/botas-de-futbol/nike/`), la página lleva
+    `canonical` a esa URL (03 §7.2).
   - `guides/[slug]` → **contenido**, en `/guias/{slug}/` (sin subcarpetas). Busca `guias/{slug}` del
     idioma y elige la plantilla según el tipo (`guide`, `collection`, `gift`, `player`). `guides/page.tsx`
     es el índice `/guias/`.
@@ -472,9 +481,11 @@ queda aplazado (`docs/PENDIENTES.md` §15).
   next-intl traduce la URL pública a la carpeta interna (`/ca/guies/x/` → `guides/[slug]`).
 - **Slugs reservados** (tabla `reserved_slugs`, pantalla `settings/reserved-slugs/` del panel): en la
   raíz, `guias`, `producto`, los hubs, las rutas fijas (`buscar`, `comparar`, `ir`, `encuentra-tu-bota`,
-  `mi-lista`, `seleccion`, `mi-cuenta`, `api`, `carrito`, `pedido`), las páginas de servicio y legales y
-  las entradas de portada, cada uno en su forma por idioma; bajo cada hub, los segmentos de sus filtros
-  fijos. Dentro de `/guias/`, el slug es único por idioma para todos los tipos de contenido. Las rutas
+  `mi-lista`, `seleccion`, `mi-cuenta`, `api`, `carrito`, `pedido`), las páginas de servicio y legales,
+  las secciones transversales (`ofertas`, `mas-vendidos`, `marcas`), los slugs de las marcas con sección
+  (`brands.has_section`) y las entradas de portada, cada uno en su forma por idioma; bajo cada hub, los
+  segmentos de sus filtros fijos y `ofertas`. Una marca nueva no puede tener el slug de un hub ni al
+  revés (comprobación en la base de datos). Dentro de `/guias/`, el slug es único por idioma para todos los tipos de contenido. Las rutas
   fijas de la app tienen prioridad sobre `[...path]`.
 - **Migas**: en catálogo y fichas siguen las categorías (categoría principal en las fichas); en
   contenido, la cadena de página padre (`pages.parent_page_id`), aunque no coincida con la URL
@@ -483,8 +494,8 @@ queda aplazado (`docs/PENDIENTES.md` §15).
   compartida, solo lectura), `/encuentra-tu-bota/resultado/?…` (respuestas en la URL) y
   `/comparar/?ids=…`. Todas `noindex, follow` y con imagen para compartir generada sin precios.
   `/mi-cuenta/` es fase 2: su carpeta no se crea ahora.
-- Sitemaps hijos, uno por sección (03 §7.8): `sitemap-catalog.xml` (portada, hubs, filtros fijos y
-  páginas de servicio indexables), `sitemap-content.xml` (`/guias/`) y `sitemap-products-{n}.xml`
+- Sitemaps hijos, uno por sección (03 §7.8): `sitemap-catalog.xml` (portada, hubs, filtros fijos,
+  secciones de marca y `/ofertas/` indexables, y páginas de servicio indexables; `/mas-vendidos/` no), `sitemap-content.xml` (`/guias/`) y `sitemap-products-{n}.xml`
   (cada 10.000); al abrir un idioma, los mismos con sufijo (`sitemap-content-ca.xml`). Nombres en
   inglés: el nombre de un sitemap no influye en el SEO.
 

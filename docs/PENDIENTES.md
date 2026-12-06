@@ -65,9 +65,15 @@ desde QA temprano, paso 5).
 
 ## 5. SEO: páginas de segunda tanda (P2)
 
-- [ ] Botas: hombre; por marca (Nike, adidas, Puma, New Balance, Joma); por línea (Predator,
-      Mercurial, Phantom, F50, Copa, Future); ofertas/outlet; más jugadores (Messi, Cristiano,
-      Vinicius, Pedri, Haaland, Neymar, Griezmann).
+- [ ] Botas: hombre; por marca (`/botas-de-futbol/{nike, adidas, puma, new-balance, under-armour,
+      joma}/`); guías de modelo con consulta (`/guias/adidas-predator/`, `nike-mercurial`,
+      `nike-phantom`, `nike-tiempo`, `adidas-f50`, `adidas-copa`, `puma-future`); ofertas
+      (`/botas-de-futbol/ofertas/`); más jugadores (Messi, Cristiano, Vinicius, Pedri, Haaland, Neymar,
+      Griezmann).
+- [ ] Secciones de catálogo (v2.1, 06-12-2026): marcas (`/nike/`, `/adidas/`, `/puma/`,
+      `/new-balance/`, `/joma/`), `/ofertas/` y `/mas-vendidos/` (esta, solo con fuente válida); y
+      combinaciones `/zapatillas-futbol-sala/{adidas, joma, ofertas}/`, `/guantes-de-portero/ofertas/`.
+      Origen: 03-seo-strategy §3.1.1.
 - [ ] Zapatillas de sala: hombre, baratas.
 - [ ] Balones: personalizados, baratos.
 - [ ] Guantes de portero baratos.
@@ -84,6 +90,12 @@ Origen: SEO sección 3 (detalle de URL, palabra clave y volumen en docs/pipeline
 
 - [ ] Botas de tacos de aluminio, para porteros, para pie ancho (solo con datos de horma con fuente).
 - [ ] Balones de clubes (Real Madrid y otros).
+- [ ] Combinaciones marca × categoría con búsqueda de rango 500, cuando tengan 6 o más productos:
+      `/zapatillas-futbol-sala/puma/`, `/balones-de-futbol/{adidas, nike, puma}/`,
+      `/guantes-de-portero/{adidas, nike, puma}/`, `/espinilleras/{nike, adidas}/`; y
+      `/camisetas-de-futbol/ofertas/` (solo con tiendas de producto legítimo). Origen: 03 §3.1.1.
+- [ ] Guantes adidas Predator ("guantes adidas predator", rango 5.000): decidir página cuando exista
+      `/guantes-de-portero/adidas/`; hoy la guía de botas Predator enlaza a los guantes. Origen: 03 §13.
 - [ ] Regalos para mujer.
 - [ ] Bolsas para botas.
 - [ ] Camisetas retro (solo con tiendas con licencia) y camisetas baratas (solo con producto
@@ -461,7 +473,8 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       /guias/{slug}/): aplicado el 06-12-2026 en docs/pipeline/03-seo-strategy.md v2 (§3, §6 C18, §7.1,
       §7.6, §7.7, §7.8 y tabla de cambios en §12), ARCHITECTURE.md (§2, §4.3, §4.6, §5.3, §6) y
       docs/pipeline/09-architecture.md v1.2 (§6 y §11). Origen: usuario, 06-12-2026, tras el paso 9.
-- [ ] Usuario: responder las preguntas U1-U6 de URLs ("Preguntas (URLs)", al final de
+- [x] Usuario: responder las preguntas U1-U6 de URLs (respondidas el 06-12-2026 en dos vueltas; aplicado
+      en 03-seo-strategy v2.1, 09-architecture v1.3 y ARCHITECTURE.md) ("Preguntas (URLs)", al final de
       docs/pipeline/03-seo-strategy.md): página principal de regalos; páginas de "baratas"; "ofertas" y
       "más vendidas"; líneas de botas y balones de competición; páginas de jugador; calendario de
       adviento. Hasta entonces las tablas muestran la opción recomendada marcada [PENDIENTE Un].
@@ -474,5 +487,22 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       sesión (sin acceso de red). Origen: seo-agent, 06-12-2026, datos estructurados v2.
 - [ ] Revisión nativa de los prefijos de carpeta en gallego y euskera (`/gl/guias/`, `/eu/gidak/`,
       `/gl/produto/`, `/eu/produktua/`) antes de abrir cada idioma. Origen: 03-seo-strategy §7.5 v2.
-- [ ] Si U4 = A: añadir al modelo de datos los atributos "línea" (botas) y "competición oficial"
-      (balones), con fuente, para que esas páginas de catálogo se rellenen solas. Origen: 03 U4.
+- [x] ~~Si U4 = A: atributos "línea" y "competición oficial"~~: U4 no fue A. Sustituido por la tabla
+      `product_models` (filtro "Modelo" no indexable y guías de modelo con consulta), 09-architecture
+      v1.3. Origen: 03 U4 y segunda vuelta.
+- [ ] Usuario: responder la pregunta T1 de URLs ("Preguntas (URLs, tercera vuelta)", al final de
+      docs/pipeline/03-seo-strategy.md): qué cuenta como "oferta" (precio anterior del feed, historial
+      propio de 30 días o los dos) y descuento mínimo. Hasta entonces `/ofertas/` no tiene listado.
+      Origen: seo-agent, 06-12-2026.
+- [ ] Revisión legal: si como afiliados nos aplica la regla europea de anunciar rebajas con el precio
+      más bajo de los 30 días anteriores, y qué texto acompaña al "precio anterior". Origen: 03 T1.
+- [ ] dev-agent: guardar el historial de precios (`offer_price_history`) desde la primera importación,
+      aunque T1 no esté respondida. Origen: 09-architecture v1.3 §6.2.
+- [ ] Tener la fuente válida de "más vendidos" (orden de fuentes ya fijado en 05-qa-early, E-10 y
+      QA-07) para `/mas-vendidos/` y `/guias/botas-de-futbol-mas-vendidas/`; hasta entonces no se
+      publican (CLAUDE.md). Origen: 03 §3.1.1.
+- [ ] ux-agent / ui-agent: encajar en la cabecera las entradas nuevas del menú "Marcas" (desplegable) y
+      "Ofertas" (11 entradas en total) y el filtro "Categoría" con filtros por tipo en las secciones
+      transversales. Origen: 03 §7.7 v2.1.
+- [ ] seo-agent: revisar la SERP de "nike fútbol", "adidas fútbol" y "outlet fútbol" (posibles
+      navegacionales) antes de redactar `/nike/`, `/adidas/` y `/ofertas/`. Origen: 03 §13.
