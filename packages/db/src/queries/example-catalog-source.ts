@@ -16,6 +16,7 @@ import type {
   ProductSummary,
   SummaryPrice,
 } from './catalog-types';
+import { LISTING_PAGE_SIZE, runListingQuery } from '@repo/core/product-query/listing-query';
 import type { SizeKind } from '@repo/core/types/product';
 
 const HOUR = 3_600_000;
@@ -35,6 +36,8 @@ type ExampleProduct = {
   tags: string[];
   price: 'checked' | 'may_have_changed' | 'amazon';
   filterValues?: Record<string, string[]>;
+  /** Tallas que tienen las tiendas (de ejemplo, como el boceto: 30-35). Sin ellas: "la tienda no nos la da". */
+  sizes?: string[];
 };
 
 const products: Record<string, ExampleProduct> = {
@@ -45,6 +48,7 @@ const products: Record<string, ExampleProduct> = {
     typeLabel: 'Botas',
     sizeKind: 'must_know',
     tags: ['Césped artificial (AG)'],
+    sizes: ['30', '31', '32', '34', '35'],
     price: 'checked',
     filterValues: { surface: ['ag'], closure: ['laceless'], audience: ['girl', 'boy'] },
   },
@@ -55,6 +59,7 @@ const products: Record<string, ExampleProduct> = {
     typeLabel: 'Botas',
     sizeKind: 'must_know',
     tags: ['Hierba natural (FG)'],
+    sizes: ['31', '32', '33', '34', '35'],
     price: 'may_have_changed',
     filterValues: { surface: ['fg'], closure: ['laces'], audience: ['girl', 'boy'] },
   },
@@ -65,6 +70,7 @@ const products: Record<string, ExampleProduct> = {
     typeLabel: 'Botas',
     sizeKind: 'must_know',
     tags: ['Césped artificial (AG)'],
+    sizes: ['30', '31', '32', '33'],
     price: 'amazon',
     filterValues: { surface: ['ag'], closure: ['velcro'], audience: ['girl', 'boy'] },
   },
@@ -75,6 +81,7 @@ const products: Record<string, ExampleProduct> = {
     typeLabel: 'Botas',
     sizeKind: 'must_know',
     tags: ['Tierra (TF)'],
+    sizes: ['32', '33', '34', '35'],
     price: 'checked',
     filterValues: { surface: ['tf'], closure: ['laces'], audience: ['girl', 'boy'] },
   },
@@ -85,6 +92,7 @@ const products: Record<string, ExampleProduct> = {
     typeLabel: 'Botas',
     sizeKind: 'must_know',
     tags: ['Césped artificial (AG)'],
+    sizes: ['30', '31', '32', '33', '34', '35'],
     price: 'checked',
     filterValues: { surface: ['ag'], closure: ['laces'], audience: ['girl', 'boy'] },
   },
@@ -95,7 +103,9 @@ const products: Record<string, ExampleProduct> = {
     typeLabel: 'Botas',
     sizeKind: 'must_know',
     tags: ['Césped artificial (AG)'],
+    sizes: ['38', '39', '40', '41', '42'],
     price: 'checked',
+    filterValues: { surface: ['ag'], closure: ['laceless'], audience: ['adult'] },
   },
   vb: {
     slug: 'ejemplo-bota-tacos-modelo-a-fg',
@@ -104,7 +114,9 @@ const products: Record<string, ExampleProduct> = {
     typeLabel: 'Botas',
     sizeKind: 'must_know',
     tags: ['Hierba natural (FG)'],
+    sizes: ['39', '40', '41', '42', '43'],
     price: 'checked',
+    filterValues: { surface: ['fg'], closure: ['laces'], audience: ['adult'] },
   },
   vc: {
     slug: 'ejemplo-zapatilla-futbol-sala-modelo-a',
@@ -153,6 +165,44 @@ const products: Record<string, ExampleProduct> = {
   },
 };
 
+// Más botas de ejemplo para el hub /botas-de-futbol/: pasa de 24 y así se prueba la dirección de
+// resultados ("Ver más" y filtros pedidos al servidor). Mismos textos genéricos que las de arriba.
+const extraBootLetters = 'FGHIJKLMNOPQRSTUVWXYZ'.split('');
+const extraSurfaces = [
+  ['ag', 'Césped artificial (AG)'],
+  ['fg', 'Hierba natural (FG)'],
+  ['tf', 'Tierra (TF)'],
+] as const;
+const extraClosures = ['laces', 'laceless', 'laces', 'velcro'] as const;
+const extraReasons = [
+  'Suela para hierba natural, con cordones.',
+  'Multitacos para tierra y moqueta.',
+  'Ligera para quien empieza.',
+];
+const extraPrices = ['checked', 'checked', 'may_have_changed', 'amazon'] as const;
+const adultSizes = ['38', '39', '40', '41', '42', '43', '44'];
+extraBootLetters.forEach((letter, i) => {
+  const [surface, surfaceLabel] = extraSurfaces[i % extraSurfaces.length]!;
+  products[`boot-${letter.toLowerCase()}`] = {
+    slug: `ejemplo-bota-futbol-adulto-modelo-${letter.toLowerCase()}`,
+    name: `Bota de fútbol de adulto, modelo ${letter}`,
+    reason: extraReasons[i % extraReasons.length]!,
+    typeLabel: 'Botas',
+    sizeKind: 'must_know',
+    tags: [surfaceLabel],
+    sizes: adultSizes.filter((_, s) => (s + i) % 3 !== 0),
+    price: extraPrices[i % extraPrices.length]!,
+    filterValues: {
+      surface: [surface],
+      closure: [extraClosures[i % extraClosures.length]!],
+      audience: ['adult'],
+    },
+  };
+});
+
+/** Tramos del filtro "Precio máximo" (en euros). */
+const PRICE_TIERS = ['30', '50', '100'];
+
 function summaryPrice(kind: ExampleProduct['price']): SummaryPrice {
   if (kind === 'amazon') return { kind: 'amazon' };
   return {
@@ -163,20 +213,37 @@ function summaryPrice(kind: ExampleProduct['price']): SummaryPrice {
   };
 }
 
+/** Tipo de producto de ejemplo (en la base de datos, `product_types.id`). */
+const typeIdOf = (typeLabel: string) =>
+  `example-type-${typeLabel
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')}`;
+
 function summary(key: string): ProductSummary {
   const p = products[key];
   if (!p) throw new Error(`Producto de ejemplo desconocido: ${key}`);
+  const price = summaryPrice(p.price);
   return {
     id: `example-${key}`,
     slug: p.slug,
     name: p.name,
     reason: p.reason,
     typeLabel: p.typeLabel,
+    typeId: typeIdOf(p.typeLabel),
     sizeKind: p.sizeKind,
     tags: p.tags,
     image: null,
-    price: summaryPrice(p.price),
-    filterValues: p.filterValues ?? {},
+    price,
+    filterValues: {
+      ...p.filterValues,
+      ...(p.sizes ? { size: p.sizes } : {}),
+      // Como lo calcularía la fuente real: tramos que cumple el "desde" válido (Amazon sin cifra, ninguno).
+      ...(price.kind === 'from'
+        ? { maxPrice: PRICE_TIERS.filter((tier) => price.fromCents <= Number(tier) * 100) }
+        : {}),
+    },
     isExample: true,
   };
 }
@@ -359,13 +426,28 @@ function countOptions(
   filterKey: string,
   options: { value: string; label: string }[],
 ) {
+  const items = keys.map(summary);
   return options.map((o) => ({
     ...o,
-    count: keys.filter((k) => products[k]?.filterValues?.[filterKey]?.includes(o.value)).length,
+    count: items.filter((p) => p.filterValues[filterKey]?.includes(o.value)).length,
   }));
 }
 
+/** Opciones de talla: las que tiene alguna bota de la página, en orden numérico. */
+function sizeOptions(keys: string[]) {
+  const sizes = [...new Set(keys.flatMap((k) => products[k]?.sizes ?? []))].sort(
+    (a, b) => Number(a) - Number(b),
+  );
+  return sizes.map((size) => ({ value: size, label: size }));
+}
+
 const kidsBoots = ['a', 'b', 'c', 'd', 'e'];
+const allBoots = [
+  ...kidsBoots,
+  'va',
+  'vb',
+  ...extraBootLetters.map((l) => `boot-${l.toLowerCase()}`),
+];
 
 const bootFilters = (keys: string[]): FilterGroup[] => [
   {
@@ -393,6 +475,19 @@ const bootFilters = (keys: string[]): FilterGroup[] => [
       { value: 'laceless', label: 'Sin cordones' },
     ]),
   },
+  // Orden del boceto: campo, cierre, precio máximo, para quién y talla.
+  {
+    key: 'maxPrice',
+    param: 'precio',
+    label: 'Precio máximo',
+    control: 'radio',
+    options: countOptions(
+      keys,
+      'maxPrice',
+      PRICE_TIERS.map((tier) => ({ value: tier, label: `Hasta ${tier} €` })),
+    ),
+    note: 'Las botas sin precio en nuestra web (por ejemplo, las de Amazon) no aparecen al filtrar por precio.',
+  },
   {
     key: 'audience',
     param: 'publico',
@@ -401,7 +496,16 @@ const bootFilters = (keys: string[]): FilterGroup[] => [
     options: countOptions(keys, 'audience', [
       { value: 'girl', label: 'Niña (incluye unisex)' },
       { value: 'boy', label: 'Niño (incluye unisex)' },
-    ]),
+      { value: 'adult', label: 'Adulto' },
+    ]).filter((o) => o.count > 0),
+  },
+  {
+    key: 'size',
+    param: 'talla',
+    label: 'Talla',
+    labelNote: 'solo si la tienda nos la da',
+    control: 'size',
+    options: countOptions(keys, 'size', sizeOptions(keys)),
   },
 ];
 
@@ -451,6 +555,16 @@ const bootsRelated: CollectionLinkData[] = [
   ),
 ];
 
+/** Productos de una página de catálogo: la primera página, el total y sus filtros. */
+const listingKeys: Record<string, string[]> = {};
+function listing(keys: string[]) {
+  return {
+    products: keys.slice(0, LISTING_PAGE_SIZE).map(summary),
+    productCount: keys.length,
+    filters: bootFilters(keys),
+  };
+}
+
 const bootsHubCrumb = { label: 'Botas de fútbol', href: catalog('botas-de-futbol') };
 const home = { label: 'Inicio', href: { kind: 'home' } as Href };
 
@@ -470,8 +584,7 @@ const catalogPages: Record<string, CatalogPageData> = {
     h1: 'Botas de fútbol',
     breadcrumbs: [home, bootsHubCrumb],
     productNoun: { singular: 'bota', plural: 'botas' },
-    products: kidsBoots.map(summary),
-    filters: bootFilters(kidsBoots),
+    ...listing(allBoots),
     finderCta: true,
     shortAnswer: bootsShortAnswer,
     shortAnswerIsExample: true,
@@ -498,8 +611,7 @@ const catalogPages: Record<string, CatalogPageData> = {
       { label: 'Para niños y niñas', href: catalog('botas-de-futbol', 'ninos') },
     ],
     productNoun: { singular: 'bota', plural: 'botas' },
-    products: kidsBoots.map(summary),
-    filters: bootFilters(kidsBoots),
+    ...listing(kidsBoots),
     finderCta: true,
     shortAnswer: bootsShortAnswer,
     shortAnswerIsExample: true,
@@ -509,6 +621,9 @@ const catalogPages: Record<string, CatalogPageData> = {
     faqIsExample: true,
   },
 };
+
+listingKeys['botas-de-futbol'] = allBoots;
+listingKeys['botas-de-futbol/ninos'] = kidsBoots;
 
 // --- Fichas --------------------------------------------------------------------------------
 
@@ -685,6 +800,12 @@ export const exampleCatalogSource: CatalogSource = {
   },
   async getCatalogPage(_locale, path) {
     return catalogPages[path.join('/')] ?? null;
+  },
+  async queryCatalogListing(_locale, path, query) {
+    const page = catalogPages[path.join('/')];
+    const keys = listingKeys[path.join('/')];
+    if (!page || !keys) return null;
+    return runListingQuery(keys.map(summary), page.filters, query);
   },
   async listPrebuiltCatalogPaths() {
     return Object.values(catalogPages).map((p) => p.path);

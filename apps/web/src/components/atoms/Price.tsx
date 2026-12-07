@@ -1,4 +1,4 @@
-import { getLocale, getTranslations } from 'next-intl/server';
+import { useLocale, useTranslations } from 'next-intl';
 import type { SummaryPrice } from '@repo/db/catalog-types';
 import { cx } from '@repo/ui/cx';
 import { formatPriceCents } from '@/lib/format/price';
@@ -14,11 +14,12 @@ type PriceProps = {
 /**
  * Precio de un producto en listas (06 §7.2 Precio): "Desde X €" + comprobación, 15 px 600 con
  * cifras tabulares; sin cifra (Amazon sin API): "Precio: consúltalo en Amazon" (14 px 500).
- * Solo precios válidos: el estado viene ya calculado (product_price_summary).
+ * Solo precios válidos: el estado viene ya calculado (product_price_summary). Sin directiva: sirve
+ * en el servidor y en las filas que pinta el navegador.
  */
-export async function Price({ price, isExample, className }: PriceProps) {
-  const t = await getTranslations('Price');
-  const locale = await getLocale();
+export function Price({ price, isExample, className }: PriceProps) {
+  const t = useTranslations('Price');
+  const locale = useLocale();
   if (price.kind === 'none') return null;
   if (price.kind === 'amazon') {
     return <p className={cx('m-0 text-sm font-medium', className)}>{t('amazonNoFigure')}</p>;

@@ -76,3 +76,57 @@ test.describe('listado /botas-de-futbol/ninos/', () => {
     expect(json).not.toMatch(/"price"|lowPrice/);
   });
 });
+
+test.describe('hub /botas-de-futbol/ (más de 24: resultados pedidos al servidor)', () => {
+  const HUB = '/botas-de-futbol/';
+
+  test('trae 24; "Ver más" pide la siguiente tanda y lleva el foco a la primera nueva', async ({
+    page,
+  }) => {
+    await page.goto(HUB);
+    await expect(page.locator('article')).toHaveCount(24);
+    const counter = await page.getByRole('status').first().textContent();
+    const total = Number(counter!.match(/(\d+) botas/)![1]);
+    expect(total).toBeGreaterThan(24);
+    const request = page.waitForRequest((r) =>
+      r.url().includes('/api/listing/es/botas-de-futbol/'),
+    );
+    await page.getByRole('button', { name: 'Ver más botas' }).click();
+    expect((await request).url()).toContain('desde=24');
+    await expect(page.locator('article')).toHaveCount(total);
+    await expect(page.locator('article').nth(24).getByRole('link')).toBeFocused();
+  });
+
+  test('filtrar pide los resultados al servidor; la URL lleva noindex y el canonical no cambia', async ({
+    page,
+  }) => {
+    await page.goto(HUB);
+    await page.getByRole('button', { name: 'Filtrar' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Filtrar' });
+    await dialog.getByRole('checkbox', { name: /Velcro/ }).check();
+    const apply = dialog.getByRole('button', { name: /^Ver \d+ botas?$/ });
+    await expect(apply).not.toHaveText('Ver 28 botas');
+    const n = Number((await apply.textContent())!.match(/\d+/)![0]);
+    await apply.click();
+    await expect(page).toHaveURL(/\?cierre=velcro$/);
+    await expect(page.locator('article')).toHaveCount(n);
+    const response = await page.request.get(`${HUB}?cierre=velcro`);
+    expect(response.headers()['x-robots-tag']).toBe('noindex, follow');
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      /\/botas-de-futbol\/$/,
+    );
+  });
+
+  test('la dirección de resultados: JSON en caché, noindex y 404 si la ruta no existe', async ({
+    request,
+  }) => {
+    const ok = await request.get('/api/listing/es/botas-de-futbol/?talla=40&limite=24');
+    expect(ok.status()).toBe(200);
+    expect(ok.headers()['cache-control']).toContain('s-maxage=3600');
+    expect(ok.headers()['x-robots-tag']).toBe('noindex, nofollow');
+    const body = await ok.json();
+    for (const item of body.items) expect(item.filterValues.size).toContain('40');
+    expect((await request.get('/api/listing/es/no-existe/')).status()).toBe(404);
+  });
+});

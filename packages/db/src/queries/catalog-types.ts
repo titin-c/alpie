@@ -4,6 +4,7 @@
 // ("Filtrar", "Ver en la tienda"), de messages/*.json de cada app.
 import type { OfferAvailability, PriceStatus } from '@repo/core/types/offer';
 import type { PageKind } from '@repo/core/types/page';
+import type { ListingResult } from '@repo/core/product-query/listing-query';
 import type { SizeKind } from '@repo/core/types/product';
 
 export type Locale = 'es';
@@ -50,12 +51,18 @@ export type ProductSummary = {
   reason: string | null;
   /** Tipo en mayúsculas pequeñas para el hueco sin foto ("Botas"). */
   typeLabel: string;
+  /** Tipo de producto (`product_types.id`): solo se comparan productos del mismo tipo (CLAUDE.md). */
+  typeId: string;
   sizeKind: SizeKind;
   /** Etiquetas de atributo que se muestran ("Césped artificial (AG)"). */
   tags: string[];
   image: ProductImage | null;
   price: SummaryPrice;
-  /** Valores de atributo por clave de filtro (para filtrar en el listado). */
+  /**
+   * Valores por clave de filtro (para filtrar en el listado): atributos, tallas que tienen las
+   * tiendas (`size`) y tramos de precio que cumple el "desde" válido (`maxPrice`: "30", "50"…; sin
+   * precio válido, ninguno). Los calcula la fuente; el listado solo los compara.
+   */
   filterValues: Record<string, string[]>;
   /** Datos de ejemplo: se marcan con la etiqueta "Ejemplo" y nunca muestran una cifra. */
   isExample: boolean;
@@ -78,8 +85,8 @@ export type FilterGroup = {
   label: string;
   /** Texto entre paréntesis junto al nombre del grupo ("solo si la tienda nos la da"). */
   labelNote?: string;
-  /** checkbox: varias a la vez; radio: una (precio máximo). */
-  control: 'checkbox' | 'radio';
+  /** checkbox: varias a la vez; radio: una (precio máximo); size: tallas en píldora, varias a la vez. */
+  control: 'checkbox' | 'radio' | 'size';
   options: FilterOption[];
   /** Nota bajo el grupo ("Las botas sin precio…"). */
   note?: string;
@@ -142,7 +149,10 @@ export type CatalogPageData = {
   breadcrumbs: Crumb[];
   /** Nombre del tipo para los textos del listado ("24 botas", "Ver más botas"). */
   productNoun: { singular: string; plural: string };
+  /** Primera página del listado (como mucho LISTING_PAGE_SIZE, en orden editorial). */
   products: ProductSummary[];
+  /** Productos de la categoría sin filtros. Si pasa de `products.length`, el resto se pide a la dirección de resultados. */
+  productCount: number;
   filters: FilterGroup[];
   /** Muestra el bloque "¿No sabes cuál elegir?" hacia el asistente (solo botas). */
   finderCta: boolean;
@@ -193,5 +203,8 @@ export type ProductPageData = {
   alsoIn: NavLink[];
   dateModified: string;
 };
+
+/** Resultado de un listado con filtros, orden y tanda (dirección de resultados). */
+export type CatalogListingResult = ListingResult<ProductSummary>;
 
 export type RedirectResult = { toPath: string; statusCode: 301 | 308 | 410 };

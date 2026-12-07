@@ -16,6 +16,7 @@ export const supabaseCatalogSource: CatalogSource = {
   getNavigation: async () => notReady(),
   getHomePage: async () => notReady(),
   getCatalogPage: async () => notReady(),
+  queryCatalogListing: async () => notReady(),
   listPrebuiltCatalogPaths: async () => notReady(),
   getProductPage: async () => notReady(),
   findRedirect: async () => notReady(),

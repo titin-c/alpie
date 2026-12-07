@@ -4,7 +4,10 @@ import { getCatalogSource } from '@repo/db/catalog';
 import type { CatalogPageData, ProductSummary } from '@repo/db/catalog-types';
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { LISTING_PAGE_SIZE, runListingQuery } from '@repo/core/product-query/listing-query';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resetListingResults } from '@/hooks/use-listing-results';
+import { parseBatch, parseState } from '@/lib/listing/filter-state';
 import { renderWithIntl } from '@/test/intl';
 import { ListingProducts } from './ListingProducts';
 
@@ -13,26 +16,30 @@ beforeAll(async () => {
   page = (await getCatalogSource().getCatalogPage('es', ['botas-de-futbol', 'ninos']))!;
 });
 
-function renderListing(products: ProductSummary[] = page.products) {
+function renderListing(
+  products: ProductSummary[] = page.products,
+  productCount = products.length,
+  groups = page.filters,
+) {
   return renderWithIntl(
     <ListingProducts
-      groups={page.filters}
+      groups={groups}
       products={products}
-      rows={products.map((p) => (
-        <p key={p.id} data-testid="row">
-          {p.name}
-        </p>
-      ))}
+      productCount={productCount}
+      resultsUrl="/api/listing/es/botas-de-futbol/"
       noun={page.productNoun}
       isExample={false}
-      exampleTag={null}
       shareTitle={page.h1}
       typeLabel="Botas"
     />,
   );
 }
 
-const rows = () => screen.queryAllByTestId('row').map((r) => r.textContent);
+/** Nombres de las filas pintadas (sin la etiqueta "Ejemplo" de los datos de ejemplo). */
+const rows = () =>
+  screen
+    .queryAllByRole('article', { hidden: true })
+    .map((r) => r.querySelector('h3')!.textContent!.replace(/^Ejemplo/, ''));
 const counter = () => screen.getAllByRole('status')[0]!.textContent;
 
 async function openFilters() {
@@ -192,5 +199,147 @@ describe('ListingProducts: compartir', () => {
     expect((within(dialog).getByLabelText('Enlace de esta página') as HTMLInputElement).value).toBe(
       'http://localhost:3000/botas-de-futbol/ninos/',
     );
+  });
+});
+
+describe('ListingProducts: más de 24 (resultados pedidos a la dirección de resultados)', () => {
+  let hub: CatalogPageData;
+  let all: ProductSummary[];
+  const requests: string[] = [];
+  let failNext = 0;
+
+  beforeAll(async () => {
+    const source = getCatalogSource();
+    hub = (await source.getCatalogPage('es', ['botas-de-futbol']))!;
+    all = (await source.queryCatalogListing('es', ['botas-de-futbol'], {
+      selection: {},
+      sort: 'editorial',
+      offset: 0,
+      limit: 1000,
+    }))!.items;
+  });
+
+  beforeEach(() => {
+    resetListingResults();
+    requests.length = 0;
+    failNext = 0;
+    // La dirección de resultados, con la misma consulta que el servidor (@repo/core).
+    vi.stubGlobal('fetch', async (input: string) => {
+      requests.push(input);
+      if (failNext > 0) {
+        failNext -= 1;
+        return new Response('{}', { status: 503 });
+      }
+      const url = new URL(input, 'http://localhost');
+      const { selection, sort } = parseState(url.search, hub.filters);
+      const { offset, limit } = parseBatch(url.search, LISTING_PAGE_SIZE);
+      return Response.json(runListingQuery(all, hub.filters, { selection, sort, offset, limit }));
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const renderHub = () => renderListing(hub.products, hub.productCount, hub.filters);
+
+  it('la página trae 24; "Ver más" pide la siguiente tanda, la añade y lleva el foco a la primera nueva', async () => {
+    await renderHub();
+    expect(hub.products).toHaveLength(24);
+    expect(rows()).toHaveLength(24);
+    expect(counter()).toBe(`${all.length} botas · nuestro orden`);
+    expect(requests).toEqual([]);
+    await userEvent.click(screen.getByRole('button', { name: 'Ver más botas' }));
+    await waitFor(() => expect(rows()).toHaveLength(all.length));
+    expect(requests).toEqual(['/api/listing/es/botas-de-futbol/?desde=24&limite=24']);
+    const firstNew = screen.getAllByRole('article')[24]!.querySelector('a');
+    await waitFor(() => expect(document.activeElement).toBe(firstNew));
+    expect(screen.queryByRole('button', { name: 'Ver más botas' })).toBeNull();
+  });
+
+  it('al filtrar pide los resultados (esqueleto mientras llegan) con los parámetros de la URL', async () => {
+    await renderHub();
+    const dialog = await openFilters();
+    await userEvent.click(within(dialog).getByRole('checkbox', { name: /Velcro/ }));
+    // Recuento del borrador pedido al servidor (solo recuentos: limite=0).
+    const expected = all.filter((p) => p.filterValues.closure?.includes('velcro')).length;
+    await waitFor(() =>
+      expect(
+        within(dialog).getByRole('button', {
+          name: `Ver ${expected} ${expected === 1 ? 'bota' : 'botas'}`,
+        }),
+      ).toBeTruthy(),
+    );
+    expect(requests).toContain('/api/listing/es/botas-de-futbol/?cierre=velcro&limite=0');
+    await userEvent.click(within(dialog).getByRole('button', { name: /^Ver \d+ bota/ }));
+    await waitFor(() => expect(rows()).toHaveLength(expected));
+    expect(requests).toContain('/api/listing/es/botas-de-futbol/?cierre=velcro&limite=24');
+    expect(window.location.search).toBe('?cierre=velcro');
+  });
+
+  it('una URL con filtros pide sus resultados al llegar', async () => {
+    window.history.replaceState(null, '', '/?talla=44&orden=precio-asc');
+    await renderHub();
+    expect(document.querySelector('[aria-busy="true"]')).not.toBeNull();
+    const expected = all.filter((p) => p.filterValues.size?.includes('44')).length;
+    await waitFor(() => expect(rows()).toHaveLength(expected));
+    expect(requests).toEqual([
+      '/api/listing/es/botas-de-futbol/?talla=44&orden=precio-asc&limite=24',
+    ]);
+    expect(counter()).toBe(`${expected} botas · precio de menor a mayor`);
+  });
+
+  it('si falla, aviso y "Reintentar", que vuelve a pedirlo', async () => {
+    failNext = 1;
+    window.history.replaceState(null, '', '/?superficie=fg');
+    await renderHub();
+    expect(
+      await screen.findByText('No hemos podido cargar las botas. Inténtalo de nuevo.', {
+        selector: 'span',
+      }),
+    ).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }));
+    const expected = all.filter((p) => p.filterValues.surface?.includes('fg')).length;
+    await waitFor(() => expect(rows()).toHaveLength(expected));
+    expect(requests).toHaveLength(2);
+  });
+
+  it('sin resultados: estado vacío con lo que quedaría quitando cada filtro', async () => {
+    window.history.replaceState(null, '', '/?cierre=velcro&superficie=ic');
+    await renderHub();
+    expect(
+      await screen.findByRole('heading', { name: 'No hay botas con estos filtros.' }),
+    ).toBeTruthy();
+    // Quitando "Pista o pabellón" quedan las de velcro (recuento calculado por el servidor).
+    const velcro = all.filter((p) => p.filterValues.closure?.includes('velcro')).length;
+    expect(
+      screen.getByRole('button', { name: 'Quitar «Pista o pabellón (IC)»' }).parentElement!
+        .textContent,
+    ).toContain(`(${velcro} botas · nuestro orden)`);
+  });
+});
+
+describe('ListingProducts: filtros de precio y talla', () => {
+  it('precio máximo: "Sin límite" marcado al abrir; las de Amazon no cuentan en los tramos', async () => {
+    await renderListing();
+    const dialog = await openFilters();
+    const group = within(dialog).getByRole('group', { name: 'Precio máximo' });
+    expect(
+      (within(group).getByRole('radio', { name: 'Sin límite' }) as HTMLInputElement).checked,
+    ).toBe(true);
+    // 5 botas de niño, una de Amazon (sin cifra): 4 en cada tramo.
+    await userEvent.click(within(group).getByRole('radio', { name: /Hasta 30 €/ }));
+    expect(within(dialog).getByRole('button', { name: 'Ver 4 botas' })).toBeTruthy();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Ver 4 botas' }));
+    expect(window.location.search).toBe('?precio=30');
+    expect(rows()).not.toContain('Bota con velcro, modelo C');
+  });
+
+  it('talla: píldoras con su número, varias a la vez', async () => {
+    await renderListing();
+    const dialog = await openFilters();
+    const group = within(dialog).getByRole('group', { name: /Talla/ });
+    await userEvent.click(within(group).getByRole('checkbox', { name: '30' }));
+    await userEvent.click(within(group).getByRole('checkbox', { name: '35' }));
+    await userEvent.click(within(dialog).getByRole('button', { name: /^Ver \d+ bota/ }));
+    expect(window.location.search).toBe('?talla=30%2C35');
+    expect(screen.getByRole('button', { name: 'Quitar filtro: 30' })).toBeTruthy();
   });
 });

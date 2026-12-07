@@ -80,6 +80,7 @@ el primer archivo que va dentro, no antes.
 │   │       │   │   ├── not-found.tsx         404
 │   │       │   │   └── error.tsx             error
 │   │       │   ├── go/[offerId]/route.ts     salida a tienda: redirige al momento y guarda el clic después, con after()  →  /ir/{oferta}/
+│   │       │   ├── api/listing/[locale]/[...path]/route.ts  resultados de un listado con más de 24 productos (filtros, orden y "Ver más"), en JSON y en caché (unstable_cache + CDN, etiqueta `listing`); dev-agent, ronda 2 (07-12-2026), pregunta 2 B de 11-dev
 │   │       │   ├── api/revalidate/route.ts   regenera páginas tras importar o publicar; la llama el panel (protegida con secreto)
 │   │       │   ├── api/preview/route.ts      activa o cierra la vista previa de una revisión sin publicar (Next.js draftMode; ver §4.4)
 │   │       │   ├── robots.ts                 robots.txt (reglas de 03-seo-strategy §7.8 y CLAUDE.md)
@@ -529,7 +530,8 @@ un archivo (unos 27 KB), autoalojada por `next/font`. Nada de `<link>` a Google 
 
 **Presupuestos y su comprobación**: `scripts/check-budgets.mjs`, en la CI tras compilar; falla si se
 pasa un límite. CSS: §5.2. JS total de la página, comprimido con gzip: páginas públicas ≤ 175 KB;
-asistente, comparador y "Mi lista" ≤ 200 KB; panel ≤ 350 KB por pantalla. gtag.js no cuenta (se carga
+listados (filtros, "Ver más" y comparar; encargo de la ronda 2 de dev-agent, 07-12-2026), asistente,
+comparador y "Mi lista" ≤ 200 KB; panel ≤ 350 KB por pantalla. gtag.js no cuenta (se carga
 después, §4.6).
 
 ---

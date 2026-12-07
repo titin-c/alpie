@@ -2,7 +2,7 @@ import { ArrowRight } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 import type { CatalogPageData } from '@repo/db/catalog-types';
 import { buttonClassName, ButtonContent } from '@repo/ui/button';
 import { Icon } from '@repo/ui/icon';
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Fragment } from 'react';
 import { Link } from '@/i18n/navigation';
 import { trackId } from '@/lib/analytics/track-id';
@@ -16,19 +16,16 @@ import { Carousel } from '../organisms/carousel/Carousel';
 import { FaqSection } from '../organisms/FaqSection';
 import { FeatureBlock } from '../organisms/FeatureBlock';
 import { ListingProducts } from '../organisms/listing/ListingProducts';
-import { ProductRow } from '../organisms/ProductRow';
-
-/** Filas con imagen sin lazy (LCP del listado, 10-wpo §3). */
-const PRIORITY_ROWS = 2;
+import { listingResultsUrl } from '@/lib/listing/results-url';
 
 /**
  * Listado (08-ui §7.4 PlantillaListado, boceto aprobado): migas, H1 de SEO como único título,
  * Filtrar/Ordenar, contador y Compartir, filas, bloque negro hacia el asistente (solo botas),
  * Respuesta corta con firma, "También te puede servir" y preguntas frecuentes.
- * Sin "Comparar" todavía (PENDIENTES §16).
  */
 export async function ListingTemplate({ data }: { data: CatalogPageData }) {
   const t = await getTranslations('Listing');
+  const locale = await getLocale();
   const exampleTag = <ExampleTag />;
   const typeLabel = data.products[0]?.typeLabel ?? data.productNoun.plural;
   return (
@@ -49,17 +46,11 @@ export async function ListingTemplate({ data }: { data: CatalogPageData }) {
         </h2>
         <ListingProducts
           groups={data.filters}
-          products={data.products.map(({ id, filterValues, price }) => ({
-            id,
-            filterValues,
-            price,
-          }))}
-          rows={data.products.map((product, index) => (
-            <ProductRow key={product.id} product={product} priority={index < PRIORITY_ROWS} />
-          ))}
+          products={data.products}
+          productCount={data.productCount}
+          resultsUrl={listingResultsUrl(locale, data.path)}
           noun={data.productNoun}
           isExample={data.products.some((p) => p.isExample)}
-          exampleTag={exampleTag}
           shareTitle={data.h1}
           typeLabel={typeLabel}
         />

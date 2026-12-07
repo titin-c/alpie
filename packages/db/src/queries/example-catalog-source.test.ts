@@ -79,17 +79,56 @@ describe('datos de ejemplo: coherentes con la regla de precio válido', () => {
 });
 
 describe('datos de ejemplo: filtros', () => {
-  it('cada recuento de opción coincide con los productos de la página que la tienen', async () => {
+  const everything = { selection: {}, sort: 'editorial', offset: 0, limit: 1000 } as const;
+
+  it('cada recuento de opción coincide con los productos de la categoría que la tienen', async () => {
     for (const page of await allCatalogPages()) {
+      const all = (await source.queryCatalogListing('es', page.path, everything))!.items;
       for (const group of page.filters) {
         for (const option of group.options) {
-          const real = page.products.filter((p) =>
-            p.filterValues[group.key]?.includes(option.value),
-          ).length;
+          const real = all.filter((p) => p.filterValues[group.key]?.includes(option.value)).length;
           expect(option.count, `${page.path.join('/')} ${group.key}=${option.value}`).toBe(real);
         }
       }
     }
+  });
+
+  it('la página trae como mucho 24 productos; el hub de botas tiene más (se piden al servidor)', async () => {
+    for (const page of await allCatalogPages()) {
+      expect(page.products.length).toBeLessThanOrEqual(24);
+      expect(page.productCount).toBeGreaterThanOrEqual(page.products.length);
+      const all = (await source.queryCatalogListing('es', page.path, everything))!;
+      expect(all.total).toBe(page.productCount);
+      expect(all.items.slice(0, 24).map((p) => p.id)).toEqual(page.products.map((p) => p.id));
+    }
+    const hub = await source.getCatalogPage('es', ['botas-de-futbol']);
+    expect(hub!.productCount).toBeGreaterThan(24);
+  });
+
+  it('precio máximo: solo con "desde" válido (Amazon sin cifra, fuera de todo tramo)', async () => {
+    const page = await source.getCatalogPage('es', ['botas-de-futbol']);
+    const all = (await source.queryCatalogListing('es', page!.path, everything))!.items;
+    for (const p of all) {
+      if (p.price.kind === 'from') expect(p.filterValues.maxPrice).toEqual(['30', '50', '100']);
+      else expect(p.filterValues.maxPrice).toBeUndefined();
+    }
+  });
+
+  it('la consulta de un listado: tanda, total y ruta desconocida', async () => {
+    const page = await source.getCatalogPage('es', ['botas-de-futbol']);
+    const second = await source.queryCatalogListing('es', page!.path, {
+      selection: {},
+      sort: 'editorial',
+      offset: 24,
+      limit: 24,
+    });
+    expect(second!.items).toHaveLength(page!.productCount - 24);
+    expect(second!.total).toBe(page!.productCount);
+    expect(await source.queryCatalogListing('es', ['no-existe'], everything)).toBeNull();
+  });
+
+  it('solo se comparan productos del mismo tipo: cada fila lleva su tipo', async () => {
+    for (const p of await allProducts()) expect(p.typeId).toMatch(/^example-type-/);
   });
 
   it('los parámetros de filtro son los que proxy.ts marca noindex', async () => {

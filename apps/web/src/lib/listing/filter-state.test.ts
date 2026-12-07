@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import {
   countSelected,
   matches,
+  parseBatch,
   parseState,
+  resultsQuery,
   serializeState,
   sortIndexes,
   type Selection,
@@ -161,5 +163,21 @@ describe('sortIndexes', () => {
     sortIndexes(items, 'price_asc');
     expect(items).toEqual(copy);
     expect(sortIndexes([], 'price_asc')).toEqual([]);
+  });
+});
+
+describe('dirección de resultados: parámetros y tanda', () => {
+  it('mismos parámetros que la página, en orden fijo, con la tanda', () => {
+    expect(resultsQuery(groups, { surface: ['fg', 'ag'] }, 'price_asc', 24, 24)).toBe(
+      '?superficie=ag%2Cfg&orden=precio-asc&desde=24&limite=24',
+    );
+    expect(resultsQuery(groups, {}, 'editorial', 0, 0)).toBe('?limite=0');
+  });
+
+  it('tanda: múltiplos de la página y como mucho una página', () => {
+    expect(parseBatch('?desde=24&limite=24', 24)).toEqual({ offset: 24, limit: 24 });
+    expect(parseBatch('?desde=30&limite=999', 24)).toEqual({ offset: 24, limit: 24 });
+    expect(parseBatch('?desde=-5&limite=0', 24)).toEqual({ offset: 0, limit: 0 });
+    expect(parseBatch('?desde=abc', 24)).toEqual({ offset: 0, limit: 24 });
   });
 });

@@ -1,0 +1,28 @@
+import { useTranslations } from 'next-intl';
+
+/**
+ * Esqueleto de carga (08-ui §7.3 Esqueleto; ARCHITECTURE.md §3.1 `Skeleton`). Variante fila (boceto .esq-fila):
+ * hueco de imagen y dos líneas grises sobre #F2F2F2, sin animación. El contenedor lleva aria-busy y
+ * un texto solo para lectores de pantalla.
+ */
+export function Skeleton({ kind, rows }: { kind: 'row'; rows: number }) {
+  const t = useTranslations('Common');
+  return (
+    <div aria-busy="true" data-skeleton={kind} className="m-0 p-0">
+      <p className="sr-only">{t('loading')}</p>
+      {Array.from({ length: rows }, (_, i) => (
+        <div
+          key={i}
+          aria-hidden="true"
+          className="flex items-start gap-3 border-b border-divider py-3"
+        >
+          <div className="size-row-image shrink-0 bg-surface-subtle lg:size-row-image-lg" />
+          <div className="flex-1">
+            <div className="mb-2 h-4 bg-surface-subtle" />
+            <div className="h-4 w-3/5 bg-surface-subtle" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}

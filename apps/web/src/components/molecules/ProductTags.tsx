@@ -1,4 +1,4 @@
-import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 import { Ruler } from '@phosphor-icons/react/dist/ssr/Ruler';
 import { Icon } from '@repo/ui/icon';
 import { Tag } from '@repo/ui/tag';
@@ -15,12 +15,8 @@ type ProductTagsProps = {
  * Etiquetas de un producto (06 §7.2 Etiqueta, [datos]): talla ("Hay que saber su talla", "Elige
  * según su edad"; "No necesita talla" ya no se muestra) y, en la ficha, los atributos.
  */
-export async function ProductTags({
-  sizeKind,
-  tags = [],
-  withAttributes = false,
-}: ProductTagsProps) {
-  const t = await getTranslations('SizeKind');
+export function ProductTags({ sizeKind, tags = [], withAttributes = false }: ProductTagsProps) {
+  const t = useTranslations('SizeKind');
   const size = sizeKind === 'must_know' ? t('mustKnow') : sizeKind === 'by_age' ? t('byAge') : null;
   const items = [
     ...(size ? [{ label: size, icon: sizeKind === 'must_know' }] : []),

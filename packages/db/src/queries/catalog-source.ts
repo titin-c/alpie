@@ -1,4 +1,6 @@
+import type { ListingQuery } from '@repo/core/product-query/listing-query';
 import type {
+  CatalogListingResult,
   CatalogPageData,
   HomePageData,
   Locale,
@@ -19,6 +21,15 @@ export type CatalogSource = {
   getHomePage(locale: Locale): Promise<HomePageData>;
   /** Resuelve una ruta de catálogo (`/botas-de-futbol/ninos/` → ['botas-de-futbol', 'ninos']). */
   getCatalogPage(locale: Locale, path: string[]): Promise<CatalogPageData | null>;
+  /**
+   * Listado de una página de catálogo con filtros, orden y tanda (dirección de resultados, cuando la
+   * categoría tiene más productos de los que trae la página). Null si la ruta no es de catálogo.
+   */
+  queryCatalogListing(
+    locale: Locale,
+    path: string[],
+    query: ListingQuery,
+  ): Promise<CatalogListingResult | null>;
   /** Rutas de catálogo que se compilan por adelantado (portada, hubs y servicio; ARCHITECTURE.md §4.9). */
   listPrebuiltCatalogPaths(locale: Locale): Promise<string[][]>;
   getProductPage(locale: Locale, slug: string): Promise<ProductPageData | null>;

@@ -2,42 +2,52 @@
 
 import { ArrowDown } from '@phosphor-icons/react/dist/ssr/ArrowDown';
 import { ArrowRight } from '@phosphor-icons/react/dist/ssr/ArrowRight';
+import { ArrowClockwise } from '@phosphor-icons/react/dist/ssr/ArrowClockwise';
+import { WarningCircle } from '@phosphor-icons/react/dist/ssr/WarningCircle';
 import type { FilterGroup, ProductSummary } from '@repo/db/catalog-types';
 import { Button } from '@repo/ui/button';
 import { Checkbox } from '@repo/ui/checkbox';
 import { Chip } from '@repo/ui/chip';
 import { cx } from '@repo/ui/cx';
 import { Icon } from '@repo/ui/icon';
+import { InlineAlert } from '@repo/ui/inline-alert';
+import { SizeOption, SizeOptionGrid } from '@repo/ui/size-option';
 import { textLinkClassName } from '@repo/ui/text-link';
 import { useTranslations } from 'next-intl';
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { LISTING_PAGE_SIZE } from '@repo/core/product-query/listing-query';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useListingFacets, useListingResults } from '@/hooks/use-listing-results';
 import { useLocationSearch } from '@/hooks/use-location-search';
 import { toLinkHref } from '@/i18n/href';
 import { Link } from '@/i18n/navigation';
 import { hrefTrackKey, trackId } from '@/lib/analytics/track-id';
 import {
   countSelected,
-  matches,
   parseState,
   serializeState,
-  sortIndexes,
+  withoutValue,
   type Selection,
   type SortKey,
 } from '@/lib/listing/filter-state';
+import { ExampleTag } from '../../atoms/ExampleTag';
+import { Skeleton } from '../Skeleton';
 import { SharePanel } from '../../molecules/SharePanel';
 import { LazyDrawer, preloadDrawer } from '../LazyDrawer';
+import { ProductRow } from '../ProductRow';
 
-/** Filas por tanda ("Ver más"); 03 §7.2: la primera página trae 24. */
-const PAGE_SIZE = 24;
+/** Filas con imagen sin lazy (LCP del listado, 10-wpo §3). */
+const PRIORITY_ROWS = 2;
 
 type ListingProductsProps = {
   groups: FilterGroup[];
-  products: Pick<ProductSummary, 'id' | 'filterValues' | 'price'>[];
-  /** Filas ya pintadas en el servidor, en el mismo orden que `products`. */
-  rows: ReactNode[];
+  /** Primera página (como mucho 24), en nuestro orden y sin filtros. */
+  products: ProductSummary[];
+  /** Productos de la categoría sin filtros; si son más que `products`, el resto se pide al servidor. */
+  productCount: number;
+  /** Dirección de resultados de esta página (app/api/listing/). */
+  resultsUrl: string;
   noun: { singular: string; plural: string };
   isExample: boolean;
-  exampleTag: ReactNode;
   shareTitle: string;
   /** Texto del hueco del estado vacío ("Botas"). */
   typeLabel: string;
@@ -55,18 +65,20 @@ const SORT_LABEL = {
 } as const;
 
 /**
- * Isla de cliente del listado (provisional, docs/pipeline/11-dev.md): la página es estática y trae
- * todas las filas en el HTML; aquí se filtran y ordenan en el navegador y el estado se guarda en la
- * URL (?superficie=ag). Filtrar y Ordenar abren drawers (por la izquierda y la derecha, 06 §7.4).
- * Estado local con useState: solo lo usa este bloque.
+ * Isla de cliente del listado. La página es estática y trae la primera página (24) en el HTML; el
+ * estado de filtros y orden va en la URL (?superficie=ag, noindex por proxy.ts). Si la categoría
+ * tiene 24 productos o menos, se filtra en el navegador; si tiene más, los resultados y "Ver más"
+ * se piden a la dirección de resultados, que sale de la caché (usuario, 07-12-2026, pregunta 2 B).
+ * Filtrar y Ordenar abren drawers (por la izquierda y la derecha, 06 §7.4). Estado local con
+ * useState: solo lo usa este bloque.
  */
 export function ListingProducts({
   groups,
   products,
-  rows,
+  productCount,
+  resultsUrl,
   noun,
   isExample,
-  exampleTag,
   shareTitle,
   typeLabel,
 }: ListingProductsProps) {
@@ -77,30 +89,53 @@ export function ListingProducts({
   const [panel, setPanel] = useState<'filters' | 'sort' | null>(null);
   const [draft, setDraft] = useState<Selection>({});
   const [draftSort, setDraftSort] = useState<SortKey>('editorial');
-  const [pages, setPages] = useState(1);
   const filterButton = useRef<HTMLButtonElement>(null);
   const sortButton = useRef<HTMLButtonElement>(null);
   const emptyTitle = useRef<HTMLHeadingElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  // Tras aplicar filtros, si no queda ninguno, el foco va al título del estado vacío (cuando llega).
+  const focusEmpty = useRef(false);
+  // Tras "Ver más", el foco va a la primera fila nueva (boceto).
+  const focusRow = useRef<number | null>(null);
 
-  const visible = useMemo(
-    () => sortIndexes(products, sort).filter((i) => matches(products[i]!, selection)),
-    [products, sort, selection],
-  );
-  const shown = visible.slice(0, pages * PAGE_SIZE);
+  const results = useListingResults({
+    products,
+    productCount,
+    groups,
+    selection,
+    sort,
+    resultsUrl,
+  });
+  const facets = useListingFacets({
+    products,
+    productCount,
+    groups,
+    selection: draft,
+    resultsUrl,
+    enabled: panel === 'filters',
+  });
   const activeCount = countSelected(selection);
   const labelOf = (key: string, value: string) =>
     groups.find((g) => g.key === key)?.options.find((o) => o.value === value)?.label ?? value;
-  const countFor = (sel: Selection) => products.filter((p) => matches(p, sel)).length;
+
+  useEffect(() => {
+    if (results.status !== 'ready') return;
+    if (focusEmpty.current) {
+      focusEmpty.current = false;
+      if (results.total === 0) emptyTitle.current?.focus();
+    }
+    const index = focusRow.current;
+    if (index !== null && results.items.length > index) {
+      focusRow.current = null;
+      list.current?.querySelectorAll<HTMLElement>(':scope > li h3 a')[index]?.focus();
+    }
+  }, [results.status, results.total, results.items.length]);
 
   const apply = (nextSelection: Selection, nextSort: SortKey) => {
     replaceSearch(serializeState(window.location.search, groups, nextSelection, nextSort));
-    setPages(1);
-    if (countFor(nextSelection) === 0) requestAnimationFrame(() => emptyTitle.current?.focus());
+    focusEmpty.current = true;
   };
-  const without = (sel: Selection, key: string, value: string): Selection => ({
-    ...sel,
-    [key]: (sel[key] ?? []).filter((v) => v !== value),
-  });
+  const without = withoutValue;
   const toggleDraft = (group: FilterGroup, value: string, checked: boolean) =>
     setDraft((d) =>
       group.control === 'radio'
@@ -110,7 +145,8 @@ export function ListingProducts({
           : without(d, group.key, value),
     );
   const nounArgs = { singular: noun.singular, plural: noun.plural };
-  const draftCount = countFor(draft);
+  const draftCount = facets.total;
+  const exampleTag = isExample ? <ExampleTag /> : null;
   const activeChips = Object.entries(selection).flatMap(([key, values]) =>
     values.map((value) => ({ key, value })),
   );
@@ -157,7 +193,11 @@ export function ListingProducts({
       <div className="flex items-start justify-between gap-3">
         <p role="status" className="mt-1 mb-0 min-h-touch text-sm font-semibold">
           {isExample && exampleTag}
-          {t('count', { count: visible.length, ...nounArgs, order: t(ORDER_LABEL[sort]) })}
+          {results.status === 'ready'
+            ? t('count', { count: results.total, ...nounArgs, order: t(ORDER_LABEL[sort]) })
+            : results.status === 'loading'
+              ? t('loading', nounArgs)
+              : t('loadError', nounArgs)}
         </p>
         <SharePanel title={shareTitle} trackZone="listing" />
       </div>
@@ -188,7 +228,23 @@ export function ListingProducts({
         </ul>
       )}
 
-      {visible.length === 0 ? (
+      {results.status === 'loading' && <Skeleton kind="row" rows={3} />}
+
+      {results.status === 'error' && (
+        <div className="grid justify-items-start gap-3 py-6">
+          <InlineAlert icon={<Icon icon={WarningCircle} />}>{t('loadError', nounArgs)}</InlineAlert>
+          <Button
+            variant="secondary"
+            icon={<Icon icon={ArrowClockwise} />}
+            onClick={results.retry}
+            data-track-id="listing-retry"
+          >
+            {t('retry')}
+          </Button>
+        </div>
+      )}
+
+      {results.status === 'ready' && results.total === 0 && (
         <div className="grid justify-items-start gap-3 py-8">
           <span
             aria-hidden="true"
@@ -215,15 +271,17 @@ export function ListingProducts({
                 >
                   {t('emptyRemove', { label: labelOf(key, value) })}
                 </button>{' '}
-                <span className="text-xs text-text-meta">
-                  (
-                  {t('count', {
-                    count: countFor(without(selection, key, value)),
-                    ...nounArgs,
-                    order: t(ORDER_LABEL[sort]),
-                  })}
-                  )
-                </span>
+                {results.removalCounts[`${key}:${value}`] !== undefined && (
+                  <span className="text-xs text-text-meta">
+                    (
+                    {t('count', {
+                      count: results.removalCounts[`${key}:${value}`]!,
+                      ...nounArgs,
+                      order: t(ORDER_LABEL[sort]),
+                    })}
+                    )
+                  </span>
+                )}
               </li>
             ))}
           </ul>
@@ -235,28 +293,43 @@ export function ListingProducts({
             {t('clearFilters')}
           </Button>
         </div>
-      ) : (
-        <ul className="m-0 list-none p-0">
-          {shown.map((i) => (
-            <li key={products[i]!.id}>{rows[i]}</li>
+      )}
+
+      {results.status === 'ready' && results.total > 0 && (
+        <ul ref={list} className="m-0 list-none p-0">
+          {results.items.map((product, index) => (
+            <li key={product.id}>
+              <ProductRow product={product} priority={index < PRIORITY_ROWS} />
+            </li>
           ))}
         </ul>
       )}
 
-      {shown.length < visible.length && (
-        <div className="mt-4 flex flex-wrap items-center gap-2">
+      {results.status === 'ready' && (results.hasMore || results.moreStatus !== 'idle') && (
+        <div className="mt-4 flex flex-wrap items-center gap-3">
           <Button
             variant="secondary"
-            icon={<Icon icon={ArrowDown} />}
-            onClick={() => setPages((p) => p + 1)}
+            icon={<Icon icon={results.moreStatus === 'error' ? ArrowClockwise : ArrowDown} />}
+            aria-disabled={results.moreStatus === 'loading' || undefined}
+            onClick={() => {
+              if (results.moreStatus === 'loading') return;
+              if (results.moreStatus === 'error') return results.retry();
+              focusRow.current = results.items.length;
+              results.seeMore();
+            }}
             data-track-id="listing-see-more"
           >
-            {t('seeMore', nounArgs)}
+            {results.moreStatus === 'error' ? t('retry') : t('seeMore', nounArgs)}
           </Button>
         </div>
       )}
       <p role="status" className="sr-only">
-        {pages > 1 && t('seeMoreStatus', { shown: shown.length, total: visible.length })}
+        {results.moreStatus === 'loading'
+          ? t('loadingMore', nounArgs)
+          : results.moreStatus === 'error'
+            ? t('loadError', nounArgs)
+            : results.items.length > LISTING_PAGE_SIZE &&
+              t('seeMoreStatus', { shown: results.items.length, total: results.total })}
       </p>
 
       <LazyDrawer
@@ -305,30 +378,57 @@ export function ListingProducts({
                 <span className="font-normal text-text-secondary"> ({group.labelNote})</span>
               )}
             </legend>
-            <ul className="m-0 list-none border-t border-divider p-0">
-              {group.options.map((option) => {
-                const checked = draft[group.key]?.includes(option.value) ?? false;
-                // Recuento con los demás grupos tal como están en el borrador.
-                const count = countFor({ ...draft, [group.key]: [option.value] });
-                return (
-                  <li key={option.value}>
+            {group.control === 'size' ? (
+              <SizeOptionGrid>
+                {group.options.map((option) => (
+                  <SizeOption
+                    key={option.value}
+                    label={option.label}
+                    value={option.value}
+                    checked={draft[group.key]?.includes(option.value) ?? false}
+                    onChange={(e) => toggleDraft(group, option.value, e.currentTarget.checked)}
+                    data-track-id={trackId('listing-filter-option', `${group.key}-${option.value}`)}
+                  />
+                ))}
+              </SizeOptionGrid>
+            ) : (
+              <ul className="m-0 list-none border-t border-divider p-0">
+                {group.control === 'radio' && (
+                  <li>
                     <Checkbox
-                      type={group.control}
-                      name={group.control === 'radio' ? group.key : undefined}
-                      label={option.label}
-                      count={count}
-                      checked={checked}
-                      disabled={count === 0 && !checked}
-                      onChange={(e) => toggleDraft(group, option.value, e.currentTarget.checked)}
-                      data-track-id={trackId(
-                        'listing-filter-option',
-                        `${group.key}-${option.value}`,
-                      )}
+                      type="radio"
+                      name={group.key}
+                      label={t('noLimit')}
+                      checked={!draft[group.key]?.length}
+                      onChange={() => toggleDraft(group, '', true)}
+                      data-track-id={trackId('listing-filter-option', `${group.key}-none`)}
                     />
                   </li>
-                );
-              })}
-            </ul>
+                )}
+                {group.options.map((option) => {
+                  const checked = draft[group.key]?.includes(option.value) ?? false;
+                  // Recuento con los demás grupos tal como están en el borrador.
+                  const count = facets.facets[group.key]?.[option.value];
+                  return (
+                    <li key={option.value}>
+                      <Checkbox
+                        type={group.control === 'radio' ? 'radio' : 'checkbox'}
+                        name={group.control === 'radio' ? group.key : undefined}
+                        label={option.label}
+                        count={count}
+                        checked={checked}
+                        disabled={count === 0 && !checked}
+                        onChange={(e) => toggleDraft(group, option.value, e.currentTarget.checked)}
+                        data-track-id={trackId(
+                          'listing-filter-option',
+                          `${group.key}-${option.value}`,
+                        )}
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
             {(group.note || group.noteLink) && (
               <p className="mt-2 mb-0 text-xs text-text-meta">
                 {group.note}{' '}

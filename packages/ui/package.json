@@ -20,7 +20,8 @@
     "./checkbox": "./src/components/atoms/Checkbox.tsx",
     "./inline-alert": "./src/components/molecules/InlineAlert.tsx",
     "./drawer": "./src/components/organisms/Drawer.tsx",
-    "./chip": "./src/components/atoms/Chip.tsx"
+    "./chip": "./src/components/atoms/Chip.tsx",
+    "./size-option": "./src/components/atoms/SizeOption.tsx"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

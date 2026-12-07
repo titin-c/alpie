@@ -199,6 +199,10 @@
   --duration-slow: 320ms;
   --duration-roulette: 900ms;
   --carousel-interval: 5s;
+  /* Rejilla de tallas en píldora: columnas de 72 px como mínimo (boceto .tallas). */
+  --size-grid: repeat(auto-fill, minmax(72px, 1fr));
+  /* Alto de la capa inferior visible (bandeja de comparar): lo fija el componente al medirse. */
+  --bottom-layer-height: 0px;
 }
 
 @media (prefers-reduced-motion: reduce) {

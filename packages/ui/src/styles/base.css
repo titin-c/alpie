@@ -139,6 +139,27 @@
   }
 }
 
+/* Control nativo invisible (talla en píldora): su foco se pinta en la caja que va justo detrás. */
+@utility focus-control-sibling {
+  :where(input:focus-visible) + & {
+    border-color: var(--color-focus);
+    box-shadow: 0 0 0 calc(var(--focus-width) - var(--border-control)) var(--color-focus);
+  }
+  :where(input:checked:focus-visible) + & {
+    box-shadow: none;
+    outline: 2px solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+}
+
+/* Capa inferior fija (bandeja de comparar, 08-ui 5.8): mientras se ve, la página reserva su alto
+   abajo para que no tape el final del contenido ni el pie. */
+@layer base {
+  body:has([data-bottom-layer]) {
+    padding-bottom: var(--bottom-layer-height);
+  }
+}
+
 /* Cifras tabulares en precios (§3.1). */
 @utility tabular {
   font-variant-numeric: tabular-nums;

@@ -28,6 +28,7 @@ export function generateStaticParams() {
 const CLIENT_NAMESPACES = [
   'Common',
   'Price',
+  'SizeKind',
   'SaveButton',
   'Error',
   'Listing',

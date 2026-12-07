@@ -1,12 +1,22 @@
-import type { FilterGroup, ProductSummary } from '@repo/db/catalog-types';
+import type { FilterGroup } from '@repo/db/catalog-types';
+import type { ListingSelection, ListingSort } from '@repo/core/product-query/listing-query';
+
+// La lógica de filtrar y ordenar vive en @repo/core (la misma en el navegador y en la dirección de
+// resultados); aquí solo se lee y se escribe la URL.
+export {
+  countSelected,
+  matches,
+  sortIndexes,
+  withoutValue,
+} from '@repo/core/product-query/listing-query';
 
 /**
  * Estado de filtros y orden del listado, leído y escrito en la URL (`?superficie=ag,fg&orden=precio-asc`).
  * Los nombres de parámetro vienen de los datos (FilterGroup.param), en el idioma de la web; proxy.ts
  * marca noindex cualquier URL con ellos (03 §7.2).
  */
-export type SortKey = 'editorial' | 'price_asc' | 'price_desc';
-export type Selection = Record<string, string[]>; // por FilterGroup.key
+export type SortKey = ListingSort;
+export type Selection = ListingSelection; // por FilterGroup.key
 
 export const SORT_PARAM = 'orden';
 const sortToParam: Record<Exclude<SortKey, 'editorial'>, string> = {
@@ -54,36 +64,43 @@ export function serializeState(
   return query ? `?${query}` : '';
 }
 
-/** Dentro de un grupo, cualquiera de los valores (O); entre grupos, todos (Y). */
-export function matches(
-  product: Pick<ProductSummary, 'filterValues'>,
+/** Primera fila de una tanda en la dirección de resultados (`?desde=24`). */
+export const OFFSET_PARAM = 'desde';
+/** Filas pedidas a la dirección de resultados (`?limite=0`: solo recuentos). */
+export const LIMIT_PARAM = 'limite';
+
+/**
+ * Parámetros que se mandan a la dirección de resultados: los mismos de la URL de la página, en un
+ * orden fijo (una sola entrada de caché por combinación), más la tanda.
+ */
+export function resultsQuery(
+  groups: FilterGroup[],
   selection: Selection,
-): boolean {
-  return Object.entries(selection).every(
-    ([key, values]) =>
-      values.length === 0 || values.some((v) => product.filterValues[key]?.includes(v)),
-  );
+  sort: SortKey,
+  offset: number,
+  limit: number,
+): string {
+  const params = new URLSearchParams();
+  for (const group of groups) {
+    const values = [...(selection[group.key] ?? [])].sort();
+    if (values.length) params.set(group.param, values.join(','));
+  }
+  if (sort !== 'editorial') params.set(SORT_PARAM, sortToParam[sort]);
+  if (offset > 0) params.set(OFFSET_PARAM, String(offset));
+  params.set(LIMIT_PARAM, String(limit));
+  return `?${params.toString()}`;
 }
 
-export function countSelected(selection: Selection): number {
-  return Object.values(selection).reduce((n, values) => n + values.length, 0);
-}
-
-/** Precio para ordenar: solo el "desde" válido; sin cifra (Amazon, ninguna oferta) va al final. */
-function sortPrice(product: Pick<ProductSummary, 'price'>): number | null {
-  return product.price.kind === 'from' ? product.price.fromCents : null;
-}
-
-export function sortIndexes(products: Pick<ProductSummary, 'price'>[], sort: SortKey): number[] {
-  const indexes = products.map((_, i) => i);
-  if (sort === 'editorial') return indexes;
-  const dir = sort === 'price_asc' ? 1 : -1;
-  return indexes.sort((a, b) => {
-    const pa = sortPrice(products[a]!);
-    const pb = sortPrice(products[b]!);
-    if (pa === null && pb === null) return a - b;
-    if (pa === null) return 1;
-    if (pb === null) return -1;
-    return (pa - pb) * dir || a - b;
-  });
+/**
+ * Tanda pedida a la dirección de resultados. Solo admite múltiplos de la página y como mucho una
+ * página por petición (lo demás se normaliza): así nadie llena la caché con tandas inventadas.
+ */
+export function parseBatch(search: string, pageSize: number): { offset: number; limit: number } {
+  const params = new URLSearchParams(search);
+  const offset = Number.parseInt(params.get(OFFSET_PARAM) ?? '0', 10);
+  const limit = Number.parseInt(params.get(LIMIT_PARAM) ?? String(pageSize), 10);
+  return {
+    offset: Number.isFinite(offset) && offset > 0 ? Math.floor(offset / pageSize) * pageSize : 0,
+    limit: limit === 0 ? 0 : pageSize,
+  };
 }

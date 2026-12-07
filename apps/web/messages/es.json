@@ -6,7 +6,8 @@
     "opensInNewTab": "(se abre en otra pestaña)",
     "photoCredit": "Foto:",
     "plannedPhoto": "Foto prevista: {description}",
-    "skipToContent": "Saltar al contenido"
+    "skipToContent": "Saltar al contenido",
+    "loading": "Cargando…"
   },
   "Logo": {
     "homeSuffix": ", inicio"
@@ -97,7 +98,12 @@
     "faqTitle": "Preguntas frecuentes",
     "seeMore": "Ver más {plural}",
     "seeMoreStatus": "Se muestran {shown} de {total}.",
-    "allProductsTitle": "Todas las {plural} de esta página"
+    "allProductsTitle": "Todas las {plural} de esta página",
+    "loading": "Cargando {plural}…",
+    "loadingMore": "Cargando más {plural}…",
+    "loadError": "No hemos podido cargar las {plural}. Inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "noLimit": "Sin límite"
   },
   "ShortAnswer": {
     "title": "Respuesta corta",

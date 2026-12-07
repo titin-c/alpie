@@ -1,4 +1,5 @@
 import type { ProductSummary } from '@repo/db/catalog-types';
+import type { ReactNode } from 'react';
 import { trackId } from '@/lib/analytics/track-id';
 import { Link } from '@/i18n/navigation';
 import { ExampleTag } from '../atoms/ExampleTag';
@@ -11,14 +12,17 @@ type ProductRowProps = {
   product: ProductSummary;
   /** Primeras filas: imagen sin lazy (LCP del listado; 10-wpo §3). */
   priority?: boolean;
+  /** Botón compacto junto al precio (boceto, .fila-pie): "Comparar" en el modo comparar del listado. */
+  action?: ReactNode;
 };
 
 /**
  * Fila de producto (06 §7.4 FilaProducto, [datos]): imagen sobre #F2F2F2 (72/96 px), nombre 15 px 600
  * (único enlace, área extendida), motivo en metadato, etiquetas, precio + comprobación, Guardar en
- * su columna de 44 px. Líneas de 1 px #D6D6D6.
+ * su columna de 44 px. Líneas de 1 px #D6D6D6. Sin directiva: la pinta el servidor (primera página) y
+ * el navegador (filas pedidas a la dirección de resultados), con el mismo HTML.
  */
-export function ProductRow({ product, priority = false }: ProductRowProps) {
+export function ProductRow({ product, priority = false, action }: ProductRowProps) {
   return (
     <article className="relative flex items-start gap-3 border-b border-divider py-3 lg:gap-3">
       <ProductImage
@@ -44,6 +48,7 @@ export function ProductRow({ product, priority = false }: ProductRowProps) {
         <div className="relative z-10">
           <Price price={product.price} isExample={product.isExample} />
         </div>
+        {action && <div className="relative z-10 mt-2">{action}</div>}
       </div>
       <div className="relative z-10 shrink-0">
         <SaveButton productId={product.id} productName={product.name} />
