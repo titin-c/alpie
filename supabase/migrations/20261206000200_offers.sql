@@ -91,7 +91,7 @@ $$;
 
 -- ÚNICA regla de precio válido. La usan listas, filtros, orden, "desde", asistente, tabla de
 -- ofertas, consultas guardadas y JSON-LD (directamente o a través de product_price_summary).
--- counts: cuenta para "desde", listas, filtros y datos estructurados. Provisional (PENDIENTES §16):
+-- counts: cuenta para "desde", listas, filtros y datos estructurados. Decisión del usuario (11-dev, pregunta 3, A):
 -- una oferta agotada no cuenta aunque su precio sea reciente.
 create view public.offer_price_status with (security_invoker = true) as
 with t as (select * from public.price_thresholds()),

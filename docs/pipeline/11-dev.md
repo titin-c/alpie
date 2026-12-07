@@ -195,3 +195,16 @@ atributo con su zona y su destino (por ejemplo, `product-row:product-ejemplo-bot
 los eventos de Google Analytics cuando se programen (sin Tag Manager, ya decidido).
 - A) Mantenerlos con esta forma y usarlos cuando se programe GA4. **(Recomendada)**
 - B) Quitarlos hasta entonces y decidir la forma con los eventos.
+
+### Respuestas del usuario (07-12-2026)
+
+"1. si node 26 es mejor y mas actual y 24 se va a quedar obsoleto más rápido prefiero la b / 2. b /
+3. a / 4. a / 5. a"
+
+| # | Decisión | Aplicada |
+| --- | --- | --- |
+| 1 | B: Node 26. Comprobado: es LTS desde octubre de 2026 (fin de soporte abril de 2029; Node 24, abril de 2028) y Vercel la admite y la usa por defecto. | `.nvmrc` = 26, `engines` `>=22.12 <27`, ARCHITECTURE §6.1. |
+| 2 | B: 24 primeros + resultados pedidos a una dirección propia en caché. | Pendiente de programar (PENDIENTES §16). |
+| 3 | A: una oferta agotada no cuenta para el "desde", listas ni filtros (ya era así). | Deja de ser provisional. |
+| 4 | A: el hub usa la plantilla del listado hasta que ui-agent diseñe la suya. | PENDIENTES §16. |
+| 5 | A: se mantienen los `data-track-id` para GA4. | Sin cambios. |

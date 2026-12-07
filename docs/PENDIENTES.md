@@ -438,7 +438,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [x] (06-12-2026: resuelto, hace falta Pro; ver el punto "Contratar Vercel Pro") Equipo: elegir plan de Vercel antes de crear los dos proyectos (web y panel). Según las
       condiciones de Vercel, el plan gratuito (Hobby) es para uso personal no comercial; comprobarlo,
       y también el tiempo máximo de las funciones (afecta al importador). Origen: paso 9, pregunta 2.
-- [ ] dev-agent (paso 11), al montar el esqueleto: comprobar versión LTS de Node admitida por Vercel,
+- [x] ~~dev-agent (paso 11), al montar el esqueleto: comprobar versión LTS de Node admitida por Vercel~~ (Node 26, usuario 07-12-2026),
       versión de Next.js (proxy.ts o middleware.ts), next/font desde packages/brand, @source de Tailwind
       sobre packages/ui y la regla de lint de solo tokens con Tailwind v4; anotar en ARCHITECTURE.md
       cualquier cambio. Origen: ARCHITECTURE.md §6.
@@ -591,10 +591,12 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       Origen: paso 11 (alcance: catálogo, ofertas, precio válido y páginas mínimas).
 - [ ] Regla de "oferta" en `offer_deal_status`: hoy ninguna oferta es "oferta" hasta responder T1.
       Origen: paso 11 (ver la pregunta T1 en §14).
-- [ ] Confirmar con el usuario que una oferta agotada no cuenta para el "desde" aunque su precio sea
+- [x] ~~Confirmar con el usuario que una oferta agotada no cuenta para el "desde" ~~ (confirmado, usuario 07-12-2026, A) aunque su precio sea
       reciente (decisión provisional del paso 11 en `offer_price_status.counts`). Origen: paso 11.
 - [ ] Filtros del listado: hoy se filtra en el navegador sobre las filas de la página (provisional).
-      Decidir cómo funcionan con más de 24 productos (pregunta en 11-dev.md). Falta el filtro de precio
+      Con más de 24 productos (usuario, 07-12-2026, B): la página trae los 24 primeros y, al filtrar o
+      pedir "Ver más", el navegador pide el resto a una dirección propia guardada en caché; programarlo
+      en la próxima ronda de dev-agent. Falta el filtro de precio
       y el de talla (los datos de ejemplo no tienen cifras ni tallas). Origen: paso 11.
 - [ ] Pantallas y piezas sin programar del boceto: Comparar (botón y bandeja), Elegir talla, "Qué más
       suele hacer falta", "¿Te ha ayudado?", "¿El precio no coincide?", galería con varias fotos,
@@ -603,10 +605,12 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       las ofertas de ejemplo están desactivados. Origen: paso 11.
 - [ ] Páginas enlazadas que aún no existen (dan 404): guías, regalos, "Para ti", hubs que no son botas,
       buscar, asistente, legales, "Cómo elegimos". Origen: paso 11.
-- [ ] Hub `/botas-de-futbol/`: hoy usa la plantilla del listado (no tiene pantalla propia en el boceto).
-      Origen: paso 11.
+- [ ] Hub `/botas-de-futbol/`: usa la plantilla del listado (usuario, 07-12-2026, A) hasta que
+      ui-agent diseñe la pantalla de hub. Origen: paso 11.
+- [ ] Crear el proyecto en Vercel: comprobar que el ajuste "Node.js Version" del proyecto es 26.x (si
+      dice otra, manda sobre `engines`). Origen: pregunta 1 de 11-dev.md (07-12-2026).
 - [ ] Banner de cookies propio y GA4 con `lib/analytics/events.ts` (el atributo `data-track-id` ya está
-      en todos los elementos clicables con la forma `{zona}:{destino}`). Origen: paso 11.
+      en todos los elementos clicables con la forma `{zona}:{destino}`; se mantiene, usuario 07-12-2026). Origen: paso 11.
 - [ ] Panel: acceso real con Supabase Auth, cookie limitada a su subdominio y `team_members`; hoy el
       proxy deja a todo el mundo en /login (falla cerrado). Origen: paso 11.
 - [ ] 410 de `redirects` desde un resolutor (Next no lo permite desde una página; hoy sale 404) y 301

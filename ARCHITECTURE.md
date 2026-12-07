@@ -738,7 +738,7 @@ después, §4.6).
 
 | # | Resultado |
 | --- | --- |
-| 1 | `.nvmrc` = 24 y `engines` `>=22.12 <25`. Provisional: el entorno de trabajo tiene Node 22; la LTS activa que admita Vercel se confirma al crear el proyecto (pregunta en 11-dev.md). |
+| 1 | Node 26 (usuario, 07-12-2026, pregunta 1 de 11-dev.md: B): LTS activa desde octubre de 2026 y versión por defecto en Vercel. `.nvmrc` = 26 (CI y Vercel) y `engines` `>=22.12 <27` (el entorno de trabajo aún tiene Node 22; Vercel elige la 26, la más alta que admite el rango). Al crear el proyecto en Vercel, comprobar que su ajuste de versión de Node no la fuerce a otra. |
 | 2 | Next.js 16.5.0: `proxy.ts`. |
 | 3 | `next/font` funciona desde `packages/brand/src/fonts.ts` con `transpilePackages` (las dos apps compilan). |
 | 4 | Tailwind v4 lee `packages/ui` con `@source` en cada `globals.css`. |
