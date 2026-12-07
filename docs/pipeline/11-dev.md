@@ -282,3 +282,14 @@ tenerla), pero no cuentan para el "desde" de la talla 32.
 - A) Como ahora: se ven, sin contar para el "desde". **(Recomendada)**
 - B) Ocultarlas al elegir una talla.
 - C) Verlas en un grupo aparte, "No nos dicen sus tallas".
+
+### Respuestas del usuario a la ronda 2 (07-12-2026)
+
+"1. a / 2. no se lo que es mucho o poco. esto te lo dejoo a ti. / 3. a / 4. a"
+
+| # | Decisión | Estado |
+| --- | --- | --- |
+| 1 | A: una página estática por tanda (`/{categoria}/pagina/2/`). | Por programar (PENDIENTES §16). |
+| 2 | Delegada: la ficha pasa a 200 KB, como los listados (tiene Elegir talla y ofertas por talla; la base del framework son unos 137 KB, así que sigue siendo ligera en móvil). | `scripts/check-budgets.mjs`, ARCHITECTURE §4.9, 10-wpo. |
+| 3 | A: se mantiene el mensaje "muy pronto"; ui-agent diseña la pantalla del comparador. | Encargado. |
+| 4 | A: las ofertas que no dicen sus tallas se ven, pero no cuentan para el "desde" de esa talla. | Ya era así; deja de ser provisional. |

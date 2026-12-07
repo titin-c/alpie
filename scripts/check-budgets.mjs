@@ -1,6 +1,8 @@
 // Presupuestos de peso (10-wpo y ARCHITECTURE.md §4.9): CSS ≤ 12 KB gzip en total por página; JS
 // ≤ 175 KB gzip por página pública y ≤ 200 KB en listados, comparador, asistente y "Mi lista"
-// (encargo de la ronda 2 de dev-agent, 07-12-2026: "200 KB en listado/comparador").
+// (encargo de la ronda 2 de dev-agent, 07-12-2026: "200 KB en listado/comparador"). La ficha pasa a
+// 200 KB (07-12-2026; el usuario lo delegó: "esto te lo dejo a ti"): tiene Elegir talla, ofertas por
+// talla, Guardar y Compartir, y con 175 KB no cabía nada más.
 // Se mide sobre un servidor en marcha (pnpm --filter @repo/web start), leyendo el HTML y
 // descargando cada hoja de estilos y script que carga.
 // Uso: node scripts/check-budgets.mjs [baseUrl] [ruta[=límiteKB]…]
@@ -8,13 +10,13 @@ import { gzipSync } from 'node:zlib';
 
 const CSS_LIMIT = 12 * 1024;
 const PUBLIC_JS = 175;
-const TOOL_JS = 200; // listados (filtros, "Ver más", comparar), comparador, asistente, Mi lista
+const TOOL_JS = 200; // listados (filtros, "Ver más", comparar), ficha, comparador, asistente, Mi lista
 const [baseUrl = 'http://localhost:3000', ...argPaths] = process.argv.slice(2);
 const defaults = [
   ['/', PUBLIC_JS],
   ['/botas-de-futbol/', TOOL_JS],
   ['/botas-de-futbol/ninos/', TOOL_JS],
-  ['/producto/ejemplo-bota-multitacos-nino-modelo-a/', PUBLIC_JS],
+  ['/producto/ejemplo-bota-multitacos-nino-modelo-a/', TOOL_JS],
 ];
 const paths = argPaths.length
   ? argPaths.map((arg) => {

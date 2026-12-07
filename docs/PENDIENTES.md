@@ -608,9 +608,10 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       ofertas de ejemplo siguen sin enlace (botones desactivados). Origen: paso 11.
 - [ ] Pantalla del comparador (`/comparar/?ids=`): sin diseñar (boceto: "se diseña en la siguiente
       tanda"). Hasta entonces el botón de la bandeja dice "El comparador estará disponible muy pronto."
-      Origen: ronda 2 de dev-agent (07-12-2026), pregunta 3 de 11-dev.md.
-- [ ] Paginación rastreable del listado (`?pagina=2`, 03 §7.2; boceto "Página 1 · Página 2"): no
-      programada; haría dinámica la página o pediría páginas estáticas por número. Origen: ronda 2,
+      Origen: ronda 2 de dev-agent (07-12-2026), pregunta 3 de 11-dev.md. Usuario (07-12-2026, A):
+      mantener el mensaje y que ui-agent diseñe la pantalla.
+- [ ] Paginación rastreable del listado (03 §7.2; boceto "Página 1 · Página 2"): usuario (07-12-2026,
+      A): una página estática por tanda, `/{categoria}/pagina/2/`. Por programar. Origen: ronda 2,
       pregunta 1 de 11-dev.md.
 - [ ] `queryCatalogListing` de la fuente de Supabase (filtros, orden y tanda en SQL, con
       `product_price_summary` y las tallas de `variants`). Origen: ronda 2.

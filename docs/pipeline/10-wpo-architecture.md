@@ -344,7 +344,8 @@ para navegadores antiguos, que los modernos no descargan):
 
 Presupuesto propuesto (JS total de la página, comprimido con gzip):
 - Páginas públicas (portada, listado, ficha, regalos, guía): **≤ 175 KB**, es decir, unos 40 KB nuestros
-  sobre la base del framework.
+  sobre la base del framework. Cambio del 07-12-2026: listados y ficha pasan a **≤ 200 KB** (filtros,
+  comparar y Elegir talla; la ficha llegó a 174,2 KB). El usuario delegó la decisión.
 - Asistente, comparador y "Mi lista" (más interactivas): **≤ 200 KB**.
 - Panel: **≤ 350 KB** por pantalla (editor de bloques incluido); sin analítica.
 - Más **gtag.js** de Google cuando se cargue (peso **por comprobar** en el paso 16; no ha sido

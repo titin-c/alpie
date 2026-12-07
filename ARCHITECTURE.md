@@ -532,7 +532,8 @@ un archivo (unos 27 KB), autoalojada por `next/font`. Nada de `<link>` a Google 
 
 **Presupuestos y su comprobación**: `scripts/check-budgets.mjs`, en la CI tras compilar; falla si se
 pasa un límite. CSS: §5.2. JS total de la página, comprimido con gzip: páginas públicas ≤ 175 KB;
-listados (filtros, "Ver más" y comparar; encargo de la ronda 2 de dev-agent, 07-12-2026), asistente,
+listados (filtros, "Ver más" y comparar; encargo de la ronda 2 de dev-agent, 07-12-2026), ficha
+(Elegir talla y ofertas por talla; decisión del 07-12-2026, delegada por el usuario), asistente,
 comparador y "Mi lista" ≤ 200 KB; panel ≤ 350 KB por pantalla. gtag.js no cuenta (se carga
 después, §4.6).
 
