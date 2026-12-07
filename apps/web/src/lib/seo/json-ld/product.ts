@@ -25,6 +25,12 @@ export function productJsonLd(
           (o.status === 'checked' || o.status === 'may_have_changed'),
       );
   const prices = counted.map((o) => (o.priceCents as number) / 100);
+  // Existencias solo si la tienda las confirma; si no lo dice, no se afirma nada (usuario, 07-12-2026,
+  // pregunta 1 de 12-testing). En AggregateOffer, solo si todas las ofertas las confirman.
+  const inStock =
+    counted.length > 0 && counted.every((o) => o.availability === 'in_stock')
+      ? { availability: 'https://schema.org/InStock' }
+      : {};
   const offers =
     counted.length === 0
       ? undefined
@@ -33,7 +39,7 @@ export function productJsonLd(
             '@type': 'Offer',
             price: prices[0],
             priceCurrency: 'EUR',
-            availability: 'https://schema.org/InStock',
+            ...inStock,
           }
         : {
             '@type': 'AggregateOffer',
@@ -41,7 +47,7 @@ export function productJsonLd(
             highPrice: Math.max(...prices),
             offerCount: counted.length,
             priceCurrency: 'EUR',
-            availability: 'https://schema.org/InStock',
+            ...inStock,
           };
   const product = {
     '@type': 'Product',

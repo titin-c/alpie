@@ -12,6 +12,8 @@ export default function NotFound() {
   const locale = useLocale();
   return (
     <StatusMessage title={t('title')} text={t('text')}>
+      {/* F-04 (12-testing): la 404 no tenía <title> (WCAG 2.4.2). React lo sube al <head>. */}
+      <title>{`${t('title')} | ${brand.name}`}</title>
       <SearchField
         id="not-found-search"
         action={getPathname({ href: '/search', locale })}

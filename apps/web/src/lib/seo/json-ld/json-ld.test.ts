@@ -74,6 +74,22 @@ describe('productJsonLd', () => {
     });
   });
 
+  it('existencias sin confirmar: precio sin availability (no se afirma stock)', async () => {
+    const one = await realProduct([offer({ priceCents: 1500, availability: 'unknown' })]);
+    expect(node(productJsonLd(one, 'Título', crumbs, 'es'), 'Product')?.offers).toEqual({
+      '@type': 'Offer',
+      price: 15,
+      priceCurrency: 'EUR',
+    });
+    const mixed = await realProduct([
+      offer({ id: 'a', priceCents: 1500 }),
+      offer({ id: 'b', priceCents: 1800, availability: 'unknown' }),
+    ]);
+    const offers = node(productJsonLd(mixed, 'Título', crumbs, 'es'), 'Product')?.offers;
+    expect(offers).toMatchObject({ '@type': 'AggregateOffer', lowPrice: 15, highPrice: 18 });
+    expect(offers).not.toHaveProperty('availability');
+  });
+
   it('ninguna oferta válida: Product sin offers', async () => {
     const data = await realProduct([offer({ status: 'not_counted' })]);
     expect(node(productJsonLd(data, 'Título', crumbs, 'es'), 'Product')).not.toHaveProperty(

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { renderWithIntl } from '@/test/intl';
 import { SaveButton } from './SaveButton';
+import { SaveMessage } from './SaveMessage';
 
 const saved = () => JSON.parse(window.localStorage.getItem('my-list') ?? '[]') as string[];
 
@@ -99,8 +100,30 @@ describe('SaveButton (corazón de Guardar)', () => {
     error.mockRestore();
   });
 
-  it('con el mensaje visible (ficha) el nombre es corto', async () => {
-    await renderWithIntl(<SaveButton productId="p1" productName="Bota A" visibleMessage />);
-    expect(screen.getByRole('button', { name: 'Guardar en mi lista' })).toBeTruthy();
+  it('ficha: nombre corto y mensaje aparte, visible, solo para su corazón', async () => {
+    await renderWithIntl(
+      <>
+        <SaveButton productId="p1" productName="Bota A" messageSource="ficha" />
+        <SaveMessage productId="p1" source="ficha" visible />
+        <SaveButton productId="p1" productName="Bota A" />
+      </>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Guardar en mi lista' }));
+    const statuses = screen.getAllByRole('status');
+    const visible = statuses.find((s) => !s.classList.contains('sr-only'))!;
+    expect(visible.textContent).toMatch(/Guardado en tu lista/);
+    // El otro corazón del mismo producto no repite el anuncio.
+    expect(statuses.filter((s) => /Guardado/.test(s.textContent ?? ''))).toHaveLength(1);
+  });
+
+  it('el corazón guardado lleva el color de guardado en el propio icono', async () => {
+    await renderWithIntl(<SaveButton productId="p1" productName="Bota A" />);
+    await userEvent.click(screen.getByRole('button', { name: /Bota A/ }));
+    expect(
+      screen
+        .getByRole('button', { name: /Bota A/ })
+        .querySelector('svg')
+        ?.getAttribute('class'),
+    ).toMatch(/text-saved/);
   });
 });

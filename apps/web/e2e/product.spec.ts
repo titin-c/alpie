@@ -32,17 +32,21 @@ test.describe('ficha', () => {
     );
   });
 
-  test('Guardar: aria-pressed cambia y se conserva al recargar', async ({ page }) => {
+  test('Guardar: aria-pressed cambia, el mensaje se ve y se conserva al recargar', async ({
+    page,
+  }) => {
     await page.goto(URL);
-    const heart = page.getByRole('button', {
-      name: /^Guardar en mi lista: Bota multitacos de niño/,
-    });
+    // Ficha: nombre corto y mensaje visible bajo el corazón (usuario, 07-12-2026, 12-testing P2).
+    const heart = page.getByRole('button', { name: 'Guardar en mi lista', exact: true });
     await expect(heart).toHaveAttribute('aria-pressed', 'false');
     await heart.click();
     await expect(heart).toHaveAttribute('aria-pressed', 'true');
+    await expect(
+      page.getByRole('status').filter({ hasText: 'Guardado en tu lista' }),
+    ).toBeVisible();
     await page.reload();
     await expect(
-      page.getByRole('button', { name: /^Guardar en mi lista: Bota multitacos de niño/ }),
+      page.getByRole('button', { name: 'Guardar en mi lista', exact: true }),
     ).toHaveAttribute('aria-pressed', 'true');
   });
 
@@ -53,9 +57,15 @@ test.describe('ficha', () => {
     const links = page.getByRole('navigation', { name: 'Migas de pan' }).getByRole('link');
     const hrefs = () => links.evaluateAll((as) => as.map((a) => a.getAttribute('href')));
     if (testInfo.project.name === 'mobile') {
-      // Móvil: una sola línea, solo "‹ nivel anterior" (06 §7.3).
-      await expect(links).toHaveCount(1);
-      expect(await hrefs()).toEqual(['/botas-de-futbol/ninos/']);
+      // Móvil: a la vista solo "‹ nivel anterior" (06 §7.3); el lector de pantalla oye el camino
+      // completo (usuario, 07-12-2026, 12-testing P4).
+      await expect(links).toHaveCount(3);
+      const visible = await links.evaluateAll((as) =>
+        as
+          .filter((a) => a.closest('li')!.getBoundingClientRect().width > 1)
+          .map((a) => a.getAttribute('href')),
+      );
+      expect(visible).toEqual(['/botas-de-futbol/ninos/']);
     } else {
       await expect(links).toHaveCount(3);
       expect(await hrefs()).toEqual(['/', '/botas-de-futbol/', '/botas-de-futbol/ninos/']);

@@ -14,7 +14,8 @@ type BreadcrumbsProps = {
 
 /**
  * Migas (06 §7.3): nav + ol; 12 px, mayúsculas, +0,04 em, 400; "/" decorativo; la actual con
- * aria-current. Una línea siempre: en móvil, solo "‹ nivel anterior". Único elemento para volver.
+ * aria-current. Una línea siempre: en móvil se ve solo "‹ nivel anterior", pero el lector de pantalla
+ * oye el camino completo (usuario, 07-12-2026, pregunta 4 de 12-testing). Único elemento para volver.
  * Los datos salen de lib/seo/breadcrumbs.ts, la misma función que el BreadcrumbList.
  */
 export async function Breadcrumbs({ items, lastIsCurrent }: BreadcrumbsProps) {
@@ -33,7 +34,9 @@ export async function Breadcrumbs({ items, lastIsCurrent }: BreadcrumbsProps) {
             <li
               key={`${index}-${item.label}`}
               className={
-                isPrevious ? 'flex items-center gap-x-1' : 'hidden items-center gap-x-1 lg:flex'
+                isPrevious
+                  ? 'flex items-center gap-x-1'
+                  : 'sr-only items-center gap-x-1 lg:not-sr-only lg:flex'
               }
             >
               {index > 0 && (

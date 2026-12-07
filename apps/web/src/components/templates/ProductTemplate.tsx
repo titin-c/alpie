@@ -10,6 +10,7 @@ import { slugifyTarget } from '@/lib/analytics/track-id';
 import { ExampleTag } from '../atoms/ExampleTag';
 import { ProductImage } from '../atoms/ProductImage';
 import { SaveButton } from '../atoms/SaveButton';
+import { SaveMessage } from '../atoms/SaveMessage';
 import { Breadcrumbs } from '../molecules/Breadcrumbs';
 import { IndexLink } from '../molecules/IndexLink';
 import { PageTitle } from '../molecules/PageTitle';
@@ -91,13 +92,18 @@ export async function ProductTemplate({ data }: { data: ProductPageData }) {
               {data.name}
             </PageTitle>
             <div className="flex shrink-0">
-              <SaveButton productId={data.productId} productName={data.name} />
+              <SaveButton
+                productId={data.productId}
+                productName={data.name}
+                messageSource="product-page"
+              />
               <SharePanel title={data.name} trackZone="product" />
             </div>
           </div>
           <div className="mt-3">
             <ProductTags sizeKind={data.sizeKind} tags={data.tags} withAttributes />
           </div>
+          <SaveMessage productId={data.productId} source="product-page" visible className="mt-2" />
           {data.shortAnswer && (
             <ShortAnswer
               id="product-short-answer"

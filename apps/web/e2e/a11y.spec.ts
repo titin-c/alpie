@@ -39,9 +39,6 @@ for (const [name, url] of [
   ['404', '/no-existe/'],
 ] as const) {
   test(`axe sin fallos WCAG 2.2 AA: ${name}`, async ({ page }) => {
-    // Fallo conocido (12-testing.md, F-04): la página 404 no tiene <title> (WCAG 2.4.2). Cuando se
-    // arregle, esta prueba pasará a fallar como aviso para quitar esta línea.
-    test.fail(name === '404', 'F-04: 404 sin <title>');
     await page.goto(url);
     expect(summary(await axe(page))).toEqual([]);
   });

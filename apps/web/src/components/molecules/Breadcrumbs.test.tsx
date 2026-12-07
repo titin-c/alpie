@@ -43,4 +43,11 @@ describe('Breadcrumbs (migas)', () => {
       expect(span.getAttribute('aria-hidden')).toBe('true');
     }
   });
+
+  it('en móvil los niveles que no se ven siguen al alcance del lector de pantalla (sr-only, no hidden)', async () => {
+    const { container } = await renderWithIntl(<Breadcrumbs items={items} lastIsCurrent />);
+    const lis = [...container.querySelectorAll('li')];
+    for (const li of lis) expect(li.classList.contains('hidden')).toBe(false);
+    expect(lis.filter((li) => li.classList.contains('sr-only'))).toHaveLength(2);
+  });
 });
