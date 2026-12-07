@@ -14,6 +14,7 @@ function offer(partial: Partial<OfferView> & { id: string }): OfferView {
     availability: 'in_stock',
     checkedAt: NOW,
     isExample: false,
+    sizes: null,
     ...partial,
   };
 }

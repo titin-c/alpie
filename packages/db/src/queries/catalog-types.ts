@@ -173,7 +173,15 @@ export type OfferView = {
   availability: OfferAvailability;
   checkedAt: string | null;
   isExample: boolean;
+  /** Tallas que la tienda dice tener en esta oferta; null si no nos lo dice. */
+  sizes: string[] | null;
 };
+
+/** Talla del producto en "Elegir talla": `available` si alguna oferta disponible la tiene. */
+export type ProductSize = { label: string; available: boolean };
+
+/** Vista "No sé su talla" del drawer de talla (pasos aprobados por el equipo y la guía completa). */
+export type SizeGuideData = { steps: string[]; link: NavLink | null; isExample: boolean };
 
 export type ProductFact = { label: string; value: string; sourceUrl: string | null };
 
@@ -196,6 +204,12 @@ export type ProductPageData = {
   fromCents: number | null;
   countedStores: number;
   offers: OfferView[];
+  /**
+   * Tallas que tienen las tiendas, en orden (vacío si ninguna nos lo dice: "Comprueba la talla en
+   * la tienda"). Solo se usan si `sizeKind` no es `not_needed`.
+   */
+  sizes: ProductSize[];
+  sizeGuide: SizeGuideData | null;
   forWhom: { yes: string[]; no: string[] } | null;
   facts: ProductFact[];
   versions: ProductSummary[];

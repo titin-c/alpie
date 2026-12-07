@@ -6,6 +6,7 @@ import { Icon } from '@repo/ui/icon';
 import { textLinkClassName } from '@repo/ui/text-link';
 import { getTranslations } from 'next-intl/server';
 import { Fragment, type ReactNode } from 'react';
+import { ClientMessages } from '@/i18n/client-messages';
 import { slugifyTarget } from '@/lib/analytics/track-id';
 import { ExampleTag } from '../atoms/ExampleTag';
 import { ProductImage } from '../atoms/ProductImage';
@@ -20,7 +21,7 @@ import { SharePanel } from '../molecules/SharePanel';
 import { ShortAnswer } from '../molecules/ShortAnswer';
 import { Carousel } from '../organisms/carousel/Carousel';
 import { FeatureBlock } from '../organisms/FeatureBlock';
-import { OfferTable } from '../organisms/product/OfferTable';
+import { ProductOffers } from '../organisms/product/ProductOffers';
 
 /** Lista "Sí, si…" / "Mejor otra, si…" del bloque ¿Para quién es? (06 §7.3). */
 function ForWhomList({
@@ -60,7 +61,7 @@ function ForWhomList({
  * Ficha (08-ui §7.4 PlantillaFicha, boceto aprobado): migas (sin repetir la ficha), galería, H1 con
  * Guardar y Compartir, etiquetas, Respuesta corta, tabla de ofertas, "¿Para quién es?" en negro,
  * "Datos y fuentes", otras versiones, alternativas y "También está en".
- * Pendientes (PENDIENTES §16): Elegir talla, "Qué más suele hacer falta", "¿Te ha ayudado?",
+ * Pendientes (PENDIENTES §16): "Qué más suele hacer falta", "¿Te ha ayudado?",
  * "¿El precio no coincide?" y la galería con varias fotos (los datos de ejemplo no traen fotos).
  */
 export async function ProductTemplate({ data }: { data: ProductPageData }) {
@@ -116,12 +117,17 @@ export async function ProductTemplate({ data }: { data: ProductPageData }) {
               }
             />
           )}
-          <OfferTable
-            offers={data.offers}
-            fromCents={data.fromCents}
-            countedStores={data.countedStores}
-            isExample={data.isExample}
-          />
+          <ClientMessages extra={['Product', 'SizePicker']}>
+            <ProductOffers
+              offers={data.offers}
+              fromCents={data.fromCents}
+              countedStores={data.countedStores}
+              isExample={data.isExample}
+              sizeKind={data.sizeKind}
+              sizes={data.sizes}
+              sizeGuide={data.sizeGuide}
+            />
+          </ClientMessages>
         </div>
       </div>
 

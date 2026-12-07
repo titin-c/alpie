@@ -22,6 +22,7 @@ function offer(partial: Partial<OfferView>): OfferView {
     availability: 'in_stock',
     checkedAt: '2026-12-07T08:00:00Z',
     isExample: false,
+    sizes: null,
     ...partial,
   };
 }

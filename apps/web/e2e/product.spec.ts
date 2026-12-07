@@ -23,6 +23,31 @@ test.describe('ficha', () => {
     ).toBeVisible();
   });
 
+  test('Elegir talla: drawer por la derecha, talla 32, talla agotada (E5) y vuelta a todas', async ({
+    page,
+  }) => {
+    await page.goto(URL);
+    const open = page.getByRole('button', { name: 'Elegir talla' });
+    await open.click();
+    const dialog = page.getByRole('dialog', { name: 'Elegir talla' });
+    await expect(dialog).toBeVisible();
+    const box = (await dialog.boundingBox())!;
+    expect(box.x + box.width).toBeCloseTo(page.viewportSize()!.width, 0);
+    await dialog.getByRole('radio', { name: '32', exact: true }).check();
+    await dialog.getByRole('button', { name: 'Ver esta talla' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(open).toBeFocused();
+    await expect(page.getByText('Ofertas en talla 32')).toBeVisible();
+    await open.click();
+    await dialog.getByRole('radio', { name: /^33/ }).check();
+    await dialog.getByRole('button', { name: 'Ver esta talla' }).click();
+    await expect(page.getByText('Talla 33: sin ofertas')).toBeVisible();
+    await expect(page.getByText('Tallas cercanas: 32 y 34', { exact: false })).toBeVisible();
+    await page.getByRole('button', { name: 'Ver todas las tallas' }).click();
+    await expect(page.getByText('Todas las tallas', { exact: true })).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Precios comprobados' })).toBeVisible();
+  });
+
   test('ejemplo: botones de tienda desactivados y sin enlace a /ir/', async ({ page }) => {
     await page.goto(URL);
     await expect(page.locator('a[href^="/ir/"]')).toHaveCount(0);

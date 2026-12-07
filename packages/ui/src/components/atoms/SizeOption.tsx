@@ -42,6 +42,8 @@ export function SizeOption({
         )}
       >
         <span className={cx(unavailable && 'line-through')}>{label}</span>
+        {/* Espacio para que el nombre accesible sea "33 agotada" (en la rejilla no ocupa sitio). */}
+        {unavailable && ' '}
         {unavailable && <small className="block text-xs font-normal">{unavailableLabel}</small>}
       </span>
     </label>

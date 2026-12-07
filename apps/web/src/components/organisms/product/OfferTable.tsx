@@ -5,7 +5,8 @@ import type { OfferView } from '@repo/db/catalog-types';
 import { Button, ButtonContent, buttonClassName } from '@repo/ui/button';
 import { cx } from '@repo/ui/cx';
 import { Icon } from '@repo/ui/icon';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { useLocale, useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 import { trackId } from '@/lib/analytics/track-id';
 import { formatPriceCents } from '@/lib/format/price';
 import { ExampleTag } from '../../atoms/ExampleTag';
@@ -17,6 +18,10 @@ type OfferTableProps = {
   fromCents: number | null;
   countedStores: number;
   isExample: boolean;
+  /** Línea de talla y "Elegir talla" (ProductOffers); sin ella, "Todas las tallas". */
+  sizeArea?: ReactNode;
+  /** Aviso de talla sin ofertas (boceto E5): sustituye a la lista de ofertas. */
+  sizeNotice?: ReactNode;
 };
 
 type GroupKey = 'checked' | 'stale' | 'noPrice' | 'outOfStock';
@@ -41,16 +46,23 @@ const GROUP_TITLE = {
 const GROUP_NOTE = { stale: 'groupStaleNote', noPrice: 'groupNoPriceNote' } as const;
 
 /**
- * Tabla de ofertas (06 §7.4 TablaOfertas, boceto de la ficha): "Desde X € en N tiendas", grupo de
- * precios comprobados con su botón (el primero relleno, los demás de contorno), el resto plegado,
- * frase de afiliación y "Plazos y cambios". "Elegir talla" y "¿El precio no coincide?" quedan
- * pendientes (PENDIENTES §16). Salida a tienda por /ir/{oferta}/ (aún sin programar): en los datos
- * de ejemplo el botón queda desactivado.
+ * Tabla de ofertas (06 §7.4 TablaOfertas, boceto de la ficha): "Desde X € en N tiendas", la talla
+ * (sizeArea), grupo de precios comprobados con su botón (el primero relleno, los demás de contorno),
+ * el resto plegado, frase de afiliación y "Plazos y cambios". "¿El precio no coincide?" queda
+ * pendiente (PENDIENTES §16). Salida a tienda por /ir/{oferta}/: en los datos de ejemplo el botón
+ * queda desactivado. Sin directiva: se pinta en el servidor o dentro de ProductOffers (cliente).
  */
-export async function OfferTable({ offers, fromCents, countedStores, isExample }: OfferTableProps) {
-  const t = await getTranslations('Product');
-  const tPrice = await getTranslations('Price');
-  const locale = await getLocale();
+export function OfferTable({
+  offers,
+  fromCents,
+  countedStores,
+  isExample,
+  sizeArea,
+  sizeNotice,
+}: OfferTableProps) {
+  const t = useTranslations('Product');
+  const tPrice = useTranslations('Price');
+  const locale = useLocale();
   const figure = (cents: number) =>
     isExample ? tPrice('examplePrice') : formatPriceCents(cents, locale);
   const groups = (['checked', 'stale', 'noPrice', 'outOfStock'] as GroupKey[])
@@ -151,7 +163,7 @@ export async function OfferTable({ offers, fromCents, countedStores, isExample }
           <p className="mt-1 mb-0 text-sm">{t('noOffersText')}</p>
         </div>
       )}
-      <p className="mt-1 mb-0 text-xs text-text-meta">{t('allSizes')}</p>
+      {sizeArea ?? <p className="mt-1 mb-0 text-xs text-text-meta">{t('allSizes')}</p>}
       {isExample && (
         <p id="offers-example-note" className="mt-2 mb-0 text-xs">
           <ExampleTag />
@@ -159,9 +171,11 @@ export async function OfferTable({ offers, fromCents, countedStores, isExample }
         </p>
       )}
 
-      {main && main.items.length > 0 && groupBlock(main, true)}
+      {sizeNotice}
 
-      {restCount > 0 && (
+      {!sizeNotice && main && main.items.length > 0 && groupBlock(main, true)}
+
+      {!sizeNotice && restCount > 0 && (
         <details className="group mt-2 border-b border-divider">
           <summary
             data-track-id="offers-more"

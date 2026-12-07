@@ -38,6 +38,8 @@ type ExampleProduct = {
   filterValues?: Record<string, string[]>;
   /** Tallas que tienen las tiendas (de ejemplo, como el boceto: 30-35). Sin ellas: "la tienda no nos la da". */
   sizes?: string[];
+  /** Tallas que solo tiene una tienda sin existencias (ficha: "agotada", boceto E5). */
+  soldOutSizes?: string[];
 };
 
 const products: Record<string, ExampleProduct> = {
@@ -49,6 +51,7 @@ const products: Record<string, ExampleProduct> = {
     sizeKind: 'must_know',
     tags: ['Césped artificial (AG)'],
     sizes: ['30', '31', '32', '34', '35'],
+    soldOutSizes: ['33'],
     price: 'checked',
     filterValues: { surface: ['ag'], closure: ['laceless'], audience: ['girl', 'boy'] },
   },
@@ -627,11 +630,19 @@ listingKeys['botas-de-futbol/ninos'] = kidsBoots;
 
 // --- Fichas --------------------------------------------------------------------------------
 
-function exampleOffers(): OfferView[] {
+const bySize = (a: string, b: string) => Number(a) - Number(b) || a.localeCompare(b);
+
+/**
+ * Ofertas de ejemplo del boceto. Tallas de ejemplo: la tienda A tiene todas las del producto, la B
+ * una de cada dos, la C las dos primeras, Amazon no lo dice y la D (agotada) las agotadas.
+ */
+function exampleOffers(p: ExampleProduct): OfferView[] {
   const base = { priceCents: 0, isAmazon: false, isExample: true } as const;
+  const sizes = p.sizes ?? null;
   return [
     {
       ...base,
+      sizes,
       id: 'example-offer-a',
       storeName: 'Tienda Ejemplo A',
       status: 'checked',
@@ -640,6 +651,7 @@ function exampleOffers(): OfferView[] {
     },
     {
       ...base,
+      sizes: sizes && sizes.filter((_, i) => i % 2 === 0),
       id: 'example-offer-b',
       storeName: 'Tienda Ejemplo B',
       status: 'may_have_changed',
@@ -648,6 +660,7 @@ function exampleOffers(): OfferView[] {
     },
     {
       ...base,
+      sizes: sizes && sizes.slice(0, 2),
       id: 'example-offer-c',
       storeName: 'Tienda Ejemplo C',
       status: 'not_counted',
@@ -656,6 +669,7 @@ function exampleOffers(): OfferView[] {
     },
     {
       ...base,
+      sizes: null,
       id: 'example-offer-amazon',
       storeName: 'Amazon',
       isAmazon: true,
@@ -666,6 +680,7 @@ function exampleOffers(): OfferView[] {
     },
     {
       ...base,
+      sizes: sizes && (p.soldOutSizes ?? []),
       id: 'example-offer-d',
       storeName: 'Tienda Ejemplo D',
       status: 'checked',
@@ -678,7 +693,8 @@ function exampleOffers(): OfferView[] {
 function productPage(key: string): ProductPageData | null {
   const p = products[key];
   if (!p) return null;
-  const offers = exampleOffers();
+  const offers = exampleOffers(p);
+  const available = new Set(p.sizes ?? []);
   const counted = offers.filter(
     (o) =>
       o.availability !== 'out_of_stock' &&
@@ -711,6 +727,22 @@ function productPage(key: string): ProductPageData | null {
     fromCents: counted.length > 0 ? 0 : null,
     countedStores: counted.length,
     offers,
+    sizes: [...(p.sizes ?? []), ...(p.soldOutSizes ?? [])]
+      .sort(bySize)
+      .map((label) => ({ label, available: available.has(label) })),
+    sizeGuide: {
+      // Pasos del boceto (ejemplo): el texto definitivo lo aprueba el equipo.
+      steps: [
+        'Mide su pie de talón a dedo, de pie.',
+        'Busca esa medida en la tabla de tallas de la marca, en la tienda.',
+        'Si dudas entre dos tallas, pregunta en la tienda antes de pagar.',
+      ],
+      link: {
+        label: 'Guía completa: talla de botas de fútbol',
+        href: content('talla-de-botas-de-futbol'),
+      },
+      isExample: true,
+    },
     forWhom: {
       yes: ['Juega en césped artificial casi siempre.', 'Todavía no se ata los cordones.'],
       no: ['Juega en hierba natural: mira la versión FG.'],
