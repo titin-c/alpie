@@ -17,7 +17,7 @@ export function textLinkClassName({
   );
 }
 
-type TextButtonProps = Omit<ComponentProps<'button'>, 'type'> & {
+type ActionLinkProps = Omit<ComponentProps<'button'>, 'type'> & {
   /** md: suelto (16 px); sm: en el pie de un drawer o en una línea de texto pequeño (14 px). */
   size?: 'md' | 'sm';
 };
@@ -26,7 +26,7 @@ type TextButtonProps = Omit<ComponentProps<'button'>, 'type'> & {
  * Enlace de acción (boceto .enlace-accion): un <button> con aspecto de enlace, 600 y subrayado, con
  * alto táctil de 44 px. Para acciones de la página que no navegan ("Quitar todos", "No sé su talla").
  */
-export function TextButton({ size = 'md', className, ...rest }: TextButtonProps) {
+export function ActionLink({ size = 'md', className, ...rest }: ActionLinkProps) {
   return (
     <button
       type="button"

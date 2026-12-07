@@ -10,7 +10,7 @@ import { Button } from '@repo/ui/button';
 import { Icon } from '@repo/ui/icon';
 import { InlineAlert } from '@repo/ui/inline-alert';
 import { SizeOption, SizeOptionGrid } from '@repo/ui/size-option';
-import { TextButton, textLinkClassName } from '@repo/ui/text-link';
+import { ActionLink, textLinkClassName } from '@repo/ui/text-link';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import { toLinkHref } from '@/i18n/href';
@@ -133,9 +133,9 @@ export function ProductOffers({
           })}
         </p>
       )}
-      <TextButton onClick={seeAll} data-track-id="product-size-see-all">
+      <ActionLink onClick={seeAll} data-track-id="product-size-see-all">
         {t('seeAll')}
-      </TextButton>
+      </ActionLink>
     </div>
   ) : undefined;
 
@@ -162,9 +162,9 @@ export function ProductOffers({
         returnFocusRef={openButton}
         footer={
           <>
-            <TextButton size="sm" onClick={() => choose(null)} data-track-id="product-size-all">
+            <ActionLink size="sm" onClick={() => choose(null)} data-track-id="product-size-all">
               {t('allSizes')}
-            </TextButton>
+            </ActionLink>
             <Button
               variant="primary"
               icon={<Icon icon={ArrowRight} />}
@@ -209,14 +209,14 @@ export function ProductOffers({
               </SizeOptionGrid>
             </fieldset>
             {sizeGuide && (
-              <TextButton
+              <ActionLink
                 ref={guideButton}
                 className="mt-4"
                 onClick={() => showView('guide')}
                 data-track-id="product-size-guide"
               >
                 {t('dontKnow')}
-              </TextButton>
+              </ActionLink>
             )}
           </>
         ) : (
@@ -251,14 +251,14 @@ export function ProductOffers({
                   </Link>
                 </p>
               )}
-              <TextButton
+              <ActionLink
                 className="mt-2"
                 onClick={() => showView('sizes')}
                 data-track-id="product-size-back"
               >
                 <Icon icon={CaretLeft} />
                 {t('backToSizes')}
-              </TextButton>
+              </ActionLink>
             </div>
           )
         )}

@@ -209,3 +209,76 @@ los eventos de Google Analytics cuando se programen (sin Tag Manager, ya decidid
 | 3 | A: una oferta agotada no cuenta para el "desde", listas ni filtros (ya era así). | Deja de ser provisional. |
 | 4 | A: el hub usa la plantilla del listado hasta que ui-agent diseñe la suya. | PENDIENTES §16. |
 | 5 | A: se mantienen los `data-track-id` para GA4. | Sin cambios. |
+
+---
+
+## Ronda 2 (07-12-2026)
+
+### Qué se ha hecho
+
+| Pieza | Qué hace | Commit |
+| --- | --- | --- |
+| Listados con más de 24 productos (respuesta 2 B) | La página (estática) trae los 24 primeros; al filtrar o pulsar "Ver más", el navegador pide la tanda a `/api/listing/{idioma}/{ruta}/` con los mismos parámetros de la URL. La respuesta sale de la caché (`unstable_cache` con etiqueta `listing` y una hora en la CDN), sin cookies, con `noindex` y bloqueada en robots.txt. La URL con filtros sigue en `noindex` y el canonical no cambia. Esqueleto mientras carga, aviso con "Reintentar" si falla y foco en la primera fila nueva tras "Ver más". La consulta es la misma en el navegador (≤ 24) y en el servidor (`@repo/core/product-query/listing-query`). | `36784d6` |
+| Filtros de precio y de talla | "Precio máximo" (Hasta 30 / 50 / 100 € y "Sin límite"; Amazon sin cifra no cuenta) y "Talla" en píldoras (varias a la vez), como el boceto. | `36784d6` |
+| Comparar | Botón "Comparar" junto a Filtrar y Ordenar: pone "Comparar" en cada fila y la bandeja abajo ("Comparar (n de 3)", línea de estado, botón desactivado con menos de 2). No deja pasar de 3 ni mezclar tipos, y dice por qué. La página reserva el alto de la bandeja. | `b47447e` |
+| Elegir talla (ficha) | Línea de estado y botón "Elegir talla"; drawer por la derecha con las tallas de las tiendas (la agotada, tachada y dicha), "No sé su talla" (pasos + guía completa) y "Todas las tallas" / "Ver esta talla". Con talla: solo las ofertas que la tienen (y las que no dicen sus tallas) y el "desde" de esa talla. Talla sin ofertas: aviso naranja, tallas cercanas y "Ver todas las tallas". Sin datos de talla: "Comprueba la talla en la tienda". | `0ff5571` |
+| `/ir/{oferta}/` | Tabla `outbound_clicks` (oferta, ruta de nuestra web, hora; nada personal) con BRIN y RLS (con la clave pública solo se inserta, solo ofertas de productos publicados, nadie lee) y prueba SQL. La ruta redirige al momento (302, sin caché, `noindex`) y guarda el clic después con `after()`. Botones de salida en pestaña nueva avisada, icono de salida, `rel="sponsored nofollow"` y 2 s "Abriendo la tienda…". Las ofertas de ejemplo siguen sin enlace. | `4a2f5cf` |
+
+Componentes nuevos: `Skeleton`, `CompareButton`, `CompareTray`, `OutboundLink`, `ProductOffers`; en
+`@repo/ui`, `SizeOption`/`SizeOptionGrid` y `ActionLink` (el "enlace de acción" del boceto, ahora usado
+también en el listado). `ClientMessages` envía a cada página solo los textos de cliente que usa.
+
+### Cifras
+
+- Vitest: 273 pruebas en 40 archivos, todas en verde (antes de la ronda: 243 en 35).
+- Playwright: 72 en verde y 2 omitidas (antes: 60 y 2), con axe sin fallos con la bandeja de comparar
+  abierta y con el drawer de talla en sus dos vistas.
+- Pruebas SQL: 8 archivos en verde (nuevo: `08_outbound_clicks.sql`).
+- Presupuestos (gzip): CSS 7,9 KB de 12 en todas. JS: portada 162,0 de 175; hub y listado de niños
+  178,2 de 200 (nuevo límite de listados del encargo); ficha 174,2 de 175 (al límite, anotado en
+  PENDIENTES §16).
+
+### Desviaciones
+
+| Desviación | Motivo |
+| --- | --- |
+| "Ver más" trae 24 (el texto del boceto decía 12) | 03 §7.2 habla de páginas de 24 y es la tanda de la dirección de resultados |
+| Datos de ejemplo nuevos: 21 botas de adulto "modelo F…Z", tallas de ejemplo y "Adulto" en "Para quién" | Hacía falta un listado con más de 24 y tallas para probar los filtros; todo va marcado como ejemplo |
+| El filtro de precio funciona con los precios simbólicos de ejemplo (todos 0 €) | No hay cifras reales todavía |
+| Presupuesto de JS de los listados: 200 KB (ARCHITECTURE.md decía 175 para todas las páginas públicas) | Lo fija el encargo de esta ronda; ARCHITECTURE.md §4.9 actualizado |
+| El botón de la bandeja no lleva a ninguna página | El comparador no está diseñado (pregunta 3) |
+| Textos inventados donde el boceto no los tenía: "Solo se comparan productos del mismo tipo…", "Puedes comparar hasta 3…", "El comparador estará disponible muy pronto.", "Talla cercana: …" (singular) | CLAUDE.md obliga a decir por qué no se añade; el boceto decía "se diseña en la siguiente tanda", que es interno |
+| "Elige una talla o pulsa «Todas las tallas»." (el boceto decía «Ver todas las tallas») | El botón del pie del drawer se llama "Todas las tallas" |
+| Con talla elegida, las ofertas que no dicen sus tallas se siguen viendo, pero no cuentan para el "desde" de esa talla | No inventar datos (pregunta 4) |
+| Paginación rastreable `?pagina=2` no programada | Haría dinámica la página (pregunta 1) |
+| `/go/` también va en robots.txt | Es la ruta interna a la que se reescribe `/ir/` |
+
+### Preguntas para el usuario
+
+**1. Páginas numeradas para Google en listados largos.** La estrategia SEO (03) y el boceto prevén
+"Página 1 · Página 2" con direcciones propias (`?pagina=2`) para que Google llegue a todos los productos
+de una categoría grande. Hoy "Ver más" carga el resto en la misma página, y Google solo ve los 24
+primeros de cada categoría (las fichas siguen enlazadas desde colecciones y otras páginas).
+- A) Generar por adelantado una página estática por cada número (`/botas-de-futbol/pagina/2/`), con
+  sus 24 productos y enlazada bajo "Ver más". Sigue saliendo de la caché. **(Recomendada)**
+- B) `?pagina=2` en la misma dirección: más simple, pero esa página deja de salir de la caché.
+- C) No hacer páginas numeradas hasta que alguna categoría pase de 24 productos reales.
+
+**2. Presupuesto de JavaScript de la ficha.** Con "Elegir talla" la ficha pesa 174,2 KB de 175: la
+próxima pieza (por ejemplo "¿El precio no coincide?") ya no cabría.
+- A) Subir la ficha a 200 KB como los listados (es la otra página con herramientas). **(Recomendada)**
+- B) Mantener 175 KB y aligerar antes de añadir nada (cargar la tabla de ofertas en dos partes).
+
+**3. Botón "Comparar" de la bandeja mientras no haya comparador.** La pantalla del comparador aún no
+está diseñada. Hoy el modo comparar funciona (elegir 2 o 3) y el botón dice "El comparador estará
+disponible muy pronto."
+- A) Dejarlo así y pedir a ui-agent la pantalla del comparador en la siguiente tanda. **(Recomendada)**
+- B) Ocultar el botón "Comparar" del listado hasta tener el comparador.
+- C) Llevar a una página provisional con una tabla sencilla de los productos elegidos.
+
+**4. Ofertas que no dicen sus tallas, al elegir una talla.** Algunas tiendas (Amazon sin API, por
+ejemplo) no nos dicen qué tallas tienen. Hoy, al elegir la 32, esas ofertas se siguen viendo (pueden
+tenerla), pero no cuentan para el "desde" de la talla 32.
+- A) Como ahora: se ven, sin contar para el "desde". **(Recomendada)**
+- B) Ocultarlas al elegir una talla.
+- C) Verlas en un grupo aparte, "No nos dicen sus tallas".

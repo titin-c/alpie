@@ -12,7 +12,7 @@ import { cx } from '@repo/ui/cx';
 import { Icon } from '@repo/ui/icon';
 import { InlineAlert } from '@repo/ui/inline-alert';
 import { SizeOption, SizeOptionGrid } from '@repo/ui/size-option';
-import { TextButton, textLinkClassName } from '@repo/ui/text-link';
+import { ActionLink, textLinkClassName } from '@repo/ui/text-link';
 import { useTranslations } from 'next-intl';
 import { LISTING_PAGE_SIZE } from '@repo/core/product-query/listing-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -308,12 +308,12 @@ export function ListingProducts({
           <ul className="m-0 list-none p-0">
             {activeChips.map(({ key, value }) => (
               <li key={`${key}-${value}`}>
-                <TextButton
+                <ActionLink
                   onClick={() => apply(without(selection, key, value), sort)}
                   data-track-id={trackId('listing-empty-remove', `${key}-${value}`)}
                 >
                   {t('emptyRemove', { label: labelOf(key, value) })}
-                </TextButton>{' '}
+                </ActionLink>{' '}
                 {results.removalCounts[`${key}:${value}`] !== undefined && (
                   <span className="text-xs text-text-meta">
                     (
@@ -397,9 +397,9 @@ export function ListingProducts({
         returnFocusRef={filterButton}
         footer={
           <>
-            <TextButton onClick={() => setDraft({})} data-track-id="listing-filter-clear">
+            <ActionLink onClick={() => setDraft({})} data-track-id="listing-filter-clear">
               {t('removeAll')}
-            </TextButton>
+            </ActionLink>
             <Button
               variant="primary"
               icon={<Icon icon={ArrowRight} />}

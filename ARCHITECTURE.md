@@ -95,10 +95,12 @@ el primer archivo que va dentro, no antes.
 │   │       ├── hooks/              hooks de cliente compartidos por varios componentes de la web
 │   │       ├── lib/                código de servidor de la web, sin JSX
 │   │       │   ├── data/           consultas de lectura que usan @repo/db (una por necesidad de página)
+│   │       │   ├── listing/        estado de filtros y orden en la URL, dirección de resultados del listado
+│   │       │   ├── product/        reglas de la ficha sin JSX (ofertas por talla, tallas cercanas)
 │   │       │   ├── seo/            metadatos, hreflang, canonical, migas (breadcrumbs.ts: miga visible y BreadcrumbList de una sola función)
 │   │       │   │   └── json-ld/    un constructor por tipo de página (03 §7.6): reciben los mismos datos que pinta la página, nunca consultan aparte
 │   │       │   └── analytics/      Google Analytics 4 y consentimiento, todo en el navegador: script en línea del <head>, carga de gtag tras la primera interacción, catálogo de eventos (§4.6)
-│   │       ├── i18n/               idiomas activos, rutas públicas por idioma (routing.ts: rutas fijas y prefijos /guias/ y /producto/ por idioma), carga de messages/
+│   │       ├── i18n/               idiomas activos, rutas públicas por idioma (routing.ts: rutas fijas y prefijos /guias/ y /producto/ por idioma), carga de messages/; client-messages.tsx: textos que viajan a las islas de cliente (los comunes y, por página, los extra)
 │   │       ├── assets/photos/      fotos de banco (Unsplash, Pexels) + credits.json con autor y licencia de cada una
 │   │       ├── styles/globals.css  entrada de Tailwind: importa los tokens de @repo/ui y nada más
 │   │       ├── env.ts              lectura y validación de variables de entorno de la web

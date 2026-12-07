@@ -591,22 +591,40 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Resto del esquema de 09 §6 que no entró en el paso 11: `people` ya está; faltan `preview_tokens`,
       `seo_keywords`, `page_links`, `search_synonyms`, `bestseller_rankings`, `gift_ideas`,
       `match_candidates`, equipo y revisión (`team_members`, `review_queue`, `review_comments`,
-      `agent_runs`, `change_log`, `edit_locks`), `outbound_clicks`, `page_feedback`, `price_reports`.
-      Origen: paso 11 (alcance: catálogo, ofertas, precio válido y páginas mínimas).
+      `agent_runs`, `change_log`, `edit_locks`), `page_feedback`, `price_reports` (`outbound_clicks`
+      ya está: ronda 2, 07-12-2026). Origen: paso 11 (alcance: catálogo, ofertas, precio válido y
+      páginas mínimas).
 - [ ] Regla de "oferta" en `offer_deal_status`: hoy ninguna oferta es "oferta" hasta responder T1.
       Origen: paso 11 (ver la pregunta T1 en §14).
 - [x] ~~Confirmar con el usuario que una oferta agotada no cuenta para el "desde"~~ (confirmado, usuario 07-12-2026, A): aunque su precio sea
       reciente (decisión provisional del paso 11 en `offer_price_status.counts`). Origen: paso 11.
-- [ ] Filtros del listado: hoy se filtra en el navegador sobre las filas de la página (provisional).
-      Con más de 24 productos (usuario, 07-12-2026, B): la página trae los 24 primeros y, al filtrar o
-      pedir "Ver más", el navegador pide el resto a una dirección propia guardada en caché; programarlo
-      en la próxima ronda de dev-agent. Falta el filtro de precio
-      y el de talla (los datos de ejemplo no tienen cifras ni tallas). Origen: paso 11.
-- [ ] Pantallas y piezas sin programar del boceto: Comparar (botón y bandeja), Elegir talla, "Qué más
-      suele hacer falta", "¿Te ha ayudado?", "¿El precio no coincide?", galería con varias fotos,
-      esqueletos de carga. Origen: paso 11.
-- [ ] Salida a tienda `/ir/{oferta}/` con `after()` y `outbound_clicks`; hasta entonces los botones de
-      las ofertas de ejemplo están desactivados. Origen: paso 11.
+- [x] ~~Filtros del listado con más de 24 productos~~ (ronda 2, 07-12-2026): la página trae los 24
+      primeros y, al filtrar o pedir "Ver más", el navegador los pide a `/api/listing/…` (en caché).
+      Filtros de precio máximo y de talla programados con datos de ejemplo. Origen: paso 11.
+- [x] ~~Comparar (botón y bandeja), Elegir talla y esqueletos de carga~~ (ronda 2, 07-12-2026).
+- [ ] Piezas sin programar del boceto: "Qué más suele hacer falta", "¿Te ha ayudado?", "¿El precio no
+      coincide?", galería con varias fotos. Origen: paso 11.
+- [x] ~~Salida a tienda `/ir/{oferta}/` con `after()` y `outbound_clicks`~~ (ronda 2, 07-12-2026). Las
+      ofertas de ejemplo siguen sin enlace (botones desactivados). Origen: paso 11.
+- [ ] Pantalla del comparador (`/comparar/?ids=`): sin diseñar (boceto: "se diseña en la siguiente
+      tanda"). Hasta entonces el botón de la bandeja dice "El comparador estará disponible muy pronto."
+      Origen: ronda 2 de dev-agent (07-12-2026), pregunta 3 de 11-dev.md.
+- [ ] Paginación rastreable del listado (`?pagina=2`, 03 §7.2; boceto "Página 1 · Página 2"): no
+      programada; haría dinámica la página o pediría páginas estáticas por número. Origen: ronda 2,
+      pregunta 1 de 11-dev.md.
+- [ ] `queryCatalogListing` de la fuente de Supabase (filtros, orden y tanda en SQL, con
+      `product_price_summary` y las tallas de `variants`). Origen: ronda 2.
+- [ ] Tallas en la base de datos: `OfferView.sizes` y `ProductPageData.sizes` salen hoy de los datos de
+      ejemplo; con Supabase, de `variants` + `offers.variant_id`. Origen: ronda 2.
+- [ ] Texto de los pasos de "No sé su talla" y de la guía completa de talla de botas: los del boceto
+      son de ejemplo; aprobarlos (equipo). Origen: ronda 2.
+- [ ] `/ir/` sin límite de clics por visitante: cualquiera puede inflar `outbound_clicks` con la clave
+      pública. Valorar un límite (por IP con hash diario, sin guardar la IP) o descartarlo al leer los
+      informes. Revisarlo en el paso 13 (security-agent). Origen: ronda 2.
+- [ ] `/ir/` con una oferta que ya no existe da un 404 sin página (cuerpo vacío). Valorar llevar a la
+      ficha del producto o a una página "Esta oferta ya no está". Origen: ronda 2.
+- [ ] Evento `outbound_click` a GA4 junto al registro de `/ir/` (ARCHITECTURE.md §4.6), cuando se
+      programen el banner y GA4. Origen: ronda 2.
 - [ ] Páginas enlazadas que aún no existen (dan 404): guías, regalos, "Para ti", hubs que no son botas,
       buscar, asistente, legales, "Cómo elegimos". Origen: paso 11.
 - [ ] Hub `/botas-de-futbol/`: usa la plantilla del listado (usuario, 07-12-2026, A) hasta que
@@ -626,8 +644,9 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       `credits.json` (campo `visibleBrandsToReview`) antes de publicar. Origen: paso 11.
 - [ ] JSON-LD: pasar el Rich Results Test y el Schema Markup Validator al tener vista previa. Origen:
       ARCHITECTURE.md §6.1, punto 10.
-- [ ] CI: el presupuesto de JS está al límite en el listado (≈171 de 175 KB); cada isla nueva debe
-      medirse con `pnpm check:budgets`. Origen: paso 11.
+- [ ] CI: presupuesto de JS al límite en la ficha (174,2 de 175 KB tras Elegir talla, ronda 2); el
+      listado tiene ahora 200 KB (usuario, 07-12-2026) y va por 178,2. Cada isla nueva debe medirse
+      con `pnpm check:budgets`. Origen: paso 11 y ronda 2.
 
 ## 17. Tests (paso 12, docs/pipeline/12-testing.md)
 
@@ -647,8 +666,8 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       Comprobar el archivo real en el primer despliegue de producción. Origen: paso 12.
 - [ ] Compartir con el menú del teléfono (`navigator.share`) y "Copiar enlace": sin prueba automática
       (jsdom y Chromium de escritorio no lo tienen). Probarlo a mano en un móvil. Origen: paso 12.
-- [ ] Avisos de "fallo del feed" y "talla agotada": aún no están programados; añadir su test al
-      programarlos. Origen: paso 12.
+- [ ] Aviso de "fallo del feed": aún no está programado; añadir su test al programarlo ("talla
+      agotada" ya está, con test: ronda 2, 07-12-2026). Origen: paso 12.
 - [ ] Comparación visual con el boceto (capturas de referencia con Playwright): no se ha montado;
       valorar cuando el diseño deje de cambiar. Origen: paso 12.
 - [ ] Umbral mínimo de cobertura en la CI: no se ha fijado (hoy 67 % de líneas en Vitest). Fijarlo
