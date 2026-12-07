@@ -1,0 +1,76 @@
+// Accesibilidad automatizable con axe-core (WCAG 2.2 A y AA). Complementa, no sustituye, la
+// auditoría manual del paso 13 (accessibility-agent [interface]).
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+
+const require = createRequire(import.meta.url);
+const axeSource = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
+
+type Violation = { id: string; impact: string; nodes: { target: string[] }[] };
+
+async function axe(page: Page): Promise<Violation[]> {
+  await page.addScriptTag({ content: axeSource });
+  return page.evaluate(async () => {
+    const result = await (
+      window as unknown as {
+        axe: { run: (ctx: Document, opts: object) => Promise<{ violations: Violation[] }> };
+      }
+    ).axe.run(document, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
+    });
+    return result.violations.map((v) => ({
+      id: v.id,
+      impact: v.impact,
+      nodes: v.nodes.map((n) => ({ target: n.target })),
+    }));
+  });
+}
+
+const summary = (violations: Violation[]) =>
+  violations.map(
+    (v) => `${v.id} (${v.impact}): ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`,
+  );
+
+for (const [name, url] of [
+  ['portada', '/'],
+  ['listado', '/botas-de-futbol/ninos/'],
+  ['ficha', '/producto/ejemplo-bota-multitacos-nino-modelo-a/'],
+  ['404', '/no-existe/'],
+] as const) {
+  test(`axe sin fallos WCAG 2.2 AA: ${name}`, async ({ page }) => {
+    // Fallo conocido (12-testing.md, F-04): la página 404 no tiene <title> (WCAG 2.4.2). Cuando se
+    // arregle, esta prueba pasará a fallar como aviso para quitar esta línea.
+    test.fail(name === '404', 'F-04: 404 sin <title>');
+    await page.goto(url);
+    expect(summary(await axe(page))).toEqual([]);
+  });
+}
+
+test('axe sin fallos con el drawer de filtros abierto', async ({ page }) => {
+  await page.goto('/botas-de-futbol/ninos/');
+  await page.getByRole('button', { name: 'Filtrar' }).click();
+  await expect(page.getByRole('dialog', { name: 'Filtrar' })).toBeVisible();
+  expect(summary(await axe(page))).toEqual([]);
+});
+
+test('cada campo de formulario tiene etiqueta (buscador incluido)', async ({ page }) => {
+  await page.goto('/');
+  const unlabeled = await page
+    .locator('input:not([type="hidden"])')
+    .evaluateAll((inputs) =>
+      inputs
+        .filter((i) => !(i as HTMLInputElement).labels?.length && !i.getAttribute('aria-label'))
+        .map((i) => i.outerHTML),
+    );
+  expect(unlabeled).toEqual([]);
+});
+
+test('el primer tabulador es "Saltar al contenido" y lleva al main', async ({ page }) => {
+  await page.goto('/botas-de-futbol/ninos/');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Saltar al contenido' });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main#content')).toBeFocused();
+});

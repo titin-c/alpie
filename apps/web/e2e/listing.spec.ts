@@ -1,0 +1,78 @@
+// Recorrido crítico: listado de botas de niño (filtrar, ordenar, quitar filtros) en el navegador.
+import { expect, test } from '@playwright/test';
+
+const URL = '/botas-de-futbol/ninos/';
+
+test.describe('listado /botas-de-futbol/ninos/', () => {
+  test('H1, migas, contador y filas de ejemplo', async ({ page }) => {
+    await page.goto(URL);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+      'Botas de fútbol para niños y niñas',
+    );
+    await expect(page.getByRole('navigation', { name: 'Migas de pan' })).toBeVisible();
+    await expect(page.getByRole('status').first()).toContainText('5 botas · nuestro orden');
+    await expect(page.locator('article')).toHaveCount(5);
+  });
+
+  test('Filtrar → Velcro → Ver 1 bota: URL, fila, chip y foco en "Filtrar (1)"', async ({
+    page,
+  }) => {
+    await page.goto(URL);
+    await page.getByRole('button', { name: 'Filtrar' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Filtrar' });
+    await dialog.getByRole('checkbox', { name: /Velcro/ }).check();
+    await dialog.getByRole('button', { name: 'Ver 1 bota' }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page).toHaveURL(/\?cierre=velcro$/);
+    await expect(page.locator('article')).toHaveCount(1);
+    await expect(page.locator('article')).toContainText('Bota con velcro, modelo C');
+    await expect(page.getByRole('button', { name: 'Filtrar (1)' })).toBeFocused();
+    await page.getByRole('button', { name: 'Quitar filtro: Velcro' }).click();
+    await expect(page.locator('article')).toHaveCount(5);
+    await expect(page).toHaveURL(new RegExp(`${URL}$`));
+  });
+
+  test('una URL con filtros llega ya filtrada y lleva noindex', async ({ page }) => {
+    const response = await page.goto(`${URL}?superficie=tf`);
+    expect(response?.headers()['x-robots-tag']).toBe('noindex, follow');
+    await expect(page.locator('article')).toHaveCount(1);
+    // El canonical sigue apuntando a la URL limpia.
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      /\/botas-de-futbol\/ninos\/$/,
+    );
+  });
+
+  test('Ordenar por precio deja las de Amazon (sin cifra) al final', async ({ page }) => {
+    await page.goto(URL);
+    await page.getByRole('button', { name: 'Ordenar' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Ordenar' });
+    await dialog.getByRole('radio', { name: 'Precio: de menor a mayor' }).check();
+    await dialog.getByRole('button', { name: 'Aplicar' }).click();
+    await expect(page).toHaveURL(/orden=precio-asc/);
+    await expect(page.locator('article').last()).toContainText('Precio: consúltalo en Amazon');
+  });
+
+  test('estado vacío y "Quitar filtros"', async ({ page }) => {
+    await page.goto(`${URL}?cierre=velcro&superficie=fg`);
+    await expect(
+      page.getByRole('heading', { name: 'No hay botas con estos filtros.' }),
+    ).toBeVisible();
+    await page.getByRole('button', { name: 'Quitar filtros' }).click();
+    await expect(page.locator('article')).toHaveCount(5);
+  });
+
+  test('JSON-LD: CollectionPage con 5 productos, BreadcrumbList y sin precios', async ({
+    page,
+  }) => {
+    await page.goto(URL);
+    const json = await page.locator('script[type="application/ld+json"]').textContent();
+    const graph = JSON.parse(json!)['@graph'] as { '@type': string; [k: string]: unknown }[];
+    const collection = graph.find((n) => n['@type'] === 'CollectionPage') as unknown as {
+      mainEntity: { numberOfItems: number };
+    };
+    expect(collection.mainEntity.numberOfItems).toBe(5);
+    expect(graph.some((n) => n['@type'] === 'BreadcrumbList')).toBe(true);
+    expect(json).not.toMatch(/"price"|lowPrice/);
+  });
+});

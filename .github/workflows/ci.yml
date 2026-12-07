@@ -30,12 +30,25 @@ jobs:
       - run: pnpm lint
       - run: pnpm check:brand
       - run: pnpm format:check
+      - name: Tests unitarios y de componentes (Vitest) con cobertura
+        run: pnpm test:coverage
       - name: Migraciones, seed y tests SQL
         run: pnpm db:check
         env:
           DATABASE_URL: postgres://postgres@localhost:5432/postgres
       - run: pnpm build
       - run: pnpm check:static
+      - name: Tests de extremo a extremo y accesibilidad (Playwright + axe)
+        run: |
+          pnpm --filter @repo/web exec playwright install --with-deps chromium
+          pnpm test:e2e
+      - name: Informe de Playwright si algo falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: apps/web/playwright-report
+          retention-days: 7
       - name: Presupuestos de CSS y JS
         run: |
           pnpm --filter @repo/web start &
