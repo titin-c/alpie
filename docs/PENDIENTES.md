@@ -653,5 +653,5 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       valorar cuando el diseño deje de cambiar. Origen: paso 12.
 - [ ] Umbral mínimo de cobertura en la CI: no se ha fijado (hoy 67 % de líneas en Vitest). Fijarlo
       cuando esté la fuente de Supabase. Origen: paso 12.
-- [x] ~~Pregunta 3 de 12-testing.md (umbral de tienda por debajo de 24 h) y pregunta 4 (migas en móvil
-      para lectores de pantalla), pendientes del usuario. Origen~~: respondidas (07-12-2026): 3 A (sin aviso intermedio; sin cambios) y 4 B (migas completas para lectores de pantalla, aplicado). Origen: paso 12.
+- [x] ~~Preguntas 3 y 4 de 12-testing.md~~: respondidas (07-12-2026): 3 A (sin aviso intermedio; sin
+      cambios) y 4 B (migas completas para lectores de pantalla, aplicado). Origen: paso 12.
