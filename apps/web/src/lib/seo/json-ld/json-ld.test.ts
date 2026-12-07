@@ -1,0 +1,154 @@
+import type { CatalogPageData, OfferView, ProductPageData } from '@repo/db/catalog-types';
+import { getCatalogSource } from '@repo/db/catalog';
+import { describe, expect, it } from 'vitest';
+import { buildBreadcrumbs } from '../breadcrumbs';
+import { catalogJsonLd } from './catalog';
+import { homeJsonLd } from './home';
+import { productJsonLd } from './product';
+
+type Node = Record<string, unknown> & { '@type': string };
+const graph = (json: string) => (JSON.parse(json) as { '@graph': Node[] })['@graph'];
+const node = (json: string, type: string) => graph(json).find((n) => n['@type'] === type);
+
+const source = getCatalogSource();
+
+function offer(partial: Partial<OfferView>): OfferView {
+  return {
+    id: 'o',
+    storeName: 'Tienda',
+    isAmazon: false,
+    priceCents: 1000,
+    status: 'checked',
+    availability: 'in_stock',
+    checkedAt: '2026-12-07T08:00:00Z',
+    isExample: false,
+    ...partial,
+  };
+}
+
+async function realProduct(offers: OfferView[]): Promise<ProductPageData> {
+  const example = await source.getProductPage('es', 'ejemplo-bota-multitacos-nino-modelo-a');
+  if (!example) throw new Error('falta la ficha de ejemplo');
+  return { ...example, isExample: false, offers };
+}
+
+const crumbs = buildBreadcrumbs([{ label: 'Inicio', href: { kind: 'home' } }], 'es').jsonLd;
+
+describe('productJsonLd', () => {
+  it('ficha de ejemplo: Product sin ofertas (nunca precios que no son reales)', async () => {
+    const data = await source.getProductPage('es', 'ejemplo-bota-multitacos-nino-modelo-a');
+    const product = node(productJsonLd(data!, 'Título', crumbs, 'es'), 'Product');
+    expect(product).toBeDefined();
+    expect(product).not.toHaveProperty('offers');
+  });
+
+  it('solo cuentan los precios válidos: fuera agotadas, caducadas y sin cifra', async () => {
+    const data = await realProduct([
+      offer({ id: 'a', priceCents: 2500, status: 'checked' }),
+      offer({ id: 'b', priceCents: 2000, status: 'may_have_changed' }),
+      offer({ id: 'c', priceCents: 900, status: 'not_counted' }),
+      offer({ id: 'd', priceCents: 800, availability: 'out_of_stock' }),
+      offer({ id: 'e', priceCents: null, status: 'no_price', isAmazon: true }),
+    ]);
+    const product = node(productJsonLd(data, 'Título', crumbs, 'es'), 'Product');
+    expect(product?.offers).toEqual({
+      '@type': 'AggregateOffer',
+      lowPrice: 20,
+      highPrice: 25,
+      offerCount: 2,
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+    });
+  });
+
+  it('una sola oferta válida: Offer con su precio', async () => {
+    const data = await realProduct([
+      offer({ priceCents: 1999 }),
+      offer({ id: 'x', priceCents: 500, status: 'not_counted' }),
+    ]);
+    expect(node(productJsonLd(data, 'Título', crumbs, 'es'), 'Product')?.offers).toEqual({
+      '@type': 'Offer',
+      price: 19.99,
+      priceCurrency: 'EUR',
+      availability: 'https://schema.org/InStock',
+    });
+  });
+
+  it('ninguna oferta válida: Product sin offers', async () => {
+    const data = await realProduct([offer({ status: 'not_counted' })]);
+    expect(node(productJsonLd(data, 'Título', crumbs, 'es'), 'Product')).not.toHaveProperty(
+      'offers',
+    );
+  });
+
+  it('ItemPage enlaza el producto y las migas por @id; URL canónica de la ficha', async () => {
+    const data = await realProduct([]);
+    const json = productJsonLd(data, 'Título', crumbs, 'es');
+    const url = `http://localhost:3000/producto/${data.slug}/`;
+    expect(node(json, 'ItemPage')).toMatchObject({
+      url,
+      mainEntity: { '@id': `${url}#product` },
+      breadcrumb: { '@id': `${url}#breadcrumb` },
+    });
+    expect(node(json, 'BreadcrumbList')?.['@id']).toBe(`${url}#breadcrumb`);
+  });
+
+  it('escapa "<" para no cerrar el <script> (texto con </script>)', async () => {
+    const data = { ...(await realProduct([])), name: 'Bota </script><script>alert(1)</script>' };
+    const json = productJsonLd(data, 'Título', crumbs, 'es');
+    expect(json).not.toContain('<');
+    expect(node(json, 'Product')?.name).toBe(data.name);
+  });
+});
+
+describe('catalogJsonLd', () => {
+  it('ItemList con los productos de la página en el orden visible y su número', async () => {
+    const data = (await source.getCatalogPage('es', [
+      'botas-de-futbol',
+      'ninos',
+    ])) as CatalogPageData;
+    const json = catalogJsonLd(data, data.seo.title, crumbs, 'es');
+    const page = node(json, 'CollectionPage') as unknown as {
+      mainEntity: {
+        numberOfItems: number;
+        itemListElement: { name: string; position: number; url: string }[];
+      };
+    };
+    expect(page.mainEntity.numberOfItems).toBe(data.products.length);
+    expect(page.mainEntity.itemListElement.map((i) => i.name)).toEqual(
+      data.products.map((p) => p.name),
+    );
+    expect(page.mainEntity.itemListElement[0]?.url).toBe(
+      `http://localhost:3000/producto/${data.products[0]!.slug}/`,
+    );
+    expect(json).not.toMatch(/"price"|lowPrice|€/);
+  });
+
+  it('FAQPage solo si hay preguntas visibles', async () => {
+    const data = (await source.getCatalogPage('es', [
+      'botas-de-futbol',
+      'ninos',
+    ])) as CatalogPageData;
+    expect(node(catalogJsonLd(data, 't', crumbs, 'es'), 'FAQPage')).toBeDefined();
+    expect(node(catalogJsonLd({ ...data, faq: [] }, 't', crumbs, 'es'), 'FAQPage')).toBeUndefined();
+  });
+});
+
+describe('homeJsonLd', () => {
+  it('WebSite, Organization y WebPage, con @id estables', async () => {
+    const data = await source.getHomePage('es');
+    const json = homeJsonLd(data, 'Título', 'es');
+    expect(
+      graph(json)
+        .map((n) => n['@type'])
+        .sort(),
+    ).toEqual(['Organization', 'WebPage', 'WebSite']);
+    expect(node(json, 'WebSite')).toMatchObject({
+      '@id': 'http://localhost:3000/#website',
+      inLanguage: 'es-ES',
+      publisher: { '@id': 'http://localhost:3000/#organization' },
+    });
+    // Sin perfiles sociales reservados, sin sameAs (no se inventan).
+    expect(node(json, 'Organization')).not.toHaveProperty('sameAs');
+  });
+});

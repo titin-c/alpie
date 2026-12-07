@@ -1,0 +1,131 @@
+import type { OfferView } from '@repo/db/catalog-types';
+import { screen, within } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { renderWithIntl } from '@/test/intl';
+import { OfferTable } from './OfferTable';
+
+const NOW = new Date().toISOString();
+function offer(partial: Partial<OfferView> & { id: string }): OfferView {
+  return {
+    storeName: `Tienda ${partial.id}`,
+    isAmazon: false,
+    priceCents: 2999,
+    status: 'checked',
+    availability: 'in_stock',
+    checkedAt: NOW,
+    isExample: false,
+    ...partial,
+  };
+}
+const plain = (t: string | null | undefined) => (t ?? '').replace(/\s/g, ' ');
+
+const offers: OfferView[] = [
+  offer({ id: 'a', priceCents: 2999 }),
+  offer({ id: 'b', priceCents: 3199, status: 'may_have_changed' }),
+  offer({ id: 'c', priceCents: 1999, status: 'not_counted', availability: 'unknown' }),
+  offer({
+    id: 'amz',
+    storeName: 'Amazon',
+    isAmazon: true,
+    priceCents: null,
+    status: 'no_price',
+    checkedAt: null,
+  }),
+  offer({ id: 'd', priceCents: 1500, availability: 'out_of_stock' }),
+];
+
+async function renderTable(props: Partial<Parameters<typeof OfferTable>[0]> = {}) {
+  return renderWithIntl(
+    <OfferTable offers={offers} fromCents={2999} countedStores={2} isExample={false} {...props} />,
+  );
+}
+
+describe('OfferTable (tabla de ofertas de la ficha)', () => {
+  it('"Desde" con el precio y el número de tiendas que cuentan', async () => {
+    await renderTable();
+    expect(plain(screen.getByText(/^Desde/).textContent)).toBe('Desde 29,99 € en 2 tiendas');
+  });
+
+  it('arriba, solo los precios que cuentan; el primero con el botón principal', async () => {
+    await renderTable();
+    const checked = screen.getByRole('region', { name: 'Precios comprobados' });
+    const stores = within(checked).getAllByRole('link');
+    expect(stores.map((l) => l.textContent)).toEqual([
+      expect.stringContaining('Tienda a'),
+      expect.stringContaining('Tienda b'),
+    ]);
+    expect(stores[0]!.className).not.toBe(stores[1]!.className);
+  });
+
+  it('el resto, plegado tras "Ver 3 tiendas más": caducadas, Amazon sin cifra y agotadas', async () => {
+    const { container } = await renderTable();
+    const details = container.querySelector('details')!;
+    expect(details.open).toBe(false);
+    expect(within(details).getByText('Ver 3 tiendas más')).toBeTruthy();
+    for (const name of [
+      'Precios sin comprobar recientemente',
+      'Sin precio en nuestra web',
+      'Agotado',
+    ]) {
+      expect(within(details).getByRole('region', { name })).toBeTruthy();
+    }
+    expect(
+      within(details).getByText('No cuentan para el "desde" ni para las listas por precio.'),
+    ).toBeTruthy();
+  });
+
+  it('Amazon: "Precio: consúltalo en Amazon" y "Ver en Amazon", sin cifra', async () => {
+    await renderTable();
+    const group = screen.getByRole('region', { name: 'Sin precio en nuestra web' });
+    expect(within(group).getByText('Precio: consúltalo en Amazon')).toBeTruthy();
+    expect(within(group).getByRole('link', { name: 'Ver en Amazon: Amazon' })).toBeTruthy();
+    expect(group.textContent).not.toMatch(/€/);
+  });
+
+  it('agotada: se dice "Agotado" en la fila', async () => {
+    await renderTable();
+    const group = screen.getByRole('region', { name: 'Agotado' });
+    expect(within(group).getAllByText('Agotado').length).toBeGreaterThan(1);
+  });
+
+  it('caducada: aviso "puede haber cambiado" en su fila', async () => {
+    await renderTable();
+    const group = screen.getByRole('region', { name: 'Precios sin comprobar recientemente' });
+    expect(within(group).getByRole('button', { name: /puede haber cambiado/ })).toBeTruthy();
+  });
+
+  it('salida a tienda por /ir/{oferta}/ con rel="sponsored nofollow" y nombre de la tienda', async () => {
+    await renderTable();
+    const link = screen.getByRole('link', { name: 'Ver en la tienda: Tienda a' });
+    expect(link.getAttribute('href')).toBe('/ir/a/');
+    expect(link.getAttribute('rel')).toBe('sponsored nofollow');
+  });
+
+  it('sin ofertas que cuenten: "Ahora no está disponible" y nada de "Desde"', async () => {
+    await renderTable({
+      offers: [offer({ id: 'd', availability: 'out_of_stock' })],
+      fromCents: null,
+      countedStores: 0,
+    });
+    expect(screen.getByText('Ahora no está disponible')).toBeTruthy();
+    expect(screen.queryByText(/^Desde/)).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Precios comprobados' })).toBeNull();
+  });
+
+  it('datos de ejemplo: sin cifras ("00,00 €"), etiqueta "Ejemplo" y botones desactivados', async () => {
+    const example = offers.map((o) => ({ ...o, isExample: true }));
+    const { container } = await renderTable({ offers: example, isExample: true });
+    expect(container.textContent).not.toMatch(/29,99|31,99|19,99|15,00/);
+    expect(container.textContent).toContain('00,00 €');
+    expect(screen.getByText('Enlace de ejemplo: todavía no hay tiendas de verdad.')).toBeTruthy();
+    expect(screen.queryAllByRole('link', { name: /Ver en/ })).toHaveLength(0);
+    const button = screen.getByRole('button', { name: 'Ver en la tienda: Tienda a' });
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    expect(button.getAttribute('aria-describedby')).toBe('offers-example-note');
+  });
+
+  it('frase de afiliación visible', async () => {
+    await renderTable();
+    expect(screen.getByText(/la tienda nos paga una pequeña comisión/)).toBeTruthy();
+  });
+});

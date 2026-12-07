@@ -1,11 +1,12 @@
 import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
-import { notFound, permanentRedirect, redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { ListingTemplate } from '@/components/templates/ListingTemplate';
 import { getPathname } from '@/i18n/navigation';
 import { routing, type AppLocale } from '@/i18n/routing';
 import { findRedirect } from '@/lib/data/find-redirect';
+import { redirectAction } from '@/lib/data/redirect-action';
 import { getCatalogPage, listPrebuiltCatalogPaths } from '@/lib/data/get-catalog-page';
 import { buildBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { catalogJsonLd } from '@/lib/seo/json-ld/catalog';
@@ -31,14 +32,11 @@ async function load(params: Props['params']) {
   const data = await getCatalogPage(locale, path.map(decodeURIComponent));
   if (!data) {
     // Redirección antes del 404 (03 §7.9; nunca en proxy.ts).
-    const found = await findRedirect(locale, path.join('/'));
-    if (found && found.statusCode !== 410) {
-      const target = getPathname({
-        href: { pathname: '/[...path]', params: { path: found.toPath.split('/') } },
-        locale,
-      });
-      if (found.statusCode === 301) permanentRedirect(target);
-      redirect(target);
+    const action = redirectAction(await findRedirect(locale, path.join('/')));
+    if (action.kind === 'permanent') {
+      permanentRedirect(
+        getPathname({ href: { pathname: '/[...path]', params: { path: action.path } }, locale }),
+      );
     }
     // 410: pendiente de una página propia que devuelva 410 (PENDIENTES §16); por ahora, 404.
     notFound();

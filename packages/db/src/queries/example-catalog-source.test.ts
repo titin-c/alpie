@@ -1,0 +1,157 @@
+// Los datos de ejemplo tienen que comportarse como lo hará la base de datos (misma interfaz) y no
+// deben poder confundirse con datos reales: todo marcado como ejemplo, noindex y sin cifras.
+import { describe, expect, it } from 'vitest';
+import type { CatalogPageData, Href, ProductSummary } from './catalog-types';
+import { exampleCatalogSource as source } from './example-catalog-source';
+
+const PRODUCT_SLUG = 'ejemplo-bota-multitacos-nino-modelo-a';
+
+async function allCatalogPages(): Promise<CatalogPageData[]> {
+  const paths = await source.listPrebuiltCatalogPaths('es');
+  const pages = await Promise.all(paths.map((p) => source.getCatalogPage('es', p)));
+  return pages.filter((p): p is CatalogPageData => p !== null);
+}
+
+async function allProducts(): Promise<ProductSummary[]> {
+  const home = await source.getHomePage('es');
+  const pages = await allCatalogPages();
+  const product = await source.getProductPage('es', PRODUCT_SLUG);
+  return [
+    ...home.selection,
+    ...pages.flatMap((p) => p.products),
+    ...(product ? [...product.versions, ...product.alternatives] : []),
+  ];
+}
+
+describe('datos de ejemplo: nunca pasan por reales', () => {
+  it('todo producto está marcado como ejemplo, con slug "ejemplo-" y sin cifra', async () => {
+    for (const p of await allProducts()) {
+      expect(p.isExample, p.slug).toBe(true);
+      expect(p.slug).toMatch(/^ejemplo-/);
+      if (p.price.kind === 'from') expect(p.price.fromCents).toBe(0);
+    }
+  });
+
+  it('todas las páginas son noindex', async () => {
+    const home = await source.getHomePage('es');
+    const product = await source.getProductPage('es', PRODUCT_SLUG);
+    expect(home.seo.noindex).toBe(true);
+    expect(product?.seo.noindex).toBe(true);
+    for (const page of await allCatalogPages()) expect(page.seo.noindex).toBe(true);
+  });
+
+  it('las ofertas de ejemplo no llevan cifras y están marcadas', async () => {
+    const product = await source.getProductPage('es', PRODUCT_SLUG);
+    for (const offer of product!.offers) {
+      expect(offer.isExample).toBe(true);
+      expect(offer.priceCents === null || offer.priceCents === 0).toBe(true);
+    }
+  });
+});
+
+describe('datos de ejemplo: coherentes con la regla de precio válido', () => {
+  it('Amazon sin API: sin cifra y estado no_price', async () => {
+    const product = await source.getProductPage('es', PRODUCT_SLUG);
+    for (const offer of product!.offers.filter((o) => o.isAmazon)) {
+      expect(offer.priceCents).toBeNull();
+      expect(offer.status).toBe('no_price');
+    }
+  });
+
+  it('el número de tiendas que cuentan excluye agotadas, caducadas y sin cifra', async () => {
+    const product = await source.getProductPage('es', PRODUCT_SLUG);
+    const counted = product!.offers.filter(
+      (o) =>
+        o.availability !== 'out_of_stock' &&
+        (o.status === 'checked' || o.status === 'may_have_changed'),
+    );
+    expect(product!.countedStores).toBe(counted.length);
+    expect(product!.countedStores).toBe(2);
+    expect(product!.fromCents).not.toBeNull();
+  });
+
+  it('el "desde" de las filas solo tiene estado comprobado o "puede haber cambiado"', async () => {
+    for (const p of await allProducts()) {
+      if (p.price.kind === 'from')
+        expect(['checked', 'may_have_changed']).toContain(p.price.status);
+    }
+  });
+});
+
+describe('datos de ejemplo: filtros', () => {
+  it('cada recuento de opción coincide con los productos de la página que la tienen', async () => {
+    for (const page of await allCatalogPages()) {
+      for (const group of page.filters) {
+        for (const option of group.options) {
+          const real = page.products.filter((p) =>
+            p.filterValues[group.key]?.includes(option.value),
+          ).length;
+          expect(option.count, `${page.path.join('/')} ${group.key}=${option.value}`).toBe(real);
+        }
+      }
+    }
+  });
+
+  it('los parámetros de filtro son los que proxy.ts marca noindex', async () => {
+    const noindexParams = [
+      'publico',
+      'superficie',
+      'cierre',
+      'precio',
+      'marca',
+      'talla',
+      'orden',
+      'modelo',
+      'categoria',
+    ];
+    for (const page of await allCatalogPages()) {
+      for (const group of page.filters) expect(noindexParams).toContain(group.param);
+    }
+  });
+});
+
+describe('datos de ejemplo: migas (cadena de páginas padre)', () => {
+  const pathOf = (href: Href) =>
+    href.kind === 'home' ? [] : href.kind === 'path' ? href.path : null;
+
+  it('empiezan en Inicio y cada nivel cuelga del anterior; la última es la propia página', async () => {
+    for (const page of await allCatalogPages()) {
+      const paths = page.breadcrumbs.map((c) => pathOf(c.href));
+      expect(page.breadcrumbs[0]?.href).toEqual({ kind: 'home' });
+      for (let i = 1; i < paths.length; i++) {
+        const parent = paths[i - 1]!;
+        const child = paths[i]!;
+        expect(child.slice(0, parent.length)).toEqual(parent);
+        expect(child.length).toBe(parent.length + 1);
+      }
+      expect(paths.at(-1)).toEqual(page.path);
+    }
+  });
+
+  it('ficha: termina en su categoría (la ficha no se repite en las migas)', async () => {
+    const product = await source.getProductPage('es', PRODUCT_SLUG);
+    const last = product!.breadcrumbs.at(-1)!;
+    expect(last.href).toEqual({ kind: 'path', path: ['botas-de-futbol', 'ninos'] });
+    expect(product!.breadcrumbs.some((c) => c.label === product!.name)).toBe(false);
+  });
+});
+
+describe('datos de ejemplo: rutas y redirecciones', () => {
+  it('cada ruta precompilada existe', async () => {
+    for (const path of await source.listPrebuiltCatalogPaths('es')) {
+      expect(await source.getCatalogPage('es', path)).not.toBeNull();
+    }
+  });
+
+  it('ruta o ficha desconocida: null (la web da 404)', async () => {
+    expect(await source.getCatalogPage('es', ['no-existe'])).toBeNull();
+    expect(await source.getProductPage('es', 'no-existe')).toBeNull();
+  });
+
+  it('la redirección de ejemplo (la misma que seed.sql) apunta a una página que existe', async () => {
+    const found = await source.findRedirect('es', 'botas-de-futbol/nino');
+    expect(found).toEqual({ toPath: 'botas-de-futbol/ninos', statusCode: 301 });
+    expect(await source.getCatalogPage('es', found!.toPath.split('/'))).not.toBeNull();
+    expect(await source.findRedirect('es', 'botas-de-futbol/ninos')).toBeNull();
+  });
+});

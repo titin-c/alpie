@@ -22,7 +22,10 @@ export function parseState(
   const selection: Selection = {};
   for (const group of groups) {
     const allowed = new Set(group.options.map((o) => o.value));
-    const values = (params.get(group.param) ?? '').split(',').filter((v) => allowed.has(v));
+    // Sin repetidos (?cierre=velcro,velcro) y, en los de opción única (radio), un solo valor.
+    const values = [
+      ...new Set((params.get(group.param) ?? '').split(',').filter((v) => allowed.has(v))),
+    ].slice(0, group.control === 'radio' ? 1 : undefined);
     if (values.length) selection[group.key] = values;
   }
   const sortParam = params.get(SORT_PARAM);
