@@ -591,7 +591,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       Origen: paso 11 (alcance: catálogo, ofertas, precio válido y páginas mínimas).
 - [ ] Regla de "oferta" en `offer_deal_status`: hoy ninguna oferta es "oferta" hasta responder T1.
       Origen: paso 11 (ver la pregunta T1 en §14).
-- [x] ~~Confirmar con el usuario que una oferta agotada no cuenta para el "desde" ~~ (confirmado, usuario 07-12-2026, A) aunque su precio sea
+- [x] ~~Confirmar con el usuario que una oferta agotada no cuenta para el "desde"~~ (confirmado, usuario 07-12-2026, A): aunque su precio sea
       reciente (decisión provisional del paso 11 en `offer_price_status.counts`). Origen: paso 11.
 - [ ] Filtros del listado: hoy se filtra en el navegador sobre las filas de la página (provisional).
       Con más de 24 productos (usuario, 07-12-2026, B): la página trae los 24 primeros y, al filtrar o
