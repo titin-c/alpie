@@ -631,15 +631,10 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 
 ## 17. Tests (paso 12, docs/pipeline/12-testing.md)
 
-- [ ] F-04: la página 404 no tiene `<title>` (WCAG 2.4.2, nivel A). El test de axe de la 404 está
-      marcado como fallo conocido (`test.fail` en `apps/web/e2e/a11y.spec.ts`): al arreglarlo, quitar
-      esa línea. Origen: paso 12.
-- [ ] F-05: `pages.parent_page_id` admite ciclos (A → B → A). Añadir un disparador que los rechace y
-      su test en `supabase/tests/` antes de calcular migas por la cadena de padres. Origen: paso 12.
-- [ ] F-06: el JSON-LD de la ficha marca como "InStock" las ofertas con disponibilidad desconocida
-      ("Disponible según la tienda"). Pendiente de la pregunta 1 de 12-testing.md. Origen: paso 12.
-- [ ] F-07: en la ficha, el mensaje "Guardado en tu lista. Deshacer" solo lo oyen los lectores de
-      pantalla. Pendiente de la pregunta 2 de 12-testing.md. Origen: paso 12.
+- [x] ~~F-04~~: arreglado (07-12-2026): `<title>` en `not-found.tsx`; quitado el `test.fail` de axe. Origen: paso 12.
+- [x] ~~F-05~~: arreglado (07-12-2026): disparador `pages_no_parent_cycle` (migración 20261207000100) y test 07. Origen: paso 12.
+- [x] ~~F-06~~: arreglado (usuario, 07-12-2026, pregunta 1: C): sin `availability` si la tienda no confirma existencias. Origen: paso 12.
+- [x] ~~F-07~~: arreglado (usuario, 07-12-2026, pregunta 2: A): mensaje visible bajo las etiquetas de la ficha (`SaveMessage`), sin empujar el título. De paso: el corazón guardado salía negro en vez de naranja. Origen: paso 12.
 - [ ] F-08: las funciones `security definer` (`price_thresholds`, `offer_previous_low`,
       `deal_min_discount_pct`, `is_visible_product`) se pueden ejecutar con la clave pública, también
       sobre ofertas de productos no publicados. Revisarlo en el paso 13 (security-agent). Origen: paso 12.
@@ -658,5 +653,5 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       valorar cuando el diseño deje de cambiar. Origen: paso 12.
 - [ ] Umbral mínimo de cobertura en la CI: no se ha fijado (hoy 67 % de líneas en Vitest). Fijarlo
       cuando esté la fuente de Supabase. Origen: paso 12.
-- [ ] Pregunta 3 de 12-testing.md (umbral de tienda por debajo de 24 h) y pregunta 4 (migas en móvil
-      para lectores de pantalla), pendientes del usuario. Origen: paso 12.
+- [x] ~~Pregunta 3 de 12-testing.md (umbral de tienda por debajo de 24 h) y pregunta 4 (migas en móvil
+      para lectores de pantalla), pendientes del usuario. Origen~~: respondidas (07-12-2026): 3 A (sin aviso intermedio; sin cambios) y 4 B (migas completas para lectores de pantalla, aplicado). Origen: paso 12.

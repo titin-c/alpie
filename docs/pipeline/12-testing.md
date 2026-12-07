@@ -230,6 +230,19 @@ lectores de pantalla, que solo oyen ese enlace.
   completo ("Inicio / Botas de fútbol / Para niños y niñas"). No cambia nada de lo que se ve.
   **(Recomendada)**
 
+### Respuestas del usuario (07-12-2026)
+
+"1. c / 2. a / 3. a / 4. b"
+
+| # | Decisión | Aplicada |
+| --- | --- | --- |
+| 1 | C: precio en los datos estructurados sin `availability` si la tienda no confirma existencias (en AggregateOffer, solo si todas las confirman). | `lib/seo/json-ld/product.ts` + test. |
+| 2 | A: "Guardado en tu lista. Deshacer" visible en la ficha. | Nuevo átomo `SaveMessage` bajo las etiquetas (no empuja el título); de paso, el corazón guardado salía negro: el color va ahora en el icono. |
+| 3 | A: pasado el límite de la tienda, el precio deja de contar. | Sin cambios. |
+| 4 | B: en móvil, el lector de pantalla oye las migas completas. | `Breadcrumbs`: `sr-only` en vez de `hidden` + tests. |
+
+Arreglados también F-04 (`<title>` en la 404) y F-05 (disparador contra ciclos en `pages`, test 07).
+
 ---
 
 ## 6. Cómo ejecutar los tests
