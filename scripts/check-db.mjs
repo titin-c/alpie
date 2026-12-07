@@ -2,7 +2,7 @@
 // - Con Supabase CLI y Docker: usar `supabase db reset` (más fiel); este script es la alternativa.
 // - Sin ellos: DATABASE_URL de un Postgres local (superusuario). Crea la base `migrations_check`,
 //   añade la imitación mínima de Supabase (scripts/db/supabase-stubs.sql), aplica todo y la borra.
-// Uso: DATABASE_URL=postgres://usuario:clave@localhost:5432/postgres node scripts/check-db.mjs
+// Uso: DATABASE_URL=postgres://usuario@localhost:5432/postgres node scripts/check-db.mjs
 import { execFileSync } from 'node:child_process';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';

@@ -87,7 +87,7 @@ pnpm dev:panel    # http://localhost:3001 (todo redirige a /login)
 ```
 
 Base de datos: con Supabase CLI y Docker, `supabase start` y `pnpm db:reset`. Sin Docker, en un Postgres
-local: `DATABASE_URL=postgres://usuario:clave@localhost:5432/postgres pnpm db:check` (crea una base de
+local: `DATABASE_URL=postgres://usuario@localhost:5432/postgres pnpm db:check` (crea una base de
 usar y tirar, aplica migraciones, seed y tests, y la borra).
 
 Presupuestos: `pnpm build`, `pnpm --filter @repo/web start` y, en otra terminal, `pnpm check:budgets`.

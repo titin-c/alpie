@@ -12,8 +12,9 @@ jobs:
     services:
       postgres:
         image: postgres:16
+        # Base de usar y tirar de la propia ejecución, sin contraseña (solo accesible desde ella).
         env:
-          POSTGRES_PASSWORD: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
         ports: ['5432:5432']
         options: >-
           --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
@@ -32,7 +33,7 @@ jobs:
       - name: Migraciones, seed y tests SQL
         run: pnpm db:check
         env:
-          DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+          DATABASE_URL: postgres://postgres@localhost:5432/postgres
       - run: pnpm build
       - run: pnpm check:static
       - name: Presupuestos de CSS y JS
