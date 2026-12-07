@@ -22,6 +22,10 @@ export function createConfig({ tailwindEntry }) {
         'docs/**',
         '.claude/**',
         'packages/db/src/database.types.ts',
+        // Informes generados por las pruebas (cobertura y Playwright).
+        '**/coverage/**',
+        '**/playwright-report/**',
+        '**/test-results/**',
       ],
     },
     js.configs.recommended,
