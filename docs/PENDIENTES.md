@@ -628,3 +628,35 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       ARCHITECTURE.md §6.1, punto 10.
 - [ ] CI: el presupuesto de JS está al límite en el listado (≈171 de 175 KB); cada isla nueva debe
       medirse con `pnpm check:budgets`. Origen: paso 11.
+
+## 17. Tests (paso 12, docs/pipeline/12-testing.md)
+
+- [ ] F-04: la página 404 no tiene `<title>` (WCAG 2.4.2, nivel A). El test de axe de la 404 está
+      marcado como fallo conocido (`test.fail` en `apps/web/e2e/a11y.spec.ts`): al arreglarlo, quitar
+      esa línea. Origen: paso 12.
+- [ ] F-05: `pages.parent_page_id` admite ciclos (A → B → A). Añadir un disparador que los rechace y
+      su test en `supabase/tests/` antes de calcular migas por la cadena de padres. Origen: paso 12.
+- [ ] F-06: el JSON-LD de la ficha marca como "InStock" las ofertas con disponibilidad desconocida
+      ("Disponible según la tienda"). Pendiente de la pregunta 1 de 12-testing.md. Origen: paso 12.
+- [ ] F-07: en la ficha, el mensaje "Guardado en tu lista. Deshacer" solo lo oyen los lectores de
+      pantalla. Pendiente de la pregunta 2 de 12-testing.md. Origen: paso 12.
+- [ ] F-08: las funciones `security definer` (`price_thresholds`, `offer_previous_low`,
+      `deal_min_discount_pct`, `is_visible_product`) se pueden ejecutar con la clave pública, también
+      sobre ofertas de productos no publicados. Revisarlo en el paso 13 (security-agent). Origen: paso 12.
+- [ ] F-09: la redirección antes del 404 busca la ruta sin decodificar y la página, decodificada; con
+      rutas con caracteres especiales podrían no coincidir. Origen: paso 12.
+- [ ] Tests de la fuente real `supabaseCatalogSource` contra un Postgres local (lecturas, permisos con
+      la clave pública, migas por la cadena de páginas padre, "desde" leído de product_price_summary)
+      cuando se programe. Hoy solo se prueba que falla de forma explícita. Origen: paso 12.
+- [ ] robots.txt de producción: hoy solo lo prueba Vitest (se genera al compilar con `VERCEL_ENV`).
+      Comprobar el archivo real en el primer despliegue de producción. Origen: paso 12.
+- [ ] Compartir con el menú del teléfono (`navigator.share`) y "Copiar enlace": sin prueba automática
+      (jsdom y Chromium de escritorio no lo tienen). Probarlo a mano en un móvil. Origen: paso 12.
+- [ ] Avisos de "fallo del feed" y "talla agotada": aún no están programados; añadir su test al
+      programarlos. Origen: paso 12.
+- [ ] Comparación visual con el boceto (capturas de referencia con Playwright): no se ha montado;
+      valorar cuando el diseño deje de cambiar. Origen: paso 12.
+- [ ] Umbral mínimo de cobertura en la CI: no se ha fijado (hoy 67 % de líneas en Vitest). Fijarlo
+      cuando esté la fuente de Supabase. Origen: paso 12.
+- [ ] Pregunta 3 de 12-testing.md (umbral de tienda por debajo de 24 h) y pregunta 4 (migas en móvil
+      para lectores de pantalla), pendientes del usuario. Origen: paso 12.

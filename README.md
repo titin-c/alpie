@@ -39,3 +39,15 @@ Comprobaciones: `pnpm typecheck`, `pnpm lint`, `pnpm check:brand`, `pnpm build`,
 `pnpm check:budgets` (con la web en marcha: `pnpm --filter @repo/web start`) y
 `DATABASE_URL=postgres://… pnpm db:check` (migraciones, seed y tests SQL en un Postgres local).
 Con Supabase CLI y Docker: `supabase start` y `pnpm db:reset`. Detalle en `docs/pipeline/11-dev.md`.
+
+## Pruebas (paso 12)
+
+```bash
+pnpm test             # unitarias y de componentes (Vitest + Testing Library)
+pnpm test:coverage    # lo mismo con cobertura (informe en coverage/)
+pnpm build && pnpm test:e2e   # recorridos y accesibilidad (Playwright + axe) sobre la web compilada
+DATABASE_URL=postgres://… pnpm db:check   # base de datos: reglas de precio válido y de ofertas
+```
+
+Playwright necesita Chromium (`pnpm --filter @repo/web exec playwright install chromium` la
+primera vez). Detalle y huecos en `docs/pipeline/12-testing.md`.
