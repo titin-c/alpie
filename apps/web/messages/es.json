@@ -66,7 +66,7 @@
     "copied": "Enlace copiado en el portapapeles"
   },
   "Listing": {
-    "toolsLabel": "Filtrar y ordenar",
+    "toolsLabel": "Filtrar, ordenar y comparar",
     "allProducts": "Todas las {plural}",
     "filter": "Filtrar",
     "sort": "Ordenar",
@@ -161,5 +161,34 @@
     "title": "Algo ha fallado",
     "text": "No hemos podido cargar esta página. Inténtalo de nuevo.",
     "retry": "Reintentar"
+  },
+  "Compare": {
+    "compare": "Comparar",
+    "productSr": ": {product}",
+    "trayTitle": "Comparar ({count} de {max})",
+    "hintStart": "Elige 2 o 3 {plural} con «Comparar».",
+    "hintOneMore": "Elige al menos otro producto para comparar.",
+    "ready": "Listo para comparar.",
+    "max": "Puedes comparar hasta 3. Quita uno para añadir este.",
+    "sameType": "Solo se comparan productos del mismo tipo. Quita los que tienes para añadir este.",
+    "soon": "El comparador estará disponible muy pronto."
+  },
+  "SizePicker": {
+    "open": "Elegir talla",
+    "allSizes": "Todas las tallas",
+    "showingSize": "Ofertas en talla {size}",
+    "noOffersSize": "Talla {size}: sin ofertas",
+    "legend": "Tallas que tienen las tiendas",
+    "soldOut": "agotada",
+    "dontKnow": "No sé su talla",
+    "guideTitle": "Cómo acertar con la talla",
+    "backToSizes": "Tallas",
+    "apply": "Ver esta talla",
+    "chooseFirst": "Elige una talla o pulsa «Todas las tallas».",
+    "unavailable": "La talla {size} no aparece disponible en las tiendas que seguimos.",
+    "nearby": "{count, plural, one {Talla cercana: {sizes} (no es equivalente: compruébalo antes).} other {Tallas cercanas: {sizes} (no son equivalentes: compruébalo antes).}}",
+    "and": "{a} y {b}",
+    "seeAll": "Ver todas las tallas",
+    "noSizeData": "Comprueba la talla en la tienda: no nos dicen qué tallas quedan."
   }
 }

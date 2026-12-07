@@ -12,7 +12,7 @@ import { cx } from '@repo/ui/cx';
 import { Icon } from '@repo/ui/icon';
 import { InlineAlert } from '@repo/ui/inline-alert';
 import { SizeOption, SizeOptionGrid } from '@repo/ui/size-option';
-import { textLinkClassName } from '@repo/ui/text-link';
+import { TextButton, textLinkClassName } from '@repo/ui/text-link';
 import { useTranslations } from 'next-intl';
 import { LISTING_PAGE_SIZE } from '@repo/core/product-query/listing-query';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -29,7 +29,9 @@ import {
   type Selection,
   type SortKey,
 } from '@/lib/listing/filter-state';
+import { CompareButton } from '../../atoms/CompareButton';
 import { ExampleTag } from '../../atoms/ExampleTag';
+import { COMPARE_MAX, CompareTray } from '../CompareTray';
 import { Skeleton } from '../Skeleton';
 import { SharePanel } from '../../molecules/SharePanel';
 import { LazyDrawer, preloadDrawer } from '../LazyDrawer';
@@ -84,6 +86,7 @@ export function ListingProducts({
 }: ListingProductsProps) {
   const t = useTranslations('Listing');
   const tCommon = useTranslations('Common');
+  const tCompare = useTranslations('Compare');
   const [search, replaceSearch] = useLocationSearch();
   const { selection, sort } = useMemo(() => parseState(search, groups), [search, groups]);
   const [panel, setPanel] = useState<'filters' | 'sort' | null>(null);
@@ -97,6 +100,10 @@ export function ListingProducts({
   const focusEmpty = useRef(false);
   // Tras "Ver más", el foco va a la primera fila nueva (boceto).
   const focusRow = useRef<number | null>(null);
+  // Modo comparar (08-ui §2.2): botón "Comparar" en cada fila y bandeja abajo; al salir se vacía.
+  const [comparing, setComparing] = useState(false);
+  const [compared, setCompared] = useState<Pick<ProductSummary, 'id' | 'typeId'>[]>([]);
+  const [compareMessage, setCompareMessage] = useState('');
 
   const results = useListingResults({
     products,
@@ -147,6 +154,33 @@ export function ListingProducts({
   const nounArgs = { singular: noun.singular, plural: noun.plural };
   const draftCount = facets.total;
   const exampleTag = isExample ? <ExampleTag /> : null;
+  const toggleCompareMode = () => {
+    setComparing(!comparing);
+    setCompared([]);
+    setCompareMessage(comparing ? '' : tCompare('hintStart', nounArgs));
+  };
+  const toggleCompared = (product: ProductSummary) => {
+    if (compared.some((p) => p.id === product.id)) {
+      const next = compared.filter((p) => p.id !== product.id);
+      setCompared(next);
+      setCompareMessage(compareHint(next.length));
+      return;
+    }
+    // Hasta 3 y del mismo tipo (CLAUDE.md): no se añade y se dice por qué.
+    if (compared.length >= COMPARE_MAX) return setCompareMessage(tCompare('max'));
+    if (compared.some((p) => p.typeId !== product.typeId)) {
+      return setCompareMessage(tCompare('sameType'));
+    }
+    const next = [...compared, { id: product.id, typeId: product.typeId }];
+    setCompared(next);
+    setCompareMessage(compareHint(next.length));
+  };
+  const compareHint = (count: number) =>
+    count === 0
+      ? tCompare('hintStart', nounArgs)
+      : count < 2
+        ? tCompare('hintOneMore')
+        : tCompare('ready');
   const activeChips = Object.entries(selection).flatMap(([key, values]) =>
     values.map((value) => ({ key, value })),
   );
@@ -187,6 +221,17 @@ export function ListingProducts({
           className="-ml-px flex-1 px-5 lg:flex-none"
         >
           {t('sort')}
+        </Button>
+        <Button
+          variant="secondary"
+          filter
+          size="md"
+          aria-pressed={comparing}
+          onClick={toggleCompareMode}
+          data-track-id={comparing ? 'listing-compare-off' : 'listing-compare-on'}
+          className="-ml-px flex-1 px-5 lg:flex-none"
+        >
+          {tCompare('compare')}
         </Button>
       </div>
 
@@ -263,14 +308,12 @@ export function ListingProducts({
           <ul className="m-0 list-none p-0">
             {activeChips.map(({ key, value }) => (
               <li key={`${key}-${value}`}>
-                <button
-                  type="button"
-                  className="inline-flex min-h-touch items-center font-semibold link-underline"
+                <TextButton
                   onClick={() => apply(without(selection, key, value), sort)}
                   data-track-id={trackId('listing-empty-remove', `${key}-${value}`)}
                 >
                   {t('emptyRemove', { label: labelOf(key, value) })}
-                </button>{' '}
+                </TextButton>{' '}
                 {results.removalCounts[`${key}:${value}`] !== undefined && (
                   <span className="text-xs text-text-meta">
                     (
@@ -299,7 +342,20 @@ export function ListingProducts({
         <ul ref={list} className="m-0 list-none p-0">
           {results.items.map((product, index) => (
             <li key={product.id}>
-              <ProductRow product={product} priority={index < PRIORITY_ROWS} />
+              <ProductRow
+                product={product}
+                priority={index < PRIORITY_ROWS}
+                action={
+                  comparing && (
+                    <CompareButton
+                      productId={product.id}
+                      productName={product.name}
+                      pressed={compared.some((p) => p.id === product.id)}
+                      onToggle={() => toggleCompared(product)}
+                    />
+                  )
+                }
+              />
             </li>
           ))}
         </ul>
@@ -341,14 +397,9 @@ export function ListingProducts({
         returnFocusRef={filterButton}
         footer={
           <>
-            <button
-              type="button"
-              className="inline-flex min-h-touch items-center text-md font-semibold link-underline"
-              onClick={() => setDraft({})}
-              data-track-id="listing-filter-clear"
-            >
+            <TextButton onClick={() => setDraft({})} data-track-id="listing-filter-clear">
               {t('removeAll')}
-            </button>
+            </TextButton>
             <Button
               variant="primary"
               icon={<Icon icon={ArrowRight} />}
@@ -494,6 +545,16 @@ export function ListingProducts({
           <p className={cx('mt-2 mb-0 text-xs text-text-meta')}>{t('sortNote', nounArgs)}</p>
         </fieldset>
       </LazyDrawer>
+      {comparing && (
+        <CompareTray
+          count={compared.length}
+          message={compareMessage}
+          onCompare={() =>
+            // El comparador aún no tiene pantalla (PENDIENTES §13): se dice en la línea de estado.
+            setCompareMessage(compared.length < 2 ? tCompare('hintOneMore') : tCompare('soon'))
+          }
+        />
+      )}
     </>
   );
 }

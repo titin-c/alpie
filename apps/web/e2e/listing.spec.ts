@@ -62,6 +62,27 @@ test.describe('listado /botas-de-futbol/ninos/', () => {
     await expect(page.locator('article')).toHaveCount(5);
   });
 
+  test('Comparar: modo, elegir 2, bandeja abajo sin tapar el final y salir', async ({ page }) => {
+    await page.goto(URL);
+    await page.getByRole('button', { name: 'Comparar', exact: true }).click();
+    const choose = page.getByRole('button', { name: /^Comparar ?: / });
+    await expect(choose).toHaveCount(5);
+    await choose.nth(0).click();
+    await choose.nth(2).click();
+    const tray = page.getByRole('region', { name: 'Comparar (2 de 3)' });
+    await expect(tray).toBeVisible();
+    await expect(tray.getByRole('status')).toHaveText('Listo para comparar.');
+    // La página reserva el alto de la bandeja: el pie se puede leer entero.
+    const padding = await page.evaluate(() => getComputedStyle(document.body).paddingBottom);
+    expect(parseFloat(padding)).toBeGreaterThan(0);
+    await page
+      .getByRole('button', { name: 'Comparar', pressed: true, exact: true })
+      .first()
+      .click();
+    await expect(choose).toHaveCount(0);
+    await expect(tray).toBeHidden();
+  });
+
   test('JSON-LD: CollectionPage con 5 productos, BreadcrumbList y sin precios', async ({
     page,
   }) => {

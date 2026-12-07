@@ -47,6 +47,8 @@ export function buttonClassName({
           filter ? 'border-border-control hover:border-text' : 'border-text',
           'aria-pressed:border-action aria-pressed:bg-action aria-pressed:text-on-action aria-pressed:focus-filled',
         ),
+    // Desactivado (boceto .btn[aria-disabled]): blanco, borde gris y texto secundario, de cualquier variante.
+    'aria-disabled:border-border-control aria-disabled:bg-background aria-disabled:text-text-secondary',
     block ? 'flex w-full' : blockAction ? 'w-full lg:w-auto lg:min-w-button-min' : '',
     className,
   );

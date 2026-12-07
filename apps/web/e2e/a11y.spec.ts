@@ -51,6 +51,29 @@ test('axe sin fallos con el drawer de filtros abierto', async ({ page }) => {
   expect(summary(await axe(page))).toEqual([]);
 });
 
+test('axe sin fallos en modo comparar, con la bandeja abajo y dos elegidos', async ({ page }) => {
+  await page.goto('/botas-de-futbol/ninos/');
+  await page.getByRole('button', { name: 'Comparar' }).click();
+  const choose = page.getByRole('button', { name: /^Comparar ?: / });
+  await choose.nth(0).click();
+  await choose.nth(1).click();
+  await expect(page.getByRole('heading', { name: 'Comparar (2 de 3)' })).toBeVisible();
+  expect(summary(await axe(page))).toEqual([]);
+});
+
+test('axe sin fallos con "Elegir talla" abierto, en la vista de tallas y en "No sé su talla"', async ({
+  page,
+}) => {
+  await page.goto('/producto/ejemplo-bota-multitacos-nino-modelo-a/');
+  await page.getByRole('button', { name: 'Elegir talla' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Elegir talla' });
+  await expect(dialog).toBeVisible();
+  expect(summary(await axe(page))).toEqual([]);
+  await dialog.getByRole('button', { name: 'No sé su talla' }).click();
+  await expect(dialog.getByRole('heading', { name: 'Cómo acertar con la talla' })).toBeFocused();
+  expect(summary(await axe(page))).toEqual([]);
+});
+
 test('cada campo de formulario tiene etiqueta (buscador incluido)', async ({ page }) => {
   await page.goto('/');
   const unlabeled = await page
