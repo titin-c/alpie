@@ -548,9 +548,13 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [x] ~~Usuario: responder la pregunta T1 de URLs~~: respondida "t1 b" (06-12-2026). Aplicada en
       `supabase/migrations/20261206000500_deal_rule.sql` (vista `offer_deal_status`), con test
       `supabase/tests/04_deal_status.sql`. Mínimo 10 % y ventana de 30 días en `settings`. Origen: 03 T1.
-- [ ] Confirmar con el usuario y la revisión legal la interpretación prudente de T1 B aplicada: precio de
-      referencia = el más bajo de los 30 días anteriores a la bajada; hace falta historial de los 30 días
-      enteros; el descuento se calcula sobre esa referencia, no sobre el "antes" del feed. Origen: 11-dev.
+- [x] ~~Confirmar la interpretación de T1~~: el usuario eligió el 07-12-2026 que prevalezca lo que dice
+      la tienda, con filtro de seguridad (migración 000500 reescrita; test 04). Origen: 11-dev.
+- [ ] dev-agent: cuando se pinten ofertas, mostrar el precio anterior siempre atribuido a la tienda
+      ("Antes 60 € según Tienda X") y el % sobre ese precio (`offer_deal_status.reference_price_cents`).
+      Origen: usuario, 07-12-2026.
+- [ ] Textos legales: añadir "Los precios y precios anteriores los facilita cada tienda". Origen:
+      usuario, 07-12-2026.
 - [ ] Revisión legal: si como afiliados nos aplica la regla europea de anunciar rebajas con el precio
       más bajo de los 30 días anteriores, y qué texto acompaña al "precio anterior". Origen: 03 T1.
 - [ ] dev-agent: guardar el historial de precios (`offer_price_history`) desde la primera importación,

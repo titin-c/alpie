@@ -48,8 +48,9 @@ Estructura seguida: la de ARCHITECTURE.md (no se usó la plantilla por defecto).
   permisos por fila (la clave pública solo lee lo publicado). Índices de 10-wpo §2.3.
 - **Una sola regla de precio válido**: la vista `offer_price_status` (24 h y 7 días leídos de
   `settings`, y el umbral propio de cada tienda). `product_price_summary` es solo una copia, rellenada
-  por `refresh_product_price_summary()`. `offer_deal_status` aplica T1 B (migración 000500: precio anterior del
-  feed y bajada confirmada por nuestro historial de 30 días, mínimo 10 %; test 04_deal_status).
+  por `refresh_product_price_summary()`. `offer_deal_status` aplica T1 (migración 000500, variante del usuario del 07-12-2026): manda el
+  precio anterior de la tienda (mínimo 10 %), salvo que nuestro historial muestre el mismo precio o uno
+  más bajo en los 30 días anteriores a la bajada; test 04_deal_status.
 - `supabase/seed.sql`: datos **de ejemplo** (`is_example = true`, "Ejemplo: … modelo A", tiendas en
   dominios `.example`) con céntimos simbólicos (0,01-0,05 €) en vez de precios.
 - `supabase/tests/`: precio válido, umbral por tienda, historial, rutas, revisiones, indexación y

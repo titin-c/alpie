@@ -1495,3 +1495,9 @@ feeds"). Amazon sin API nunca entra (no hay precio).
 "t1 b" → Oferta = precio anterior que da la tienda en el feed **y** nuestro historial confirma un
 precio más alto en esa tienda durante los 30 días anteriores, con descuento mínimo del 10 % (cifra
 propuesta, ajustable). Obliga a guardar el historial de precios desde la primera importación.
+
+Ajuste del usuario (07-12-2026): "no quiero que nadie se sienta engañado pero los productos vienen de
+otras plataformas así que deberia prevalecer el como llegue a nuestra web" → elegida la variante "b":
+oferta = precio anterior de la tienda más alto y descuento sobre él de al menos 10 %, mostrado siempre
+"según Tienda X"; nuestro historial solo descarta la oferta si en los 30 días anteriores a la bajada la
+tienda ya tuvo ese precio o uno más bajo. Sin historial, se confía en la tienda. Revisión legal pendiente.
