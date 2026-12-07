@@ -6,7 +6,8 @@
   "exports": {
     "./catalog": "./src/queries/catalog-source.ts",
     "./catalog-types": "./src/queries/catalog-types.ts",
-    "./clients/server-public": "./src/clients/server-public.ts"
+    "./clients/server-public": "./src/clients/server-public.ts",
+    "./outbound": "./src/queries/outbound.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

@@ -60,3 +60,22 @@ for (const url of [
     expect(overflow).toBeLessThanOrEqual(0);
   });
 }
+
+test.describe('salida a tienda /ir/{oferta}/', () => {
+  test('oferta sin enlace (datos de ejemplo) o inexistente: 404, sin caché y noindex', async ({
+    request,
+  }) => {
+    for (const path of ['/ir/example-offer-a/', '/ir/0b6f9c0e-4c7a-4a59-9d3e-2f7f5f0b2a11/']) {
+      const response = await request.get(path, { maxRedirects: 0 });
+      expect(response.status(), path).toBe(404);
+      expect(response.headers()['x-robots-tag']).toBe('noindex, nofollow');
+      expect(response.headers()['cache-control']).toBe('no-store');
+    }
+  });
+
+  test('sin barra final: lleva a la URL con barra', async ({ request }) => {
+    const response = await request.get('/ir/example-offer-a', { maxRedirects: 0 });
+    expect(response.status()).toBe(308);
+    expect(response.headers()['location']).toBe('/ir/example-offer-a/');
+  });
+});

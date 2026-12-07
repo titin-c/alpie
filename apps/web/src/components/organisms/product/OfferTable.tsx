@@ -1,8 +1,7 @@
-import { ArrowRight } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 import { Plus } from '@phosphor-icons/react/dist/ssr/Plus';
 import { Truck } from '@phosphor-icons/react/dist/ssr/Truck';
 import type { OfferView } from '@repo/db/catalog-types';
-import { Button, ButtonContent, buttonClassName } from '@repo/ui/button';
+import { Button } from '@repo/ui/button';
 import { cx } from '@repo/ui/cx';
 import { Icon } from '@repo/ui/icon';
 import { useLocale, useTranslations } from 'next-intl';
@@ -10,6 +9,7 @@ import type { ReactNode } from 'react';
 import { trackId } from '@/lib/analytics/track-id';
 import { formatPriceCents } from '@/lib/format/price';
 import { ExampleTag } from '../../atoms/ExampleTag';
+import { OutboundLink } from '../../atoms/OutboundLink';
 import { Overline } from '../../atoms/Overline';
 import { PriceCheck } from '../../molecules/PriceCheck';
 
@@ -49,8 +49,8 @@ const GROUP_NOTE = { stale: 'groupStaleNote', noPrice: 'groupNoPriceNote' } as c
  * Tabla de ofertas (06 §7.4 TablaOfertas, boceto de la ficha): "Desde X € en N tiendas", la talla
  * (sizeArea), grupo de precios comprobados con su botón (el primero relleno, los demás de contorno),
  * el resto plegado, frase de afiliación y "Plazos y cambios". "¿El precio no coincide?" queda
- * pendiente (PENDIENTES §16). Salida a tienda por /ir/{oferta}/: en los datos de ejemplo el botón
- * queda desactivado. Sin directiva: se pinta en el servidor o dentro de ProductOffers (cliente).
+ * pendiente (PENDIENTES §16). Salida a tienda por /ir/{oferta}/ (OutboundLink): en los datos de
+ * ejemplo el botón queda desactivado. Sin directiva: se pinta en el servidor o dentro de ProductOffers (cliente).
  */
 export function OfferTable({
   offers,
@@ -74,12 +74,6 @@ export function OfferTable({
 
   const offerRow = (offer: OfferView, primary: boolean) => {
     const label = offer.isAmazon ? t('goToAmazon') : t('goToStore');
-    const content = (
-      <ButtonContent icon={<Icon icon={ArrowRight} />}>
-        {label}
-        <span className="sr-only">{t('storeSr', { store: offer.storeName })}</span>
-      </ButtonContent>
-    );
     const style = { variant: primary ? 'primary' : 'secondary', block: true } as const;
     return (
       <li key={offer.id} className="border-b border-divider py-4">
@@ -115,14 +109,12 @@ export function OfferTable({
               <span className="sr-only">{t('storeSr', { store: offer.storeName })}</span>
             </Button>
           ) : (
-            <a
-              href={`/ir/${offer.id}/`}
-              rel="sponsored nofollow"
-              data-track-id={trackId('offer-outbound', offer.id)}
-              className={buttonClassName(style)}
-            >
-              {content}
-            </a>
+            <OutboundLink
+              offerId={offer.id}
+              label={label}
+              storeName={offer.storeName}
+              primary={primary}
+            />
           )}
         </div>
       </li>

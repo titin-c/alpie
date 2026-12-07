@@ -12,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
   }
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: ['/buscar', '/comparar', '/ir/', '/api/'] },
+      { userAgent: '*', allow: '/', disallow: ['/buscar', '/comparar', '/ir/', '/go/', '/api/'] },
       {
         userAgent: [
           'GPTBot',

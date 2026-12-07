@@ -1,6 +1,6 @@
 import type { OfferView } from '@repo/db/catalog-types';
-import { screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { act, fireEvent, screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { renderWithIntl } from '@/test/intl';
 import { OfferTable } from './OfferTable';
 
@@ -79,7 +79,11 @@ describe('OfferTable (tabla de ofertas de la ficha)', () => {
     await renderTable();
     const group = screen.getByRole('region', { name: 'Sin precio en nuestra web' });
     expect(within(group).getByText('Precio: consúltalo en Amazon')).toBeTruthy();
-    expect(within(group).getByRole('link', { name: 'Ver en Amazon: Amazon' })).toBeTruthy();
+    expect(
+      within(group).getByRole('link', {
+        name: 'Ver en Amazon: Amazon (se abre en otra pestaña)',
+      }),
+    ).toBeTruthy();
     expect(group.textContent).not.toMatch(/€/);
   });
 
@@ -95,11 +99,32 @@ describe('OfferTable (tabla de ofertas de la ficha)', () => {
     expect(within(group).getByRole('button', { name: /puede haber cambiado/ })).toBeTruthy();
   });
 
-  it('salida a tienda por /ir/{oferta}/ con rel="sponsored nofollow" y nombre de la tienda', async () => {
+  it('salida a tienda por /ir/{oferta}/: pestaña nueva avisada, rel="sponsored nofollow" y la tienda en el nombre', async () => {
     await renderTable();
-    const link = screen.getByRole('link', { name: 'Ver en la tienda: Tienda a' });
+    const link = screen.getByRole('link', {
+      name: 'Ver en la tienda: Tienda a (se abre en otra pestaña)',
+    });
     expect(link.getAttribute('href')).toBe('/ir/a/');
     expect(link.getAttribute('rel')).toBe('sponsored nofollow');
+    expect(link.getAttribute('target')).toBe('_blank');
+    expect(link.getAttribute('data-track-id')).toBe('offer-outbound:a');
+  });
+
+  it('al pulsar: 2 s "Abriendo la tienda…", desactivado y anunciado; después vuelve', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    await renderTable();
+    const link = screen.getByRole('link', { name: /Tienda a \(se abre/ });
+    link.addEventListener('click', (e) => e.preventDefault()); // jsdom no abre pestañas
+    fireEvent.click(link);
+    expect(link.getAttribute('aria-disabled')).toBe('true');
+    expect(link.textContent).toContain('Abriendo la tienda…');
+    expect(screen.getAllByRole('status').some((s) => s.textContent === 'Abriendo la tienda…')).toBe(
+      true,
+    );
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(link.getAttribute('aria-disabled')).toBeNull();
+    expect(link.textContent).toContain('Ver en la tienda');
+    vi.useRealTimers();
   });
 
   it('sin ofertas que cuenten: "Ahora no está disponible" y nada de "Desde"', async () => {

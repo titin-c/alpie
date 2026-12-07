@@ -144,7 +144,8 @@
     "alternativesTitle": "Alternativas parecidas",
     "alsoInTitle": "También está en",
     "noOffersTitle": "Ahora no está disponible",
-    "noOffersText": "No lo encontramos disponible en las tiendas que seguimos."
+    "noOffersText": "No lo encontramos disponible en las tiendas que seguimos.",
+    "opening": "Abriendo la tienda…"
   },
   "Home": {
     "productTypesTitle": "Por tipo de producto",

@@ -27,6 +27,10 @@ const config: NextConfig = {
     // Un dominio por red de afiliación, uno a uno, cuando se den de alta (ARCHITECTURE.md §4.9).
     remotePatterns: [],
   },
+  // Salida a tienda (ARCHITECTURE.md §4.9): la URL pública es /ir/{oferta}/; la ruta vive en app/go/.
+  async rewrites() {
+    return [{ source: '/ir/:offerId/', destination: '/go/:offerId/' }];
+  },
   experimental: {
     // Mantiene en el navegador solo el JS de cada página (sin precarga de iconos sin usar).
     optimizePackageImports: ['@phosphor-icons/react'],
