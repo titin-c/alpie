@@ -47,7 +47,8 @@
   --color-accent-ui: var(--brand-accent-ui);
   --color-alert-icon: var(--brand-alert);
   --color-alert-text: var(--brand-alert-text);
-  /* Avisos sobre negro (CLAUDE.md, 06-12-2026): icono y texto naranja vivo sobre --color-surface-dark. */
+  /* Avisos sobre negro: solo en contexto oscuro (dark-context lo pone en lugar de los dos naranjas);
+     sobre blanco, opción C del usuario (08-12-2026): sin fondo, icono #C84A00 y texto #A63A00. */
   --color-alert-on-dark: var(--brand-alert-on-dark);
   --color-saved: var(--brand-alert);
   --color-error: #b42318;

@@ -1,9 +1,11 @@
 import { Plus } from '@phosphor-icons/react/dist/ssr/Plus';
 import { Truck } from '@phosphor-icons/react/dist/ssr/Truck';
+import { Warning } from '@phosphor-icons/react/dist/ssr/Warning';
 import type { OfferView } from '@repo/db/catalog-types';
 import { Button } from '@repo/ui/button';
 import { cx } from '@repo/ui/cx';
 import { Icon } from '@repo/ui/icon';
+import { InlineAlert } from '@repo/ui/inline-alert';
 import { useLocale, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { trackId } from '@/lib/analytics/track-id';
@@ -85,13 +87,16 @@ export function OfferTable({
             <p className="m-0 text-sm font-medium">{tPrice('amazonNoFigure')}</p>
           )}
         </div>
-        <p className="mt-1 mb-0 text-xs">
-          {offer.availability === 'in_stock'
-            ? t('available')
-            : offer.availability === 'out_of_stock'
-              ? t('outOfStock')
-              : t('availableUnknown')}
-        </p>
+        {offer.availability === 'out_of_stock' ? (
+          // Aviso corto (opción C, 08-12-2026): "Agotado" con triángulo, en naranja y sin fondo.
+          <InlineAlert tone="short" icon={<Icon icon={Warning} size="sm" />} className="mt-1">
+            {t('outOfStock')}
+          </InlineAlert>
+        ) : (
+          <p className="mt-1 mb-0 text-xs">
+            {offer.availability === 'in_stock' ? t('available') : t('availableUnknown')}
+          </p>
+        )}
         {offer.checkedAt && offer.status !== 'no_price' && (
           <div className="mt-1">
             <PriceCheck checkedAt={offer.checkedAt} stale={offer.status !== 'checked'} />

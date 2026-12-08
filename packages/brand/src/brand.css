@@ -7,8 +7,8 @@
   --brand-accent-ui: #198443;
   --brand-alert: #c84a00;
   --brand-alert-text: #a63a00;
-  /* Naranja vivo de los avisos sobre negro (usuario, 06-12-2026: "fondo negro con icono y letras
-     naranjas"; boceto, ronda tras el paso 10). #FF6A13 sobre #111111 = 6,6:1. */
+  /* Naranja vivo de los avisos sobre negro (pie, modal, bloque negro). Desde la opción C (08-12-2026)
+     los avisos sobre blanco van sin fondo con --brand-alert y --brand-alert-text. #FF6A13 / #111111 = 6,6:1. */
   --brand-alert-on-dark: #ff6a13;
   /* --brand-font la define next/font (fonts.ts) con la familia autoalojada. */
 }
