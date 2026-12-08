@@ -615,7 +615,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       `closure`; hoy la tabla saldría sin filas. Origen: 08-ui "Comparador".
 - [ ] design-system-agent: dar de alta en 06 la tabla del comparador, el ancho de columna de 280 px y el
       icono "plus". Origen: 08-ui "Comparador".
-- [ ] Usuario: preguntas 1 a 3 del comparador (08-ui "Comparador"). Origen: ui-agent, 07-12-2026.
+- [x] ~~Usuario: preguntas 1 a 3 del comparador~~: respondidas (08-12-2026): 1 A, 2 A, 3 A (08-ui). Origen: ui-agent.
 - [ ] Comparador sin ningún producto válido (enlace roto): sin diseñar; provisional, el estado de error
       con enlace a la portada. Origen: 08-ui "Comparador".
 - [x] ~~Paginación rastreable del listado~~ (ronda 3, 07-12-2026): `/{categoria}/pagina/{n}/` estática,
