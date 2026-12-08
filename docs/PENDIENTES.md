@@ -697,3 +697,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       cuando esté la fuente de Supabase. Origen: paso 12.
 - [x] ~~Preguntas 3 y 4 de 12-testing.md~~: respondidas (07-12-2026): 3 A (sin aviso intermedio; sin
       cambios) y 4 B (migas completas para lectores de pantalla, aplicado). Origen: paso 12.
+- [ ] Retomar (pausado el 08-12-2026 para ahorrar uso): avisos opción C en el código (trabajo a medias
+      en la rama `wip/avisos-opcion-c`, sin probar), en el boceto 08-ui-pantallas.html y en 06; y
+      paginación con "…" (pregunta 1 de la ronda 3: B) y textos de la categoría solo en la página 1
+      (pregunta 2: A). Después: programar el comparador y el paso 13 (seguridad). Origen: usuario, 08-12-2026.
