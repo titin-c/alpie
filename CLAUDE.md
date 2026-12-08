@@ -178,8 +178,10 @@ accesibilidad (WCAG 2.2 AA, foco visible). Cambia la estética:
 - Color: negro #111111 y blanco. Verde como único acento (regla de "Respuesta corta", progreso,
   barra del carrusel automático, rótulos del pie sobre negro). Naranja solo para alerta y corazones de Guardar (ver abajo). Rojo #B42318 solo para errores.
   Texto pequeño (12-13 px: migas, metadatos) en negro, no en gris ("si no da para aa hacerlo negro").
-  Avisos (error, falta de precio, talla agotada, fallo del feed, agotado): fondo negro con icono y
-  texto naranja vivo #FF6A13. Corazón de Guardar: contorno negro; naranja relleno al pulsarlo.
+  Avisos (error, falta de precio, talla agotada, fallo del feed, agotado), opción C del usuario
+  (08-12-2026; el fondo negro le pareció "muy invasivo"): sin fondo. Avisos cortos ("Hace 3 días",
+  "Agotado"): icono y texto naranja oscuro #A63A00 (icono #C84A00). Mensajes largos: línea naranja
+  #C84A00 de 3 px a la izquierda, icono naranja y texto negro. Rojo solo para errores. Corazón de Guardar: contorno negro; naranja relleno al pulsarlo.
   Antetítulos SEO a 300. Portada: cabecera transparente en blanco sobre la foto. Fotos en WebP.
 - Formas: esquinas rectas, líneas de 1 px, sin sombras. Foco de una sola línea: borde de 4 px en
   controles de contorno; anillo separado 2 px en lo relleno de negro; blanco sobre negro o foto.
