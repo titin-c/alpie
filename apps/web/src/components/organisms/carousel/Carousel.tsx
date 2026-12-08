@@ -60,7 +60,9 @@ export async function Carousel({
           next: t('next'),
           pause: t('pause'),
           resume: t('resume'),
-          status: t.raw('status') as string,
+          // Plantilla con los huecos intactos: t.raw no funciona con mensajes precompilados
+          // (fallaba en `next dev`); CarouselTrack los rellena.
+          status: t('status', { from: '{from}', to: '{to}', total: '{total}' }),
         }}
       >
         {items}

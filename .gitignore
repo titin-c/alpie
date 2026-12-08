@@ -15,3 +15,6 @@ supabase/.temp/
 supabase/.branches/
 test-results/
 playwright-report/
+
+# Lo genera `next dev` en cada arranque (instrucciones para agentes de Next.js); no es del proyecto.
+apps/*/AGENTS.md

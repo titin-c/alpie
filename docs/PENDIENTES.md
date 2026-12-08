@@ -701,3 +701,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       en la rama `wip/avisos-opcion-c`, sin probar), en el boceto 08-ui-pantallas.html y en 06; y
       paginación con "…" (pregunta 1 de la ronda 3: B) y textos de la categoría solo en la página 1
       (pregunta 2: A). Después: programar el comparador y el paso 13 (seguridad). Origen: usuario, 08-12-2026.
+- [ ] testing: las pruebas e2e solo corren sobre la web compilada; un fallo que solo sale en `next dev`
+      (p. ej. `t.raw` con mensajes precompilados, visto por el usuario el 08-12-2026 y ya arreglado) no
+      se detecta. Añadir a la CI una pasada rápida en modo desarrollo por las páginas principales
+      buscando errores de consola. Origen: usuario, 08-12-2026.
