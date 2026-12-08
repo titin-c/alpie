@@ -293,3 +293,53 @@ tenerla), pero no cuentan para el "desde" de la talla 32.
 | 2 | Delegada: la ficha pasa a 200 KB, como los listados (tiene Elegir talla y ofertas por talla; la base del framework son unos 137 KB, así que sigue siendo ligera en móvil). | `scripts/check-budgets.mjs`, ARCHITECTURE §4.9, 10-wpo. |
 | 3 | A: se mantiene el mensaje "muy pronto"; ui-agent diseña la pantalla del comparador. | Encargado. |
 | 4 | A: las ofertas que no dicen sus tallas se ven, pero no cuentan para el "desde" de esa talla. | Ya era así; deja de ser provisional. |
+
+---
+
+## Ronda 3: paginación (07-12-2026)
+
+Encargo: respuesta 1 A de la ronda 2, una página estática por tanda (`/{categoria}/pagina/2/`), con el
+resto de la regla de 03 §7.2 (actualizada: la ruta sustituye a `?pagina=2`).
+
+### Qué se ha hecho
+
+| Pieza | Qué hace |
+| --- | --- |
+| Rutas | `[...path]` reconoce `/{base}/pagina/{n}/` en hubs, subcategorías y secciones (`lib/listing/pagination.ts`; segmento por idioma en `i18n/routing.ts`). Las páginas de hubs y servicio se compilan con sus numeradas (`/botas-de-futbol/pagina/2/` es estática; `check:static` lo comprueba). `/pagina/1/` → 308 a la URL sin número; número fuera de rango o mal escrito (`0`, `02`, `dos`) → 404. |
+| SEO | Canonical y `og:url` a sí misma, title "… – página 2 \| {marca}", JSON-LD CollectionPage con la URL de la página y el ItemList de sus productos. Fuera del sitemap (aún no existe; anotado). |
+| Pie del listado | `Pagination` ("Página 1 · Página 2", boceto): `<a href>` rastreables a todas las páginas, la actual con `aria-current` y en seminegrita, 13 px en negro, 24 px de alto mínimo, `data-track-id="listing-pagination:{ruta}"`. Junto a "Ver más". |
+| "Ver más" y filtros | La página N trae sus 24 en el HTML; "Ver más" pide desde la fila siguiente (`?desde=48` en la 2). Con filtros u otro orden, los resultados empiezan en la 1 (como en la ronda 2) y se ocultan los enlaces a páginas. En la página N la última miga ya no es la actual (lleva a la 1). |
+| Slug reservado | Migración `20261207000300`: `reserved_slugs` admite el ámbito `*` (cualquier nivel) con `pagina`; `check_page_path` rechaza ese segmento en cualquier ruta (también marcas, guías y fichas). Test SQL `09_pagination_slug.sql`. |
+
+### Cifras
+
+- Vitest: 285 pruebas en 42 archivos (antes 273 en 40). Playwright: 90 en verde y 2 omitidas (antes 72),
+  con axe sin fallos en `/botas-de-futbol/pagina/2/`. Pruebas SQL: 9 archivos.
+- Presupuestos (gzip): CSS 7,9 KB de 12 en todas; JS de `/botas-de-futbol/`, `/ninos/` y `/pagina/2/`
+  178,4 de 200 (la paginación se pinta en el servidor: +0,2 KB); ficha 174,2 de 200; portada 162,0 de 175.
+
+### Desviaciones
+
+| Desviación | Motivo |
+| --- | --- |
+| El pie enlaza todas las páginas, no solo anterior y siguiente | Es lo que dibuja el boceto ("Página 1 · Página 2"); incluye anterior y siguiente (pregunta 1) |
+| La página actual va en seminegrita | El boceto no la distingue a la vista; sin marca visible solo la oiría el lector de pantalla |
+| Enlaces a páginas ocultos con filtros u otro orden | Describen el listado sin filtros: con filtros, "Página 2" marcada como actual sobre resultados que empiezan en la 1 confundiría |
+| ItemList con posiciones desde 1 en cada página | Coherente con `numberOfItems` (los productos de esa página) |
+| `/{categoria-renombrada}/pagina/2/` da 404 | La tabla `redirects` se consulta con la ruta exacta; anotado en PENDIENTES |
+| El resto de la página (Respuesta corta, FAQ…) se repite en la 2 | No está definido (pregunta 2) |
+
+### Preguntas para el usuario
+
+**1. Pie de paginación cuando haya muchas páginas.** Hoy se enlazan todas ("Página 1 · Página 2"). Con
+una categoría de 300 productos serían 13 enlaces seguidos; con 1.000, 42.
+- A) Enlazarlas todas siempre (lo más sencillo para Google; en el móvil ocupan varias líneas).
+- B) Mostrar la primera, la última y las dos de cada lado de la actual ("Página 1 · … · 4 · 5 · 6 · … ·
+  13"). Google sigue llegando a todas saltando de una a otra. **(Recomendada)**
+- C) Solo "Página anterior · Página siguiente".
+
+**2. Textos de la categoría en la página 2 y siguientes.** Hoy la página 2 repite la Respuesta corta,
+"También te puede servir" y las preguntas frecuentes de la 1 (y sus datos estructurados de preguntas).
+- A) Dejarlos solo en la página 1: la 2 y siguientes muestran solo los productos y el pie. Evita
+  contenido repetido para Google. **(Recomendada)**
+- B) Repetirlos en todas (como ahora).

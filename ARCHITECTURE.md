@@ -617,7 +617,15 @@ después, §4.6).
   las secciones transversales (`ofertas`, `mas-vendidos`, `marcas`), los slugs de las marcas con sección
   (`brands.has_section`) y las entradas de portada, cada uno en su forma por idioma; bajo cada hub, los
   segmentos de sus filtros fijos y `ofertas`. Una marca nueva no puede tener el slug de un hub ni al
-  revés (comprobación en la base de datos). Dentro de `/guias/`, el slug es único por idioma para todos los tipos de contenido. Las rutas
+  revés (comprobación en la base de datos). En cualquier nivel de cualquier ruta, `pagina` (ámbito `*`,
+  migración 20261207000300): es el segmento de la paginación.
+- **Paginación de los listados** (usuario, 07-12-2026; 03 §7.2): `/{ruta de catálogo}/pagina/{n}/`, que
+  resuelve `[...path]` (`lib/listing/pagination.ts`; segmento por idioma en `i18n/routing.ts`,
+  `paginationSegment`). Página estática por tanda de 24 (se compilan las de hubs y servicio), canonical a
+  sí misma, title con " – página N", JSON-LD con su URL y el ItemList de sus productos, fuera del
+  sitemap. `/pagina/1/` → 308 a la URL sin número; número fuera de rango o mal escrito → 404. "Ver más"
+  sigue desde la página N; con filtros u otro orden, los resultados empiezan en la 1 y no se muestran los
+  enlaces a páginas (`molecules/Pagination`). Dentro de `/guias/`, el slug es único por idioma para todos los tipos de contenido. Las rutas
   fijas de la app tienen prioridad sobre `[...path]`.
 - **Migas**: en catálogo y fichas siguen las categorías (categoría principal en las fichas); en
   contenido, la cadena de página padre (`pages.parent_page_id`), aunque no coincida con la URL

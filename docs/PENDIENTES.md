@@ -610,9 +610,23 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       tanda"). Hasta entonces el botón de la bandeja dice "El comparador estará disponible muy pronto."
       Origen: ronda 2 de dev-agent (07-12-2026), pregunta 3 de 11-dev.md. Usuario (07-12-2026, A):
       mantener el mensaje y que ui-agent diseñe la pantalla.
-- [ ] Paginación rastreable del listado (03 §7.2; boceto "Página 1 · Página 2"): usuario (07-12-2026,
-      A): una página estática por tanda, `/{categoria}/pagina/2/`. Por programar. Origen: ronda 2,
-      pregunta 1 de 11-dev.md.
+- [x] ~~Paginación rastreable del listado~~ (ronda 3, 07-12-2026): `/{categoria}/pagina/{n}/` estática,
+      canonical a sí misma, title " – página N", enlaces "Página 1 · Página 2", 308 de la página 1 y 404
+      fuera de rango; `pagina` reservado en `reserved_slugs`. Origen: ronda 2, pregunta 1 de 11-dev.md.
+- [ ] Paginación: con muchas páginas, el pie enlaza todas ("Página 1 · … · Página 30"); falta decidir si
+      se recorta (pregunta 1 de la ronda 3 de 11-dev.md). Origen: ronda 3.
+- [ ] Paginación: en la página 2 y siguientes se repiten Respuesta corta, "También te puede servir",
+      preguntas frecuentes y su `FAQPage`; decidir si van solo en la 1 (pregunta 2 de la ronda 3).
+      Origen: ronda 3.
+- [ ] Paginación con Supabase: `queryCatalogListing` en SQL (ya pendiente) y que `listPrebuiltCatalogPaths`
+      y la revalidación (`listing`) cubran las páginas numeradas; una categoría que encoge deja sus
+      páginas sobrantes en 404 (correcto) tras revalidar. Origen: ronda 3.
+- [ ] Paginación: `/pagina/2/` de una categoría renombrada no sigue la redirección de su base (da 404;
+      solo se busca la ruta exacta en `redirects`). Valorar aplicar la redirección de la base y conservar
+      el número. Origen: ronda 3.
+- [ ] Sitemap (aún sin programar): dejar fuera las páginas numeradas (03 §7.2). Origen: ronda 3.
+- [ ] Al abrir un idioma: añadir su segmento de paginación en `paginationSegment` (routing.ts) y en
+      `reserved_slugs` (ámbito `*`). Origen: ronda 3.
 - [ ] `queryCatalogListing` de la fuente de Supabase (filtros, orden y tanda en SQL, con
       `product_price_summary` y las tallas de `variants`). Origen: ronda 2.
 - [ ] Tallas en la base de datos: `OfferView.sizes` y `ProductPageData.sizes` salen hoy de los datos de
