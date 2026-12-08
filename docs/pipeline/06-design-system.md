@@ -1,7 +1,19 @@
 # Cortita y al pie: design system (paso 6 del pipeline)
 
-Versión: **v3.0** (06-12-2026). Autor: design-system-agent. Estado: **vigente**. Recoge en una sola
-versión todo lo aprobado por el usuario hasta el cierre del paso 8 y la tipografía definitiva.
+Versión: **v3.1** (12-12-2026). Autor: design-system-agent (v3.0); la v3.1 la aplica dev-agent con las
+decisiones del usuario. Estado: **vigente**. Recoge en una sola versión todo lo aprobado por el usuario
+hasta el cierre del paso 8 y la tipografía definitiva.
+
+> **Nota de versión v3.1 (12-12-2026).** Avisos "opción C" del usuario (08-12-2026; el aviso negro le
+> pareció "muy invasivo"): los avisos sobre blanco van **sin fondo**. Aviso corto en línea ("Hace 3
+> días", "Agotado"): icono `color-aviso-icono` #C84A00 y texto `color-aviso-texto` #A63A00, 13 px 500.
+> Mensaje largo en bloque: línea #C84A00 de 3 px a la izquierda (`borde-regla`), 12 px de aire a la
+> izquierda, icono #C84A00 y texto negro #111111. Rojo #B42318 solo para errores. Los diálogos ("avisos
+> en modal negro") no cambian. Afecta a principios (1.3), 2.2, 6, 7.3 (`AvisoPrecio`, `AvisoLinea`) y
+> 8.1 (regla 7). Referencia elegida: captura "avisos-opcion-C" de la sesión del 08-12-2026. También
+> entran en la v3.1 los ajustes de la revisión del usuario del 08-12-2026 (PENDIENTES §18; detalle en
+> 11-dev.md, ronda 4): bloques oscuros seguidos sin aire (8.1, regla 2), pie más fino (7.4) y escala de
+> importancia de botones y chips (8.1, regla 13).
 Historial: ver git (resumen de hitos y respuestas literales del usuario en el anexo B).
 
 - **Referencia visual real:** el boceto aprobado `docs/pipeline/08-ui-pantallas.html` (su CSS es lo
@@ -22,8 +34,10 @@ Consumido por: accessibility-agent [system], ui-agent, dev-agent, testing-agent,
    negro (pie, modal, bloques destacados) o sobre una foto de banco oscurecida. Ningún otro fondo.
 2. **Un solo acento: verde.** Solo en detalles: regla de "Respuesta corta", progreso del asistente,
    barra del carrusel automático y rótulos del pie (sobre negro). Nunca un bloque ni un botón verde.
-3. **Naranja solo para alertar.** Triángulo y texto del aviso de precio antiguo, y corazones de
-   Guardar. Nunca de fondo. Rojo #B42318, solo errores.
+3. **Naranja solo para alertar.** Avisos (precio antiguo, agotado, talla agotada, fallo al cargar,
+   sin datos de talla) y corazones de Guardar. Nunca de fondo (opción C, v3.1): el aviso corto es icono
+   y texto naranja; el largo, línea naranja de 3 px a la izquierda con icono naranja y texto negro.
+   Rojo #B42318, solo errores.
 4. **Recto y fino.** Esquinas rectas en todo, líneas de 1 px, iconos Phosphor Light, sin sombras.
 5. **Mayúsculas para mandar, minúsculas para leer** (como bouncewear.es). En mayúsculas (siempre con
    CSS): título comercial, títulos de página y de sección, preguntas del asistente, menú, rótulos,
@@ -57,6 +71,7 @@ fija; reducir movimiento; sin modo oscuro en el lanzamiento.
 | `brand-acento-ui` | #198443 | Verde de interfaz sobre blanco (regla, barra). Nunca texto |
 | `brand-alerta` | #C84A00 | Naranja de alerta: icono del aviso de precio y corazón de Guardar |
 | `brand-alerta-texto` | #A63A00 | Naranja para texto de alerta |
+| `brand-alerta-sobre-oscuro` | #FF6A13 | Naranja de los avisos en contexto oscuro (6,6:1 sobre #111111) |
 | `brand-fuente` | "Plus Jakarta Sans" | Toda la web |
 
 ### 2.2 Funcionales (`packages/ui/src/styles/theme.css`; los componentes solo usan estos)
@@ -82,8 +97,9 @@ fija; reducir movimiento; sin modo oscuro en el lanzamiento.
 | `color-sobre-accion` | brand-paper | Texto del botón primario |
 | `color-acento-sobre-oscuro` | brand-acento | Rótulos del pie, barra del carrusel automático |
 | `color-acento-ui` | brand-acento-ui | Regla de "Respuesta corta", paso actual del asistente |
-| `color-aviso-icono` | brand-alerta | Triángulo del aviso de precio antiguo |
-| `color-aviso-texto` | brand-alerta-texto | "Hace 3 días" junto al triángulo |
+| `color-aviso-icono` | brand-alerta | Icono de todo aviso y línea de 3 px del aviso largo (v3.1) |
+| `color-aviso-texto` | brand-alerta-texto | Texto del aviso corto: "Hace 3 días", "Agotado" (v3.1) |
+| `color-aviso-sobre-oscuro` | brand-alerta-sobre-oscuro #FF6A13 | En contexto oscuro sustituye a los dos anteriores (6,6:1 sobre #111111) |
 | `color-guardado` | brand-alerta | Corazón de Guardar (contorno y relleno al pulsar) |
 | `color-error` / `color-error-suave` | #B42318 / #FBF3F2 | Solo errores; el suave, fondo del campo con error enfocado |
 | `color-foco` | brand-ink | Foco sobre claro |
@@ -300,7 +316,7 @@ un diálogo va fuera de la zona que se desplaza; la cabecera no es fija, así na
 ## 6. Iconos, logo, favicon y fotos
 
 - **Iconos**: Phosphor (MIT) en grosor **Light**, `currentColor` (negro, o blanco en contexto oscuro),
-  sin tritono ni color, salvo el triángulo de aviso de precio (`color-aviso-icono`) y el corazón de
+  sin tritono ni color, salvo el icono de aviso (`color-aviso-icono`) y el corazón de
   Guardar (`color-guardado`, relleno cuando está pulsado). Tamaños 16/20/24 px; todas las flechas son
   la misma a 20 px. Paquete `@phosphor-icons/react` con `weight="light"` por defecto en el componente
   `Icono` (un solo sitio para cambiarlo). Icono suelto solo con nombre accesible y nota (C-10); junto a
@@ -426,8 +442,8 @@ drawer o modal); se coloca encima del control (o debajo si no cabe) sin taparlo.
 primera vista (20/32 px).
 
 **Aviso de precio** (`AvisoPrecio`): comprobado ≤ 24 h → reloj (botón de información) con nota
-"Comprobado hoy a las 9:40"; > 24 h → triángulo naranja + "Hace 3 días" en #A63A00 600 13 px + nota
-completa; > 7 días → igual, pero solo en su fila de la tabla (no cuenta para nada). La fecha viaja en
+"Comprobado hoy a las 9:40"; > 24 h → aviso corto (v3.1, sin fondo): triángulo #C84A00 + "Hace 3 días"
+en #A63A00 500 13 px + nota completa; > 7 días → igual, pero solo en su fila de la tabla (no cuenta para nada). La fecha viaja en
 `<time datetime>` y el texto relativo se calcula en el dispositivo.
 
 **Fila de oferta** (`FilaOferta`) y **grupo** (`GrupoOfertas`): tienda 16 px 600 y precio; línea 2
@@ -465,8 +481,16 @@ CORTA" (es un H2), 1-3 frases de 16 px 300; opcional "Qué mirar" en tres puntos
 
 **Firma** (`Firma`): "Actualizado el dd/mm/aaaa · Equipo {marca}" en metadato, con `<time>`.
 
-**Aviso en línea** (`AvisoLinea`): icono + texto 13 px 500 en negro (relajación del asistente,
-plazos). Nota con línea: línea izquierda de 1 px negra, sin fondo.
+**Aviso en línea** (`AvisoLinea`, código `InlineAlert`; opción C, v3.1), siempre sin fondo y 13 px 500:
+- `short` (aviso corto, dentro de una línea: "Hace 3 días", "Agotado"): icono Phosphor Light de aviso
+  en `color-aviso-icono` #C84A00 y texto en `color-aviso-texto` #A63A00 (6,51:1). Sin línea.
+- `alert` (mensaje largo, en bloque: talla agotada, fallo al cargar, sin datos de talla): línea
+  izquierda de 3 px (`borde-regla`) en #C84A00, 12 px de aire a la izquierda, icono #C84A00 y texto
+  negro #111111; la parte que deba destacar, en `<strong>` 600.
+- `note` (relajación del asistente, plazos): icono + texto en negro, sin naranja.
+En contexto oscuro (pie, modal, bloque negro) los dos naranjas pasan a #FF6A13 y el negro a blanco, sin
+cambiar de clase. Errores: no usan este aviso (rojo #B42318, en el campo o en `role="alert"`).
+Nota con línea: línea izquierda de 1 px negra, sin fondo.
 
 ### 7.4 Organismos
 
@@ -609,8 +633,8 @@ sale en las pantallas aprobadas, pero es uno de los tres formatos del bloque de 
    oscuro; una capa a la vez.
 6. Sin líneas bajo los títulos ni en el menú; líneas de 1 px entre filas; línea vertical a la
    izquierda de cada elemento de carrusel.
-7. Verde nunca mayor que una regla o una barra; naranja solo en el aviso de precio y en Guardar; rojo
-   solo errores.
+7. Verde nunca mayor que una regla o una barra; naranja solo en avisos (icono, texto corto y línea
+   de 3 px; nunca de fondo, v3.1) y en Guardar; rojo solo errores.
 8. Sobre foto: texto blanco, botón blanco o contorno blanco, siempre con `velo-foto`.
 9. Estado = texto (+ icono); campo antes que sigla; precio siempre con su comprobación; numeración
    solo con orden real; texto a la izquierda, sin justificar.
@@ -666,6 +690,7 @@ son variables CSS normales que usan los componentes.
 | `brand-acento-ui` | `--brand-accent-ui` | |
 | `brand-alerta` | `--brand-alert` | |
 | `brand-alerta-texto` | `--brand-alert-text` | |
+| `brand-alerta-sobre-oscuro` | `--brand-alert-on-dark` | |
 | `brand-fuente` | `--brand-font` | |
 | `color-fondo` | `--color-background` | `bg-background` |
 | `color-fondo-sutil` | `--color-surface-subtle` | `bg-surface-subtle` |
@@ -689,6 +714,7 @@ son variables CSS normales que usan los componentes.
 | `color-acento-ui` | `--color-accent-ui` | `border-accent-ui` |
 | `color-aviso-icono` | `--color-alert-icon` | `text-alert-icon` |
 | `color-aviso-texto` | `--color-alert-text` | `text-alert-text` |
+| `color-aviso-sobre-oscuro` | `--color-alert-on-dark` | (lo pone `dark-context` en los dos anteriores) |
 | `color-guardado` | `--color-saved` | `text-saved` |
 | `color-error` | `--color-error` | `text-error` |
 | `color-error-suave` | `--color-error-subtle` | `bg-error-subtle` |
@@ -975,6 +1001,7 @@ Respuestas literales del usuario que fijan lo vigente:
 | Tipografía (v4.1) | "no me gusta tanta negrita en los títulos, queda muy basto"; "usa los tamaños y grosores de bouncewear" | Escala de bouncewear |
 | Mayúsculas y colecciones (v4.2) | "1. como bounce wear todo, grosores, tamaños y mayúsculas / 2. sin imagen" | Títulos en mayúsculas; colecciones sin imagen |
 | Tipografía definitiva | "plus jakarta sans / seminegrita titulos / media menu / texto fina" | Plus Jakarta Sans 600/500/300 |
+| Avisos opción C (08-12-2026, v3.1) | El aviso negro, "muy invasivo"; elige la opción C de la captura | Avisos sin fondo: corto naranja; largo con línea naranja de 3 px y texto negro |
 | Filtros a la izquierda (v1.4) | "estoy acostumbrado a ver los filtros a la izquierda" | Drawer de filtros por la izquierda |
 | "Cambiar respuestas" (paso 8) | "A" | Por la izquierda, como los filtros |
 | Texto pequeño (06-12-2026) | "si no da para aa hacerlo negro ese texto pequeño y avanza" | Texto de 12-13 px en #111111 a 300 |

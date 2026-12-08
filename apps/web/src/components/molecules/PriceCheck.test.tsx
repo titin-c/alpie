@@ -30,6 +30,10 @@ describe('PriceCheck (aviso de precio)', () => {
     ).toBeTruthy();
     expect(container.querySelector('time')?.textContent).toBe('hace 3 días');
     expect(container.querySelector('time')?.getAttribute('dateTime')).toBe('2026-12-04T10:00:00Z');
+    // Opción C (08-12-2026): aviso corto sin fondo, en naranja oscuro.
+    const alert = container.querySelector('[data-tone="short"]')!;
+    expect(alert.className).toMatch(/\btext-alert-text\b/);
+    expect(alert.className).not.toMatch(/\bbg-/);
   });
 
   it('la nota se abre con el foco y se cierra con Escape sin mover el foco', async () => {

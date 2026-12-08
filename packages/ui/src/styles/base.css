@@ -79,6 +79,9 @@
   --color-on-action: var(--brand-ink);
   --color-action-hover: var(--color-surface-subtle);
   --color-border-control: var(--color-text-on-dark);
+  /* Avisos sobre negro (opción C, 08-12-2026): los dos naranjas pasan al vivo #FF6A13 (6,6:1). */
+  --color-alert-icon: var(--color-alert-on-dark);
+  --color-alert-text: var(--color-alert-on-dark);
 }
 /* Sobre foto, solo blanco (§2.3). */
 @utility photo-context {

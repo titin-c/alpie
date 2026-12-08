@@ -91,6 +91,8 @@ describe('OfferTable (tabla de ofertas de la ficha)', () => {
     await renderTable();
     const group = screen.getByRole('region', { name: 'Agotado' });
     expect(within(group).getAllByText('Agotado').length).toBeGreaterThan(1);
+    // Aviso corto (opción C): triángulo y texto en naranja, sin fondo.
+    expect(group.querySelector('[data-tone="short"]')?.textContent).toBe('Agotado');
   });
 
   it('caducada: aviso "puede haber cambiado" en su fila', async () => {
