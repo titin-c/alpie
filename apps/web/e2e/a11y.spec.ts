@@ -35,6 +35,7 @@ const summary = (violations: Violation[]) =>
 for (const [name, url] of [
   ['portada', '/'],
   ['listado', '/botas-de-futbol/ninos/'],
+  ['listado, página 2', '/botas-de-futbol/pagina/2/'],
   ['ficha', '/producto/ejemplo-bota-multitacos-nino-modelo-a/'],
   ['404', '/no-existe/'],
 ] as const) {

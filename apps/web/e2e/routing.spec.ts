@@ -45,6 +45,7 @@ test.describe('rutas', () => {
 for (const url of [
   '/',
   '/botas-de-futbol/ninos/',
+  '/botas-de-futbol/pagina/2/',
   '/producto/ejemplo-bota-multitacos-nino-modelo-a/',
 ]) {
   test(`sin errores en la consola ni desbordamiento horizontal: ${url}`, async ({ page }) => {
