@@ -606,10 +606,18 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       coincide?", galería con varias fotos. Origen: paso 11.
 - [x] ~~Salida a tienda `/ir/{oferta}/` con `after()` y `outbound_clicks`~~ (ronda 2, 07-12-2026). Las
       ofertas de ejemplo siguen sin enlace (botones desactivados). Origen: paso 11.
-- [ ] Pantalla del comparador (`/comparar/?ids=`): sin diseñar (boceto: "se diseña en la siguiente
-      tanda"). Hasta entonces el botón de la bandeja dice "El comparador estará disponible muy pronto."
-      Origen: ronda 2 de dev-agent (07-12-2026), pregunta 3 de 11-dev.md. Usuario (07-12-2026, A):
-      mantener el mensaje y que ui-agent diseñe la pantalla.
+- [x] ~~Pantalla del comparador (`/comparar/?ids=`)~~: diseñada por ui-agent (07-12-2026), pantalla 7 del
+      boceto y sección "Comparador" de 08-ui.md. Origen: ronda 2, pregunta 3 de 11-dev.md.
+- [ ] dev-agent: programar el comparador según la pantalla 7 del boceto y quitar "El comparador estará
+      disponible muy pronto" de la bandeja; `scroll-padding-top` igual al alto de la fila de nombres fija.
+      Origen: 08-ui "Comparador" (07-12-2026).
+- [ ] Datos: marcar como comparables (`comparable = true`) los atributos de botas `audience`, `surface` y
+      `closure`; hoy la tabla saldría sin filas. Origen: 08-ui "Comparador".
+- [ ] design-system-agent: dar de alta en 06 la tabla del comparador, el ancho de columna de 280 px y el
+      icono "plus". Origen: 08-ui "Comparador".
+- [ ] Usuario: preguntas 1 a 3 del comparador (08-ui "Comparador"). Origen: ui-agent, 07-12-2026.
+- [ ] Comparador sin ningún producto válido (enlace roto): sin diseñar; provisional, el estado de error
+      con enlace a la portada. Origen: 08-ui "Comparador".
 - [x] ~~Paginación rastreable del listado~~ (ronda 3, 07-12-2026): `/{categoria}/pagina/{n}/` estática,
       canonical a sí misma, title " – página N", enlaces "Página 1 · Página 2", 308 de la página 1 y 404
       fuera de rango; `pagina` reservado en `reserved_slugs`. Origen: ronda 2, pregunta 1 de 11-dev.md.
