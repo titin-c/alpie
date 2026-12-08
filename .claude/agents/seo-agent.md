@@ -157,6 +157,12 @@ Entregables habituales: documento de estrategia + hoja de cálculo con el mapa p
 - Volúmenes siempre del Google del mercado correspondiente (país + idioma), con fecha y fuente, **medidos sin tildes y con el vocabulario de ese país** (sección I).
 - **Partir siempre de los estudios SEO previos del proyecto** y contrastar con ellos cualquier cifra que no cuadre.
 - Nunca dos URL del mismo mercado con la misma palabra clave principal.
+- **Una URL = una palabra clave principal (usuario, 08-12-2026, "memoriza siempre esto").** La portada no
+  compite con ninguna otra página: su principal no puede ser la de una categoría, subcategoría, guía ni
+  ninguna otra URL. La principal de cada página tiene que aparecer en el H1, en H2 y H3, en los `alt` de
+  las imágenes, en los textos, en las preguntas frecuentes, en los datos estructurados (schema), en el
+  meta title y en la meta description (y en el resto de señales on-page). Sin forzarla ni repetirla de
+  forma antinatural.
 - Si el SERP no se ha podido revisar, la decisión queda marcada como provisional.
 - Respetar las restricciones de marca y de enlazado del proyecto (nombres que no se pueden usar, UTM).
 - **Acceso de rastreadores: nunca afirmar que una web no bloquea a buscadores o IA sin probarlo desde fuera de la red de la empresa** (sección H).

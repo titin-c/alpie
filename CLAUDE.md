@@ -132,6 +132,9 @@ el campo queda vacío).
   PerplexityBot, Claude-SearchBot, Claude-User…); bloquear los de entrenamiento (GPTBot,
   ClaudeBot, Google-Extended, CCBot…).
 - Sin camisetas "réplicas"; guía de camisetas baratas y fiables.
+- Una URL = una palabra clave principal (usuario, 08-12-2026, "memoriza siempre esto"): la portada no
+  compite con ninguna otra página; la principal va en H1, H2, H3, alts, textos, preguntas frecuentes,
+  schema, meta title y description. Regla también en .claude/agents/seo-agent.md.
 
 ## Rediseño "sport" (usuario, 06-12-2026) — PREVALECE sobre la sección siguiente
 

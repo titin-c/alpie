@@ -705,3 +705,30 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       (p. ej. `t.raw` con mensajes precompilados, visto por el usuario el 08-12-2026 y ya arreglado) no
       se detecta. Añadir a la CI una pasada rápida en modo desarrollo por las páginas principales
       buscando errores de consola. Origen: usuario, 08-12-2026.
+
+## 18. Revisión del usuario de la web en local (08-12-2026) — para el viernes
+
+El usuario pidió no hacer nada de esto hasta el viernes. Sus palabras, resumidas por punto:
+- [ ] 1. SEO: revisar la portada y darle una palabra clave principal propia que no sea de ninguna otra
+      página ni categoría, aplicada en H1, H2, H3, alts, textos, FAQ, schema, meta title y description
+      (regla ya en CLAUDE.md y seo-agent). Revisar con la misma regla el resto de páginas.
+- [ ] 2. Listados (p. ej. botas): aside con subcategorías ("¿cómo vas a botas de mujer o de niño desde
+      ahí si no hay navegación?"); imágenes más grandes y filas más separadas; en escritorio sobra
+      espacio a la derecha: ¿dos columnas?; "Comparar" como icono bajo el corazón, siempre visible (no
+      solo al pulsar el botón Comparar).
+- [ ] 3. Portada: buscador a la derecha. Créditos de las fotos: ¿pueden ir en los textos legales en vez
+      de sobre la foto? (comprobar licencias de Unsplash/Pexels). Carruseles con pocos productos: que se
+      repartan el ancho y desaparezcan flechas, barra, contador y pausa; que no quede hueco a la derecha
+      (como en "Por presupuesto").
+- [ ] 4. Dos secciones oscuras seguidas: sin margen blanco entre ellas.
+- [ ] 5. Pie: letras "muy bastas" (revisar grosor); añadir línea de copyright provisional y enlaces a
+      los textos legales. ¿Son obligatorias las frases "Si compras desde nuestros enlaces, la tienda nos
+      paga una pequeña comisión. A ti no te cuesta más." y "Como afiliado de Amazon, obtengo ingresos…"?
+      Si no lo son, quitarlas (comprobar requisitos de Amazon Afiliados y de la ley española de
+      publicidad antes de decidir; responder con fuentes).
+- [ ] 6. Cabecera: las categorías del menú (las de SEO) con megamenú: imagen de la categoría y
+      subcategorías de productos ordenadas por tipos ("veo complicada la navegación tal cual está").
+- [ ] 7. Limpiar el comparador desde la bandeja (drawer inferior).
+- [ ] 8. Botones de filtros aplicados más pequeños que los botones de Filtrar: respetar siempre la
+      escala de importancia (si los de arriba son S, los de debajo XS o XXS). Regla general.
+Origen: usuario, 08-12-2026, tras ver la web en local.
