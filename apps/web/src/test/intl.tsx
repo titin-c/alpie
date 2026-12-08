@@ -9,8 +9,13 @@ export { messages };
 /** Sustituto de next-intl/server para Vitest: mismos mensajes y el castellano como idioma. */
 export function serverIntlMock() {
   return {
-    getTranslations: async (namespace?: string) =>
-      createTranslator({ locale: 'es', messages, namespace: namespace as never }),
+    // Como next-intl/server: el espacio de nombres solo o `{ locale, namespace }`.
+    getTranslations: async (arg?: string | { namespace?: string }) =>
+      createTranslator({
+        locale: 'es',
+        messages,
+        namespace: (typeof arg === 'string' ? arg : arg?.namespace) as never,
+      }),
     getLocale: async () => 'es',
     getMessages: async () => messages,
     setRequestLocale: () => {},

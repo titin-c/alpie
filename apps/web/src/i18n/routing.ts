@@ -26,6 +26,12 @@ export const routing = defineRouting({
 
 export type AppLocale = (typeof routing.locales)[number];
 
+/**
+ * Segmento de la paginación de los listados por idioma (`/botas-de-futbol/pagina/2/`; 03 §7.2).
+ * Reservado en `reserved_slugs` (ámbito `*`): ninguna página puede usarlo como slug.
+ */
+export const paginationSegment: Record<AppLocale, string> = { es: 'pagina' };
+
 /** Etiqueta de idioma completa para <html lang> y og:locale (03 §7.4). */
 export const htmlLang: Record<AppLocale, string> = { es: 'es-ES' };
 export const ogLocale: Record<AppLocale, string> = { es: 'es_ES' };

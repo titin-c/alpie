@@ -15,7 +15,7 @@ import { SizeOption, SizeOptionGrid } from '@repo/ui/size-option';
 import { ActionLink, textLinkClassName } from '@repo/ui/text-link';
 import { useTranslations } from 'next-intl';
 import { LISTING_PAGE_SIZE } from '@repo/core/product-query/listing-query';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useListingFacets, useListingResults } from '@/hooks/use-listing-results';
 import { useLocationSearch } from '@/hooks/use-location-search';
 import { toLinkHref } from '@/i18n/href';
@@ -46,6 +46,15 @@ type ListingProductsProps = {
   products: ProductSummary[];
   /** Productos de la categoría sin filtros; si son más que `products`, el resto se pide al servidor. */
   productCount: number;
+  /**
+   * Fila de la categoría con la que empieza `products`: 0 en la página 1, 24 en `/pagina/2/`… Sin
+   * filtros, "Ver más" sigue desde ahí; con filtros u otro orden, los resultados empiezan en la 1.
+   */
+  firstOffset?: number;
+  /** Enlaces a las páginas numeradas (Pagination, pintado en el servidor), junto a "Ver más". */
+  pagination?: ReactNode;
+  /** Hay más de una página: se reserva la fila de "Ver más" aunque no haya más que ver. */
+  hasPagination?: boolean;
   /** Dirección de resultados de esta página (app/api/listing/). */
   resultsUrl: string;
   noun: { singular: string; plural: string };
@@ -78,6 +87,9 @@ export function ListingProducts({
   groups,
   products,
   productCount,
+  firstOffset = 0,
+  pagination,
+  hasPagination = false,
   resultsUrl,
   noun,
   isExample,
@@ -108,6 +120,7 @@ export function ListingProducts({
   const results = useListingResults({
     products,
     productCount,
+    firstOffset,
     groups,
     selection,
     sort,
@@ -122,6 +135,10 @@ export function ListingProducts({
     enabled: panel === 'filters',
   });
   const activeCount = countSelected(selection);
+  // Las páginas numeradas describen el listado sin filtros y en nuestro orden: con filtros u otro
+  // orden, los resultados empiezan en la fila 1 y los enlaces a "Página 2" confundirían.
+  const showPagination = hasPagination && activeCount === 0 && sort === 'editorial';
+  const showMore = results.hasMore || results.moreStatus !== 'idle';
   const labelOf = (key: string, value: string) =>
     groups.find((g) => g.key === key)?.options.find((o) => o.value === value)?.label ?? value;
 
@@ -361,22 +378,25 @@ export function ListingProducts({
         </ul>
       )}
 
-      {results.status === 'ready' && (results.hasMore || results.moreStatus !== 'idle') && (
+      {results.status === 'ready' && (showMore || showPagination) && (
         <div className="mt-4 flex flex-wrap items-center gap-3">
-          <Button
-            variant="secondary"
-            icon={<Icon icon={results.moreStatus === 'error' ? ArrowClockwise : ArrowDown} />}
-            aria-disabled={results.moreStatus === 'loading' || undefined}
-            onClick={() => {
-              if (results.moreStatus === 'loading') return;
-              if (results.moreStatus === 'error') return results.retry();
-              focusRow.current = results.items.length;
-              results.seeMore();
-            }}
-            data-track-id="listing-see-more"
-          >
-            {results.moreStatus === 'error' ? t('retry') : t('seeMore', nounArgs)}
-          </Button>
+          {showMore && (
+            <Button
+              variant="secondary"
+              icon={<Icon icon={results.moreStatus === 'error' ? ArrowClockwise : ArrowDown} />}
+              aria-disabled={results.moreStatus === 'loading' || undefined}
+              onClick={() => {
+                if (results.moreStatus === 'loading') return;
+                if (results.moreStatus === 'error') return results.retry();
+                focusRow.current = results.items.length;
+                results.seeMore();
+              }}
+              data-track-id="listing-see-more"
+            >
+              {results.moreStatus === 'error' ? t('retry') : t('seeMore', nounArgs)}
+            </Button>
+          )}
+          {showPagination && pagination}
         </div>
       )}
       <p role="status" className="sr-only">
@@ -385,7 +405,13 @@ export function ListingProducts({
           : results.moreStatus === 'error'
             ? t('loadError', nounArgs)
             : results.items.length > LISTING_PAGE_SIZE &&
-              t('seeMoreStatus', { shown: results.items.length, total: results.total })}
+              t('seeMoreStatus', {
+                // Sin filtros, en la página N se cuenta desde su primera fila ("72 de 80").
+                shown:
+                  results.items.length +
+                  (activeCount === 0 && sort === 'editorial' ? firstOffset : 0),
+                total: results.total,
+              })}
       </p>
 
       <LazyDrawer

@@ -141,6 +141,39 @@ describe('catalogJsonLd', () => {
     expect(json).not.toMatch(/"price"|lowPrice|€/);
   });
 
+  it('página numerada: URL e @id de /pagina/2/ y el ItemList con sus productos (03 §7.2)', async () => {
+    const hub = (await source.getCatalogPage('es', ['botas-de-futbol'])) as CatalogPageData;
+    const second = (await source.queryCatalogListing('es', ['botas-de-futbol'], {
+      selection: {},
+      sort: 'editorial',
+      offset: 24,
+      limit: 24,
+    }))!.items;
+    expect(second.length).toBeGreaterThan(0);
+    const json = catalogJsonLd(
+      { ...hub, products: second },
+      `${hub.seo.title} – página 2`,
+      crumbs,
+      'es',
+      { kind: 'path', path: ['botas-de-futbol', 'pagina', '2'] },
+    );
+    const page = node(json, 'CollectionPage') as unknown as {
+      '@id': string;
+      url: string;
+      name: string;
+      mainEntity: { numberOfItems: number; itemListElement: { name: string; position: number }[] };
+    };
+    expect(page.url).toBe('http://localhost:3000/botas-de-futbol/pagina/2/');
+    expect(page['@id']).toBe('http://localhost:3000/botas-de-futbol/pagina/2/#webpage');
+    expect(page.name).toBe(`${hub.seo.title} – página 2`);
+    expect(page.mainEntity.numberOfItems).toBe(second.length);
+    expect(page.mainEntity.itemListElement.map((i) => i.name)).toEqual(second.map((p) => p.name));
+    expect(page.mainEntity.itemListElement[0]?.position).toBe(1);
+    expect(node(json, 'BreadcrumbList')?.['@id']).toBe(
+      'http://localhost:3000/botas-de-futbol/pagina/2/#breadcrumb',
+    );
+  });
+
   it('FAQPage solo si hay preguntas visibles', async () => {
     const data = (await source.getCatalogPage('es', [
       'botas-de-futbol',

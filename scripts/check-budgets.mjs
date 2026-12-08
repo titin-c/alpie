@@ -16,6 +16,7 @@ const defaults = [
   ['/', PUBLIC_JS],
   ['/botas-de-futbol/', TOOL_JS],
   ['/botas-de-futbol/ninos/', TOOL_JS],
+  ['/botas-de-futbol/pagina/2/', TOOL_JS],
   ['/producto/ejemplo-bota-multitacos-nino-modelo-a/', TOOL_JS],
 ];
 const paths = argPaths.length

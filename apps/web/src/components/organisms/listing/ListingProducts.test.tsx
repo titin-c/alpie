@@ -410,3 +410,80 @@ describe('ListingProducts: comparar', () => {
     );
   });
 });
+
+describe('ListingProducts: página numerada (/pagina/2/, 03 §7.2)', () => {
+  // 84 productos (3 copias del hub): la página 2 trae las filas 25 a 48.
+  let hub: CatalogPageData;
+  let big: ProductSummary[];
+  const requests: string[] = [];
+
+  beforeAll(async () => {
+    const source = getCatalogSource();
+    hub = (await source.getCatalogPage('es', ['botas-de-futbol']))!;
+    const all = (await source.queryCatalogListing('es', ['botas-de-futbol'], {
+      selection: {},
+      sort: 'editorial',
+      offset: 0,
+      limit: 1000,
+    }))!.items;
+    big = [0, 1, 2].flatMap((copy) =>
+      all.map((p) => ({ ...p, id: `${p.id}-${copy}`, name: `${p.name} (${copy})` })),
+    );
+  });
+
+  beforeEach(() => {
+    resetListingResults();
+    requests.length = 0;
+    vi.stubGlobal('fetch', async (input: string) => {
+      requests.push(input);
+      const url = new URL(input, 'http://localhost');
+      const { selection, sort } = parseState(url.search, hub.filters);
+      const { offset, limit } = parseBatch(url.search, LISTING_PAGE_SIZE);
+      return Response.json(runListingQuery(big, hub.filters, { selection, sort, offset, limit }));
+    });
+  });
+  afterEach(() => vi.unstubAllGlobals());
+
+  const renderPage2 = () =>
+    renderWithIntl(
+      <ListingProducts
+        groups={hub.filters}
+        products={big.slice(24, 48)}
+        productCount={big.length}
+        firstOffset={24}
+        hasPagination
+        pagination={<nav aria-label="Páginas">Página 1 · Página 2</nav>}
+        resultsUrl="/api/listing/es/botas-de-futbol/"
+        noun={hub.productNoun}
+        isExample={false}
+        shareTitle={hub.h1}
+        typeLabel="Botas"
+      />,
+    );
+
+  it('trae sus 24 sin pedir nada; "Ver más" sigue desde la fila 49', async () => {
+    await renderPage2();
+    expect(rows()).toEqual(big.slice(24, 48).map((p) => p.name));
+    expect(requests).toEqual([]);
+    expect(screen.getByRole('navigation', { name: 'Páginas' })).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Ver más botas' }));
+    await waitFor(() => expect(rows()).toHaveLength(48));
+    expect(requests).toEqual(['/api/listing/es/botas-de-futbol/?desde=48&limite=24']);
+    expect(rows().slice(24)).toEqual(big.slice(48, 72).map((p) => p.name));
+    expect(screen.getByText('Se muestran 72 de 84.')).toBeTruthy();
+    await userEvent.click(screen.getByRole('button', { name: 'Ver más botas' }));
+    await waitFor(() => expect(rows()).toHaveLength(60));
+    expect(screen.queryByRole('button', { name: 'Ver más botas' })).toBeNull();
+    // Sin más que ver, los enlaces a las páginas se quedan.
+    expect(screen.getByRole('navigation', { name: 'Páginas' })).toBeTruthy();
+  });
+
+  it('con filtros, los resultados empiezan en la fila 1 y se ocultan los enlaces a las páginas', async () => {
+    window.history.replaceState(null, '', '/?cierre=velcro');
+    await renderPage2();
+    const expected = big.filter((p) => p.filterValues.closure?.includes('velcro'));
+    await waitFor(() => expect(rows()).toEqual(expected.slice(0, 24).map((p) => p.name)));
+    expect(requests).toEqual(['/api/listing/es/botas-de-futbol/?cierre=velcro&limite=24']);
+    expect(screen.queryByRole('navigation', { name: 'Páginas' })).toBeNull();
+  });
+});

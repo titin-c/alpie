@@ -11,27 +11,42 @@ import { Breadcrumbs } from '../molecules/Breadcrumbs';
 import { Byline } from '../molecules/Byline';
 import { CollectionLink } from '../molecules/CollectionLink';
 import { PageTitle } from '../molecules/PageTitle';
+import { Pagination } from '../molecules/Pagination';
 import { ShortAnswer } from '../molecules/ShortAnswer';
 import { Carousel } from '../organisms/carousel/Carousel';
 import { FaqSection } from '../organisms/FaqSection';
 import { FeatureBlock } from '../organisms/FeatureBlock';
 import { ListingProducts } from '../organisms/listing/ListingProducts';
+import { pageOffset } from '@/lib/listing/pagination';
 import { listingResultsUrl } from '@/lib/listing/results-url';
+import type { AppLocale } from '@/i18n/routing';
+
+/** Página del listado que se pinta (1 = la URL sin número; 03 §7.2). */
+export type ListingPagination = { page: number; pageCount: number };
 
 /**
  * Listado (08-ui §7.4 PlantillaListado, boceto aprobado): migas, H1 de SEO como único título,
  * Filtrar/Ordenar, contador y Compartir, filas, bloque negro hacia el asistente (solo botas),
  * Respuesta corta con firma, "También te puede servir" y preguntas frecuentes.
+ * En una página numerada (`/pagina/2/`), `data.products` son los 24 de esa página y "Ver más" sigue
+ * desde ahí; las páginas se enlazan junto a "Ver más".
  */
-export async function ListingTemplate({ data }: { data: CatalogPageData }) {
+export async function ListingTemplate({
+  data,
+  pagination = { page: 1, pageCount: 1 },
+}: {
+  data: CatalogPageData;
+  pagination?: ListingPagination;
+}) {
   const t = await getTranslations('Listing');
-  const locale = await getLocale();
+  const locale = (await getLocale()) as AppLocale;
   const exampleTag = <ExampleTag />;
   const typeLabel = data.products[0]?.typeLabel ?? data.productNoun.plural;
   return (
     <>
       <div className="mx-auto max-w-page px-4 pt-4 lg:px-8">
-        <Breadcrumbs items={data.breadcrumbs} lastIsCurrent />
+        {/* En la página N, la última miga lleva a la página 1: ya no es la actual. */}
+        <Breadcrumbs items={data.breadcrumbs} lastIsCurrent={pagination.page === 1} />
         <PageTitle size="compact" className="mt-2">
           {data.h1}
         </PageTitle>
@@ -48,6 +63,16 @@ export async function ListingTemplate({ data }: { data: CatalogPageData }) {
           groups={data.filters}
           products={data.products}
           productCount={data.productCount}
+          firstOffset={pageOffset(pagination.page)}
+          pagination={
+            <Pagination
+              basePath={data.path}
+              page={pagination.page}
+              pageCount={pagination.pageCount}
+              locale={locale}
+            />
+          }
+          hasPagination={pagination.pageCount > 1}
           resultsUrl={listingResultsUrl(locale, data.path)}
           noun={data.productNoun}
           isExample={data.products.some((p) => p.isExample)}

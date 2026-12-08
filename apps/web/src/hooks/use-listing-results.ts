@@ -68,6 +68,11 @@ type Options = {
   products: ProductSummary[];
   /** Productos de la categoría sin filtros. */
   productCount: number;
+  /**
+   * Fila de la categoría con la que empieza `products` (página numerada `/pagina/2/` → 24). Solo
+   * vale para la vista sin filtros y en nuestro orden; con filtros, los resultados empiezan en 0.
+   */
+  firstOffset?: number;
   groups: FilterGroup[];
   selection: Selection;
   sort: SortKey;
@@ -96,12 +101,14 @@ export type ListingView = {
 export function useListingResults({
   products,
   productCount,
+  firstOffset = 0,
   groups,
   selection,
   sort,
   resultsUrl,
 }: Options): ListingView {
-  const complete = products.length >= productCount;
+  // La página trae toda la categoría: solo en la página 1 de una categoría de 24 o menos.
+  const complete = firstOffset === 0 && products.length >= productCount;
   const base = resultsQuery(groups, selection, sort, 0, LISTING_PAGE_SIZE);
   // Tandas mostradas para esta selección; vuelve a 1 al cambiar de filtros u orden.
   const [batches, setBatches] = useState({ key: base, count: 1 });
@@ -121,14 +128,16 @@ export function useListingResults({
     [complete, products, groups, selection, sort, count],
   );
 
-  // Sin filtros y en nuestro orden, la primera tanda es la que ya trae la página.
+  // Sin filtros y en nuestro orden, la primera tanda es la que ya trae la página y las siguientes
+  // empiezan donde acaba (en /pagina/2/, en la fila 48). Con filtros, desde la fila 0.
   const isBase = countSelected(selection) === 0 && sort === 'editorial';
+  const start = isBase ? firstOffset : 0;
   const urls = complete
     ? []
     : Array.from({ length: count }, (_, i) =>
         i === 0 && isBase
           ? null
-          : `${resultsUrl}${resultsQuery(groups, selection, sort, i * LISTING_PAGE_SIZE, LISTING_PAGE_SIZE)}`,
+          : `${resultsUrl}${resultsQuery(groups, selection, sort, start + i * LISTING_PAGE_SIZE, LISTING_PAGE_SIZE)}`,
       );
   const remote = useEntries(urls);
   const retry = () =>
@@ -176,7 +185,7 @@ export function useListingResults({
     items,
     total: first.data.total,
     removalCounts: first.data.removalCounts,
-    hasMore: moreStatus === 'idle' && items.length < first.data.total,
+    hasMore: moreStatus === 'idle' && start + items.length < first.data.total,
     moreStatus,
     seeMore,
     retry,

@@ -105,6 +105,11 @@
     "retry": "Reintentar",
     "noLimit": "Sin límite"
   },
+  "Pagination": {
+    "label": "Páginas",
+    "page": "Página {page}",
+    "titleSuffix": " – página {page}"
+  },
   "ShortAnswer": {
     "title": "Respuesta corta",
     "whatToLookAt": "Qué mirar"

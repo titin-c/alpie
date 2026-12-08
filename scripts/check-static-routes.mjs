@@ -6,7 +6,13 @@ import { readFileSync } from 'node:fs';
 const manifest = JSON.parse(readFileSync('apps/web/.next/prerender-manifest.json', 'utf8'));
 const routes = new Set(Object.keys(manifest.routes));
 const dynamic = new Set(Object.keys(manifest.dynamicRoutes ?? {}));
-const expected = ['/es', '/es/botas-de-futbol', '/es/botas-de-futbol/ninos'];
+const expected = [
+  '/es',
+  '/es/botas-de-futbol',
+  '/es/botas-de-futbol/ninos',
+  // Paginación rastreable (03 §7.2): la página 2 del hub también es estática.
+  '/es/botas-de-futbol/pagina/2',
+];
 const expectedDynamic = ['/[locale]/product/[slug]'];
 
 const missing = expected.filter((r) => !routes.has(r));
