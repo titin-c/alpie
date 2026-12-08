@@ -1276,6 +1276,51 @@ body{font-weight:300}
 .pantalla--cab-foto .cab :focus-visible{outline-color:#fff}
 @container (min-width: 900px){.pantalla--cab-foto .heroe--foto{min-height:680px}}
 .pantalla--cab-foto .heroe--foto .foto-pie--sobre{top:auto;bottom:var(--esp-2)}
+/* 7. Comparador (07-12-2026, ui-agent). Una tabla: columnas por producto; el rótulo de cada fila va
+   encima de sus valores (móvil y escritorio), así 3 columnas caben en 375 px sin desplazar en horizontal.
+   Fila de nombres fija arriba al desplazar. Solo tokens existentes + --ancho-col-comparar (propuesto). */
+:root{--ancho-col-comparar:280px}
+.cmp-herr{margin:var(--esp-2) 0 0}
+.cmp-tabla{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:var(--esp-2)}
+.cmp-tabla :is(th,td){text-align:left;vertical-align:top;padding:0 var(--esp-2) 0 0;font-weight:inherit}
+.cmp-tabla :is(th,td):last-child{padding-right:0}
+.cmp-fotos td{padding-bottom:var(--esp-2)}
+.cmp-foto{display:flex;align-items:flex-start;justify-content:space-between}
+.cmp-foto .hueco-producto{flex:0 1 var(--esp-16);width:var(--esp-16);height:auto;aspect-ratio:1}
+.cmp-foto .boton-icono{flex:none}
+.cmp-nombres th{position:sticky;top:0;z-index:2;background:var(--color-fondo);padding-block:var(--esp-2);box-shadow:inset 0 -1px 0 var(--color-texto);font-size:var(--texto-xs);font-weight:600;line-height:1.3;overflow-wrap:break-word;hyphens:auto}
+.cmp-nombres a{text-decoration:none}
+.cmp-nombres a:hover{text-decoration:underline}
+.cmp-nombres .ejemplo{font-size:var(--texto-2xs)}
+.cmp-etq th{font-size:var(--texto-2xs);font-weight:600;text-transform:uppercase;letter-spacing:var(--tracking-rotulo);line-height:1.35;padding:var(--esp-4) 0 var(--esp-2)}
+.cmp-val td{font-size:var(--texto-sm);line-height:1.35;padding-bottom:var(--esp-3);border-bottom:var(--borde-linea) solid var(--color-separador);overflow-wrap:break-word}
+.cmp-sin-dato{color:var(--color-texto-secundario)}
+.cmp-val .precio{font-size:var(--texto-md)}
+.cmp-val .precio--sin-cifra{font-size:var(--texto-sm)}
+.cmp-val .aviso-linea{margin:0;padding:var(--esp-1) var(--esp-2);font-size:var(--texto-xs)}
+.cmp-tienda{font-size:var(--texto-xs);color:var(--color-texto-meta);margin:var(--esp-2) 0 var(--esp-1)}
+.cmp-salida{width:100%;padding-inline:var(--esp-2)}
+.cmp-val .enlace-suelto{display:flex;width:fit-content;font-size:var(--texto-xs)}
+.cmp-herr + .mensaje-estado{margin-top:var(--esp-1)}
+.cmp-esq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--esp-2);margin-top:var(--esp-4)}
+.cmp-esq .esq-img{width:var(--esp-16);height:var(--esp-16)}
+.cmp-uno{margin-top:var(--esp-2)}
+@container (min-width: 900px){
+  .cmp-herr{width:auto}
+  .cmp-tabla{width:auto;max-width:100%}
+  .cmp-tabla--2{width:calc(2 * var(--ancho-col-comparar))}
+  .cmp-tabla--3{width:calc(3 * var(--ancho-col-comparar))}
+  .cmp-tabla :is(th,td){padding-right:var(--esp-6)}
+  .cmp-foto{justify-content:flex-start;gap:var(--esp-2)}
+  .cmp-foto .hueco-producto{flex-basis:var(--esp-24);width:var(--esp-24)}
+  .cmp-nombres th{font-size:var(--texto-producto)}
+  .cmp-nombres .ejemplo{font-size:var(--texto-xs)}
+  .cmp-val .precio{font-size:var(--texto-lg)}
+  .cmp-salida{width:auto;padding-inline:var(--esp-4)}
+  .cmp-esq{max-width:calc(3 * var(--ancho-col-comparar))}
+  .cmp-esq .esq-img{width:var(--esp-24);height:var(--esp-24)}
+  .cmp-uno{max-width:calc(2 * var(--ancho-col-comparar))}
+}
 </style>
 </head>
 <body>
@@ -1293,6 +1338,7 @@ body{font-weight:300}
     <symbol id="i-otra" viewBox="0 0 256 256"><path d="M222,48V96a6,6,0,0,1-6,6H168a6,6,0,0,1,0-12h33.52L183.47,72a81.51,81.51,0,0,0-57.53-24h-.46A81.5,81.5,0,0,0,68.19,71.28a6,6,0,1,1-8.38-8.58,93.38,93.38,0,0,1,65.67-26.76H126a93.45,93.45,0,0,1,66,27.53l18,18V48a6,6,0,0,1,12,0ZM187.81,184.72a81.5,81.5,0,0,1-57.29,23.34h-.46a81.51,81.51,0,0,1-57.53-24L54.48,166H88a6,6,0,0,0,0-12H40a6,6,0,0,0-6,6v48a6,6,0,0,0,12,0V174.48l18,18.05a93.45,93.45,0,0,0,66,27.53h.52a93.38,93.38,0,0,0,65.67-26.76,6,6,0,1,0-8.38-8.58Z"/></symbol>
     <symbol id="i-flecha" viewBox="0 0 256 256"><path d="M220.24,132.24l-72,72a6,6,0,0,1-8.48-8.48L201.51,134H40a6,6,0,0,1,0-12H201.51L139.76,60.24a6,6,0,0,1,8.48-8.48l72,72A6,6,0,0,1,220.24,132.24Z"/></symbol>
     <symbol id="i-abajo" viewBox="0 0 256 256"><path d="M212.24,100.24l-80,80a6,6,0,0,1-8.48,0l-80-80a6,6,0,0,1,8.48-8.48L128,167.51l75.76-75.75a6,6,0,0,1,8.48,8.48Z"/></symbol>
+    <symbol id="i-mas" viewBox="0 0 256 256"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z"/></symbol>
     <symbol id="i-comparar" viewBox="0 0 256 256"><path d="M212.24,171.76a6,6,0,0,1,0,8.48l-32,32a6,6,0,0,1-8.48-8.48L193.51,182H48a6,6,0,0,1,0-12H193.51l-21.75-21.76a6,6,0,0,1,8.48-8.48ZM75.76,116.24a6,6,0,0,0,8.48-8.48L62.49,86H208a6,6,0,0,0,0-12H62.49L84.24,52.24a6,6,0,0,0-8.48-8.48l-32,32a6,6,0,0,0,0,8.48Z"/></symbol>
     <symbol id="i-carrito" viewBox="0 0 256 256"><path d="M228.61,60.16A6,6,0,0,0,224,58H61L54.63,22.93A6,6,0,0,0,48.73,18H24a6,6,0,0,0,0,12H43.72L69.53,171.94a21.93,21.93,0,0,0,6.24,11.77A26,26,0,1,0,113.89,190h52.22A26,26,0,1,0,188,178H91.17a10,10,0,0,1-9.84-8.21L77.73,150H196.1a22,22,0,0,0,21.65-18.06L229.9,65.07A6,6,0,0,0,228.61,60.16ZM106,204a14,14,0,1,1-14-14A14,14,0,0,1,106,204Zm96,0a14,14,0,1,1-14-14A14,14,0,0,1,202,204Zm3.94-74.21A10,10,0,0,1,196.1,138H75.55L63.19,70H216.81Z"/></symbol>
     <symbol id="i-x" viewBox="0 0 256 256"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></symbol>
@@ -1331,7 +1377,7 @@ body{font-weight:300}
       <span class="doc-nota" id="marca-actual" aria-live="polite"></span>
     </div>
     <nav class="doc-indice" aria-label="Pantallas del boceto"><ol>
-      <li><a href="#p1">1. Portada</a></li><li><a href="#p2">2. Listado con filtros</a></li><li><a href="#p3">3. Ficha de producto</a></li><li><a href="#p4">4. Regalos con ruleta</a></li><li><a href="#p5">5. Asistente</a></li><li><a href="#p6">6. Guía</a></li><li><a href="#pendiente">Pendiente</a></li>
+      <li><a href="#p1">1. Portada</a></li><li><a href="#p2">2. Listado con filtros</a></li><li><a href="#p3">3. Ficha de producto</a></li><li><a href="#p4">4. Regalos con ruleta</a></li><li><a href="#p5">5. Asistente</a></li><li><a href="#p6">6. Guía</a></li><li><a href="#p7">7. Comparador</a></li><li><a href="#pendiente">Pendiente</a></li>
     </ol></nav>
   </header>
 
@@ -1395,9 +1441,19 @@ body{font-weight:300}
     <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Guia/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="guia" role="region" aria-label="Guía en escritorio"></div></div>
   </section>
 
+  <section class="p-sec" id="p7" aria-labelledby="p7-t">
+    <h2 class="doc-h2" id="p7-t">7. Comparador</h2>
+    <p class="doc-sub">Nuevo (07-12-2026). <code>/comparar/?ids=…</code>, noindex y bloqueado en robots.txt: se llega desde la bandeja "Comparar" del listado o por un enlace compartido. Hasta 3 productos del mismo tipo. Una sola tabla: una columna por producto y, en cada fila, el rótulo encima de los valores (en móvil y en escritorio); así 3 columnas caben en 375 px sin desplazamiento horizontal. Al desplazar, los nombres se quedan arriba. Las filas salen de los atributos del tipo (aquí, los de botas del boceto y de los datos de ejemplo). Prueba: la X quita una columna (con Deshacer) y "Solo diferencias" oculta las filas iguales en todas.</p>
+    <div class="estados-ctl" role="group" aria-label="Estado del comparador"><p class="estados-ctl-t">Estado</p>
+      <button class="tramo" type="button" data-estado="normal" aria-pressed="true">3 productos</button><button class="tramo" type="button" data-estado="dos" aria-pressed="false">2 productos</button><button class="tramo" type="button" data-estado="uno" aria-pressed="false">1 producto</button><button class="tramo" type="button" data-estado="sinprecio" aria-pressed="false">Sin precio y agotado</button><button class="tramo" type="button" data-estado="tipos" aria-pressed="false">Tipos distintos</button><button class="tramo" type="button" data-estado="nodisponible" aria-pressed="false">Uno ya no existe</button><button class="tramo" type="button" data-estado="cargando" aria-pressed="false">Cargando</button><button class="tramo" type="button" data-estado="error" aria-pressed="false">Error al cargar</button>
+    </div>
+    <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Comparador/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="comparador" role="region" aria-label="Comparador en móvil"></div></div></div>
+    <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Comparador/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="comparador" role="region" aria-label="Comparador en escritorio"></div></div>
+  </section>
+
   <section class="p-sec" id="pendiente" aria-labelledby="pend-t">
     <h2 class="doc-h2" id="pend-t">Pendiente (no diseñado en este paso)</h2>
-    <p class="doc-sub">Los enlaces de los marcos que no llevan a una de las seis pantallas apuntan aquí. Siguen en docs/PENDIENTES.md, sección 13: buscador abierto, comparador, hubs y resto de categorías, páginas legales, 404 y error, banner de cookies, newsletter.</p>
+    <p class="doc-sub">Los enlaces de los marcos que no llevan a una de las seis pantallas apuntan aquí. Siguen en docs/PENDIENTES.md, sección 13: buscador abierto, hubs y resto de categorías, páginas legales, 404 y error, banner de cookies, newsletter.</p>
   </section>
 </div>
 
@@ -2120,6 +2176,63 @@ body{font-weight:300}
   </div>
   <div class="capas"></div>
 </template>
+<!-- =====================================================================
+     7. COMPARADOR (07-12-2026)
+     ===================================================================== -->
+<template id="tpl-comparador">
+  <div class="pantalla marco">
+    <div data-incluir="cabecera" data-actual="Botas"></div>
+    <main>
+      <div class="cabeza cabeza--compacta">
+        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li class="anterior"><a href="#p2">Botas de fútbol</a></li><li><a href="#p7" aria-current="page">Comparar</a></li></ol></nav>
+        <div class="titulo-acciones">
+          <h1 class="titulo-pag" id="cmp-h1" tabindex="-1">Comparar botas</h1>
+          <button class="boton-icono" type="button" data-abre="compartir" aria-haspopup="dialog" aria-label="Compartir"><svg class="icono icono--24" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="#i-compartir"/></svg></button>
+        </div>
+      </div>
+
+      <section class="bloque u-pt0" aria-labelledby="cmp-h1">
+        <div class="segmentado segmentado--ancho cmp-herr" role="group" aria-label="Opciones de la comparación" data-estados="normal dos sinprecio tipos nodisponible">
+          <button class="btn btn--secundario btn--filtro btn--compacto" type="button" aria-pressed="false" data-solo-dif><span class="btn-t">Solo diferencias</span></button>
+          <a class="btn btn--secundario btn--filtro btn--compacto" href="#p2" data-estados="dos tipos nodisponible"><span class="btn-t">Añadir más</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-mas"/></svg></a>
+        </div>
+        <p class="mensaje-estado" role="status" data-cmp-estado></p>
+
+        <p class="aviso-linea" data-estados="tipos"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>Solo se comparan productos del mismo tipo. Fuera de esta comparación: <a href="#p3"><span class="ejemplo">Ejemplo</span> Balón de entrenamiento, modelo B</a>.</span></p>
+        <p class="aviso-linea" data-estados="nodisponible"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg><span>1 producto ya no está disponible.</span></p>
+        <p class="nota u-m0" data-estados="normal dos sinprecio tipos nodisponible"><span class="ejemplo">Ejemplo</span> Filas y valores de ejemplo: cada tipo de producto trae las suyas.</p>
+
+        <div data-cmp data-gen="cmp:normal" data-estados="normal"></div>
+        <div data-cmp data-gen="cmp:dos" data-estados="dos"></div>
+        <div data-cmp data-gen="cmp:sinprecio" data-estados="sinprecio"></div>
+        <div data-cmp data-gen="cmp:tipos" data-estados="tipos"></div>
+        <div data-cmp data-gen="cmp:nodisponible" data-estados="nodisponible"></div>
+
+        <div class="cmp-uno" data-estados="uno">
+          <ul class="filas" data-gen="filas:cmp-uno"></ul>
+          <p class="u-mt4">Añade al menos otro producto para comparar.</p>
+          <a class="btn btn--primario" href="#p2"><span class="btn-t">Añadir más</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-mas"/></svg></a>
+        </div>
+
+        <div class="cmp-esq" data-estados="cargando" aria-busy="true">
+          <div><div class="esq esq-img"></div><div class="esq esq-linea u-mt2"></div><div class="esq esq-linea esq-linea--corta"></div></div>
+          <div><div class="esq esq-img"></div><div class="esq esq-linea u-mt2"></div><div class="esq esq-linea esq-linea--corta"></div></div>
+          <div><div class="esq esq-img"></div><div class="esq esq-linea u-mt2"></div><div class="esq esq-linea esq-linea--corta"></div></div>
+        </div>
+        <div class="estado-error" data-estados="error">
+          <p role="status"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-error"/></svg><span>No hemos podido cargar la comparación. Inténtalo de nuevo.</span></p>
+          <button class="btn btn--secundario" type="button" data-reintentar><span class="btn-t">Reintentar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button>
+        </div>
+
+        <p class="sr" role="status" data-ofertas-estado></p>
+        <p class="afiliacion u-mt4" data-estados="normal dos sinprecio tipos nodisponible">Si compras desde estos enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.</p>
+      </section>
+    </main>
+    <div data-incluir="pie"></div>
+  </div>
+  <div class="capas"></div>
+</template>
+
 <script>
 /* =========================================================================
    Boceto de pantallas (paso 8). Todo es demostración: en la web real los listados
@@ -2242,12 +2355,82 @@ function carr(id,c){
   </section>`;
 }
 
+/* ---------- 7. Comparador (07-12-2026): datos de ejemplo, generador de la tabla e interacción ----------
+   En la web, las filas salen de attribute_definitions del tipo (las marcadas como comparables, en su orden);
+   el valor se pinta "etiqueta (sigla)" y, sin dato, "Sin dato". Aquí: los tres atributos de botas del boceto. */
+LISTAS['cmp-uno']=['a'];
+const CMP_ATR=[['campo','Tipo de campo'],['cierre','Cierre'],['quien','Para quién']];
+const CMP_VAL={a:{campo:'Césped artificial (AG)',cierre:'Sin cordones',quien:'Niño o niña'},b:{campo:'Hierba natural (FG)',cierre:'Con cordones',quien:'Niño o niña'},c:{campo:'Césped artificial (AG)',cierre:'Velcro',quien:'Niño o niña'},d:{campo:'Tierra (TF)',cierre:'Con cordones',quien:'Niño o niña'},e:{campo:'Césped artificial (AG)',cierre:null,quien:'Niño o niña'}};
+const CMP={normal:{ids:['a','b','e']},dos:{ids:['a','b']},sinprecio:{ids:['a','c','d'],precio:{d:'agotado'}},tipos:{ids:['a','b']},nodisponible:{ids:['a','e']}};
+const CMP_TIENDA={ok:'Tienda Ejemplo A',antiguo:'Tienda Ejemplo B'};
+function celdaPrecio(k,pr){
+  const p=P[k],sr=t=>`<span class="sr">: ${t}${p.n} (se abre en otra pestaña)</span>`;
+  const todas=`<a class="enlace-suelto" href="#p3">Todas las tiendas<span class="sr">: ${p.n}</span></a>`;
+  if(pr==='agotado') return `<p class="aviso-linea">${i24('aviso')}<span>Agotado</span></p><a class="enlace-suelto" href="#p3">Ver alternativas<span class="sr">: ${p.n}</span></a>`;
+  if(pr==='amazon') return `${precio('amazon')}<a class="btn btn--primario btn--compacto btn-salida cmp-salida u-mt2" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en Amazon${sr('')}</span>${ico('salida','btn-ico')}</a>`;
+  const t=CMP_TIENDA[pr];
+  return `${precio(pr).replace('Desde 00,00 €','Desde 00,00&nbsp;€')}<p class="cmp-tienda">${t}</p><a class="btn btn--primario btn--compacto btn-salida cmp-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en la tienda${sr(t+', ')}</span>${ico('salida','btn-ico')}</a>${todas}`;
+}
+function tablaComparar(clave,id){
+  const c=CMP[clave],ids=c.ids,n=ids.length,pr=k=>(c.precio&&c.precio[k])||P[k].p;
+  const cab=`<tr class="cmp-fotos">${ids.map(k=>`<td><div class="cmp-foto">${huecoProd(P[k])}<button class="boton-icono" type="button" aria-label="Quitar de la comparación: ${P[k].n}" data-cmp-quitar>${ico('x')}</button></div></td>`).join('')}</tr>
+    <tr class="cmp-nombres">${ids.map(k=>`<th scope="col" id="${id}-${k}"><a href="#p3">${EJ} ${P[k].n}</a></th>`).join('')}</tr>`;
+  const grupo=(g,t,celda,cls='')=>`<tbody class="cmp-grupo${cls}"><tr class="cmp-etq"><th scope="rowgroup" colspan="${n}" id="${id}-${g}">${t}</th></tr><tr class="cmp-val">${ids.map(k=>`<td headers="${id}-${g} ${id}-${k}">${celda(k)}</td>`).join('')}</tr></tbody>`;
+  const val=(k,a)=>{const v=CMP_VAL[k][a];return v?v:'<span class="cmp-sin-dato">Sin dato</span>';};
+  return `<table class="cmp-tabla cmp-tabla--${n}"><caption class="sr">Comparación de ${n} botas</caption>
+    <thead>${cab}</thead>
+    ${grupo('precio','Precio',k=>celdaPrecio(k,pr(k)),' cmp-grupo--precio')}
+    ${CMP_ATR.map(([a,t])=>grupo(a,t,k=>val(k,a),' cmp-grupo--atr')).join('')}
+  </table>`;
+}
+function initComparador(d){
+  const est=d.querySelector('[data-cmp-estado]'),sd=d.querySelector('[data-solo-dif]'),h1=d.querySelector('.titulo-pag');
+  const cajas=[...d.querySelectorAll('[data-cmp]')];cajas.forEach(c=>c._html=c.innerHTML);
+  let ultimo=null;
+  /* Fila igual en todas = mismo valor en todas las columnas y ninguna sin dato */
+  const marcar=c=>c.querySelectorAll('.cmp-grupo--atr').forEach(t=>{const v=[...t.querySelectorAll('.cmp-val td')];t.toggleAttribute('data-igual',v.length>1&&!v.some(x=>x.querySelector('.cmp-sin-dato'))&&v.every(x=>x.textContent===v[0].textContent));});
+  const visible=()=>cajas.find(c=>!c.hidden);
+  function solo(on,anunciar){
+    sd.setAttribute('aria-pressed',String(on));
+    cajas.forEach(c=>{marcar(c);c.querySelectorAll('.cmp-grupo--atr').forEach(t=>t.hidden=on&&t.hasAttribute('data-igual'));});
+    if(!anunciar) return;
+    const c=visible(),m=c?c.querySelectorAll('.cmp-grupo--atr[data-igual]').length:0;
+    est.textContent=!on?'Se ven todas las filas.':m===0?'No hay filas iguales: se ven todas.':m===1?'Oculta 1 fila igual en todas.':`Ocultas ${m} filas iguales en todas.`;
+  }
+  d.addEventListener('estado',e=>{if(e.detail==='uno'&&ultimo&&ultimo.aUno) return;cajas.forEach(c=>c.innerHTML=c._html);est.textContent='';ultimo=null;solo(false);});
+  sd.addEventListener('click',()=>solo(sd.getAttribute('aria-pressed')!=='true',true));
+  d.addEventListener('click',e=>{
+    const q=e.target.closest('[data-cmp-quitar]');
+    if(q){
+      const c=q.closest('[data-cmp]'),td=q.closest('td'),i=[...td.parentNode.children].indexOf(td);
+      const nombre=q.getAttribute('aria-label').replace('Quitar de la comparación: ','');
+      ultimo={c,antes:c.innerHTML,nombre,estado:d.dataset.estado};
+      c.querySelectorAll('tr').forEach(tr=>{if(tr.classList.contains('cmp-etq')) tr.firstElementChild.colSpan--; else tr.children[i].remove();});
+      const quedan=c.querySelectorAll('.cmp-nombres th').length,tab=c.querySelector('table');
+      tab.className=`cmp-tabla cmp-tabla--${quedan}`;tab.querySelector('caption').textContent=`Comparación de ${quedan} botas`;
+      solo(sd.getAttribute('aria-pressed')==='true');
+      if(quedan<2){ultimo.aUno=true;ponerEstado(d,'uno');}
+      est.innerHTML=`Quitado de la comparación: ${nombre}. <button class="enlace-accion" type="button" data-cmp-deshacer>Deshacer</button>`;
+      const qs=[...c.querySelectorAll('[data-cmp-quitar]')];
+      (quedan<2?h1:(qs[i]||qs[i-1])).focus({preventScroll:quedan>=2});
+      return;
+    }
+    if(e.target.closest('[data-cmp-deshacer]')&&ultimo){
+      const u=ultimo;ultimo=null;
+      if(u.aUno) ponerEstado(d,u.estado);
+      u.c.innerHTML=u.antes;solo(sd.getAttribute('aria-pressed')==='true');
+      est.textContent=`${u.nombre} vuelve a la comparación.`;
+      const b=[...u.c.querySelectorAll('[data-cmp-quitar]')].find(x=>x.getAttribute('aria-label').endsWith(u.nombre));if(b) b.focus({preventScroll:true});
+    }
+  });
+}
+
 /* ---------- Construcción de los marcos ---------- */
 function unicos(root,suf){
   const ids=new Set();
   root.querySelectorAll('[id]').forEach(e=>{ids.add(e.id);e.id=e.id+suf;});
   root.querySelectorAll('*').forEach(e=>{
-    ['for','aria-labelledby','aria-describedby','aria-controls'].forEach(a=>{
+    ['for','aria-labelledby','aria-describedby','aria-controls','headers'].forEach(a=>{
       if(e.hasAttribute(a)) e.setAttribute(a,e.getAttribute(a).split(/\s+/).map(t=>ids.has(t)?t+suf:t).join(' '));
     });
     if(e.tagName==='A'){const h=e.getAttribute('href');if(h&&h[0]==='#'&&ids.has(h.slice(1))) e.setAttribute('href','#'+h.slice(1)+suf);}
@@ -2265,6 +2448,7 @@ document.querySelectorAll('.dispositivo[data-pantalla]').forEach((d,n)=>{
   frag.querySelectorAll('[data-gen]').forEach(ph=>{
     const [tipo,clave]=ph.dataset.gen.split(':');
     if(tipo==='carr'){const t=document.createElement('template');t.innerHTML=carr(clave,CARR[clave]);ph.replaceWith(t.content);}
+    else if(tipo==='cmp') ph.innerHTML=tablaComparar(clave,'cmp-'+clave);
     else ph.innerHTML=LISTAS[clave].map((k,i)=>fila(k,i,{comparar:clave==='ninos'||clave==='pocos',precio:clave==='previa'?'previa':null})).join('');
   });
   unicos(frag,'-'+n);
@@ -2456,7 +2640,7 @@ function initListado(d){
       
       return;
     }
-    if(e.target.closest('[data-comparar-ir]')){be.textContent=bir.getAttribute('aria-disabled')==='true'?'Elige al menos otro producto para comparar.':'El comparador se diseña en la siguiente tanda de pantallas.';}
+    if(e.target.closest('[data-comparar-ir]')){be.textContent=bir.getAttribute('aria-disabled')==='true'?'Elige al menos otro producto para comparar.':'Enlace de ejemplo: en la web abriría el comparador (pantalla 7).';}
   });
 }
 
@@ -2670,6 +2854,7 @@ document.querySelectorAll('.dispositivo[data-pantalla]').forEach(d=>{
   if(tipo==='ficha') initFicha(d);
   if(tipo==='regalos') initRegalos(d);
   if(tipo==='asistente') initAsistente(d);
+  if(tipo==='comparador') initComparador(d);
   ponerEstado(d,'normal');
 });
 window.addEventListener('resize',()=>document.querySelectorAll('[data-carrusel]').forEach(c=>c._estado()));
@@ -2694,7 +2879,7 @@ document.addEventListener('click',e=>{if(e.target.closest('.estados-ctl')) setTi
 /* ---------- Enlaces dentro de los marcos: no mueven la página del boceto ni cambian la dirección ----------
    Los anclas de la propia pantalla (índice de la guía) desplazan solo la pantalla del marco.
    Los demás enlaces avisan de adónde llevarían en la web. Solo el índice de arriba del documento mueve la página. */
-const DESTINO={p1:'la portada',p2:'el listado',p3:'la ficha',p4:'los regalos',p5:'el asistente',p6:'la guía',pendiente:'una página de la siguiente tanda'};
+const DESTINO={p1:'la portada',p2:'el listado',p3:'la ficha',p4:'los regalos',p5:'el asistente',p6:'la guía',p7:'el comparador',pendiente:'una página de la siguiente tanda'};
 document.addEventListener('click',e=>{
   const a=e.target.closest('.dispositivo a[href^="#"]');if(!a) return;
   e.preventDefault();
