@@ -732,3 +732,7 @@ El usuario pidió no hacer nada de esto hasta el viernes. Sus palabras, resumida
 - [ ] 8. Botones de filtros aplicados más pequeños que los botones de Filtrar: respetar siempre la
       escala de importancia (si los de arriba son S, los de debajo XS o XXS). Regla general.
 Origen: usuario, 08-12-2026, tras ver la web en local.
+- [ ] CI en rojo desde el commit 05a19e4 (arreglo del carrusel): falla 1 prueba, `e2e/header.spec.ts`
+      "cabecera (móvil) › Buscar abre un campo con etiqueta…": el clic en Buscar no responde en 30 s
+      (también al reintentar). Averiguar si lo causa el cambio del carrusel o es inestable, y arreglarlo
+      antes de nada. Origen: usuario, 08-12-2026 (captura de GitHub Actions).
