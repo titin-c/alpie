@@ -227,7 +227,9 @@ equipo) y Google Search Console cuando la web esté publicada.
 
 - REGLA (usuario, 12-12-2026): cada error cometido y corregido, y cada corrección del usuario, se
   apunta en la sección "Lecciones aprendidas (errores corregidos)" del agente que corresponda
-  (.claude/agents/*.md), para no repetirlo en este ni en otros proyectos.
+  (.claude/agents/*.md), para no repetirlo en este ni en otros proyectos. Lo propio de este proyecto
+  (rutas, comandos, gustos, trampas del código) va en docs/APRENDIZAJE.md; en los agentes, solo lo
+  que sirve en cualquier proyecto (usuario, 12-12-2026). Leer docs/APRENDIZAJE.md antes de empezar.
 
 - REGLA (usuario, 12-12-2026): cada petición tiene un porqué. Si no se entiende el motivo, se
   pregunta antes. Si se conoce, todo lo que se haga al respecto debe servir a ese fin, sin perjudicar
@@ -235,7 +237,7 @@ equipo) y Google Search Console cuando la web esté publicada.
   nada.
 
 - REGLA (usuario, 12-12-2026): al dar comandos para ver la web en local, incluir siempre la ruta de la
-  carpeta (`cd ~/alpie`) y la alternativa por si el puerto 3000 está ocupado.
+  carpeta y la alternativa por si el puerto 3000 está ocupado (comandos en docs/APRENDIZAJE.md).
 
 - Cada pregunta al equipo debe entenderse sola: incluir el resumen o el dato necesario junto a
   la pregunta. Nunca "mira arriba" ni "ver sección X" como única explicación.

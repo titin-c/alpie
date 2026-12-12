@@ -234,11 +234,12 @@ Todo lo que propongas aplazar (otra fase, en seguimiento, pendiente) debe añadi
 ## Lecciones aprendidas (errores corregidos)
 
 Regla del usuario (12-12-2026): cada error cometido y corregido, y cada corrección del usuario, se
-apunta aquí para no repetirlo en este ni en otros proyectos. Formato: qué pasó → qué hacer siempre.
+apunta para no repetirlo. Aquí solo lo que sirve en cualquier proyecto; lo propio de un proyecto va
+en su archivo de aprendizaje (en este, docs/APRENDIZAJE.md). Formato: qué pasó → qué hacer siempre.
 
 - Un reemplazo con regex amplia sobre el boceto lo rompió entero → editar el HTML con anclas exactas, línea a línea, y comprobar después con Playwright que no hay errores de JS.
 - Una regla CSS más específica (`:not(.antetitulo)`) seguía poniendo los títulos a 700 → al cambiar un peso o color, comprobar en el navegador el valor calculado, no solo el CSS escrito.
 - Los encabezados h1-h6 heredaban el negrita 700 del navegador → fijar siempre el peso por defecto de los encabezados al máximo permitido.
-- El crédito de la foto quedaba debajo de la cabecera transparente → con cabeceras superpuestas, revisar qué tapan.
+- Un texto sobre la foto quedaba debajo de la cabecera transparente → con cabeceras superpuestas, revisar qué tapan.
 - Mostré opciones de diseño descritas en texto → el usuario quiere VERLAS aplicadas en el diseño, lado a lado.
-- Fondos negros para avisos: al usuario le parecieron "muy invasivos" → avisos discretos (texto e icono naranja oscuro, línea lateral en los largos); no usar bloques oscuros para mensajes.
+- Avisos en bloques de fondo oscuro le parecieron al usuario "muy invasivos" → proponer primero avisos discretos (color en texto e icono, línea lateral) antes que bloques de fondo.

@@ -369,7 +369,8 @@ Todo lo que propongas aplazar (otra fase, en seguimiento, pendiente) debe añadi
 ## Lecciones aprendidas (errores corregidos)
 
 Regla del usuario (12-12-2026): cada error cometido y corregido, y cada corrección del usuario, se
-apunta aquí para no repetirlo en este ni en otros proyectos. Formato: qué pasó → qué hacer siempre.
+apunta para no repetirlo. Aquí solo lo que sirve en cualquier proyecto; lo propio de un proyecto va
+en su archivo de aprendizaje (en este, docs/APRENDIZAJE.md). Formato: qué pasó → qué hacer siempre.
 
 - Propuse quitar la rejilla de productos, que el usuario había aprobado como formato de bloque del panel → antes de quitar un componente, comprobar que no esté aprobado en otro documento (09b, CLAUDE.md).
 - Texto pequeño en gris o a peso 300 sin contraste AA → el usuario: "si no da para AA, hacerlo negro"; texto pequeño siempre negro.

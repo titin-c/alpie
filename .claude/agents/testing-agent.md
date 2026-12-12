@@ -195,10 +195,11 @@ Todo lo que propongas aplazar (otra fase, en seguimiento, pendiente) debe añadi
 ## Lecciones aprendidas (errores corregidos)
 
 Regla del usuario (12-12-2026): cada error cometido y corregido, y cada corrección del usuario, se
-apunta aquí para no repetirlo en este ni en otros proyectos. Formato: qué pasó → qué hacer siempre.
+apunta para no repetirlo. Aquí solo lo que sirve en cualquier proyecto; lo propio de un proyecto va
+en su archivo de aprendizaje (en este, docs/APRENDIZAJE.md). Formato: qué pasó → qué hacer siempre.
 
-- Una prueba buscaba la lupa del buscador en la portada, donde no existe a propósito; pasaba o fallaba según cuándo se aplicaba el CSS → antes de afirmar algo en una prueba, comprobar el comportamiento previsto en el código y el diseño; no depender de tiempos.
+- Una prueba buscaba un elemento que en esa página no existe a propósito; pasaba o fallaba según cuándo se aplicaba el CSS → antes de afirmar algo en una prueba, comprobar el comportamiento previsto en el código y el diseño; no depender de tiempos.
 - Las pruebas e2e solo corrían sobre la web compilada y no vieron un fallo que solo salía en `next dev` → incluir una pasada por las páginas principales en modo desarrollo.
 - Usé `git add -A` y me llevé cambios a medias de otro agente → rutas concretas siempre.
 - Escribí pruebas de una regla que otro agente estaba cambiando a la vez → antes de probar una regla, mirar si alguien la está modificando (git status, mensajes del orquestador).
-- El favicon (`/icon`) daba 404 desde el principio: el proxy de idiomas lo reescribía a `/es/icon/`, y ninguna prueba pedía el icono; lo vio el usuario en el registro de `next dev` (12-12-2026) → probar también las rutas de metadatos de Next (icon, robots, sitemap) con una petición directa, y revisar en el registro del servidor cualquier 404 de recursos.
+- El favicon daba 404 desde el principio (lo reescribía el middleware de idiomas) y ninguna prueba lo pedía; lo vio el usuario en el registro → probar también las rutas de metadatos de Next (icon, robots, sitemap) con una petición directa, y revisar en el registro del servidor cualquier 404 de recursos.

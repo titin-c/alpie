@@ -789,11 +789,14 @@ nada. Al encargar trabajo a un agente, incluye el motivo de cada petición, no s
 ## Lecciones aprendidas (errores corregidos)
 
 Regla del usuario (12-12-2026): cada error cometido y corregido, y cada corrección del usuario, se
-apunta aquí para no repetirlo en este ni en otros proyectos. Formato: qué pasó → qué hacer siempre.
+apunta para no repetirlo. Aquí solo lo que sirve en cualquier proyecto; lo propio de un proyecto va
+en su archivo de aprendizaje (en este, docs/APRENDIZAJE.md). Formato: qué pasó → qué hacer siempre.
 
 - Lancé a la vez agentes que tocaban los mismos archivos y uno se llevó el trabajo del otro → repartir por archivos y decir a cada agente qué no puede tocar.
 - Di por buenas afirmaciones de un agente (p. ej. que una pregunta estaba sin responder) → verificar contra los documentos antes de transmitirlas al usuario.
 - Iba a aplicar Node 26 sin comprobar si Vercel lo admitía → comprobar con fuentes antes de aplicar una versión o servicio.
 - Dejé servidores de prueba abiertos que servían una versión vieja y confundían las capturas → parar los servidores al acabar (`next-server`, no solo `next start`).
 - Cuando el usuario pidió parar para ahorrar uso, el trabajo a medias se guardó en una rama aparte para no dejar main roto → mantener esa práctica.
-- Le di al usuario `git pull` y `pnpm dev:web` sueltos, sin la carpeta y sin plan B si el puerto 3000 estaba ocupado (usuario, 12-12-2026: "pásame siempre la ruta a la carpeta y por si ese puerto está ocupado") → al dar comandos para ver la web en local, dar siempre el bloque completo: `cd` a la carpeta del proyecto en su Mac (`~/alpie`), `git pull`, `pnpm install`, `pnpm dev:web`, y la alternativa si el puerto está ocupado: cerrar el servidor anterior con `lsof -ti :3000 | xargs kill` y volver a arrancar. Otro puerto NO sirve: Next 16 se niega a abrir un segundo `next dev` en la misma carpeta ("Another next dev server is already running"), y `kill 3000` mata un proceso, no un puerto (el usuario lo probó el 12-12-2026).
+- Le di al usuario comandos sueltos para ver la web en local, sin la carpeta y sin plan B si el puerto estaba ocupado, y luego un plan B que no funcionaba → dar siempre el bloque completo (carpeta, actualizar, instalar, arrancar) con una alternativa probada para el puerto ocupado; los comandos concretos de cada proyecto, en su archivo de aprendizaje.
+- Mezclé lo entregado con lo decidido pero sin programar y el usuario buscó en la web cosas que aún no existían → separar siempre "ya está" de "falta".
+- Un mensaje ambiguo del usuario ("hazlo todo de una") → aplicar la opción recomendada y decir cómo se ha interpretado, para que pueda corregir.

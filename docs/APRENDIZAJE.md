@@ -1,0 +1,48 @@
+# Aprendizaje del proyecto (Cortita y al pie)
+
+Regla del usuario (12-12-2026): lo aprendido que solo vale para este proyecto se apunta aquí; lo que
+sirve para cualquier proyecto va en la sección "Lecciones aprendidas (errores corregidos)" del agente
+que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempre. Leer antes de empezar.
+
+## Entorno del usuario y ver la web en local
+
+- El proyecto está en el Mac del usuario en `~/alpie` (`/Users/titin/alpie`). Las fotos de ejemplo
+  que aporta están en `~/Desktop/ALPIE/_imagenes`.
+- Al darle comandos para ver la web en local (usuario, 12-12-2026: "pásame siempre la ruta a la
+  carpeta y por si ese puerto está ocupado"), el bloque completo, cada comando en su bloque:
+  `cd ~/alpie`, `git pull`, `pnpm install`, `pnpm dev:web`, abrir http://localhost:3000.
+  Si el puerto 3000 está ocupado: `lsof -ti :3000 | xargs kill` en una ventana nueva de Terminal
+  (Cmd+T) y volver a `pnpm dev:web`. Otro puerto NO sirve: Next 16 no abre un segundo `next dev` en
+  la misma carpeta, y el script fija `--port 3000`. `kill 3000` no funciona (es un puerto, no un PID).
+- Si no ve los cambios: Cmd+Shift+R; si sigue igual, parar, `rm -rf apps/web/.next` y arrancar.
+- Corepack no viene con Node 25+: pnpm se instala con `npm install -g pnpm`.
+- Al explicar lo hecho, separar "ya en la web" de "decidido pero sin programar": el usuario buscó
+  el menú grande en la web porque lo mezclé con lo entregado (12-12-2026).
+
+## Código y herramientas de este proyecto
+
+- next-intl con `precompile: true`: `t.raw` no existe; falla solo en `next dev`.
+- El proxy de idiomas (`apps/web/src/proxy.ts`) reescribe todo lo que no excluye su `matcher`:
+  rutas de metadatos de Next (`/icon`) y nuevas rutas fuera de `[locale]` hay que excluirlas, con
+  barra o fin detrás (`icon(?:/|$)`) para no saltarse páginas que empiecen igual.
+- La portada no tiene lupa de buscador a propósito (campo visible); las pruebas de la lupa van en
+  páginas interiores.
+- Base de datos local: `pg_ctlcluster 16 main start` (se para al reiniciar el contenedor);
+  comprobación con `scripts/check-db.mjs` como usuario postgres.
+- Al acabar, parar `next-server` además de `next start`: uno viejo sirve chunks antiguos y las
+  capturas salen sin CSS.
+- La CI usa Postgres con `POSTGRES_HOST_AUTH_METHOD: trust`: nunca contraseñas en el repo, ni de
+  ejemplo (saltó la alarma de secretos de GitHub en e30ebd5).
+- Borrar ramas remotas desde la sesión falla (403 de la API, conexión cortada): pedir al usuario que
+  la borre en GitHub (Branches, papelera). Pendiente: `wip/avisos-opcion-c`.
+
+## Gustos y decisiones del usuario en este proyecto
+
+- Avisos: nada de fondos negros ("muy invasivos"); opción C (texto e icono naranja, línea lateral en
+  los largos). Detalle en CLAUDE.md.
+- Créditos de las fotos fuera de la imagen, en un anexo legal (12-12-2026); antes el crédito quedaba
+  tapado por la cabecera transparente.
+- Frase de Amazon oculta hasta el alta en Amazon Afiliados, con aviso automático si aparecen ofertas
+  de Amazon con la frase desactivada ("yo no me acordaré", 12-12-2026).
+- Los mensajes ambiguos ("hazlo todo de una") se interpretan con la opción recomendada y se dice
+  explícitamente cómo se ha interpretado, para que el usuario pueda corregir.

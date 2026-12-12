@@ -195,7 +195,8 @@ Todo lo que propongas aplazar (otra fase, en seguimiento, pendiente) debe añadi
 ## Lecciones aprendidas (errores corregidos)
 
 Regla del usuario (12-12-2026): cada error cometido y corregido, y cada corrección del usuario, se
-apunta aquí para no repetirlo en este ni en otros proyectos. Formato: qué pasó → qué hacer siempre.
+apunta para no repetirlo. Aquí solo lo que sirve en cualquier proyecto; lo propio de un proyecto va
+en su archivo de aprendizaje (en este, docs/APRENDIZAJE.md). Formato: qué pasó → qué hacer siempre.
 
 - Dije que separar el sitemap por secciones separaba los datos en Search Console; el informe de rendimiento no segmenta por sitemap → no afirmar cómo funciona una herramienta sin comprobarlo en su documentación.
 - La portada no tenía palabra clave propia y competía con otras páginas → una URL = una palabra clave, también la portada (regla en REGLAS).
