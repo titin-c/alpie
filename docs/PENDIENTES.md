@@ -715,8 +715,11 @@ El usuario pidió no hacer nada de esto hasta el viernes. Sus palabras, resumida
       ahí si no hay navegación?"); en escritorio sobra espacio a la derecha: ¿dos columnas? (necesitan
       diseño: ui-agent). ~~Imágenes más grandes y filas más separadas; "Comparar" como icono bajo el
       corazón, siempre visible~~: hecho en la ronda 4 de 11-dev.md (12-12-2026).
-- [ ] 3. Portada: buscador a la derecha. Créditos de las fotos: ¿pueden ir en los textos legales en vez
-      de sobre la foto? (comprobar licencias de Unsplash/Pexels). ~~Carruseles con pocos productos: que
+- [ ] 3. Portada: buscador a la derecha. ~~Créditos de las fotos: ¿pueden ir en los textos legales en vez
+      de sobre la foto?~~ Sí: Unsplash y Pexels no exigen atribución (solo la API de Unsplash, que no
+      usamos). Usuario, 12-12-2026: opción A, anexo en los textos legales; quitado de las fotos.
+      Queda: al crear las páginas legales, sección "Créditos de las fotografías" (foto, autor y web)
+      generada desde apps/web/src/assets/photos/credits.json, enlazada desde el aviso legal. ~~Carruseles con pocos productos: que
       se repartan el ancho y desaparezcan flechas, barra, contador y pausa~~: hecho en la ronda 4.
 - [x] ~~4. Dos secciones oscuras seguidas: sin margen blanco entre ellas.~~ Hecho en la ronda 4 (regla en
       el bloque; 06 §8.1, regla 2, y CLAUDE.md al día).

@@ -1,7 +1,7 @@
 import type { PhotoKey } from '@repo/db/catalog-types';
 import type { ReactNode } from 'react';
 import { cx } from '@repo/ui/cx';
-import { Photo, PhotoCredit } from '../atoms/Photo';
+import { Photo } from '../atoms/Photo';
 
 type FeatureBlockProps = {
   background: 'dark' | 'photo';
@@ -15,7 +15,7 @@ type FeatureBlockProps = {
 
 /**
  * Bloque destacado (06 §7.4): a sangre, contenido en la rejilla (16/32 px); negro o con foto
- * (velo-foto, crédito arriba a la derecha). Dentro, botón primario blanco y foco blanco (contexto
+ * (velo-foto; créditos en el anexo legal). Dentro, botón primario blanco y foco blanco (contexto
  * oscuro). Nunca listas de productos sobre foto. Dos bloques oscuros seguidos van pegados, sin aire
  * blanco entre ellos (usuario, 08-12-2026): la regla está en el bloque, no en cada página.
  */
@@ -49,7 +49,6 @@ export function FeatureBlock({
       >
         {children}
       </div>
-      {background === 'photo' && photo && <PhotoCredit photo={photo} />}
     </Tag>
   );
 }

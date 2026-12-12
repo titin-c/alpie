@@ -328,7 +328,7 @@ un diálogo va fuera de la zona que se desplaza; la cabecera no es fija, así na
   `<link rel="icon">` (usuario: "fino").
 - **Fotos**: de bancos gratuitos con licencia comercial (Unsplash, Pexels), de **acción en el campo**,
   con jugadoras y niñas, nítidas y con movimiento; nada de estadios vacíos ni posados; sin marcas
-  visibles ni menores identificables; crédito "Foto: Autor / Unsplash" junto a cada una. Van en el
+  visibles ni menores identificables; créditos (foto, autor y web) en un anexo de los textos legales, no sobre la foto (usuario, 12-12-2026). Van en el
   héroe, en los bloques con foto y en los huecos que antes eran ilustraciones (accesos, opciones del
   asistente, guías). Mientras falta una foto: hueco gris con la línea "Foto prevista: …". Las fotos de
   producto siguen siendo las de los feeds y Amazon, sin recortar (`object-fit: contain`).
@@ -423,8 +423,8 @@ datos estructurados.
 **Línea** (`Linea`): 1 px; #D6D6D6 entre filas, negra al abrir una lista o grupo.
 
 **Foto** (`Foto`): `src`, `alt`, `descripcion`, velo opcional (`velo-foto`); mientras carga o si
-falta, `color-hueco-foto` (gris claro sobre blanco, con "Foto prevista: …"); crédito debajo o encima
-(blanco) en 12 px.
+falta, `color-hueco-foto` (gris claro sobre blanco, con "Foto prevista: …"); sin crédito encima (anexo legal,
+12-12-2026).
 
 **Nota** (`Nota`, tooltip, C-10): negra, texto blanco 13 px 400, máximo 260 px, recta. Repite el
 nombre accesible del control (`aria-hidden`). Aparece al pasar el ratón o con foco de teclado; se
@@ -516,7 +516,7 @@ escritorio); antetítulo H1 blanco; título comercial `display`; texto 16 px. Va
 columnas con líneas de 1 px en escritorio; toda la fila es el enlace.
 
 **BloqueDestacado** (`BloqueDestacado`): a sangre, contenido en la rejilla (16/32 px); **negro** o
-**con foto** (`velo-foto`, crédito arriba a la derecha). Botón primario blanco, secundario contorno
+**con foto** (`velo-foto`; créditos en el anexo legal). Botón primario blanco, secundario contorno
 blanco, foco blanco. Nunca listas de productos sobre foto. Reparto aprobado: con foto, temporada
 ("Regalos") y "Cómo elegimos"; negro, "Ideas por edad y para quién", "¿Para quién es?", "¿No sabes
 cuál elegir?", banda "Te han compartido…", ruleta, "Si no sabes su talla" y "Balones por talla".

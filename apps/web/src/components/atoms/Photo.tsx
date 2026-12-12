@@ -8,7 +8,6 @@ import photo102 from '@/assets/photos/unsplash-102.jpg';
 import photo103 from '@/assets/photos/unsplash-103.jpg';
 import photo120 from '@/assets/photos/unsplash-120.jpg';
 import photo125 from '@/assets/photos/unsplash-125.jpg';
-import credits from '@/assets/photos/credits.json';
 
 const photos: Record<PhotoKey, StaticImageData> = {
   'unsplash-101': photo101,
@@ -40,7 +39,9 @@ const positions = {
 
 /**
  * Foto de banco a sangre (06 §6 y §7.2 Foto). Decorativa (alt vacío): el texto que lleva encima es
- * el contenido. Se sirve en WebP con next/image. Hueco #262626 mientras carga.
+ * el contenido. Se sirve en WebP con next/image. Hueco #262626 mientras carga. Sin crédito encima: los
+ * créditos van en un anexo de los textos legales (usuario, 12-12-2026, opción A; las licencias de
+ * Unsplash y Pexels no exigen atribución). Datos de cada foto en assets/photos/credits.json.
  */
 export function Photo({
   photo,
@@ -72,47 +73,6 @@ export function Photo({
         style={{ '--photo-position': positions[position] } as React.CSSProperties}
       />
     </div>
-  );
-}
-
-/** Crédito de la foto (06 §6): "Foto: Autor / Unsplash", 12 px, encima y a la derecha sobre la foto. */
-export async function PhotoCredit({
-  photo,
-  placement = 'top',
-}: {
-  photo: PhotoKey;
-  placement?: 'top' | 'bottom';
-}) {
-  const t = await getTranslations('Common');
-  const credit = credits[photo];
-  return (
-    <p
-      className={cx(
-        'absolute right-4 z-(--z-header) m-0 text-right text-2xs text-text-on-dark lg:right-8',
-        placement === 'top' ? 'top-3' : 'bottom-2',
-      )}
-    >
-      {t('photoCredit')}{' '}
-      <a
-        className="link-underline"
-        data-track-id="photo-credit-author"
-        href={credit.authorUrl}
-        rel="noopener"
-        target="_blank"
-      >
-        {credit.author}
-      </a>{' '}
-      /{' '}
-      <a
-        className="link-underline"
-        data-track-id="photo-credit-source"
-        href={credit.photoUrl}
-        rel="noopener"
-        target="_blank"
-      >
-        {credit.source}
-      </a>
-    </p>
   );
 }
 

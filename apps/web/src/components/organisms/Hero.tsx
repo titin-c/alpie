@@ -1,5 +1,5 @@
 import type { PhotoKey } from '@repo/db/catalog-types';
-import { Photo, PhotoCredit } from '../atoms/Photo';
+import { Photo } from '../atoms/Photo';
 
 type HeroProps = {
   /** H1 de SEO, como antetítulo (06 §3.4). */
@@ -32,7 +32,6 @@ export function Hero({ h1, commercialTitle, intro, photo }: HeroProps) {
         </hgroup>
         <p className="mt-3 mb-0 max-w-measure text-md">{intro}</p>
       </div>
-      <PhotoCredit photo={photo} placement="bottom" />
     </div>
   );
 }

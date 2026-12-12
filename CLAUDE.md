@@ -191,7 +191,8 @@ accesibilidad (WCAG 2.2 AA, foco visible). Cambia la estética:
 - Iconos Phosphor Light (negro, o blanco sobre negro). Favicon: balón (soccer-ball) Light. Logo: solo
   el nombre configurado, en texto. Sin ilustraciones.
 - Fotos de banco (Unsplash, Pexels) de acción en el campo, con jugadoras y niñas, sin marcas, con
-  crédito y con velo oscuro bajo el texto.
+  velo oscuro bajo el texto. Créditos fuera de la foto, en un anexo de los textos legales (usuario,
+  12-12-2026; las licencias no exigen atribución).
 - Composición: fondo blanco; bloques destacados a sangre, negros o con foto; dos oscuros seguidos
   van pegados, sin margen blanco entre ellos (usuario, 08-12-2026, PENDIENTES §18.4). Portada: Regalos sobre foto, "Por tipo de producto" sobre blanco, "Ideas por edad" en
   negro. Colecciones en bloques oscuros sin imagen. Listado en filas. Productos en bloques del panel:
