@@ -1820,3 +1820,14 @@ complementos).
    Origen: 03 §14.9.
 7. Actualizar " | ALPIE" por la marca configurada en los ejemplos de title de las secciones 3 y 7.4.
    Origen: 03 §14.9.
+
+### 14.12 Respuestas del usuario (12-12-2026)
+
+"5. a / 6. a / 7. A / 8. a" (numeradas así en el chat; son P4, P1, P2 y P3 de 14.10):
+- P4 A: principal de la portada "tiendas de fútbol online" (provisional hasta revisar el SERP). Choque
+  avisado con "marca y confianza" (no somos una tienda): los textos dejan claro desde el title que
+  comparamos tiendas ("compara precios", "comparadas con criterio").
+- P1 A: las 4 preguntas frecuentes en la portada, con FAQPage.
+- P2 A: fotos de fondo decorativas sin alt.
+- P3 A: "material de fútbol" solo de /material-de-entrenamiento/.
+Siguiente: dev-agent aplica los textos de 14.4-14.8 en el código.
