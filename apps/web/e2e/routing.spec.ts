@@ -40,6 +40,14 @@ test.describe('rutas', () => {
     expect(robots).toMatch(/User-Agent: \*\s+Disallow: \//i);
     expect((await request.get('/')).headers()['x-robots-tag']).toBe('noindex, follow');
   });
+
+  test('el favicon (/icon) responde con una imagen, sin pasar por el prefijo de idioma', async ({
+    request,
+  }) => {
+    const response = await request.get('/icon/');
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toBe('image/png');
+  });
 });
 
 for (const url of [

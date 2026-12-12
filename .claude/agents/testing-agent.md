@@ -201,3 +201,4 @@ apunta aquí para no repetirlo en este ni en otros proyectos. Formato: qué pas�
 - Las pruebas e2e solo corrían sobre la web compilada y no vieron un fallo que solo salía en `next dev` → incluir una pasada por las páginas principales en modo desarrollo.
 - Usé `git add -A` y me llevé cambios a medias de otro agente → rutas concretas siempre.
 - Escribí pruebas de una regla que otro agente estaba cambiando a la vez → antes de probar una regla, mirar si alguien la está modificando (git status, mensajes del orquestador).
+- El favicon (`/icon`) daba 404 desde el principio: el proxy de idiomas lo reescribía a `/es/icon/`, y ninguna prueba pedía el icono; lo vio el usuario en el registro de `next dev` (12-12-2026) → probar también las rutas de metadatos de Next (icon, robots, sitemap) con una petición directa, y revisar en el registro del servidor cualquier 404 de recursos.

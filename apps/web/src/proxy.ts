@@ -32,6 +32,7 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Todo salvo API, salida a tienda, archivos internos de Next.js y archivos con extensión.
-  matcher: ['/((?!api|ir|_next|_vercel|.*\\..*).*)'],
+  // Todo salvo API, salida a tienda, favicon (/icon), archivos internos de Next.js y archivos con
+  // extensión. Con barra o fin detrás, para no saltarse páginas que empiecen igual (p. ej. /irlanda/).
+  matcher: ['/((?!api/|ir/|icon(?:/|$)|_next|_vercel|.*\\..*).*)'],
 };
