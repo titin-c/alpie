@@ -1478,6 +1478,131 @@ a.chip{text-decoration:none}
   .vista-bus-heroe .heroe--foto .heroe-texto{flex:1;padding-bottom:var(--esp-12)}
   .vista-bus-heroe .buscador--heroe{flex:none;width:400px;min-height:56px;margin:0 var(--esp-8) var(--esp-12) auto}
 }
+/* =========================================================================
+   9-14. Pantallas públicas restantes (12-12-2026, ui-agent): buscador abierto y resultados, legales con
+   créditos, 404 y error, banner y panel de cookies, newsletter. Solo tokens existentes; los componentes
+   nuevos (Sugerencias, DatoPendiente, BannerCookies, Newsletter, Invitacion) están en 08-ui.md, sección
+   "Pantallas públicas restantes (12-12-2026)".
+   ========================================================================= */
+/* Sugerencias del buscador (combobox con lista agrupada) */
+.sug .grupo-t{margin:0;padding:var(--esp-4) 0 var(--esp-2)}
+.sug-lista{list-style:none;margin:0;padding:0}
+.sug-op{display:flex;align-items:center;gap:var(--esp-3);min-height:var(--tactil-min);padding:var(--esp-1) var(--esp-2);font-size:var(--texto-sm);font-weight:300;line-height:1.3;cursor:pointer}
+.sug-op:hover{background:var(--color-fondo-sutil)}
+.sug-op[aria-selected="true"]{background:var(--color-fondo-sutil);outline:2px solid var(--color-foco);outline-offset:-2px}
+.sug-marca{font-weight:600}
+.sug-lista--chips{display:flex;flex-wrap:wrap;gap:var(--esp-2)}
+.sug-lista--chips .sug-op{min-height:var(--boton-alto-m);padding:2px var(--esp-3);border:var(--borde-control) solid var(--color-accion);font-size:var(--texto-xs);font-weight:400}
+.sug-prod .hueco-producto{width:var(--esp-12);height:var(--esp-12);flex:none}
+.sug-precio{display:block;font-size:var(--texto-xs);font-weight:400;margin-top:2px}
+.sug-todos{margin-top:var(--esp-2);border-top:var(--borde-linea) solid var(--color-separador-fuerte);font-weight:600}
+.sug-todos .icono{width:16px;height:16px;margin-left:auto}
+.cab .buscador-escritorio{position:relative}
+.sug--desplegable{position:absolute;z-index:31;top:calc(100% + var(--borde-control));left:calc(-1 * var(--borde-control));width:420px;max-height:560px;overflow:auto;padding:0 var(--esp-4) var(--esp-3);background:var(--color-fondo);color:var(--color-texto);border:var(--borde-linea) solid var(--color-texto)}
+.sug--desplegable[hidden]{display:none}
+.pantalla--cab-foto .cab .sug--desplegable{color:var(--color-texto)}
+/* Resultados de búsqueda (/buscar/?q=, noindex) */
+.busq-campo{margin:var(--esp-3) 0 0}
+.busq-campo.buscador{margin-inline:0}
+.busq-linea{font-size:var(--texto-sm);margin:var(--esp-2) 0 0}
+.busq-campo + .titulo-pag{margin-top:var(--esp-6)}
+@container (min-width: 900px){
+  .accesos--lista{display:block;margin:0;max-width:720px;border-bottom:0}
+  .accesos--lista li{border-right:0;border-bottom:var(--borde-linea) solid var(--color-separador-fuerte)}
+  .estado-pag .accesos{margin:0;max-width:none}
+}
+.busq-sec{padding-top:var(--esp-8)}
+.busq-sec .seccion-t{margin-bottom:var(--esp-2)}
+.dest .grupo-t{margin-bottom:var(--esp-2)}
+.dest-b{display:none}
+.vista-dest-b .dest-a{display:none}
+.vista-dest-b .dest-b{display:block}
+.dest-b .accesos{margin-top:var(--esp-2)}
+.busq-vacio{padding-top:var(--esp-4)}
+.busq-vacio .seccion-t{margin:var(--esp-8) 0 var(--esp-2)}
+@container (min-width: 900px){.busq-campo{display:none}.busq-cols{max-width:960px}}
+/* Texto largo (legales): índice desplegable arriba (A) o en columna a la izquierda en escritorio (B) */
+.legal-lado{display:none}
+.legal .seccion-t{margin:var(--esp-10) 0 var(--esp-3);scroll-margin-top:var(--esp-4)}
+.legal .datos{margin:var(--esp-3) 0}
+.legal-relleno{color:var(--color-texto)}
+.dato-pendiente{display:inline-block;padding:0 var(--esp-1);border:var(--borde-linea) dashed var(--color-texto);background:var(--color-fondo-sutil);font-size:var(--texto-sm);font-weight:600;line-height:1.5}
+@container (min-width: 900px){
+  .vista-legal-col .legal-cols{display:grid;grid-template-columns:var(--ancho-aside) minmax(0,1fr);gap:var(--esp-12);align-items:start}
+  .vista-legal-col .legal-lado{display:grid;gap:var(--esp-6);position:sticky;top:var(--esp-4);border-top:var(--borde-linea) solid var(--color-separador-fuerte);padding-top:var(--esp-3)}
+  .vista-legal-col .legal-indice-arriba{display:none}
+}
+/* Anexo de créditos: tabla con miniatura (A) o lista de texto (B) */
+.cred-mini{width:var(--esp-16);height:var(--esp-12);object-fit:cover;flex:none}
+.cred-foto{display:flex;align-items:center;gap:var(--esp-3);font-weight:300}
+.creditos th[scope="row"]{font-weight:300;border-bottom:var(--borde-linea) solid var(--color-separador);line-height:1.35}
+.creditos td{line-height:1.35}
+.cred-b{display:none}
+.vista-cred-b .cred-a{display:none}
+.vista-cred-b .cred-b{display:block}
+.cred-lista{list-style:none;margin:var(--esp-3) 0 0;padding:0;border-top:var(--borde-linea) solid var(--color-separador-fuerte)}
+.cred-lista li{padding:var(--esp-3) 0;border-bottom:var(--borde-linea) solid var(--color-separador)}
+.cred-lista p{margin:0}
+/* 404 y error: H1, texto, buscador y accesos */
+.estado-pag .buscador{margin:var(--esp-4) 0 var(--esp-6);max-width:560px}
+.estado-pag .accesos{max-width:720px}
+.err-b{display:none}
+.vista-404-b .err-a{display:none}
+.vista-404-b .err-b{display:block}
+.cats-404{columns:2;column-gap:var(--esp-6);max-width:720px}
+@container (min-width: 900px){.cats-404{columns:3}}
+/* Banner de cookies (capa inferior, no modal, primero en el orden del documento) */
+.cookies{grid-template-columns:minmax(0,1fr);gap:var(--esp-2);z-index:25;padding:var(--esp-4)}
+.cookies-t{margin:0;font-size:var(--texto-2xs);font-weight:600;text-transform:uppercase;letter-spacing:var(--tracking-rotulo)}
+.cookies-txt{font-size:var(--texto-sm);line-height:1.45}
+.cookies-acc{display:flex;flex-wrap:wrap;align-items:center;gap:var(--esp-2) var(--esp-4)}
+.cookies .segmentado--ancho{flex:1 1 100%}
+.dispositivo--escritorio .cookies{grid-template-columns:minmax(0,1fr) auto;column-gap:var(--esp-8);padding:var(--esp-4) var(--esp-8)}
+.dispositivo--escritorio .cookies .cookies-t{grid-column:1 / -1}
+.dispositivo--escritorio .cookies .segmentado--ancho{flex:none;width:auto}
+.dispositivo--escritorio .cookies .segmentado--ancho > .btn{flex:none;min-width:140px}
+.dispositivo--escritorio .cookies:not(.cookies--caja) .cookies-acc{flex-wrap:nowrap}
+.dispositivo--escritorio .cookies--caja{left:var(--esp-8);right:auto;bottom:var(--esp-8);width:420px;grid-template-columns:minmax(0,1fr);border:var(--borde-linea) solid var(--color-texto);padding:var(--esp-5)}
+.dispositivo--escritorio .cookies--caja .segmentado--ancho{flex:1 1 100%;width:100%}
+.dispositivo--escritorio .cookies--caja .segmentado--ancho > .btn{flex:1 1 0}
+.ck-desc{margin:0 0 var(--esp-3) calc(24px + var(--esp-3))}
+.ck-fija{cursor:default}
+.ck-desc--sin{margin-left:0}
+.casillas li:has(> .ck-desc){border-bottom:var(--borde-linea) solid var(--color-separador)}
+.casillas li:has(> .ck-desc) > .casilla{border-bottom:0}
+.ck-fija .casilla-n{color:var(--color-texto)}
+.drawer-pie--tres{display:grid;grid-template-columns:1fr 1fr;gap:var(--esp-2)}
+.drawer-pie--tres .segmentado{grid-column:1 / -1}
+.drawer-pie--tres > .btn{grid-column:1 / -1}
+/* Newsletter: bloque (negro pegado al pie, A; blanco en el contenido, B), invitación y drawer */
+.news-form{display:grid;gap:var(--esp-3);max-width:560px;margin-top:var(--esp-4)}
+.news-form .campo{flex:none}
+.news-form .filtro{margin:0}
+.news-form .tallas{grid-template-columns:repeat(3,minmax(0,1fr))}
+.news-consent{border-bottom:0;min-height:var(--tactil-min)}
+.news-hecho > :not([data-news-ok]){display:none}
+.news--blanco{margin-top:var(--esp-16);border-top:var(--borde-linea) solid var(--color-separador-fuerte);padding-top:var(--esp-6)}
+.news--blanco + .pie,.news--negro + .pie{margin-top:0}
+.news--blanco + .pie{margin-top:var(--esp-16)}
+.news--negro{color-scheme:dark;margin-bottom:0}
+.news--negro + .pie{border-top:var(--borde-linea) solid var(--color-separador-sobre-oscuro)}
+.news--negro .campo input{background:var(--color-fondo);color:var(--color-texto);border-color:var(--color-fondo)}
+.news--negro .campo input:focus{box-shadow:0 0 0 calc(var(--foco-ancho) - var(--borde-control)) var(--color-foco-sobre-oscuro);border-color:var(--color-foco-sobre-oscuro)}
+.news--negro .campo-error{color:var(--color-texto-sobre-oscuro)}
+.news--negro .campo-error:not(:empty){border-left:var(--regla-acento) solid var(--color-aviso-sobre-negro);padding-left:var(--esp-2)}
+.news--negro .campo-error .icono{color:var(--color-aviso-sobre-negro)}
+.news--negro .talla span{border-color:var(--color-texto-sobre-oscuro)}
+.news--negro .talla input:checked + span{background:var(--color-fondo);color:var(--color-texto)}
+.news--negro .talla input:focus-visible + span{border-color:var(--color-foco-sobre-oscuro);box-shadow:0 0 0 2px var(--color-foco-sobre-oscuro)}
+.news--negro .casilla{border-bottom-color:var(--color-separador-sobre-oscuro)}
+.news--negro .casilla input{accent-color:var(--color-fondo)}
+.news--negro .casilla input:focus-visible{outline-color:var(--color-foco-sobre-oscuro)}
+.news--negro [data-news-alerta]:not(:empty){border-left-color:var(--color-aviso-sobre-negro)}
+@container (min-width: 900px){.news{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--esp-12);align-items:start}.news .news-form{margin-top:0}}
+.invita{z-index:22}
+.invita-t{font-size:var(--texto-sm);font-weight:500}
+.dispositivo--escritorio .invita{padding:var(--esp-3) var(--esp-8);grid-template-columns:minmax(0,1fr) auto auto}
+.invita{grid-template-columns:minmax(0,1fr) auto auto}
 </style>
 </head>
 <body>
@@ -1534,7 +1659,7 @@ a.chip{text-decoration:none}
       <span class="doc-nota" id="marca-actual" aria-live="polite"></span>
     </div>
     <nav class="doc-indice" aria-label="Pantallas del boceto"><ol>
-      <li><a href="#p1">1. Portada</a></li><li><a href="#p2">2. Listado con filtros</a></li><li><a href="#p3">3. Ficha de producto</a></li><li><a href="#p4">4. Regalos con ruleta</a></li><li><a href="#p5">5. Asistente</a></li><li><a href="#p6">6. Guía</a></li><li><a href="#p7">7. Comparador</a></li><li><a href="#p8">8. Navegación (propuestas)</a></li><li><a href="#pendiente">Pendiente</a></li>
+      <li><a href="#p1">1. Portada</a></li><li><a href="#p2">2. Listado con filtros</a></li><li><a href="#p3">3. Ficha de producto</a></li><li><a href="#p4">4. Regalos con ruleta</a></li><li><a href="#p5">5. Asistente</a></li><li><a href="#p6">6. Guía</a></li><li><a href="#p7">7. Comparador</a></li><li><a href="#p8">8. Navegación (propuestas)</a></li><li><a href="#p9">9. Buscador</a></li><li><a href="#p10">10. Hubs</a></li><li><a href="#p11">11. Legales</a></li><li><a href="#p12">12. 404 y error</a></li><li><a href="#p13">13. Cookies</a></li><li><a href="#p14">14. Newsletter</a></li><li><a href="#pendiente">Pendiente</a></li>
     </ol></nav>
   </header>
 
@@ -1685,9 +1810,151 @@ a.chip{text-decoration:none}
     </div>
   </section>
 
+  <section class="p-sec" id="p9" aria-labelledby="p9-t">
+    <h2 class="doc-h2" id="p9-t">9. Buscador: abierto y resultados (12-12-2026)</h2>
+    <p class="doc-sub">Flujo F6 de 02-ux. Al tocar el campo: búsquedas populares y acceso a Regalos ("Más vendidos" no sale hasta tener fuente). Desde 2 letras y 300 ms: sugerencias agrupadas en Páginas, Productos (con precio "desde") y Guías, con lo escrito en negrita; flechas para moverse, Intro para ir, Escape para cerrar. Intro sin elegir: <code>/buscar/?q=</code>, noindex y bloqueada en robots.txt (03 §7). En el móvil el buscador ocupa la pantalla; en el escritorio se despliega bajo el campo de la cabecera. Prueba a escribir en cualquier campo de búsqueda de los marcos (sugerencias de ejemplo, las mismas para todo).</p>
+
+    <h3 class="doc-h3" id="p9a">a) Buscador abierto</h3>
+    <div class="prop-var">
+      <p class="prop-var-t">Sin escribir: populares y accesos</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Buscador/Abierto-vacio/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="busqueda" data-demo="buscar" data-busq="" role="region" aria-label="Buscador abierto sin escribir en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Buscador/Abierto-vacio/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="busqueda" data-demo="buscar" data-busq="" role="region" aria-label="Buscador abierto sin escribir en escritorio"></div></div>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Escribiendo «bota»: sugerencias agrupadas</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Buscador/Abierto-sugerencias/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="busqueda" data-demo="buscar" data-busq="bota" role="region" aria-label="Buscador con sugerencias en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Buscador/Abierto-sugerencias/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="busqueda" data-demo="buscar" data-busq="bota" role="region" aria-label="Buscador con sugerencias en escritorio"></div></div>
+    </div>
+
+    <h3 class="doc-h3" id="p9b">b) Página de resultados</h3>
+    <p class="doc-sub">Orden de 02: primero la página (colección o categoría) que encaja con lo que se busca, si se detecta; después los productos, con Filtrar, Ordenar y contador; al final las guías. Los estados cambian los cuatro marcos. Sinónimos reales (bambas, tacos, pelota, canilleras…) y faltas de ortografía: se buscan solos; la línea bajo el título explica qué hemos buscado.</p>
+    <div class="estados-ctl" role="group" aria-label="Estado de los resultados"><p class="estados-ctl-t">Estado</p>
+      <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Con página destacada («regalo 12 años»)</button><button class="tramo" type="button" data-estado="productos" aria-pressed="false">Solo productos («bota multitacos»)</button><button class="tramo" type="button" data-estado="sinonimo" aria-pressed="false">Sinónimo («bambas»)</button><button class="tramo" type="button" data-estado="correccion" aria-pressed="false">Falta corregida («espinileras»)</button><button class="tramo" type="button" data-estado="vacio" aria-pressed="false">Sin resultados (E4)</button><button class="tramo" type="button" data-estado="cargando" aria-pressed="false">Cargando</button><button class="tramo" type="button" data-estado="error" aria-pressed="false">Error al cargar (E1)</button>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante A: página destacada en bloque negro a sangre<span class="prop-rec">Recomendada</span></p>
+      <p class="doc-sub">Como "Colecciones en bloques oscuros sin imagen" del design system: rótulo, nombre de la página, una línea y "Ver la página". Por qué: es la mejor respuesta a una búsqueda de intención ("regalo 12 años") y así se ve antes que los productos sueltos.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Buscador/Resultados-A/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="busqueda"  role="region" aria-label="Resultados A en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Buscador/Resultados-A/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="busqueda"  role="region" aria-label="Resultados A en escritorio"></div></div>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante B: página destacada como fila sobre blanco</p>
+      <p class="doc-sub">La misma página como fila con flecha (componente Acceso), bajo el rótulo "Página destacada". Más discreta: se parece más a un resultado más.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Buscador/Resultados-B/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="busqueda" data-vista="vista-dest-b" role="region" aria-label="Resultados B en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Buscador/Resultados-B/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="busqueda" data-vista="vista-dest-b" role="region" aria-label="Resultados B en escritorio"></div></div>
+    </div>
+  </section>
+
+  <section class="p-sec" id="p10" aria-labelledby="p10-t">
+    <h2 class="doc-h2" id="p10-t">10. Hubs de categoría (/botas-de-futbol/, /balones/…)</h2>
+    <p class="doc-sub">No se rediseñan: usan la plantilla del listado (pantalla 2; usuario, 07-12-2026, A) con las variantes elegidas el 12-12-2026 en la sección 8: columna de subcategorías a la izquierda en escritorio y fila de enlaces bajo el H1 en móvil (2 A), dos columnas de filas (3 C). En el hub, la columna lleva "Todas las …" marcado como página actual. 02-ux y 03 no piden nada distinto del listado para los hubs de producto; el hub de regalos es la pantalla 4.</p>
+  </section>
+
+  <section class="p-sec" id="p11" aria-labelledby="p11-t">
+    <h2 class="doc-h2" id="p11-t">11. Páginas legales: aviso legal, privacidad y cookies (12-12-2026)</h2>
+    <p class="doc-sub">Plantilla de texto largo, noindex (03 §7). El contenido NO está redactado: cada párrafo lleva la marca «Relleno» y los datos del titular van como huecos con borde discontinuo ([Titular], [NIF], [Dirección], [Correo de contacto]; usuario, 12-12-2026, A) para que nadie los confunda con texto real; se rellenan antes de publicar. El aviso legal termina con el anexo "Créditos de las fotografías" (foto, autor y web; usuario, 12-12-2026), generado desde el archivo de créditos de las fotos.</p>
+    <div class="estados-ctl" role="group" aria-label="Página legal"><p class="estados-ctl-t">Página</p>
+      <button class="tramo" type="button" data-estado="normal" aria-pressed="true">Aviso legal</button><button class="tramo" type="button" data-estado="privacidad" aria-pressed="false">Privacidad</button><button class="tramo" type="button" data-estado="cookies" aria-pressed="false">Cookies</button>
+    </div>
+    <h3 class="doc-h3" id="p11a">a) Índice de la página</h3>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante A: índice desplegable arriba, como en las guías</p>
+      <p class="doc-sub">"En esta página" se abre y se cierra bajo el título, igual en móvil y escritorio. Reutiliza el desplegable de la guía.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Legal/Indice-A/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="legal"  role="region" aria-label="Legal A en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Legal/Indice-A/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="legal"  role="region" aria-label="Legal A en escritorio"></div></div>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante B: índice en columna a la izquierda en escritorio<span class="prop-rec">Recomendada</span></p>
+      <p class="doc-sub">En escritorio, columna de 240 px (la misma de las subcategorías del listado) con "En esta página" y "Textos legales", fija al desplazar. En móvil, igual que A. Por qué: son textos largos y el índice siempre a la vista ayuda a saltar a lo que se busca.</p>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Legal/Indice-B/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="legal" data-vista="vista-legal-col" role="region" aria-label="Legal B en escritorio"></div></div>
+    </div>
+    <h3 class="doc-h3" id="p11b">b) Anexo "Créditos de las fotografías"</h3>
+    <p class="doc-sub">Al final del aviso legal, con su enlace en el índice. Marcos desplazados hasta el anexo (estado "Aviso legal").</p>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante A: tabla con miniatura<span class="prop-rec">Recomendada</span></p>
+      <p class="doc-sub">Cada fila: miniatura de 64 × 48 px y lo que se ve en la foto, autor (enlace a su perfil) y web (enlace a la foto). Por qué: la miniatura deja reconocer cada foto sin abrir enlaces.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Legal/Creditos-A/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="legal" data-demo="creditos" data-vista="vista-legal-col" role="region" aria-label="Créditos A en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Legal/Creditos-A/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="legal" data-demo="creditos" data-vista="vista-legal-col" role="region" aria-label="Créditos A en escritorio"></div></div>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante B: lista de texto, sin miniatura</p>
+      <p class="doc-sub">Lo mismo en texto: descripción de la foto, autor y web. Más ligera, pero hay que adivinar qué foto es.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Legal/Creditos-B/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="legal" data-demo="creditos" data-vista="vista-legal-col vista-cred-b" role="region" aria-label="Créditos B en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Legal/Creditos-B/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="legal" data-demo="creditos" data-vista="vista-legal-col vista-cred-b" role="region" aria-label="Créditos B en escritorio"></div></div>
+    </div>
+  </section>
+
+  <section class="p-sec" id="p12" aria-labelledby="p12-t">
+    <h2 class="doc-h2" id="p12-t">12. Página no encontrada (404) y página de error</h2>
+    <p class="doc-sub">E10 de 02-ux: título, buscador y accesos principales, con cabecera y pie normales. Textos ya aprobados en el código ("No encontramos esta página", "Algo ha fallado"). El error de toda la página (500) ofrece "Reintentar" e "Inicio"; los errores de una sección (E1) siguen dentro de su sección.</p>
+    <div class="estados-ctl" role="group" aria-label="Estado de la página"><p class="estados-ctl-t">Página</p>
+      <button class="tramo" type="button" data-estado="normal" aria-pressed="true">404</button><button class="tramo" type="button" data-estado="error" aria-pressed="false">Error</button>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante A: los tres accesos de la portada<span class="prop-rec">Recomendada</span></p>
+      <p class="doc-sub">"Para mi hijo o hija", "Para regalar" y "Para mí", con el mismo componente que la portada. Por qué: son las tres entradas principales de la web y ya se reconocen.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Error/404-A/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="error"  role="region" aria-label="404 A en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Error/404-A/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="error"  role="region" aria-label="404 A en escritorio"></div></div>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante B: lista de categorías</p>
+      <p class="doc-sub">Las categorías del menú en dos o tres columnas de enlaces (componente GrupoEnlaces). Más directa para quien busca un producto concreto.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Error/404-B/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="error" data-vista="vista-404-b" role="region" aria-label="404 B en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Error/404-B/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="error" data-vista="vista-404-b" role="region" aria-label="404 B en escritorio"></div></div>
+    </div>
+  </section>
+
+  <section class="p-sec" id="p13" aria-labelledby="p13-t">
+    <h2 class="doc-h2" id="p13-t">13. Banner de cookies y "Configurar cookies"</h2>
+    <p class="doc-sub">Solo hay cookies de analítica (Google Analytics 4, decisión del paso 9) además de las necesarias. Banner propio, no modal (se puede seguir usando la web), primero en el orden del documento y abajo; "Rechazar" y "Aceptar" juntos, mismo tamaño y mismo estilo, en la primera capa (guía de cookies de la AEPD); "Configurar" abre el panel por la derecha, con la analítica sin marcar. Al elegir, el banner se va y la elección se cambia en "Configurar cookies", al pie de todas las páginas (funciona en todos los marcos del boceto). Texto del banner: ejemplo, pendiente de la revisión legal. Pulsa los botones: funcionan.</p>
+    <h3 class="doc-h3" id="p13a">a) Banner (primera visita)</h3>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante A: franja abajo a todo el ancho<span class="prop-rec">Recomendada</span></p>
+      <p class="doc-sub">La "capa inferior" del design system (la misma de la bandeja de Comparar): una sola visible y con prioridad sobre las demás. Por qué: una sola pieza para todo lo que va abajo y una franja baja que no tapa el centro de la pantalla.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Cookies/Banner-A/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="portada" data-cookies="A" role="region" aria-label="Banner A en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Cookies/Banner-A/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="portada" data-cookies="A" role="region" aria-label="Banner A en escritorio"></div></div>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante B: caja abajo a la izquierda en escritorio</p>
+      <p class="doc-sub">En escritorio, caja de 420 px en la esquina; en móvil, igual que A. Tapa menos ancho, pero es una pieza distinta de la capa inferior.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Cookies/Banner-B/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="portada" data-cookies="B" role="region" aria-label="Banner B en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Cookies/Banner-B/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="portada" data-cookies="B" role="region" aria-label="Banner B en escritorio"></div></div>
+    </div>
+    <h3 class="doc-h3" id="p13b">b) Panel "Configurar cookies"</h3>
+    <div class="prop-var">
+      <p class="doc-sub">Drawer por la derecha. Necesarias: siempre activas (sin casilla, para no enseñar un control que no se puede tocar). Analítica: casilla sin marcar. Abajo, "Rechazar todas" y "Aceptar todas" iguales y "Guardar mi elección".</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Cookies/Configurar/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="portada" data-cookies="A" data-demo="cookies-panel" role="region" aria-label="Configurar cookies en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Cookies/Configurar/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="portada" data-cookies="A" data-demo="cookies-panel" role="region" aria-label="Configurar cookies en escritorio"></div></div>
+    </div>
+  </section>
+
+  <section class="p-sec" id="p14" aria-labelledby="p14-t">
+    <h2 class="doc-h2" id="p14-t">14. Newsletter</h2>
+    <p class="doc-sub">02-ux §9 (aprobado): en la primera fase, alta con doble confirmación y un interés opcional (Familia, Regalos, Ofertas); ninguna ventana modal; bloque dentro de la página y una invitación pequeña abajo, que se cierra y no aparece en la primera página vista desde Google en móvil ni junto al banner de cookies. Casilla sin marcar y "tienes que tener 14 años o más" (pendiente de la revisión legal). Se puede probar: correo vacío o mal escrito → error al salir del campo y al enviar; un correo con la palabra "error" simula el fallo del servidor; uno bueno → "Enviando…" y "Revisa tu correo". No se puede programar hasta elegir el proveedor de correo (PENDIENTES).</p>
+    <h3 class="doc-h3" id="p14a">a) Bloque en la página (aquí, al final de una guía)</h3>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante A: bloque negro pegado al pie</p>
+      <p class="doc-sub">A sangre, sin margen blanco con el pie (regla de dos oscuros seguidos). Errores sobre negro con la línea naranja viva (avisos opción C), porque el rojo no llega a 3:1 sobre negro.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Newsletter/Bloque-A/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="guia" data-news="A" data-demo="news" role="region" aria-label="Newsletter A en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Newsletter/Bloque-A/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="guia" data-news="A" data-demo="news" role="region" aria-label="Newsletter A en escritorio"></div></div>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante B: bloque blanco con línea arriba, antes del pie<span class="prop-rec">Recomendada</span></p>
+      <p class="doc-sub">Mismo formulario sobre blanco. Por qué: no se confunde con el pie, no tapa con un bloque más la idea de "menos ruido" y los errores usan el rojo normal de los formularios.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Newsletter/Bloque-B/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="guia" data-news="B" data-demo="news" role="region" aria-label="Newsletter B en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Newsletter/Bloque-B/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="guia" data-news="B" data-demo="news" role="region" aria-label="Newsletter B en escritorio"></div></div>
+    </div>
+    <h3 class="doc-h3" id="p14b">b) Invitación abajo (segunda página vista)</h3>
+    <div class="prop-var">
+      <p class="doc-sub">Capa inferior pequeña con el mensaje de la página (en regalos, el de Navidad de 02), "Apuntarme" (abre el formulario por la derecha) y cerrar (no vuelve en 30 días, propuesta de 02).</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Newsletter/Invitacion/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="regalos" data-demo="invitacion" role="region" aria-label="Invitación a la newsletter en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Newsletter/Invitacion/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="regalos" data-demo="invitacion" role="region" aria-label="Invitación a la newsletter en escritorio"></div></div>
+    </div>
+  </section>
+
   <section class="p-sec" id="pendiente" aria-labelledby="pend-t">
     <h2 class="doc-h2" id="pend-t">Pendiente (no diseñado en este paso)</h2>
-    <p class="doc-sub">Los enlaces de los marcos que no llevan a una de las seis pantallas apuntan aquí. Siguen en docs/PENDIENTES.md, sección 13: buscador abierto, hubs y resto de categorías, páginas legales, 404 y error, banner de cookies, newsletter.</p>
+    <p class="doc-sub">Los enlaces de los marcos que no llevan a una pantalla del boceto apuntan aquí. Desde el 12-12-2026 están diseñadas todas las pantallas públicas de PENDIENTES §13 (secciones 9 a 14). Quedan sin dibujar, porque reutilizan plantillas ya hechas: /newsletter/ (alta y baja: formulario de la sección 14 en la plantilla de la 12), "Cómo elegimos", "Afiliación" y "Autenticidad de camisetas" (plantilla de texto largo de la 11) y la página de entrada "Para mí" o "Para mi hijo o hija" (02 §3.3, pendiente de su propia tanda).</p>
   </section>
 </div>
 
@@ -1698,7 +1965,7 @@ a.chip{text-decoration:none}
   <header class="cab">
     <div class="cab-fila">
       <a class="logo" href="#p1"><span class="logo-nombre"><span data-marca>Cortita y al pie</span><span class="sr">, inicio</span></span></a>
-      <form class="buscador buscador-escritorio" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-e">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-e" type="search" placeholder="Busca botas, balones…"></form>
+      <form class="buscador buscador-escritorio" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-e">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-e" type="search" placeholder="Busca botas, balones…" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug-e" data-combo="desplegable"><div class="sug sug--desplegable" id="sug-e" role="listbox" aria-label="Sugerencias" hidden></div><p class="sr" role="status" data-sug-estado></p></form>
       <div class="cab-acciones"><button class="boton-icono boton-buscar" type="button" aria-label="Buscar" aria-haspopup="dialog" data-abre="buscar"><svg class="icono icono--24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg></button><button class="boton-icono boton-menu" type="button" aria-label="Menú" aria-haspopup="dialog" data-abre="menu"><svg class="icono icono--26" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-menu"/></svg></button></div>
     </div>
     <form class="buscador buscador-movil" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-m">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-m" type="search" placeholder="Busca botas, balones…"></form>
@@ -1719,18 +1986,19 @@ a.chip{text-decoration:none}
     </div>
     <p class="texto-sec">Si compras desde nuestros enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.</p>
     <p class="texto-sec">Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
-    <p class="texto-sec">Equipo <span data-marca>Cortita y al pie</span> · <button class="enlace-accion" type="button">Configurar cookies</button></p>
+    <p class="texto-sec">Equipo <span data-marca>Cortita y al pie</span> · <button class="enlace-accion" type="button" data-abre="cookies" aria-haspopup="dialog">Configurar cookies</button></p>
   </footer>
 </template>
 
 <template id="inc-capas">
   <p class="aviso-enlace" role="status" data-aviso-enlace hidden></p>
   <div class="velo" hidden data-velo></div>
-  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="bus-t" data-capa="buscar" hidden>
+  <div class="drawer drawer--pantalla" role="dialog" aria-modal="true" aria-labelledby="bus-t" data-capa="buscar" hidden>
     <div class="drawer-cab"><h2 class="drawer-t" id="bus-t" tabindex="-1">Buscar</h2><button class="boton-icono boton-cerrar" type="button" aria-label="Cerrar" data-cierra><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
     <form class="drawer-cuerpo" role="search" onsubmit="return false">
-      <div class="buscador u-m0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-d">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-d" type="search" placeholder="Busca botas, balones…" data-foco-inicial></div>
-      <p class="nota">Sugerencias y resultados: se diseñan con el buscador abierto (siguiente tanda).</p>
+      <div class="buscador u-m0"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-d">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-d" type="search" placeholder="Busca botas, balones…" data-foco-inicial role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="sug-d" data-combo="fijo"></div>
+      <div class="sug" id="sug-d" role="listbox" aria-label="Sugerencias"></div>
+      <p class="sr" role="status" data-sug-estado></p>
     </form>
   </div>
   <div class="drawer drawer--pantalla" role="dialog" aria-modal="true" aria-labelledby="menu-t" data-capa="menu" hidden>
@@ -1751,6 +2019,21 @@ a.chip{text-decoration:none}
       </ul>
     </div>
     <div class="drawer-pie"><button class="btn btn--primario" type="button" data-copiar><span class="btn-t">Copiar enlace</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-copiar"/></svg></button></div>
+  </div>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="ck-p-t" data-capa="cookies" hidden>
+    <div class="drawer-cab"><h2 class="drawer-t" id="ck-p-t" tabindex="-1" data-foco-inicial>Configurar cookies</h2><button class="boton-icono boton-cerrar" type="button" aria-label="Cerrar" data-cierra><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+    <form class="drawer-cuerpo" onsubmit="return false">
+      <p class="u-m0 u-mb4"><span class="ejemplo">Ejemplo</span> Elige qué cookies aceptas. Puedes cambiarlo cuando quieras desde el pie de cualquier página.</p>
+      <fieldset class="filtro"><legend class="sr">Tipos de cookies</legend><ul class="casillas">
+        <li><div class="casilla ck-fija"><span><strong>Necesarias</strong></span><span class="casilla-n">Siempre activas</span></div><p class="nota ck-desc ck-desc--sin"><span class="ejemplo">Relleno</span> Guardan tu elección sobre las cookies. Sin ellas la web no recuerda lo que has elegido.</p></li>
+        <li><label class="casilla"><input type="checkbox" data-ck-analitica aria-describedby="ck-an-d"> <strong>Analítica</strong></label><p class="nota ck-desc" id="ck-an-d"><span class="ejemplo">Relleno</span> Google Analytics: cuenta las visitas y las páginas más usadas, para mejorar la web. Solo si las aceptas.</p></li>
+      </ul></fieldset>
+      <a class="enlace-suelto" href="#p11">Política de cookies</a>
+    </form>
+    <div class="drawer-pie drawer-pie--tres">
+      <div class="segmentado segmentado--ancho" role="group" aria-label="Todas a la vez"><button class="btn btn--secundario btn--m" type="button" data-ck="rechazar"><span class="btn-t">Rechazar todas</span></button><button class="btn btn--secundario btn--m" type="button" data-ck="aceptar"><span class="btn-t">Aceptar todas</span></button></div>
+      <button class="btn btn--primario" type="button" data-ck="guardar"><span class="btn-t">Guardar mi elección</span></button>
+    </div>
   </div>
 </template>
 
@@ -2560,6 +2843,76 @@ a.chip{text-decoration:none}
   <div class="capas"></div>
 </template>
 
+<!-- =====================================================================
+     9-14. PANTALLAS PÚBLICAS RESTANTES (12-12-2026). El contenido de resultados y legales se genera
+     desde BUSQ y LEGAL (script, sección 9-14); 404 y error, a mano.
+     ===================================================================== -->
+<template id="tpl-busqueda">
+  <div class="pantalla marco">
+    <div data-incluir="cabecera"></div>
+    <main><div data-gen="x-busq"></div></main>
+    <div data-incluir="pie"></div>
+  </div>
+  <div class="capas">
+    <div class="drawer drawer--izq" role="dialog" aria-modal="true" aria-labelledby="bqf-t" data-capa="filtros" hidden>
+      <div class="drawer-cab"><h2 class="drawer-t" id="bqf-t" tabindex="-1" data-foco-inicial>Filtrar</h2><button class="boton-icono boton-cerrar" type="button" aria-label="Cerrar" data-cierra><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+      <form class="drawer-cuerpo" onsubmit="return false">
+        <p class="nota u-m0 u-mb4"><span class="ejemplo">Ejemplo</span> En la búsqueda, el primer filtro es el tipo de producto.</p>
+        <fieldset class="filtro"><legend>Tipo de producto</legend><ul class="casillas">
+          <li><label class="casilla"><input type="checkbox"> Regalos <span class="casilla-n">(4)</span></label></li>
+          <li><label class="casilla"><input type="checkbox"> Balones <span class="casilla-n">(1)</span></label></li>
+          <li><label class="casilla"><input type="checkbox"> Material de entrenamiento <span class="casilla-n">(1)</span></label></li>
+        </ul></fieldset>
+        <fieldset class="filtro"><legend>Precio máximo</legend><ul class="casillas">
+          <li><label class="casilla"><input type="radio" name="bq-precio" checked> Sin límite</label></li>
+          <li><label class="casilla"><input type="radio" name="bq-precio"> Hasta 30 € <span class="casilla-n">(3)</span></label></li>
+        </ul></fieldset>
+      </form>
+      <div class="drawer-pie"><button class="enlace-accion" type="button">Quitar todos</button><button class="btn btn--primario" type="button" data-cierra><span class="btn-t">Ver 6 productos</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button></div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-legal">
+  <div class="pantalla marco">
+    <div data-incluir="cabecera"></div>
+    <main><div data-gen="x-legal"></div></main>
+    <div data-incluir="pie"></div>
+  </div>
+  <div class="capas"></div>
+</template>
+
+<template id="tpl-error">
+  <div class="pantalla marco">
+    <div data-incluir="cabecera"></div>
+    <main>
+      <div class="bloque estado-pag">
+        <div data-estados="normal">
+          <h1 class="titulo-pag">No encontramos esta página</h1>
+          <p class="medida">Puede que la dirección haya cambiado. Busca lo que necesitas o empieza por aquí:</p>
+          <form class="buscador" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="nf-bus">Buscar en <span data-marca>Cortita y al pie</span></label><input id="nf-bus" type="search" placeholder="Busca botas, balones…"></form>
+          <div class="err-a"><ul class="accesos">
+            <li><a class="acceso" href="#p2"><span class="foto acceso-foto" aria-hidden="true"><span class="foto-desc">Foto prevista: niña o niño conduciendo el balón en un partido</span></span><span class="acceso-t">Para mi hijo o hija<span class="acceso-d">Botas, espinilleras y guantes por edad</span></span><svg class="acceso-flecha" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
+            <li><a class="acceso" href="#p4"><span class="foto acceso-foto" aria-hidden="true"><span class="foto-desc">Foto prevista: niñas y niños celebrando un gol en el campo</span></span><span class="acceso-t">Para regalar<span class="acceso-d">Ideas por edad y presupuesto, sin saber de fútbol</span></span><svg class="acceso-flecha" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
+            <li><a class="acceso" href="#p3"><span class="foto acceso-foto" aria-hidden="true"><span class="foto-desc">Foto prevista: jugadora adulta disparando a puerta</span></span><span class="acceso-t">Para mí<span class="acceso-d">Compara precios del modelo que buscas</span></span><svg class="acceso-flecha" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a></li>
+          </ul></div>
+          <nav class="err-b" aria-labelledby="nf-cat-t"><h2 class="grupo-t" id="nf-cat-t">Por tipo de producto</h2><ul class="lista-enlaces lista-enlaces--grande cats-404">
+            <li><a href="#p4">Regalos</a></li><li><a href="#p2">Botas</a></li><li><a href="#pendiente">Fútbol sala</a></li><li><a href="#pendiente">Balones</a></li><li><a href="#pendiente">Guantes de portero</a></li><li><a href="#pendiente">Espinilleras</a></li><li><a href="#pendiente">Camisetas</a></li><li><a href="#pendiente">Entrenador y árbitro</a></li><li><a href="#p6">Guías</a></li>
+          </ul></nav>
+          <a class="enlace-suelto u-mt4" href="#p1">Inicio</a>
+        </div>
+        <div data-estados="error">
+          <h1 class="titulo-pag">Algo ha fallado</h1>
+          <p class="medida">No hemos podido cargar esta página. Inténtalo de nuevo.</p>
+          <div class="fila-acciones u-mt4"><button class="btn btn--primario" type="button" data-reintentar><span class="btn-t">Reintentar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button><a class="enlace-suelto" href="#p1">Inicio</a></div>
+        </div>
+      </div>
+    </main>
+    <div data-incluir="pie"></div>
+  </div>
+  <div class="capas"></div>
+</template>
+
 <script>
 /* =========================================================================
    Boceto de pantallas (paso 8). Todo es demostración: en la web real los listados
@@ -2834,6 +3187,138 @@ function unicos(root,suf){
     if(e.tagName==='A'){const h=e.getAttribute('href');if(h&&h[0]==='#'&&ids.has(h.slice(1))) e.setAttribute('href','#'+h.slice(1)+suf);}
   });
 }
+/* ---------- 9-14. Pantallas públicas restantes (12-12-2026): datos y generadores ---------- */
+Object.assign(LISTAS,{'busq-reg':['r1','r6','r8'],'busq-bota':['a','d','e'],'busq-sala':['z1','z2'],'busq-esp':['esp','r7']});
+const REL='<span class="ejemplo">Relleno</span>';
+const DP=t=>`<span class="dato-pendiente">[${t}]</span>`;
+const acc=(t,h,d)=>`<li><a class="acceso acceso--enlace" href="${h}"><span class="acceso-t">${t}${d?`<span class="acceso-d">${d}</span>`:''}</span>${ico('flecha','acceso-flecha')}</a></li>`;
+/* Sugerencias del buscador (F6). De ejemplo: las mismas para cualquier texto; lo escrito, en negrita. */
+const SUG={populares:['botas multitacos','regalo 12 años','balón talla 4','espinilleras pequeñas'],paginas:['Botas de fútbol para niños y niñas','Botas por menos de 30 €','Botas sin cordones'],productos:['a','c'],guias:['Talla de botas','Tipos de tacos']};
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function resaltar(t,q){const i=q?t.toLowerCase().indexOf(q.toLowerCase()):-1;return i<0?esc(t):`${esc(t.slice(0,i))}<b class="sug-marca">${esc(t.slice(i,i+q.length))}</b>${esc(t.slice(i+q.length))}`;}
+function sugHTML(pre,q){
+  q=q.trim();let n=0;
+  const op=(html,dest,c='')=>`<li role="option" id="${pre}-o${n++}" class="sug-op ${c}" aria-selected="false" data-dest="${dest}">${html}</li>`;
+  const grupo=(id,t,items,c='')=>`<div role="group" aria-labelledby="${pre}-${id}"><p class="grupo-t" id="${pre}-${id}">${t}</p><ul class="sug-lista ${c}" role="presentation">${items}</ul></div>`;
+  if(q.length<2) return grupo('gp','Búsquedas populares',SUG.populares.map(t=>op(`<span>${EJ} ${t}</span>`,'los resultados de «'+t+'»')).join(''),'sug-lista--chips')
+    +grupo('ga','Accesos',op(`<span>Regalos de fútbol</span>${ico('flecha','icono')}`,'los regalos'));
+  return grupo('gpa','Páginas',SUG.paginas.map(t=>op(`<span>${resaltar(t,q)}</span>`,'el listado')).join(''))
+    +grupo('gpr','Productos',SUG.productos.map(k=>{const p=P[k];return op(`<span class="sug-prod">${huecoProd(p)}</span><span>${EJ} ${resaltar(p.n,q)}<span class="sug-precio">${p.p==='amazon'?'Precio: consúltalo en Amazon':'Desde 00,00 €'}</span></span>`,'la ficha');}).join(''))
+    +grupo('ggu','Guías',SUG.guias.map(t=>op(`<span>${resaltar(t,q)}</span>`,'la guía')).join(''))
+    +`<ul class="sug-lista" role="presentation">${op(`<span>Ver todos los resultados de «${esc(q)}»</span>${ico('flecha','icono')}`,'los resultados de «'+esc(q)+'»','sug-todos')}</ul>`;
+}
+/* Resultados (/buscar/?q=) por estado */
+const BUSQ={
+  normal:{q:'regalo 12 años',c:'1 página, 6 productos y 1 guía',dest:['Regalos de fútbol para niños de 11 y 12 años','Ideas por edad y presupuesto.','#p4'],prod:'busq-reg',guias:[['Talla de botas','Para acertar si regalas botas']]},
+  productos:{q:'bota multitacos',c:'5 productos y 1 guía',prod:'busq-bota',guias:[['Tipos de tacos','Qué suela para cada campo']]},
+  sinonimo:{q:'bambas',c:'1 página y 2 productos',linea:'También buscamos «zapatillas de fútbol sala», que es lo mismo.',dest:['Zapatillas de fútbol sala','Zapatillas para pista.','#pendiente'],prod:'busq-sala'},
+  correccion:{q:'espinileras',c:'2 productos',linea:'Mostramos resultados de «espinilleras». <a href="#p9">Buscar solo «espinileras»</a>',prod:'busq-esp'},
+  vacio:{q:'camiseta retro',h:'No encontramos «camiseta retro»',vacio:true},
+  cargando:{q:'regalo 12 años',cargando:true},
+  error:{q:'regalo 12 años',error:true}
+};
+function busqHTML(){
+  return Object.entries(BUSQ).map(([k,b])=>{
+    const migas=`<nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#p9" aria-current="page">Buscar</a></li></ol></nav>`;
+    const campo=`<form class="buscador busq-campo" role="search" onsubmit="return false">${i24('buscar')}<label class="sr" for="bq-${k}">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bq-${k}" type="search" value="${b.q}"></form>`;
+    const h1=`<h1 class="titulo-pag" id="bq-h-${k}" tabindex="-1">${b.h||`Resultados de «${b.q}»`}</h1>`;
+    const cont=b.c?`<p class="contador nota u-m0">${EJ} ${b.c}</p>`:'';
+    const linea=b.linea?`<p class="busq-linea">${b.linea}</p>`:'';
+    let cuerpo='';
+    if(b.dest){const [t,dd,h]=b.dest;
+      cuerpo+=`<section class="bloque bloque-negro dest dest-a" aria-labelledby="bq-da-${k}"><p class="grupo-t">Página destacada</p><h2 class="seccion-t" id="bq-da-${k}">${t}</h2><p class="u-m0 u-mt2 u-mb4">${dd}</p><a class="btn btn--primario" href="${h}"><span class="btn-t">Ver la página</span>${ico('flecha','btn-ico')}</a></section>`
+        +`<section class="bloque busq-sec dest dest-b" aria-labelledby="bq-db-${k}"><h2 class="grupo-t" id="bq-db-${k}">Página destacada</h2><ul class="accesos accesos--lista">${acc(t,h,dd)}</ul></section>`;}
+    if(b.prod) cuerpo+=`<section class="bloque busq-sec" aria-labelledby="bq-p-${k}"><h2 class="seccion-t" id="bq-p-${k}">Productos</h2>
+      <div class="herramientas"><div class="segmentado segmentado--ancho" role="group" aria-label="Filtrar y ordenar"><button class="btn btn--primario btn--compacto" type="button" data-abre="filtros" aria-haspopup="dialog"><span class="btn-t">Filtrar</span></button><button class="btn btn--secundario btn--filtro btn--compacto" type="button"><span class="btn-t">Ordenar</span></button></div></div>
+      <ul class="filas">${LISTAS[b.prod].map((x,i)=>fila(x,i)).join('')}</ul>
+      ${LISTAS[b.prod].length>2?`<div class="fila-acciones u-mt4"><button class="btn btn--secundario" type="button"><span class="btn-t">Ver más productos</span>${ico('abajo','btn-ico')}</button></div>`:''}</section>`;
+    if(b.guias&&b.guias.length) cuerpo+=`<section class="bloque busq-sec" aria-labelledby="bq-g-${k}"><h2 class="seccion-t" id="bq-g-${k}">Guías</h2><ul class="accesos accesos--lista">${b.guias.map(([t,d])=>acc(`${EJ} ${t}`,'#p6',d)).join('')}</ul></section>`;
+    if(b.vacio) cuerpo+=`<div class="bloque busq-vacio u-pt0"><p class="u-m0">Puede que aún no lo tengamos.</p><p class="nota">${EJ} Solo si hay una corrección: ¿Querías decir <a href="#p9">«camiseta de fútbol»</a>?</p>
+      <h2 class="seccion-t seccion-t--sm" id="bq-v-cat">Mira en</h2><ul class="accesos accesos--lista" aria-labelledby="bq-v-cat">${acc(`${EJ} Camisetas de fútbol`,'#pendiente')}${acc(`${EJ} Regalos para adolescentes`,'#p4')}${acc(`${EJ} Ropa de fútbol`,'#pendiente')}</ul>
+      <h2 class="seccion-t seccion-t--sm" id="bq-v-pop">Búsquedas populares</h2><ul class="chips" aria-labelledby="bq-v-pop">${SUG.populares.map(t=>`<li><a class="chip chip--secundario" href="#p9">${EJ} ${t}</a></li>`).join('')}</ul></div>`;
+    if(b.cargando) cuerpo+=`<div class="bloque busq-sec" aria-busy="true"><div class="esq esq-linea" style="width:40%"></div>${'<div class="esq-fila"><div class="esq esq-img"></div><div><div class="esq esq-linea"></div><div class="esq esq-linea esq-linea--corta"></div></div></div>'.repeat(3)}</div>`;
+    if(b.error) cuerpo+=`<div class="bloque busq-sec"><div class="estado-error"><p role="status">${i24('error')}<span>No hemos podido cargar los resultados. Inténtalo de nuevo.</span></p><button class="btn btn--secundario" type="button" data-reintentar><span class="btn-t">Reintentar</span>${ico('otra','btn-ico')}</button></div></div>`;
+    return `<div data-estados="${k}" data-busq-q="${b.q}"><div class="cabeza cabeza--compacta">${migas}${campo}${h1}${cont}${linea}</div>${cuerpo}</div>`;
+  }).join('');
+}
+/* Páginas legales: estructura sin redactar (Relleno) y datos del titular como huecos marcados */
+const RELP=`<p class="legal-relleno">${REL} Texto pendiente de redactar y de la revisión legal. Aquí irá el texto aprobado; este párrafo solo ocupa su sitio para ver la página con una longitud parecida a la real.</p>`;
+const TITULAR=`<dl class="datos"><dt>Titular</dt><dd>${DP('Titular')}</dd><dt>NIF</dt><dd>${DP('NIF')}</dd><dt>Dirección</dt><dd>${DP('Dirección')}</dd><dt>Correo de contacto</dt><dd>${DP('Correo de contacto')}</dd></dl>`;
+const CRED=[['101','Jugadora con camiseta azul y blanca y el balón','My Profit Tutor','https://unsplash.com/@myprofittutor','https://unsplash.com/photos/girl-in-blue-and-white-nike-soccer-jersey-shirt-rOYAYXHgEh4'],
+  ['102','Jugadora con camiseta roja y blanca corriendo en el campo','Alliance Football Club','https://unsplash.com/@alliancefc','https://unsplash.com/photos/woman-in-red-and-white-soccer-jersey-shirt-and-black-shorts-running-on-field-during-daytime-F-SN9vieh_Y'],
+  ['103','Jugador golpeando el balón en el campo','Alfonso Scarpa','https://unsplash.com/@lucidistortephoto','https://unsplash.com/photos/a-person-kicking-a-soccer-ball-on-a-field-wcNU1-OY-BA'],
+  ['120','Partido de fútbol en un campo de hierba','Lars Bo Nielsen','https://unsplash.com/@lbnielsen','https://unsplash.com/photos/group-of-people-playing-soccer-on-green-grass-field-during-daytime-zXn5qinCDKg'],
+  ['125','Jugadora con camiseta azul y blanca durante un partido','My Profit Tutor','https://unsplash.com/@myprofittutor','https://unsplash.com/photos/woman-in-blue-and-white-jersey-shirt-and-white-shorts-playing-soccer-during-daytime-BQY3OluTT5Q']];
+const ext=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}<span class="sr"> (se abre en otra pestaña)</span></a>`;
+const CREDITOS=`<p class="legal-relleno">${REL} Las fotos son de bancos de imágenes con licencia de uso libre (Unsplash, Pexels). Texto pendiente de la revisión legal.</p>
+  <div class="cred-a tabla-scroll" role="region" aria-labelledby="lg-cred-cap" tabindex="0"><table class="tabla creditos"><caption id="lg-cred-cap" class="sr">Créditos de las fotografías</caption><thead><tr><th scope="col">Foto</th><th scope="col">Autor</th><th scope="col">Web</th></tr></thead><tbody>
+  ${CRED.map(([n,d,a,pa,f])=>`<tr><th scope="row"><span class="cred-foto"><img class="cred-mini" src="fotos/unsplash-${n}.jpg" alt="" loading="lazy" decoding="async">${d}</span></th><td>${ext(pa,a)}</td><td>${ext(f,'Unsplash')}</td></tr>`).join('')}</tbody></table></div>
+  <ul class="cred-b cred-lista">${CRED.map(([n,d,a,pa,f])=>`<li><p>${d}</p><p class="nota u-m0">Autor: ${ext(pa,a)} · Web: ${ext(f,'Unsplash')}</p></li>`).join('')}</ul>`;
+const LEGAL={
+  normal:{h:'Aviso legal',m:'Aviso legal',secs:[['titular','Datos del titular',`<p class="legal-relleno">${REL} Datos que exige la LSSI (artículo 10). Se rellenan antes de publicar.</p>${TITULAR}`],['uso','Condiciones de uso',RELP+RELP],['afiliacion','Enlaces de afiliación',RELP+`<p><a href="#pendiente">Cómo nos financiamos (afiliación)</a></p>`],['camisetas','Camisetas de club y de selección',RELP+`<p><a href="#pendiente">Autenticidad de camisetas</a></p>`],['propiedad','Propiedad intelectual',RELP],['creditos','Créditos de las fotografías',CREDITOS]]},
+  privacidad:{h:'Política de privacidad',m:'Privacidad',secs:[['responsable','Responsable',TITULAR],['datos','Qué datos tratamos y para qué',RELP+RELP],['newsletter','Newsletter',RELP],['derechos','Tus derechos',RELP+`<p>Escríbenos a ${DP('Correo de contacto')}.</p>`],['plazos','Cuánto tiempo los guardamos',RELP]]},
+  cookies:{h:'Política de cookies',m:'Cookies',secs:[['que','Qué son las cookies',RELP],['usamos','Cookies que usamos',`<div class="tabla-scroll" role="region" aria-labelledby="lg-ck-cap" tabindex="0"><table class="tabla"><caption id="lg-ck-cap">Cookies de esta web <span class="ejemplo">Relleno</span></caption><thead><tr><th scope="col">Cookie</th><th scope="col">Para qué</th><th scope="col">Duración</th><th scope="col">De quién</th></tr></thead><tbody>
+      <tr><th scope="row">consent</th><td>Guardar tu elección sobre las cookies</td><td>${DP('Duración')}</td><td>Nuestra</td></tr>
+      <tr><th scope="row">_ga, _ga_…</th><td>Analítica, solo si la aceptas</td><td>${DP('Duración')}</td><td>Google Analytics</td></tr></tbody></table></div><p class="nota">Lista por confirmar en la revisión legal.</p>`],
+    ['cambiar','Cómo cambiar tu elección',`<p class="legal-relleno">${REL} Puedes cambiarla cuando quieras.</p><p><button class="btn btn--secundario" type="button" data-abre="cookies" aria-haspopup="dialog"><span class="btn-t">Configurar cookies</span>${ico('ajustes','btn-ico')}</button></p>`]]}
+};
+function legalHTML(){
+  const otros=[['normal','Aviso legal'],['privacidad','Privacidad'],['cookies','Cookies']];
+  return Object.entries(LEGAL).map(([k,L])=>{
+    const ind=L.secs.map(([id,t])=>`<li><a href="#lg-${k}-${id}">${t}</a></li>`).join('');
+    return `<div data-estados="${k}"><div class="cabeza cabeza--compacta"><nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li><a href="#p11" aria-current="page">${L.m}</a></li></ol></nav></div>
+    <div class="bloque u-pt0 legal-cols">
+      <aside class="legal-lado" aria-label="Índice y textos legales">
+        <nav aria-labelledby="lg-${k}-ia"><p class="grupo-t" id="lg-${k}-ia">En esta página</p><ul class="lista-enlaces">${ind}</ul></nav>
+        <nav aria-labelledby="lg-${k}-ot"><p class="grupo-t" id="lg-${k}-ot">Textos legales</p><ul class="lista-enlaces">${otros.map(([o,t])=>`<li><a href="#p11"${o===k?' aria-current="page"':''}>${t}</a></li>`).join('')}<li><a href="#pendiente">Afiliación</a></li><li><a href="#pendiente">Autenticidad de camisetas</a></li></ul></nav>
+      </aside>
+      <article class="legal medida">
+        <h1 class="titulo-pag">${L.h}</h1>
+        <p class="firma">Actualizado el ${DP('Fecha')}</p>
+        <nav class="legal-indice-arriba" aria-label="En esta página"><details class="desplegable"><summary>En esta página</summary><ol class="desplegable-cuerpo u-m0 lista-sangria">${ind}</ol></details></nav>
+        ${L.secs.map(([id,t,h])=>`<h2 class="seccion-t" id="lg-${k}-${id}">${t}</h2>${h}`).join('')}
+      </article>
+    </div></div>`;
+  }).join('');
+}
+/* Banner de cookies, newsletter e invitación */
+const cookiesBanner=v=>`<section class="capa-inferior cookies visible${v==='B'?' cookies--caja':''}" aria-labelledby="ck-b-t" data-cookies-banner>
+  <h2 class="cookies-t" id="ck-b-t">Cookies</h2>
+  <p class="cookies-txt u-m0">${EJ} Usamos cookies de analítica para saber qué páginas sirven y mejorarlas. Solo si las aceptas. <a href="#p11">Política de cookies</a></p>
+  <div class="cookies-acc"><div class="segmentado segmentado--ancho" role="group" aria-label="Cookies de analítica"><button class="btn btn--secundario btn--m" type="button" data-ck="rechazar"><span class="btn-t">Rechazar</span></button><button class="btn btn--secundario btn--m" type="button" data-ck="aceptar"><span class="btn-t">Aceptar</span></button></div><button class="enlace-accion" type="button" data-abre="cookies" aria-haspopup="dialog">Configurar</button></div>
+</section>`;
+function newsForm(pre,enDrawer){
+  return `<form class="news-form" novalidate data-news-form>
+    <div class="campo"><label for="${pre}-mail">Tu correo electrónico</label><input id="${pre}-mail" type="email" name="email" autocomplete="email" aria-describedby="${pre}-err"${enDrawer?' data-foco-inicial':''}><p class="campo-error" id="${pre}-err"></p></div>
+    <fieldset class="filtro"><legend>Lo que más te interesa <span class="u-peso-normal">(opcional)</span></legend><div class="tallas">${['Familia','Regalos','Ofertas'].map(t=>`<label class="talla"><input type="radio" name="${pre}-int" value="${t}"><span>${t}</span></label>`).join('')}</div></fieldset>
+    <div><label class="casilla news-consent"><input type="checkbox" id="${pre}-ok" aria-describedby="${pre}-ok-err"> <span>${EJ} Quiero recibir la newsletter. Me puedo dar de baja en cada correo.</span></label><p class="campo-error" id="${pre}-ok-err"></p></div>
+    <p class="nota u-m0">Para apuntarte tienes que tener 14 años o más. <a href="#p11">Privacidad</a></p>
+    <div><button class="btn btn--primario" type="submit" data-news-enviar><span class="btn-t">Apuntarme</span>${ico('enviar','btn-ico')}</button></div>
+    <div data-news-alerta role="alert"></div>
+    <p class="mensaje-estado u-m0" role="status" data-news-ok></p>
+  </form>`;
+}
+const newsBloque=v=>`<section class="bloque news ${v==='A'?'bloque-negro news--negro':'news--blanco'}" aria-labelledby="nw-t" data-news-bloque>
+  <div><h2 class="seccion-t" id="nw-t">Newsletter</h2><p class="u-m0 u-mt2">${EJ} Te avisamos al empezar la temporada y antes de Navidad, con ideas por edad.</p></div>
+  ${newsForm('nw',false)}
+</section>`;
+const invitacion=`<section class="capa-inferior invita visible" aria-labelledby="inv-t" data-invita>
+  <p class="invita-t" id="inv-t">${EJ} Te avisamos de las mejores ideas antes de Navidad.</p>
+  <button class="btn btn--primario btn--compacto" type="button" data-abre="newsletter" aria-haspopup="dialog"><span class="btn-t">Apuntarme</span></button>
+  <button class="boton-icono" type="button" aria-label="Cerrar la invitación" data-invita-cerrar>${ico('x')}</button>
+</section>`;
+const newsDrawer=`<div class="drawer" role="dialog" aria-modal="true" aria-labelledby="nwd-t" data-capa="newsletter" hidden>
+  <div class="drawer-cab"><h2 class="drawer-t" id="nwd-t" tabindex="-1">Newsletter</h2><button class="boton-icono boton-cerrar" type="button" aria-label="Cerrar" data-cierra>${ico('x')}</button></div>
+  <div class="drawer-cuerpo"><p class="u-m0">${EJ} Te avisamos de las mejores ideas antes de Navidad.</p>${newsForm('nwd',true)}</div>
+</div>`;
+/* Se llama al montar cada marco (antes de dar ids únicos) */
+function extrasMarco(frag,d){
+  frag.querySelectorAll('[data-gen="x-busq"]').forEach(ph=>{const t=document.createElement('template');t.innerHTML=busqHTML();ph.replaceWith(t.content);});
+  frag.querySelectorAll('[data-gen="x-legal"]').forEach(ph=>{const t=document.createElement('template');t.innerHTML=legalHTML();ph.replaceWith(t.content);});
+  if(d.dataset.news){const pie=frag.querySelector('.pie');pie.insertAdjacentHTML('beforebegin',newsBloque(d.dataset.news));}
+  if(d.dataset.cookies){const t=document.createElement('template');t.innerHTML=cookiesBanner(d.dataset.cookies);frag.prepend(t.content);}
+  if(d.dataset.demo==='invitacion'){const t=document.createElement('template');t.innerHTML=invitacion;frag.prepend(t.content);frag.querySelector('.capas').insertAdjacentHTML('beforeend',newsDrawer);}
+}
 document.querySelectorAll('.dispositivo[data-pantalla]').forEach((d,n)=>{
   const frag=document.getElementById('tpl-'+d.dataset.pantalla).content.cloneNode(true);
   frag.querySelectorAll('[data-incluir]').forEach(ph=>{
@@ -2849,6 +3334,7 @@ document.querySelectorAll('.dispositivo[data-pantalla]').forEach((d,n)=>{
     nav.insertAdjacentHTML('afterend',navMega(d.dataset.mega,'Botas'));nav.remove();
     frag.querySelector('[data-capa="menu"] .drawer-cuerpo').innerHTML=`<nav aria-label="Principal (menú)">${menuMega(d.dataset.mega)}</nav>`;
   }
+  extrasMarco(frag,d);
   frag.querySelectorAll('[data-gen]').forEach(ph=>{
     const [tipo,clave]=ph.dataset.gen.split(':');
     if(tipo==='nav'){const t=document.createElement('template');t.innerHTML=NAV_GEN[clave]();ph.replaceWith(t.content);return;}
@@ -3343,6 +3829,89 @@ document.querySelectorAll('.dispositivo[data-demo]').forEach(d=>{
     const a=d.querySelector('[data-acordeon][aria-controls^="ma-botas"]');if(a){a.setAttribute('aria-expanded','true');controlado(a).hidden=false;}
   }
 });
+
+/* ---------- 9-14. Pantallas públicas restantes: comportamiento ---------- */
+function avisoMarco(d,txt,ms=3500){const t=d.querySelector('[data-aviso-enlace]');t.textContent=txt;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>{t.hidden=true;t.textContent='';},ms);}
+/* Buscador: combobox (ARIA 1.2) con lista agrupada; flechas, Intro y Escape; espera 300 ms al escribir */
+const lbDe=inp=>inp.closest('.dispositivo').querySelector('#'+CSS.escape(inp.getAttribute('aria-controls')));
+function sugPintar(inp){
+  const lb=lbDe(inp);lb.innerHTML=sugHTML(lb.id,inp.value);inp.removeAttribute('aria-activedescendant');
+  const st=lb.parentElement.querySelector('[data-sug-estado]'),n=lb.querySelectorAll('[role="option"]').length;
+  if(st) st.textContent=inp.value.trim().length<2?'':`${n} sugerencias. Usa las flechas para elegir.`;
+}
+function sugAbrir(inp){const lb=lbDe(inp);sugPintar(inp);lb.hidden=false;inp.setAttribute('aria-expanded','true');}
+function sugCerrar(inp){if(inp.dataset.combo!=='desplegable') return;const lb=lbDe(inp);lb.hidden=true;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant');}
+function sugIr(inp,op){const d=inp.closest('.dispositivo');avisoMarco(d,`Enlace de ejemplo: en la web abriría ${op?op.dataset.dest:'los resultados de «'+inp.value.trim()+'»'}.`,2500);}
+document.addEventListener('input',e=>{const inp=e.target.closest&&e.target.closest('[data-combo]');if(!inp) return;clearTimeout(inp._t);inp._t=setTimeout(()=>{if(inp.dataset.combo==='desplegable') sugAbrir(inp); else sugPintar(inp);},300);});
+document.addEventListener('focusin',e=>{const inp=e.target.closest&&e.target.closest('[data-combo="desplegable"]');if(inp&&inp.offsetParent) sugAbrir(inp);});
+document.addEventListener('focusout',e=>{const inp=e.target.closest&&e.target.closest('[data-combo="desplegable"]');if(inp&&!(e.relatedTarget&&inp.form.contains(e.relatedTarget))) sugCerrar(inp);});
+document.addEventListener('keydown',e=>{
+  const inp=e.target.closest&&e.target.closest('[data-combo]');if(!inp) return;
+  const lb=lbDe(inp),ops=[...lb.querySelectorAll('[role="option"]')],act=lb.querySelector('[aria-selected="true"]');
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();if(lb.hidden) sugAbrir(inp);
+    const os=[...lb.querySelectorAll('[role="option"]')];if(!os.length) return;
+    let i=os.indexOf(lb.querySelector('[aria-selected="true"]'));i=e.key==='ArrowDown'?(i+1)%os.length:(i<=0?os.length-1:i-1);
+    os.forEach((o,j)=>o.setAttribute('aria-selected',String(j===i)));inp.setAttribute('aria-activedescendant',os[i].id);os[i].scrollIntoView({block:'nearest'});
+  } else if(e.key==='Enter'){e.preventDefault();if(act||inp.value.trim()) sugIr(inp,act);}
+  else if(e.key==='Escape'&&inp.dataset.combo==='desplegable'&&!lb.hidden){e.preventDefault();e.stopPropagation();sugCerrar(inp);}
+},true);
+document.addEventListener('mousedown',e=>{const op=e.target.closest&&e.target.closest('.sug [role="option"]');if(!op) return;e.preventDefault();const inp=op.closest('form').querySelector('[data-combo]');sugIr(inp,op);});
+document.querySelectorAll('[data-combo="fijo"]').forEach(sugPintar);
+
+/* Banner y panel de cookies: al elegir, el banner se va y el foco pasa al logo (inicio de la página) */
+function ckAjustar(d){const b=d.querySelector('[data-cookies-banner]:not([hidden])'),pan=d.querySelector('.pantalla');
+  if(b){pan.style.setProperty('--alto-capa-inferior',b.offsetHeight+'px');pan.classList.add('con-capa');} else {pan.classList.remove('con-capa');}}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ck]');if(!b) return;
+  const d=b.closest('.dispositivo'),panel=d.querySelector('[data-capa="cookies"]'),cas=panel.querySelector('[data-ck-analitica]');
+  const acc=b.dataset.ck,ok=acc==='aceptar'||(acc==='guardar'&&cas.checked);cas.checked=ok;
+  const ban=d.querySelector('[data-cookies-banner]');if(ban) ban.hidden=true;
+  if(panel.classList.contains('abierto')) cerrar(panel,{sinFoco:true});
+  ckAjustar(d);d.querySelector('.pantalla .logo').focus({preventScroll:true});
+  avisoMarco(d,`Guardado: ${ok?'aceptas':'no aceptas'} las cookies de analítica. Puedes cambiarlo en «Configurar cookies», al pie.`);
+});
+/* Newsletter: validación al salir del campo y al enviar; "Enviando…"; confirmación o error del servidor */
+const reMail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+function newsError(inp,msg){const p=inp.closest('form').querySelector('#'+CSS.escape(inp.getAttribute('aria-describedby')));
+  if(msg){inp.setAttribute('aria-invalid','true');p.innerHTML=`${i24('error')}<span>${msg}</span>`;} else {inp.removeAttribute('aria-invalid');p.textContent='';}}
+document.addEventListener('focusout',e=>{const i=e.target.closest&&e.target.closest('[data-news-form] input[type=email]');if(!i) return;
+  if(i.value.trim()&&!reMail.test(i.value.trim())) newsError(i,'Escribe un correo válido, por ejemplo nombre@correo.com.'); else if(reMail.test(i.value.trim())) newsError(i,'');});
+document.addEventListener('submit',e=>{
+  const f=e.target.closest('[data-news-form]');if(!f) return;e.preventDefault();
+  const m=f.querySelector('input[type=email]'),c=f.querySelector('input[type=checkbox]'),btn=f.querySelector('[data-news-enviar]'),al=f.querySelector('[data-news-alerta]'),ok=f.querySelector('[data-news-ok]');
+  if(btn.getAttribute('aria-disabled')==='true') return;
+  al.textContent='';al.className='';
+  const v=m.value.trim();newsError(m,v?(reMail.test(v)?'':'Escribe un correo válido, por ejemplo nombre@correo.com.'):'Escribe tu correo para apuntarte.');
+  newsError(c,c.checked?'':'Marca la casilla para apuntarte.');
+  const mal=f.querySelector('[aria-invalid="true"]');if(mal){mal.focus({preventScroll:false});return;}
+  const t=btn.querySelector('.btn-t');btn.setAttribute('aria-disabled','true');t.textContent='Enviando…';ok.textContent='Enviando…';
+  setTimeout(()=>{btn.removeAttribute('aria-disabled');t.textContent='Apuntarme';ok.textContent='';
+    if(/error/i.test(v)){al.className='estado-error';al.innerHTML=`<p>${i24('error')}<span>No hemos podido apuntarte. Inténtalo de nuevo.</span></p>`;return;}
+    f.classList.add('news-hecho');ok.innerHTML=`<strong>Revisa tu correo para confirmar.</strong> Te hemos enviado un enlace a ${esc(v)}. Hasta que lo pulses no te apuntamos.`;ok.setAttribute('tabindex','-1');ok.focus({preventScroll:true});
+  },900);
+});
+document.addEventListener('click',e=>{const x=e.target.closest('[data-invita-cerrar]');if(!x) return;const d=x.closest('.dispositivo');x.closest('[data-invita]').hidden=true;d.querySelector('.pantalla .logo').focus({preventScroll:true});avisoMarco(d,'Cerrada: no volverá a salir en 30 días.');});
+
+/* Resultados: el campo de la cabecera (escritorio) lleva lo buscado; estado inicial de las demostraciones */
+document.querySelectorAll('.dispositivo[data-pantalla="busqueda"]').forEach(d=>{
+  const poner=est=>{if(d.dataset.demo) return;const c=d.querySelector('[data-estados="'+est+'"][data-busq-q]'),i=d.querySelector('.buscador-escritorio input');if(c&&i) i.value=c.dataset.busqQ;};
+  d.addEventListener('estado',e=>poner(e.detail));poner('normal');
+});
+document.querySelectorAll('.dispositivo[data-demo]').forEach(d=>{
+  const demo=d.dataset.demo,pan=d.querySelector('.pantalla');
+  if(demo==='buscar'){
+    const q=d.dataset.busq||'';
+    if(d.dataset.tipo==='movil'){const c=d.querySelector('[data-capa="buscar"]');mostrarCapa(c);const i=c.querySelector('[data-combo]');i.value=q;sugPintar(i);}
+    else {const i=d.querySelector('.buscador-escritorio input');i.value=q;sugAbrir(i);}
+  }
+  if(demo==='creditos') requestAnimationFrame(()=>{const h=d.querySelector('[id^="lg-normal-creditos"]');pan.scrollTop=h.getBoundingClientRect().top-pan.getBoundingClientRect().top+pan.scrollTop-16;});
+  if(demo==='news') requestAnimationFrame(()=>{const b=d.querySelector('[data-news-bloque]');pan.scrollTop=b.getBoundingClientRect().top-pan.getBoundingClientRect().top+pan.scrollTop-(d.dataset.tipo==='movil'?16:120);});
+  if(demo==='cookies-panel') mostrarCapa(d.querySelector('[data-capa="cookies"]'));
+});
+document.querySelectorAll('.dispositivo[data-cookies]').forEach(ckAjustar);
+document.querySelectorAll('.dispositivo[data-demo="invitacion"]').forEach(d=>{const b=d.querySelector('[data-invita]'),pan=d.querySelector('.pantalla');pan.style.setProperty('--alto-capa-inferior',b.offsetHeight+'px');pan.classList.add('con-capa');});
+Object.assign(DESTINO,{p9:'los resultados de búsqueda',p11:'las páginas legales',p12:'la página 404'});
 
 /* ---------- Controles del documento ---------- */
 const nombres=['Cortita y al pie','CyP','Nombre de marca bastante más largo de prueba'];let iMarca=0;
