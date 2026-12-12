@@ -64,9 +64,10 @@ export async function SiteFooter({ columns }: { columns: NavigationData['footerC
         {amazonDisclosure && <p className="mt-4 mb-0 text-xs text-text-meta">{amazonDisclosure}</p>}
         <p className="mt-6 mb-0 text-xs text-text-meta">
           {brandSignature} ·{' '}
-          {/* El banner de cookies propio (ARCHITECTURE.md §4.6) aún no existe: el botón no hace nada todavía. */}
+          {/* Abre el panel "Configurar cookies" (script del consentimiento, por delegación; §4.6). */}
           <button
             type="button"
+            aria-haspopup="dialog"
             className="font-light text-text-on-dark link-underline"
             data-cookie-settings
             data-track-id="footer-cookie-settings"

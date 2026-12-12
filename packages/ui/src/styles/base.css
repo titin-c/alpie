@@ -9,6 +9,9 @@
 /* Bloques oscuros seguidos (usuario, 08-12-2026, PENDIENTES §18.4; 06 §8.1, regla 2): un bloque negro
    o con foto (data-dark-section: BloqueDestacado, héroe, pie) que va justo después de otro se pega a él,
    sin aire blanco. También el pie cuando el último bloque de la página es oscuro. */
+/* Sin elección de cookies (clase que pone el script del consentimiento en <html>; ronda 7). */
+@custom-variant consent-pending (&:where(.consent-pending *));
+
 @custom-variant after-dark {
   &:where([data-dark-section] + *) {
     @slot;
@@ -94,6 +97,10 @@
   /* Avisos sobre negro (opción C, 08-12-2026): los dos naranjas pasan al vivo #FF6A13 (6,6:1). */
   --color-alert-icon: var(--color-alert-on-dark);
   --color-alert-text: var(--color-alert-on-dark);
+  /* Errores sobre negro (ronda 7): el rojo #B42318 no llega a 3:1 sobre #111111 (2,9:1); se usa la
+     regla de avisos sobre negro (naranja #FF6A13, 6,6:1; el texto del mensaje en blanco). */
+  --color-error: var(--color-alert-on-dark);
+  --color-error-subtle: var(--color-transparent);
 }
 /* Contexto claro dentro de uno oscuro (ronda 5): el panel del megamenú cuelga de la cabecera
    transparente de la portada, pero es blanco. Devuelve los tokens a su valor de :root. */
@@ -111,6 +118,8 @@
   --color-border-control: --theme(--color-border-control inline);
   --color-alert-icon: --theme(--color-alert-icon inline);
   --color-alert-text: --theme(--color-alert-text inline);
+  --color-error: --theme(--color-error inline);
+  --color-error-subtle: --theme(--color-error-subtle inline);
 }
 /* Sobre foto, solo blanco (§2.3). */
 @utility photo-context {
@@ -189,6 +198,14 @@
 @layer base {
   body:has([data-bottom-layer]) {
     padding-bottom: var(--bottom-layer-height);
+  }
+  /* Banner de cookies visible (ronda 7): una sola capa inferior (cookies > bandeja de comparar) y la
+     página reserva su alto abajo (lo mide el script del consentimiento). */
+  html.consent-pending body {
+    padding-bottom: var(--consent-layer-height, 0px);
+  }
+  html.consent-pending [data-bottom-layer] {
+    display: none;
   }
   /* Comparador (08-ui, 2.4.11 Foco no tapado): la fila de nombres queda fija arriba al desplazar;
      al llevar el foco a una celda, el navegador deja ese alto libre arriba. */

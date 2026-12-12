@@ -147,6 +147,8 @@
   --spacing-row-image-lg: 140px;
   --spacing-aside: 240px; /* columna de subcategorías del listado en escritorio (08-ui 2 A) */
   --spacing-compare-col: 280px; /* columna del comparador en escritorio (08-ui, ancho-col-comparar) */
+  --spacing-search-dropdown: 420px; /* lista de sugerencias del buscador en escritorio (08-ui §9 a) */
+  --spacing-dropdown: min(480px, 70vh); /* alto máximo de una lista desplegable (sugerencias) */
   --spacing-button-min: 240px; /* ancho mínimo del botón que es la acción del bloque (escritorio) */
   --spacing-hero: 560px; /* Héroe de portada con cabecera transparente, móvil (boceto, ronda 8) */
   --spacing-hero-lg: 680px; /* ídem en escritorio */
