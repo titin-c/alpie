@@ -615,16 +615,23 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       ofertas de ejemplo siguen sin enlace (botones desactivados). Origen: paso 11.
 - [x] ~~Pantalla del comparador (`/comparar/?ids=`)~~: diseñada por ui-agent (07-12-2026), pantalla 7 del
       boceto y sección "Comparador" de 08-ui.md. Origen: ronda 2, pregunta 3 de 11-dev.md.
-- [ ] dev-agent: programar el comparador según la pantalla 7 del boceto y quitar "El comparador estará
-      disponible muy pronto" de la bandeja; `scroll-padding-top` igual al alto de la fila de nombres fija.
-      Origen: 08-ui "Comparador" (07-12-2026).
-- [ ] Datos: marcar como comparables (`comparable = true`) los atributos de botas `audience`, `surface` y
-      `closure`; hoy la tabla saldría sin filas. Origen: 08-ui "Comparador".
-- [ ] design-system-agent: dar de alta en 06 la tabla del comparador, el ancho de columna de 280 px y el
-      icono "plus". Origen: 08-ui "Comparador".
+- [x] ~~dev-agent: programar el comparador según la pantalla 7 del boceto y quitar "El comparador estará
+      disponible muy pronto" de la bandeja; `scroll-padding-top` igual al alto de la fila de nombres fija.~~
+      Hecho en la ronda 5 de 11-dev.md (12-12-2026). Origen: 08-ui "Comparador" (07-12-2026).
+- [x] ~~Datos: marcar como comparables (`comparable = true`) los atributos de botas `audience`, `surface` y
+      `closure`~~: hecho en `supabase/seed.sql` (ronda 5). Origen: 08-ui "Comparador".
+- [x] ~~design-system-agent: dar de alta en 06 la tabla del comparador, el ancho de columna de 280 px y el
+      icono "plus"~~: alta en 06 §7.6 (ronda 5). Origen: 08-ui "Comparador".
+- [ ] Comparador: filas de atributos en el `sort_order` del seed (Para quién, Tipo de campo, Cierre); el
+      boceto las pone como Tipo de campo, Cierre, Para quién. Confirmar con el usuario (pregunta de la
+      ronda 5) y, si se cambia, tocar el `sort_order` (afecta también al orden de los filtros). Origen:
+      ronda 5 de 11-dev.md.
+- [ ] Comparador con la fuente Supabase: `getComparePage` sin programar (como el resto de la fuente
+      real). Origen: ronda 5 de 11-dev.md.
 - [x] ~~Usuario: preguntas 1 a 3 del comparador~~: respondidas (08-12-2026): 1 A, 2 A, 3 A (08-ui). Origen: ui-agent.
-- [ ] Comparador sin ningún producto válido (enlace roto): sin diseñar; provisional, el estado de error
-      con enlace a la portada. Origen: 08-ui "Comparador".
+- [ ] Comparador sin ningún producto válido (enlace roto): sin diseñar; provisional (programado en la
+      ronda 5), título "Comparar", "No hemos podido cargar la comparación." y enlace a Inicio. Diseño
+      definitivo: ui-agent. Origen: 08-ui "Comparador".
 - [x] ~~Paginación rastreable del listado~~ (ronda 3, 07-12-2026): `/{categoria}/pagina/{n}/` estática,
       canonical a sí misma, title " – página N", enlaces "Página 1 · Página 2", 308 de la página 1 y 404
       fuera de rango; `pagina` reservado en `reserved_slugs`. Origen: ronda 2, pregunta 1 de 11-dev.md.
@@ -706,7 +713,8 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       cambios) y 4 B (migas completas para lectores de pantalla, aplicado). Origen: paso 12.
 - [x] ~~Retomar (pausado el 08-12-2026): avisos opción C en el código y en 06; paginación con "…" y textos
       de la categoría solo en la página 1~~: hechos en la ronda 4 (12-12-2026; el boceto lo hace ui-agent).
-- [ ] Después de la ronda 4: programar el comparador y el paso 13 (seguridad). Origen: usuario, 08-12-2026.
+- [ ] Después de la ronda 4: ~~programar el comparador~~ (hecho en la ronda 5) y el paso 13 (seguridad).
+      Origen: usuario, 08-12-2026.
 - [ ] testing: las pruebas e2e solo corren sobre la web compilada; un fallo que solo sale en `next dev`
       (p. ej. `t.raw` con mensajes precompilados, visto por el usuario el 08-12-2026 y ya arreglado) no
       se detecta. Añadir a la CI una pasada rápida en modo desarrollo por las páginas principales
@@ -715,14 +723,15 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 ## 18. Revisión del usuario de la web en local (08-12-2026) — para el viernes
 
 El usuario pidió no hacer nada de esto hasta el viernes. Sus palabras, resumidas por punto:
-- [ ] 1. SEO: revisar la portada y darle una palabra clave principal propia que no sea de ninguna otra
+- [x] 1. ~~SEO: revisar la portada~~ (hecho en la ronda 5: principal "tiendas de fútbol online", 03 §14.4-14.8).
+      Queda revisar con la misma regla el resto de páginas (03 §14.9 y abajo, "Del 03 §14.11"). Texto original: revisar la portada y darle una palabra clave principal propia que no sea de ninguna otra
       página ni categoría, aplicada en H1, H2, H3, alts, textos, FAQ, schema, meta title y description
       (regla ya en CLAUDE.md y seo-agent). Revisar con la misma regla el resto de páginas.
-- [ ] 2. Listados (p. ej. botas): aside con subcategorías ("¿cómo vas a botas de mujer o de niño desde
+- [x] 2. (Hecho en la ronda 5: columna de subcategorías 2 A y dos columnas 3 C.) Listados (p. ej. botas): aside con subcategorías ("¿cómo vas a botas de mujer o de niño desde
       ahí si no hay navegación?"); en escritorio sobra espacio a la derecha: ¿dos columnas? (necesitan
       diseño: ui-agent). ~~Imágenes más grandes y filas más separadas; "Comparar" como icono bajo el
       corazón, siempre visible~~: hecho en la ronda 4 de 11-dev.md (12-12-2026).
-- [ ] 3. Portada: buscador a la derecha. ~~Créditos de las fotos: ¿pueden ir en los textos legales en vez
+- [ ] 3. ~~Portada: buscador a la derecha.~~ (Hecho en la ronda 5, 4 A.) ~~Créditos de las fotos: ¿pueden ir en los textos legales en vez
       de sobre la foto?~~ Sí: Unsplash y Pexels no exigen atribución (solo la API de Unsplash, que no
       usamos). Usuario, 12-12-2026: opción A, anexo en los textos legales; quitado de las fotos.
       Queda: al crear las páginas legales, sección "Créditos de las fotografías" (foto, autor y web)
@@ -747,13 +756,41 @@ El usuario pidió no hacer nada de esto hasta el viernes. Sus palabras, resumida
       12-12-2026 (PENDIENTES §18.5). Recordatorio automático: si se publican ofertas reales de Amazon
       con la bandera apagada, falla la compilación (`scripts/check-amazon-disclosure.mjs`, antes de
       `next build` y en la CI) y el servidor de la web escribe un error que nombra el ajuste.
-- [ ] 6. Cabecera: las categorías del menú (las de SEO) con megamenú: imagen de la categoría y
+- [x] 6. (Hecho en la ronda 5: megamenú con foto 1 A y menú por niveles en el móvil; faltan fotos, abajo.) Cabecera: las categorías del menú (las de SEO) con megamenú: imagen de la categoría y
       subcategorías de productos ordenadas por tipos ("veo complicada la navegación tal cual está").
 - [x] ~~7. Limpiar el comparador desde la bandeja (drawer inferior).~~ Ronda 4: "Quitar todos" con Deshacer.
 - [x] ~~8. Botones de filtros aplicados más pequeños que los botones de Filtrar: respetar siempre la
       escala de importancia (si los de arriba son S, los de debajo XS o XXS). Regla general.~~ Ronda 4:
       chips S (32 px) bajo Filtrar/Ordenar M (40 px); regla 13 de 06 §8.1.
 Origen: usuario, 08-12-2026, tras ver la web en local.
+- [ ] Ronda 5 (12-12-2026), del 03 §14.11 (seo-agent; el punto 3, aplicar 14.4-14.8, ya está hecho):
+      (a) revisar la SERP de "tiendas de fútbol online" y "tienda de fútbol" en Google España: si la primera
+      página es solo mapa local o solo tiendas grandes, confirmar o cambiar la principal de la portada;
+      (b) a los 3 meses de publicar, Search Console: de qué búsquedas vienen las impresiones de la portada;
+      si predominan las locales o las de marca, replantear la principal; (c) corregir los H1 y titles de
+      03 §14.9 en la sección 3 (y en el código cuando existan esas páginas), una vez validada la lista;
+      (d) valorar como secundarias "tiendas/tienda de botas de futbol" para `/botas-de-futbol/`, "tienda de
+      camisetas de futbol" para `/camisetas-de-futbol/` y "accesorios de futbol" para `/ropa-de-futbol/`,
+      para que nunca acaben en la portada; (e) dejar una sola fila de `/botas-de-futbol/ofertas/` en la
+      sección 3 de 03 (hoy en 3.1.1 y 3.2); (f) cambiar " | ALPIE" por la marca configurada en los
+      ejemplos de title de 03 §3 y §7.4. Origen: 03 §14.11, 12-12-2026.
+- [ ] Ronda 5, de 08-ui "Navegación y listado" (Para PENDIENTES): (a) seo-agent: confirmar las etiquetas
+      cortas del menú y de la columna (p. ej. "Mujer" por "Botas de fútbol de mujer") y qué páginas de
+      prioridad 2 se enlazan al lanzar (hoy solo se enlazan las P1); (b) fotos de categoría: solo hay foto
+      de banco para Botas y Regalos; faltan Fútbol sala, Balones, Guantes, Espinilleras, Camisetas y
+      Entrenador y árbitro (Unsplash/Pexels, de acción, sin marcas, con su página de origen comprobada y
+      su línea en `credits.json`). En la ronda 5 no se pudieron buscar: la consulta a unsplash.com y
+      pexels.com quedó bloqueada en el entorno de trabajo, así que salen con el hueco "Foto prevista";
+      (c) boceto: llevar las variantes elegidas (1 A, 2 A, 3 C, 4 A) a las pantallas 1, 2 y 7 de
+      `08-ui-pantallas.html` y quitar las descartadas de la sección 8 (ui-agent; no hecho en la ronda 5).
+      El alta en 06 ya está hecha (§7.6) y el comentario antiguo del CSS del boceto ("13. Avisos… el resto
+      de avisos, en negro") ya está corregido. Origen: 08-ui, 12-12-2026.
+- [ ] Ronda 5: la portada mantiene el texto de "Cómo comparamos las tiendas de fútbol online" marcado como
+      ejemplo (`textIsExample`) hasta que el equipo lo apruebe; `Organization.description` queda vacía
+      hasta que el usuario elija texto (la propuesta de 03 dice "material de fútbol", que la regla de una
+      principal por URL deja fuera de la portada). Preguntas de la ronda 5. Origen: 11-dev.md, ronda 5.
+- [ ] Ronda 5: dejar de usar o borrar la rama `wip/ronda5-comparador` del repositorio (copia de
+      seguridad del trabajo a medias; ya está todo en main y el entorno no dejó borrarla). Origen: ronda 5.
 - [ ] Ronda 4 (12-12-2026), aplazado: (a) las páginas `/aviso-legal/`, `/privacidad/` y `/cookies/`
       que enlaza el pie dan 404 hasta que existan (ya en §16, "Páginas enlazadas que aún no existen");
       (b) el enlace "Aviso legal y privacidad" de la columna "Sobre nosotros" (datos de ejemplo) repite

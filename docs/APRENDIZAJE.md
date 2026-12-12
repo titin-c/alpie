@@ -36,6 +36,15 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
 - Borrar ramas remotas desde la sesión falla (403 de la API, conexión cortada): pedir al usuario que
   la borre en GitHub (Branches, papelera). Pendiente: `wip/avisos-opcion-c`.
 
+- Caché de datos (`unstable_cache` en `apps/web/src/lib/data/`): al cambiar la forma de `HomePageData`,
+  `NavigationData`, `CatalogPageData`… subir la versión de la clave (`'v2'`) o `next build` lee datos viejos.
+- Textos de las islas de cliente: solo viajan los espacios de `CLIENT_NAMESPACES`
+  (`apps/web/src/i18n/client-messages.tsx`); el resto, con `<ClientMessages extra={[…]}>` en la página
+  (ficha y comparador usan `Product`). Vitest no lo detecta: mirar la consola en `next dev`.
+- Comparador: bandeja en `sessionStorage` (`compare-tray`, `apps/web/src/lib/compare/compare-tray.ts`).
+- `pnpm build` silencioso (`-s`) puede devolver un código raro sin salida: repetir sin `-s` para ver el error.
+- Pendiente borrar en GitHub la rama `wip/ronda5-comparador` (el borrado desde la sesión da 403).
+
 ## Gustos y decisiones del usuario en este proyecto
 
 - Avisos: nada de fondos negros ("muy invasivos"); opción C (texto e icono naranja, línea lateral en

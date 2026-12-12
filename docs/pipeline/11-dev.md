@@ -454,3 +454,47 @@ alta. yo no me acordaré"). Salta por el hecho, no por una fecha:
 - **Panel**: no tiene todavía resumen diario ni alertas; apuntado en PENDIENTES §15.
 - **CLAUDE.md** ("Afiliación"): la línea sobre poner la bandera al darse de alta no la escribe dev-agent
   (CLAUDE.md solo lo cambia el usuario); propuesta en el informe de la ronda.
+
+### Qué se ha hecho (commits en main)
+
+| Commit | Bloque | Qué cambia |
+| --- | --- | --- |
+| `80cd464` | Afiliación | Lo de arriba |
+| `0fceba0` | Portada (03 §14.4-14.8) | Title "Tiendas de fútbol online: compara precios \| {marca}" (la marca sale de `@repo/brand`), description, H1 "Tiendas de fútbol online, comparadas con criterio", entradilla, bloque "Cómo comparamos las tiendas de fútbol online", 4 preguntas frecuentes con `FAQPage`, `WebSite.description`, `WebPage` con `about` y `mainEntity`. Fotos decorativas con `alt=""`. "Material de fútbol" no sale en la portada |
+| `2df5134` | Navegación (08-ui 1 A, 2 A, 3 C, 4 A) | Megamenú (disclosure) con foto de la categoría y grupos en 4 columnas; en el móvil, menú por niveles. Columna de subcategorías de 240 px en escritorio y fila de chips en el móvil. Listado en dos columnas con fotos de 140 px. Buscador a la derecha en todas las páginas |
+| `3af46f4` | Comparador (boceto 7; 1 A, 2 A, 3 A) | `/comparar/?ids=…`: tabla real con nombres fijos arriba (`scroll-padding-top` medido), precio con salida a tienda, atributos comparables, "Sin dato", "Solo diferencias", quitar con Deshacer y foco, avisos de otro tipo y de productos que ya no existen, 1 producto, cargando y error. La bandeja del listado lleva al comparador y se guarda en la pestaña (`sessionStorage`): "Añadir más" vuelve a la lista de la que se venía (`?desde=`, solo rutas internas) con los ya elegidos. Seed: `audience`, `surface` y `closure` comparables |
+
+Cifras al cerrar el comparador: Vitest 335 pruebas (49 archivos); e2e 140 pasan y 8 se saltan (las de un
+solo proyecto); axe sin fallos en portada, listados, ficha, comparador (normal, con avisos y sin ids) y
+con los menús abiertos. Presupuestos: portada JS 162,8 de 175 KB; listados 181,5 de 200; ficha 175,3 de
+200; comparador 175,2 de 200; CSS 8,3 de 12 KB. `next dev` sin errores en consola en las páginas
+principales y el comparador (375 y 1280).
+
+### Desviaciones
+
+- **Fotos de categoría**: la consulta a unsplash.com y pexels.com quedó bloqueada en el entorno de trabajo;
+  sin poder comprobar la página de origen no se añade ninguna foto nueva. Fútbol sala, Balones, Guantes,
+  Espinilleras, Camisetas y Entrenador y árbitro llevan el hueco "Foto prevista" (PENDIENTES §18).
+- **Boceto**: las pantallas 1, 2 y 7 no se han actualizado con las variantes elegidas (PENDIENTES §18);
+  sí el comentario antiguo de los avisos en el CSS.
+- **Orden de las filas del comparador**: el del `sort_order` del seed (Para quién, Tipo de campo, Cierre),
+  como dice 08-ui; el boceto las pinta en otro orden. Pregunta al usuario.
+- **Comparador sin ids válidos**: estado provisional (título "Comparar", "No hemos podido cargar la
+  comparación." y enlace a Inicio), sin diseño de ui-agent.
+- **Migas del comparador**: "Comparar" como texto con `aria-current` (prop nueva `currentLabel`), no como
+  enlace: su URL cambia al quitar productos.
+- **Bandeja en `sessionStorage`**: 08-ui habla de "la bandeja guardada"; se guarda solo en la pestaña (se
+  olvida al cerrarla), sin decisión expresa del usuario sobre cuánto debe durar.
+- **"Cómo comparamos…"**: el texto nuevo sigue marcado como ejemplo hasta que lo apruebe el equipo, y
+  `Organization.description` queda vacía (la propuesta de 03 dice "material de fútbol").
+- **Precio de ejemplo** "00,00 €" con espacio de no separación: no se parte antes de "€" en columnas
+  estrechas.
+
+### Lecciones (también en `.claude/agents/dev-agent.md` y `docs/APRENDIZAJE.md`)
+
+- Al cambiar la forma de los datos de una función con `unstable_cache`, cambiar su clave (`'v2'`): la
+  compilación leía la entrada vieja y fallaba.
+- `useSyncExternalStore` para estado guardado en el navegador en vez de `setState` en un efecto (regla
+  `react-hooks/set-state-in-effect`).
+- Islas de cliente con textos de un espacio de nombres que no está en `CLIENT_NAMESPACES`: envolverlas en
+  `ClientMessages extra` (el comparador usaba `Product` y fallaba solo en el navegador).

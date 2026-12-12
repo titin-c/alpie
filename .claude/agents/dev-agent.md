@@ -352,3 +352,9 @@ en su archivo de aprendizaje (en este, docs/APRENDIZAJE.md). Formato: qué pasó
 - Usé `git add -A` y me llevé cambios de otro agente que trabajaba a la vez → añadir siempre rutas concretas.
 - Perdí trabajo sin commit al cortarse la sesión por el límite de uso → commit y push por bloques, en cuanto cada bloque pasa sus pruebas.
 - Puse contraseñas de ejemplo (`postgres:postgres`, `usuario:clave`) en la CI y en la documentación y saltó la alarma de secretos de GitHub → nunca credenciales en el repo, ni de ejemplo; en CI, autenticación sin contraseña para bases de usar y tirar.
+- Cambié la forma de los datos que devuelve una función con caché de datos y la compilación leyó la entrada vieja (fallo "reading 'length'") → al cambiar la forma, cambiar también la clave de la caché (versión en la clave).
+- Una clase de "sin subrayado" ganaba a la de "subrayado de página actual" en el mismo elemento → no dejar dos utilidades contrarias a la vez; poner una u otra según el estado.
+- `aria-controls` apuntaba a un elemento que no existe mientras el panel está cerrado (axe) → solo poner `aria-controls` si el destino está siempre en el DOM.
+- Puse `setState` dentro de un efecto para recuperar estado guardado en el navegador (regla `set-state-in-effect`) → leerlo con `useSyncExternalStore` (vacío en el servidor y al hidratar).
+- Una isla de cliente usaba textos de un espacio de nombres que no se envía al navegador: las pruebas unitarias pasaban (tienen todos los textos) y fallaba solo en la web → comprobar la consola del navegador en cada pantalla nueva, no solo las pruebas unitarias.
+- Corté una sesión por el límite de uso con todo el bloque sin commit → si el límite se acerca, guardar el trabajo a medias en una rama `wip/…` (sin tocar main) y seguir desde ahí.
