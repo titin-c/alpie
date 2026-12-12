@@ -9,6 +9,8 @@ y 8; tabla URL antigua → nueva en la sección 12; casos sin decidir en "Pregun
 más vendidos; modelos y balones oficiales como guías con consulta). Cambios en 3.1.1, 3, 4.1, 6
 (C19-C21), 7.1-7.4, 7.6.2, 7.7, 7.8 y 12.3; **revisión de canibalización en la sección 13**; pregunta
 T1 al final.
+**12-12-2026**: palabra clave propia de la portada ("tiendas de fútbol online", pendiente de validar) y
+revisión de la regla "una URL = una palabra clave principal" en todo el mapa: **sección 14**.
 Entrada: `CLAUDE.md`, `docs/pipeline/01-research.md` (research v2 aprobado),
 `docs/pipeline/02-ux.md` (UX v2 aprobado, decisiones finales al final del documento),
 `docs/data/*.tsv` (Keyword Planner, España, español, nov-2025 a oct-2026) y respuestas del
@@ -131,7 +133,7 @@ cambios en la sección 12). Cómo leer las tablas:
 
 | Prio | URL | Principal | Rango (archivo) | Secundarias | Intención | Title de ejemplo | H1 de ejemplo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| P1 | `/` | Marca: "alpie", "cortita y al pie", "alpie futbol" | Sin dato (no está en los archivos; AC sí muestra "cortita y al pie") | "material de fútbol" (no medido) | Marca | ALPIE, cortita y al pie: material de fútbol con criterio | Botas, balones y regalos de fútbol, elegidos con criterio |
+| P1 | `/` | **Propuesta 12-12-2026 (pendiente de validar, sección 14): "tiendas de fútbol online"**. Antes: marca ("alpie", "cortita y al pie"), que pasa a `/quienes-somos/` y a todas las páginas vía el nombre del sitio | "tienda de futbol online" 50 (FE-N1, `-121248`); AC sí. Grupo "tienda(s) de fútbol" 5.000 (FE-N1, FE-ESP) | tiendas de fútbol 5.000; tienda de futbol 5.000; tienda futbol 500 (FE-ESP); tiendas de futbol en españa 50 (FE-ESP) | Comercial (comparar tiendas) | Tiendas de fútbol online: compara precios \| Cortita y al pie | Tiendas de fútbol online, comparadas con criterio (antetítulo SEO; título comercial "Fútbol sin rodeos.") |
 | P1 | `/para-ninos-y-ninas/` | Ninguna (página de navegación) | - | - | Navegación | Fútbol para niños y niñas: qué necesitan | Para mi hijo o hija |
 | P1 | `/para-regalar/` (nuevo slug, el UX no lo fijaba) | Ninguna (página de navegación; enlaza al hub de regalos) | - | - | Navegación | - | Para regalar |
 | P1 | `/para-mi/` | Ninguna | - | - | Navegación | - | Para mí |
@@ -647,7 +649,7 @@ valor por defecto.
 
 | Tipo | Title | Meta description |
 | --- | --- | --- |
-| Portada | `ALPIE, cortita y al pie: material de fútbol con criterio` | Botas, balones, guantes y regalos de fútbol elegidos con criterio para familias y jugadores. Precios de varias tiendas con fecha. |
+| Portada (propuesta 12-12-2026, sección 14; sustituye a "ALPIE, cortita y al pie: material de fútbol con criterio") | `Tiendas de fútbol online: compara precios \| {marca}` (principal delante, marca al final, como el resto) | Comparamos botas, balones, guantes y regalos en varias tiendas de fútbol online, con la fecha de cada precio. Consejo breve para familias y jugadores. |
 | Hub | `{Principal}: {complemento} \| ALPIE` | `{Qué resuelve en 1 frase}. {Nº} modelos de {Nº tiendas} tiendas con precio comprobado y consejos para acertar.` |
 | Subcategoría | `{Principal}: {para quién / qué mirar} \| ALPIE` | `{Criterio corto}. Te explicamos qué mirar y comparamos precios en varias tiendas.` |
 | Lista de precio | `Las {N} mejores {producto} por menos de {X} € \| ALPIE` ({N} = recuento real, E11) | `Selección actualizada el {dd/mm/aaaa}: {N} {producto} por menos de {X} € con el motivo de cada una y el precio por tienda.` |
@@ -1501,3 +1503,320 @@ otras plataformas así que deberia prevalecer el como llegue a nuestra web" → 
 oferta = precio anterior de la tienda más alto y descuento sobre él de al menos 10 %, mostrado siempre
 "según Tienda X"; nuestro historial solo descarta la oferta si en los 30 días anteriores a la bajada la
 tienda ya tuvo ese precio o uno más bajo. Sin historial, se confía en la tienda. Revisión legal pendiente.
+
+---
+
+## 14. Portada: palabra clave propia (12-12-2026)
+
+Autor: seo-agent, modo **[strategy]**. Estado: **propuesta, pendiente de validar por el usuario**
+(preguntas P1-P4 al final de esta sección). No cambia todavía el código: con la validación, dev-agent
+aplica los textos de 14.4 a 14.8.
+
+Origen: petición del usuario (08-12-2026): "cada url apunta a una kw, que la home no compita con otras
+páginas. La kw tiene que salir en los títulos h1, h2, h3, alts, pero también en los textos, faqs,
+schemas, meta titles, etc. Revisa la home y ponle la kw apropiada que no sea de otras páginas ni
+categorías." Regla en `CLAUDE.md` (SEO) y en `.claude/agents/seo-agent.md` (REGLAS).
+
+### 14.1 Punto de partida
+
+- Hasta hoy la portada apuntaba a la **marca** ("alpie", "cortita y al pie"), sin dato de volumen, con
+  "material de fútbol" (no medido) como secundaria. Su H1 actual, "Botas, balones y regalos de fútbol,
+  elegidos con criterio", mezcla las principales de tres hubs (`/botas-de-futbol/`, `/balones-de-futbol/`
+  y `/guias/regalos-de-futbol/`) sin apuntar a ninguna propia: es justo lo que la regla prohíbe.
+- La marca **también** era la principal de `/quienes-somos/` (sección 3.11): dos URL con la misma
+  principal. Con la propuesta, la marca queda en `/quienes-somos/` y en el nombre del sitio (WebSite,
+  `og:site_name`, final de cada title), y la portada tiene una búsqueda propia.
+- Código actual (12-12-2026, datos de ejemplo en `packages/db/src/queries/example-catalog-source.ts`):
+  title `{marca}: material de fútbol con criterio` (plantilla en `apps/web/src/app/[locale]/page.tsx`),
+  description "Botas, balones, guantes y regalos de fútbol elegidos con criterio…", H1 antetítulo como
+  arriba, título comercial "Fútbol sin rodeos.", H2 "Regalos de Navidad y Reyes", "Por tipo de producto",
+  "Ideas por edad y para quién", "Nuestra selección", "Por presupuesto" y "Cómo elegimos"; sin H3 propios
+  (solo los nombres de producto de "Nuestra selección"); sin preguntas frecuentes; fotos decorativas con
+  `alt=""` (`apps/web/src/components/atoms/Photo.tsx`); JSON-LD `Organization` + `WebSite` + `WebPage`
+  (`apps/web/src/lib/seo/json-ld/home.ts`) sin `description`.
+
+### 14.2 Candidatas (Keyword Planner, España, nov-2025 a oct-2026; AC = autocompletar, consultado hoy)
+
+Condición previa: que no sea principal ni secundaria de ninguna otra URL del mapa (sección 3),
+comprobado con un cruce automático de todas las tablas.
+
+| Candidata | Rango (archivo) | Quién busca | Intención | ¿Ambigua? | SERP | Encaje con la portada | Decisión |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **A. tiendas de fútbol online** | "tienda de futbol online" 50 (FE-N1 `-121248`, puja 0,13-0,51 €). AC: "tiendas de futbol online", "… online españa". Grupo "tienda de futbol" / "tienda de fútbol" / "tiendas de futbol" 5.000 (FE-ESP, FE-N1, misma puja 0,13-0,46 €: Keyword Planner los agrupa) | Quien va a comprar material y busca dónde: familias, jugadores amateur | Comercial (comparar dónde comprar) | No; el grupo sin "online" sí arrastra intención **local** (AC: "cerca de mi", "madrid", "las terrazas", "tenerife"…; Keyword Planner: "tienda de futbol madrid" 500 y una decena de ciudades a 50) | **Sin revisar** (Google España exige JavaScript, pregunta Q10). Previsible: tiendas grandes y, sin "online", mapa local | Alto: la portada compara precios de varias tiendas online y la conversión medida es el clic que acaba en una tienda (métrica principal de CLAUDE.md) | **Recomendada** [PROVISIONAL hasta ver la SERP] |
+| B. material de fútbol | **Sin dato**: Keyword Planner no devuelve "material de futbol". "materiales de fútbol" 500 (ENT) existe, pero ya es **secundaria de `/material-de-entrenamiento/`**. AC: "material de futbol entrenamiento", "… para niños", "… americano", "… en ingles", "… decathlon", "… barato" | Mezcla: entrenadores y clubes (equipar), familias, estudiantes de inglés, fútbol americano | Comercial genérica, en parte informativa | **Sí**: la primera sugerencia es "entrenamiento" (choca con `/material-de-entrenamiento/`) y aparecen otro deporte y traducciones | Sin revisar | Medio: describe bien lo que hay, pero no lo que la portada hace (comparar y aconsejar) | Secundaria **solo si** se quita "materiales de fútbol" de `/material-de-entrenamiento/` (pregunta P3); nunca principal |
+| C. accesorios de fútbol | 500 (FE-ESP, FE-BAL); "accesorios futbol" 500 (FE-ESP) | Jugadores y regalo; parte busca complementos (bolsas, cintas, medias) | Comercial | **Sí**: "accesorios" se entiende como complementos, no como botas o balones | Sin revisar | Bajo: la portada no es de accesorios; se solaparía con `/ropa-de-futbol/` (medias, calcetines, bolsas para botas) | Descartada como principal de portada; se puede valorar como secundaria de `/ropa-de-futbol/` (P4 de PENDIENTES abajo) |
+
+También miradas y descartadas para la portada (para que nadie las vuelva a proponer):
+
+| Palabra clave | Rango (archivo) | Motivo |
+| --- | --- | --- |
+| tienda de camisetas de futbol / tienda camisetas futbol | 5.000 / 500 (ROPA) | Es de camisetas: si se usa, como secundaria de `/camisetas-de-futbol/`, nunca en la portada |
+| tiendas de botas de futbol / tienda de botas de futbol | 500 / 500 (FE-N1, FE-N2) | Es de botas: secundaria de `/botas-de-futbol/` (pendiente, abajo), nunca en la portada |
+| comparador de botas de futbol | 50 (PRE) | Solo botas; encaja en `/botas-de-futbol/` o en `/encuentra-tu-bota/` |
+| comparador de precios futbol | Sin dato; AC sin sugerencias | Nadie lo busca así |
+| tienda de futbol {ciudad} / cerca de mi | 500-50 (FE-ESP, FE-AG) | Local; el proyecto no hace SEO local (sección 4.3) |
+| articulos de futbol / productos futbol | 50 (FE-ESP) | Volumen mínimo y vago; "tienda de deportes" no se midió |
+| marca ("cortita y al pie", "alpie") | Sin dato | Se queda en `/quienes-somos/` y en el nombre del sitio; la portada sigue saliendo por marca gracias al nombre del sitio y al title (marca al final) |
+
+**Recomendada: A, "tiendas de fútbol online"**, con "tiendas de fútbol" / "tienda de fútbol" (grupo
+5.000) como secundarias. Por qué: es la única búsqueda medida que describe lo que hace la portada
+(comparar dónde comprar) y que no pertenece a ninguna categoría; quien la busca está a un paso de
+comprar, y nuestro objetivo es justo mandarle a la tienda. "Online" filtra la intención local, que no
+podemos atender. Riesgos: (1) el volumen medido de la forma exacta es pequeño (rango 50) y el grande
+(5.000) es en parte local; (2) la primera página la ocuparán tiendas grandes; (3) quien busca una
+tienda debe entender enseguida que somos un comparador (por eso la primera pregunta frecuente lo dice).
+Se revisa con Search Console a los 3 meses: si las impresiones vienen sobre todo de búsquedas locales,
+se replantea.
+
+### 14.3 Dónde va la palabra clave (resumen)
+
+| Señal | ¿Lleva "tiendas de fútbol online"? | Texto |
+| --- | --- | --- |
+| Meta title | Sí, al principio | 14.4 |
+| Meta description | Sí | 14.4 |
+| H1 (antetítulo SEO) | Sí, al principio | 14.5 |
+| Intro del héroe | Sí | 14.5 |
+| H2 | Sí en 2 de 7 ("Cómo comparamos…" y la de preguntas frecuentes); en el resto no, porque son rótulos de navegación cortos ("menos ruido", 06-12-2026) y forzarla sería relleno | 14.5 |
+| H3 | Sí en 1 pregunta frecuente (las preguntas son H3) | 14.6 |
+| Textos visibles | Sí: intro, bloque "Cómo comparamos", respuestas | 14.5-14.6 |
+| Alts | **No en las fotos de fondo** (decorativas por accesibilidad; ninguna muestra una tienda); pregunta P2 | 14.7 |
+| JSON-LD | Sí: `WebPage.name` y `description`, `WebSite.description`, `Organization.description`, `FAQPage` | 14.8 |
+| `og:title` / `og:description` | Igual que title y description | 14.4 |
+
+### 14.4 Metadatos
+
+- **Meta title** (60 caracteres con " | Cortita y al pie"; con otro nombre de marca se recorta el
+  complemento, nunca la principal): `Tiendas de fútbol online: compara precios | Cortita y al pie`
+  Cambia la plantilla de la portada a la del resto de páginas: principal delante y marca al final
+  (hoy `apps/web/src/app/[locale]/page.tsx` pone `{marca}: {complemento}`).
+- **Meta description** (150): `Comparamos botas, balones, guantes y regalos en varias tiendas de fútbol online, con la fecha de cada precio. Consejo breve para familias y jugadores.`
+- `og:title` y `og:description`: iguales. `og:site_name`: el nombre de la marca (no el title).
+- Indexación: `index, follow` al publicar (los datos de ejemplo llevan `noindex`, correcto mientras sea
+  vista previa).
+
+### 14.5 Héroe y secciones (orden actual de la portada)
+
+| Bloque | Elemento | Ahora | Propuesta |
+| --- | --- | --- | --- |
+| Héroe | H1 (antetítulo SEO, 300, mayúsculas por CSS) | Botas, balones y regalos de fútbol, elegidos con criterio | **Tiendas de fútbol online, comparadas con criterio** |
+| Héroe | Título comercial (`p`, no encabezado) | Fútbol sin rodeos. | Sin cambio |
+| Héroe | Intro | Te decimos qué mirar y comparamos precios de varias tiendas, con la fecha en que los comprobamos. | **Te decimos qué mirar y comparamos el precio en varias tiendas de fútbol online, con la fecha en que lo comprobamos.** |
+| Accesos | Descripción de "Para mí" | Compara precios del modelo que buscas | Sin cambio (ya dice "compara"; repetir la principal en las tres filas sería relleno) |
+| Temporada | H2 | Regalos de Navidad y Reyes | Sin cambio. **No añadir "de fútbol"**: "Regalos de fútbol para Navidad y Reyes" es el H1 de temporada de `/guias/regalos-de-futbol/` (C7) |
+| Por tipo de producto | H2 | Por tipo de producto | Sin cambio (rótulo de navegación; los enlaces llevan la principal de cada hub, que es lo que les toca) |
+| Ideas por edad | H2 | Ideas por edad y para quién | Sin cambio |
+| Nuestra selección | H2 | Nuestra selección | Sin cambio; H3 = nombre de cada producto (no se toca) |
+| Por presupuesto | H2 | Por presupuesto | Sin cambio |
+| Cómo elegimos (sobre foto) | H2 | Cómo elegimos | **Cómo comparamos las tiendas de fútbol online** |
+| Cómo elegimos | Texto | Recomendamos lo que encaja con cada jugador, no lo que más comisión deja. (marcado como ejemplo) | **Recomendamos lo que encaja con cada jugador, no lo que más comisión deja. Y te enseñamos su precio en varias tiendas de fútbol online, con la fecha en que lo comprobamos.** (sigue siendo texto en nombre de la marca: aprobación humana) |
+| Cómo elegimos | Enlace | Cómo elegimos y cómo nos financiamos | Sin cambio (es el texto de su página) |
+| **Nuevo** (P1): preguntas frecuentes, después de "Cómo elegimos", sobre blanco | H2 | - | **Preguntas frecuentes sobre las tiendas de fútbol online** |
+
+### 14.6 Preguntas frecuentes (nuevas; P1)
+
+Preguntas como H3, respuestas cortas. Ninguna trata de un tipo de producto, para no competir con los
+hubs ni con las guías. Nada que no esté decidido en CLAUDE.md.
+
+1. **¿Vendéis vosotros?**
+   No. Somos un comparador: te contamos qué mirar y te llevamos a la tienda que lo vende. La compra, el
+   envío y las devoluciones son con esa tienda.
+2. **¿Qué tiendas de fútbol online comparáis?**
+   Las tiendas online con las que trabajamos. En cada producto ves cuáles lo tienen, con su precio y la
+   fecha en que lo comprobamos.
+3. **¿El precio es el mismo que en la tienda?**
+   Lo tomamos de la tienda y te decimos cuándo lo comprobamos. Si hace más de un día, avisamos de que
+   puede haber cambiado. El que vale es el que veas en la tienda al pagar.
+4. **¿Cómo os financiáis?**
+   Si compras desde nuestros enlaces, la tienda nos paga una comisión. Recomendamos lo que encaja con
+   cada jugador, no lo que más comisión deja. Lo contamos en "Cómo elegimos y cómo nos financiamos".
+
+Las cuatro van dirigidas a adultos (nada invita a menores a comprar) y no revelan nada del equipo.
+
+### 14.7 Imágenes y `alt`
+
+- Las tres fotos de la portada (héroe `unsplash-101`, temporada `unsplash-120`, "Cómo elegimos"
+  `unsplash-125`) son **fondos decorativos** bajo el texto, con `alt=""` y `aria-hidden` (decisión de
+  accesibilidad del design system; `Photo.tsx`). Ninguna muestra una tienda: un `alt` con "tiendas de
+  fútbol online" no describiría la foto, y la regla de 7.4 dice "alt descriptivo, sin relleno de
+  palabras clave" (Google lo trata como relleno). La palabra clave va en el texto que se lee encima.
+- Las fotos de producto de "Nuestra selección" llevan como `alt` el nombre del producto (marca, modelo,
+  versión), como en todas las páginas: no se cambia.
+- Si el usuario prefiere `alt` en las fotos de fondo (P2, opción B), propuesta descriptiva y sin
+  forzar la principal: héroe "Jugadora conduciendo el balón en un partido de fútbol"; temporada "Niñas
+  y niños jugando un partido en césped"; "Cómo elegimos" "Jugadora con el balón durante un partido".
+  Exige quitar `aria-hidden` de esas fotos y lo debe revisar accessibility-agent.
+
+### 14.8 Datos estructurados (JSON-LD de la portada)
+
+Un solo `@graph` (7.6). Cambios sobre lo que genera hoy `home.ts`:
+
+```json
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{siteUrl}/#organization",
+      "name": "{marca}",
+      "url": "{siteUrl}/",
+      "description": "Comparador de material de fútbol: recomienda qué elegir y compara el precio en varias tiendas de fútbol online.",
+      "sameAs": ["{perfiles reales, si los hay}"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{siteUrl}/#website",
+      "name": "{marca}",
+      "alternateName": ["{alternateNames de @repo/brand}"],
+      "url": "{siteUrl}/",
+      "description": "Botas, balones, guantes y regalos de fútbol con precio de varias tiendas de fútbol online y consejo para elegir.",
+      "inLanguage": "es-ES",
+      "publisher": { "@id": "{siteUrl}/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "{siteUrl}/#webpage",
+      "url": "{siteUrl}/",
+      "name": "Tiendas de fútbol online: compara precios | {marca}",
+      "headline": "Tiendas de fútbol online, comparadas con criterio",
+      "description": "Comparamos botas, balones, guantes y regalos en varias tiendas de fútbol online, con la fecha de cada precio. Consejo breve para familias y jugadores.",
+      "inLanguage": "es-ES",
+      "isPartOf": { "@id": "{siteUrl}/#website" },
+      "about": { "@id": "{siteUrl}/#organization" },
+      "mainEntity": { "@id": "{siteUrl}/#faq" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "{siteUrl}/#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "¿Vendéis vosotros?", "acceptedAnswer": { "@type": "Answer", "text": "{respuesta 1 de 14.6, idéntica a la visible}" } },
+        { "@type": "Question", "name": "¿Qué tiendas de fútbol online comparáis?", "acceptedAnswer": { "@type": "Answer", "text": "{respuesta 2}" } },
+        { "@type": "Question", "name": "¿El precio es el mismo que en la tienda?", "acceptedAnswer": { "@type": "Answer", "text": "{respuesta 3}" } },
+        { "@type": "Question", "name": "¿Cómo os financiáis?", "acceptedAnswer": { "@type": "Answer", "text": "{respuesta 4}" } }
+      ]
+    }
+  ]
+}
+```
+
+- `WebSite.name` es la **marca**, no el title (corrige la nota de 7.6.2 "name del WebSite = title de
+  portada", que valía cuando el title empezaba por la marca). `og:site_name` = marca.
+- `FAQPage` solo si las preguntas se ven en la página (P1 = A). Google ya casi no muestra resultados
+  enriquecidos de preguntas frecuentes para webs como esta **[por comprobar]**; se marca igual porque
+  describe la página y lo leen los buscadores de IA.
+- `description` de `WebSite` y `Organization` salen de `@repo/brand` (configurables, como el nombre).
+
+### 14.9 Revisión del resto del mapa con la regla "una URL = una palabra clave principal"
+
+Cruce automático de las tablas de la sección 3 (principal frente a principal, secundarias frente a
+principales, y principal frente al title y H1 de ejemplo), normalizando tildes. **No se corrige aún**:
+lista para validar.
+
+**Dos URL con la misma principal**
+
+| URL | Principal | Estado |
+| --- | --- | --- |
+| `/` y `/quienes-somos/` | marca ("alpie", "cortita y al pie") | **Se resuelve con esta propuesta** (la marca queda solo en `/quienes-somos/`) |
+| `/botas-de-futbol/ofertas/` | ofertas botas de fútbol | No es choque: la misma URL aparece en 3.1.1 y en 3.2. Dejar una sola fila |
+
+Ninguna secundaria coincide con la principal de otra URL. Sí hay un roce: "materiales de fútbol"
+(secundaria de `/material-de-entrenamiento/`) es la misma búsqueda que "material de fútbol", que hasta
+hoy era la secundaria de la portada (P3).
+
+**Principal que no aparece en el H1 o en el title de ejemplo** (los títulos de ejemplo de la sección 3)
+
+| URL | Principal | Falla en | Ahora | Corrección sugerida |
+| --- | --- | --- | --- | --- |
+| `/botas-de-futbol/cesped-natural/` | botas FG | H1 | Botas de fútbol para césped natural | Botas de fútbol FG para césped natural |
+| `/guias/adidas-predator/` y el resto de guías de modelo (`nike-mercurial`, `nike-phantom`, `nike-tiempo`, `adidas-f50`…) | botas {marca} {modelo} | title y H1 (falta "botas") | adidas Predator: qué versión elegir / adidas Predator: versiones y para quién es cada una | Botas adidas Predator: qué versión elegir |
+| `/guias/regalos-para-arbitros-de-futbol/` | regalo para un árbitro de fútbol | H1 | Regalos para árbitros | Regalos para árbitros de fútbol |
+| `/porterias-de-futbol/` | mini porterías de fútbol | H1 | Porterías de fútbol para casa y entrenar | Mini porterías de fútbol para casa y entrenar |
+| `/material-de-arbitro/` | silbato de árbitro | H1 | Material de árbitro de fútbol | Silbato de árbitro y material para arbitrar |
+| `/guias/talla-de-botas-de-futbol/` | qué talla de botas de fútbol | H1 | Cómo acertar con la talla de las botas | Qué talla de botas de fútbol elegir |
+| `/guias/tacos-fg-ag-mg-tf/` | tacos FG, AG, MG y TF | H1 | Tipos de tacos de las botas de fútbol | Tacos FG, AG, MG y TF: qué significa cada uno |
+| `/guias/camisetas-de-futbol-baratas-y-fiables/` | camisetas de fútbol baratas y fiables | H1 | Cómo comprar camisetas de fútbol sin llevarte una falsa | Camisetas de fútbol baratas y fiables: cómo no llevarte una falsa |
+| `/guias/medidas-porteria-de-futbol/` | cuánto mide una portería de fútbol | title | Medidas de una portería de fútbol (11, 7 y sala) | Cuánto mide una portería de fútbol (11, 7 y sala) |
+| `/encuentra-tu-bota/` | qué botas de fútbol comprar (sin dato) | title y H1 | Encuentra tu bota de fútbol en 4 preguntas / ¿Qué botas necesitas? | Decidir si se mantiene esa principal (sin volumen medido) o se deja sin principal como página de servicio |
+| `/guias/regalos-de-futbol-ninos-5-a-7-anos/` y `…-8-a-10-anos/` | … de 5, 6 y 7 años / de 8, 9 y 10 años | H1 (dice "de 5 a 7") | Regalos de fútbol para niños de 5 a 7 años | Leve: el title ya lleva "5, 6 y 7"; igualar el H1 |
+| `/guias/botas-de-futbol-por-menos-de-{30,50,100}-euros/` | … por menos de X euros | title y H1 (dicen "€") | Las {N} mejores botas de fútbol por menos de 30 € | Leve: Google suele igualar "€" y "euros" **[por comprobar en Search Console]**; si no, "euros" en el H1 |
+| `/guias/balones-de-los-mundiales/` | balones de todos los mundiales | H1 | Balones de los Mundiales | Leve: Los balones de todos los Mundiales |
+
+**Sin H1 o title de ejemplo** (no se puede comprobar; se revisan cuando se definan): `/nike/`,
+`/adidas/`, `/puma/`, `/new-balance/`, `/joma/` (sin H1), `/ofertas/` (sin H1), las combinaciones de
+3.1.1, `/botas-de-futbol/tacos-aluminio/`, `/guias/botas-de-futbol-para-porteros/`,
+`/botas-de-futbol/pie-ancho/`, `/balones-de-futbol/real-madrid/`, `/guias/regalos-de-futbol-para-mujer/`,
+`/camisetas-de-futbol/personalizadas/`, `/camisetas-de-futbol/retro/`,
+`/ropa-de-futbol/bolsas-para-botas/`, `/guias/cuidar-botas-de-futbol/`.
+
+**Exentas** (sin principal a propósito, `noindex` o de servicio): `/para-ninos-y-ninas/`,
+`/para-regalar/`, `/para-mi/`, `/mas-vendidos/`, `/como-elegimos/`, resultado del asistente,
+comparador, buscador, legales, `/newsletter/`, `/mi-alpie/`.
+
+**En el código** (datos de ejemplo, 12-12-2026): las dos páginas de catálogo implementadas
+(`/botas-de-futbol/` y `/botas-de-futbol/ninos/`) cumplen en title y H1. La portada no (14.1).
+
+Nota general: todos los titles de ejemplo de la sección 3 terminan en " | ALPIE"; el código pone la
+marca desde `@repo/brand` ("Cortita y al pie", 18 caracteres con el separador, 9 más que " | ALPIE").
+Varios titles de ejemplo superan 60 caracteres con la marca nueva; la regla de 7.4 (se recorta el
+complemento, nunca la principal) lo resuelve sola.
+
+### 14.10 Preguntas para el usuario
+
+**P1. ¿Ponemos preguntas frecuentes en la portada?**
+Hoy la portada no tiene. Proponemos 4 cortas al final (¿Vendéis vosotros?, ¿Qué tiendas de fútbol
+online comparáis?, ¿El precio es el mismo que en la tienda?, ¿Cómo os financiáis?). Sirven para que la
+palabra clave salga en un H2, en un H3 y en el schema de forma natural, y aclaran que somos un
+comparador. Ninguna trata de un producto, así que no compiten con las categorías.
+- **A) Sí, las 4, después de "Cómo elegimos" (recomendada).**
+- B) Sí, pero solo 2 (¿Vendéis vosotros? y ¿Qué tiendas comparáis?), para añadir menos texto.
+- C) No; la palabra clave va solo en H1, intro, "Cómo comparamos…", meta y schema.
+
+**P2. Las fotos de fondo de la portada, ¿llevan texto alternativo (alt) con la palabra clave?**
+Las tres fotos (héroe, Navidad, "Cómo elegimos") son fondo decorativo bajo el texto: hoy los lectores de
+pantalla las saltan. Ninguna muestra una tienda, así que un alt con "tiendas de fútbol online" no
+describiría la foto y Google lo considera relleno.
+- **A) Se quedan sin alt; la palabra clave va en el texto que hay encima (recomendada).**
+- B) Alt que describe la foto, sin la palabra clave (p. ej. "Jugadora conduciendo el balón en un
+  partido de fútbol"); lo revisa accesibilidad.
+- C) Alt con la palabra clave aunque no describa la foto (no recomendado).
+
+**P3. "Material de fútbol" (sin volumen medido) y "materiales de fútbol" (rango 500), ¿de qué página?**
+Hoy "materiales de fútbol" es secundaria de "Material de entrenamiento" (conos, petos, pizarras), y
+"material de fútbol" era secundaria de la portada. Es la misma búsqueda, y en el autocompletar de Google
+la primera sugerencia es "material de futbol entrenamiento".
+- **A) Se queda solo en "Material de entrenamiento"; la portada no la usa (recomendada: allí la
+  intención de entrenar está clara y la portada ya tiene su palabra clave).**
+- B) Pasa a la portada como secundaria y se quita de "Material de entrenamiento".
+- C) No es de ninguna (búsqueda demasiado ambigua).
+
+**P4. ¿Validamos "tiendas de fútbol online" como palabra clave de la portada?**
+Datos: la forma exacta tiene rango 50 búsquedas/mes y el grupo "tienda(s) de fútbol" rango 5.000 (en
+parte búsquedas locales, "cerca de mí" o por ciudad); no la usa ninguna otra página; quien la busca va a
+comprar y la portada justo compara tiendas. Alternativas medidas: "material de fútbol" (sin dato, ambigua
+y pegada a "Material de entrenamiento") y "accesorios de fútbol" (rango 500, se entiende como
+complementos).
+- **A) Sí, "tiendas de fútbol online", con los textos de esta sección (recomendada).**
+- B) "Material de fútbol" (sin volumen medido; obliga a resolver P3 a favor de la portada).
+- C) Otra que propongas tú (la mediríamos antes de decidir).
+
+### 14.11 Para PENDIENTES
+
+(El responsable de `docs/PENDIENTES.md` lo copia allí; seo-agent no toca ese archivo en esta tarea.)
+
+1. Revisar la SERP de "tiendas de fútbol online" y "tienda de fútbol" en Google España (Q10): si la
+   primera página es solo mapa local o solo tiendas grandes, confirmar o cambiar la principal de la
+   portada. Origen: 03 §14, 12-12-2026.
+2. A los 3 meses de publicar, Search Console: de qué búsquedas vienen las impresiones de la portada; si
+   predominan las locales o las de marca, replantear la principal. Origen: 03 §14.
+3. dev-agent, tras la validación: aplicar 14.4-14.8 (plantilla de title con la principal delante,
+   textos de la portada, bloque de preguntas frecuentes, `description` en Organization y WebSite,
+   `FAQPage`, `WebSite.name` = marca). Origen: 03 §14.
+4. Corregir los H1 y titles de 14.9 en la sección 3 (y en el código cuando existan esas páginas), una
+   vez validada la lista. Origen: 03 §14.9.
+5. Valorar como secundarias: "tiendas de botas de futbol" / "tienda de botas de futbol" (500) para
+   `/botas-de-futbol/`, "tienda de camisetas de futbol" (5.000) para `/camisetas-de-futbol/` y
+   "accesorios de futbol" (500) para `/ropa-de-futbol/`, para que nunca acaben en la portada. Origen:
+   03 §14.2.
+6. Dejar una sola fila de `/botas-de-futbol/ofertas/` en la sección 3 (hoy está en 3.1.1 y en 3.2).
+   Origen: 03 §14.9.
+7. Actualizar " | ALPIE" por la marca configurada en los ejemplos de title de las secciones 3 y 7.4.
+   Origen: 03 §14.9.
