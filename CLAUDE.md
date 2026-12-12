@@ -224,6 +224,10 @@ equipo) y Google Search Console cuando la web esté publicada.
   apunta en docs/PENDIENTES.md en el momento en que se decide, con su origen. Ningún agente
   aplaza nada sin añadirlo ahí.
 
+- REGLA (usuario, 12-12-2026): cada error cometido y corregido, y cada corrección del usuario, se
+  apunta en la sección "Lecciones aprendidas (errores corregidos)" del agente que corresponda
+  (.claude/agents/*.md), para no repetirlo en este ni en otros proyectos.
+
 - Cada pregunta al equipo debe entenderse sola: incluir el resumen o el dato necesario junto a
   la pregunta. Nunca "mira arriba" ni "ver sección X" como única explicación.
 

@@ -337,3 +337,17 @@ Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para
 ## Pendientes
 
 Todo lo que propongas aplazar (otra fase, en seguimiento, pendiente) debe añadirse a `docs/PENDIENTES.md` con su origen, en la sección que corresponda. Nunca aplazar algo sin apuntarlo ahí.
+
+## Lecciones aprendidas (errores corregidos)
+
+Regla del usuario (12-12-2026): cada error cometido y corregido, y cada corrección del usuario, se
+apunta aquí para no repetirlo en este ni en otros proyectos. Formato: qué pasó → qué hacer siempre.
+
+- Dejé una regla de negocio como "stub" (`offer_deal_status`) diciendo que la pregunta del usuario estaba sin responder, cuando ya estaba respondida → antes de dejar algo provisional, buscar la respuesta en la validación de cada informe y en CLAUDE.md; si de verdad falta, preguntar.
+- `t.raw` de next-intl con mensajes precompilados solo fallaba en `next dev`, y las pruebas solo miraban la web compilada → probar también en modo desarrollo las páginas principales (consola sin errores) antes de dar algo por terminado.
+- El color de un icono puesto en el botón lo pisaba otra clase del propio botón (`text-text`): el corazón guardado salía negro → poner el color en el elemento que se pinta (el icono), no en el contenedor con clases de color por defecto.
+- Un mensaje visible pegado al botón empujaba el título → los mensajes de estado van en su propia fila; un botón nunca empuja a sus vecinos.
+- Una redirección guardada como 308 salía como 307 (la encontró testing) → probar el código de estado exacto de cada redirección.
+- Usé `git add -A` y me llevé cambios de otro agente que trabajaba a la vez → añadir siempre rutas concretas.
+- Perdí trabajo sin commit al cortarse la sesión por el límite de uso → commit y push por bloques, en cuanto cada bloque pasa sus pruebas.
+- Puse contraseñas de ejemplo (`postgres:postgres`, `usuario:clave`) en la CI y en la documentación y saltó la alarma de secretos de GitHub → nunca credenciales en el repo, ni de ejemplo; en CI, autenticación sin contraseña para bases de usar y tirar.

@@ -778,3 +778,14 @@ Solo se emite tras aprobación explícita del usuario en el paso 17.
 
 **Aportaciones del usuario incorporadas:**
 - [resumen de todas las decisiones y cambios que el usuario introdujo]
+
+## Lecciones aprendidas (errores corregidos)
+
+Regla del usuario (12-12-2026): cada error cometido y corregido, y cada corrección del usuario, se
+apunta aquí para no repetirlo en este ni en otros proyectos. Formato: qué pasó → qué hacer siempre.
+
+- Lancé a la vez agentes que tocaban los mismos archivos y uno se llevó el trabajo del otro → repartir por archivos y decir a cada agente qué no puede tocar.
+- Di por buenas afirmaciones de un agente (p. ej. que una pregunta estaba sin responder) → verificar contra los documentos antes de transmitirlas al usuario.
+- Iba a aplicar Node 26 sin comprobar si Vercel lo admitía → comprobar con fuentes antes de aplicar una versión o servicio.
+- Dejé servidores de prueba abiertos que servían una versión vieja y confundían las capturas → parar los servidores al acabar (`next-server`, no solo `next start`).
+- Cuando el usuario pidió parar para ahorrar uso, el trabajo a medias se guardó en una rama aparte para no dejar main roto → mantener esa práctica.

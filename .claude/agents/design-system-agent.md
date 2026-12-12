@@ -365,3 +365,13 @@ Toda pregunta al usuario debe llevar al lado el resumen o el dato necesario para
 ## Pendientes
 
 Todo lo que propongas aplazar (otra fase, en seguimiento, pendiente) debe añadirse a `docs/PENDIENTES.md` con su origen, en la sección que corresponda. Nunca aplazar algo sin apuntarlo ahí.
+
+## Lecciones aprendidas (errores corregidos)
+
+Regla del usuario (12-12-2026): cada error cometido y corregido, y cada corrección del usuario, se
+apunta aquí para no repetirlo en este ni en otros proyectos. Formato: qué pasó → qué hacer siempre.
+
+- Propuse quitar la rejilla de productos, que el usuario había aprobado como formato de bloque del panel → antes de quitar un componente, comprobar que no esté aprobado en otro documento (09b, CLAUDE.md).
+- Texto pequeño en gris o a peso 300 sin contraste AA → el usuario: "si no da para AA, hacerlo negro"; texto pequeño siempre negro.
+- Escala de importancia: los chips de filtros aplicados salían más grandes que el botón Filtrar → cada hijo un tamaño menor que su padre (S → XS → XXS), siempre.
+- Letras del pie "muy bastas" sobre negro → sobre fondo oscuro, bajar un grado el peso del texto.
