@@ -16,6 +16,23 @@ export default defineConfig({
     locale: 'es-ES',
     timezoneId: 'Europe/Madrid',
     trace: 'retain-on-failure',
+    // Ronda 7: con la elección de cookies ya hecha, el banner (fijo abajo) no tapa lo que se prueba.
+    // Las pruebas del banner (ronda7.spec.ts) abren un contexto sin esta cookie.
+    storageState: {
+      cookies: [
+        {
+          name: 'consent',
+          value: 'denied',
+          domain: 'localhost',
+          path: '/',
+          expires: -1,
+          httpOnly: false,
+          secure: false,
+          sameSite: 'Lax',
+        },
+      ],
+      origins: [],
+    },
   },
   projects: [
     {

@@ -20,6 +20,12 @@ const expected = [
   '/es/guides/tallas-de-balon-de-futbol',
   '/es/guides/botas-de-futbol-baratas',
   '/es/boot-finder',
+  // Ronda 7: textos legales y páginas de servicio del pie.
+  '/es/legal-notice',
+  '/es/privacy',
+  '/es/cookies',
+  '/es/afiliacion',
+  '/es/autenticidad-camisetas',
 ];
 const expectedDynamic = ['/[locale]/product/[slug]'];
 

@@ -105,7 +105,7 @@ fija; reducir movimiento; sin modo oscuro en el lanzamiento.
 | `color-aviso-texto` | brand-alerta-texto | Texto del aviso corto: "Hace 3 días", "Agotado" (v3.1) |
 | `color-aviso-sobre-oscuro` | brand-alerta-sobre-oscuro #FF6A13 | En contexto oscuro sustituye a los dos anteriores (6,6:1 sobre #111111) |
 | `color-guardado` | brand-alerta | Corazón de Guardar (contorno y relleno al pulsar) |
-| `color-error` / `color-error-suave` | #B42318 / #FBF3F2 | Solo errores; el suave, fondo del campo con error enfocado |
+| `color-error` / `color-error-suave` | #B42318 / #FBF3F2 | Solo errores; el suave, fondo del campo con error enfocado. En contexto oscuro: #FF6A13 / transparente (ronda 7, ver §7.8) |
 | `color-foco` | brand-ink | Foco sobre claro |
 | `color-foco-sobre-oscuro` | brand-paper | Foco sobre negro y sobre foto |
 | `color-velo` | rgb(0 0 0 / .6) | Fondo detrás de drawer y modal |
@@ -683,6 +683,35 @@ Tokens nuevos o cambiados:
 
 Iconos nuevos del juego Phosphor Light: `shuffle`, `arrow-clockwise` ("Otra idea"), `clock`
 (personalizados) y `sliders-horizontal` ("Cambiar respuestas").
+
+### 7.8 Buscador, textos legales, cookies y 404 (ronda 7 de dev-agent, 12-12-2026)
+
+Alta en código de las piezas de 08-ui "Pantallas públicas restantes" (respuestas del usuario del
+12-12-2026: 1 A, 2 A, 3 B, 4 A, 5 A, 6 A, 7 A; 8 B sin programar). Nombre en código entre paréntesis.
+
+| Componente | Nivel | Qué es |
+| --- | --- | --- |
+| `Buscador` con sugerencias (`SearchBox` + `SearchBoxEnhancer`) | Organismo | El Buscador de §7.2 como `combobox` ARIA 1.2 (`aria-autocomplete="list"`, `aria-expanded`, `aria-controls` solo con la lista). El campo se pinta en el servidor; la parte de cliente solo descarga las Sugerencias al acercarse. Sin JS, formulario GET a `/buscar/?q=` |
+| `Sugerencias` (`SearchSuggestions`) | Organismo | Lista del combobox agrupada (Páginas, Productos, Guías y "Ver todos los resultados de «…»"; sin escribir, Búsquedas populares en chips y Accesos). Variante desplegable (escritorio, `--spacing-dropdown` de alto máximo y `--spacing-search-dropdown` de ancho mínimo, blanca también sobre la foto de la portada) y fija (pantalla completa del móvil). Lo escrito en negrita 600; opción activa con contorno de 2 px; número de sugerencias en `role="status"` |
+| `DatoPendiente` (`PendingValue`) | Átomo | Hueco "[Titular]": borde discontinuo de 1 px `color-texto-etiqueta` y fondo `color-fondo-sutil`. Única línea discontinua del sistema, a propósito. Marca `data-legal-pending`: la compilación de producción falla si queda alguno |
+| Etiqueta "Relleno" (`ExampleTag kind="placeholder"`) | Átomo | La Etiqueta "Ejemplo" con el texto "Relleno", para el texto legal sin redactar (`data-legal-placeholder`, también bloquea la compilación de producción) |
+| `FilaAcceso` (`AccessRow`) | Molécula | Fila enlace con título, descripción y flecha (guías en `/buscar/`, "Mira en" del estado vacío) |
+| `Tabla` (`DataTable`) | Organismo | Tabla genérica de `TablaGuia` (región desplazable con nombre y foco, caption, `th scope`); la usan TablaGuia, Créditos y Cookies |
+| `Miniatura` (`PhotoThumbnail`) | Átomo | Foto de 64 × 48 px de la tabla de créditos |
+| `Creditos` (`PhotoCredits`), `TablaCookies` (`CookieTable`), `DatosTitular` (`HolderDetails`) | Organismo | Créditos generados desde `credits.json` (enlaces externos con "(se abre en otra pestaña)"), tabla de cookies y datos del titular desde la configuración de marca |
+| Plantilla `Legal` (`LegalTemplate`) | Plantilla | 3 B: en escritorio, columna fija a la izquierda (`--spacing-aside`, 240 px) con "En esta página" y "Textos legales" (el actual con `aria-current`); en el móvil, "En esta página" plegable bajo el título. "Actualizado el [Fecha]" |
+| Plantilla `Busqueda` (`SearchTemplate`) | Plantilla | H1 "Resultados de «…»", contador, línea de sinónimo (2 A) o de corrección con "Buscar solo «…»", página destacada en bloque negro a sangre con "Ver la página" (1 A), productos (12 y "Ver más productos"), guías; vacío con "¿Querías decir…?", "Mira en" y búsquedas populares |
+| `BannerCookies` (`CookieBanner`) | Organismo | 7 A: franja fija abajo a todo el ancho, borde superior de 1 px; "Rechazar" y "Aceptar" iguales (Botón secundario md) y "Configurar" como enlace. Primero en el orden del documento, no modal. Mientras se ve, el body reserva su alto y la Capa inferior (`data-bottom-layer`) se oculta |
+| `PanelCookies` (`CookiePanel`) | Organismo | Drawer por la derecha con el aspecto del Drawer, hecho con `<dialog>` nativo (sin JS de React): Necesarias "Siempre activas", Analítica con Casilla sin marcar, pie "Rechazar todas" \| "Aceptar todas" iguales y "Guardar mi elección" principal |
+| `AvisoConfirmacion` (`AlertDialog`, @repo/ui) | Organismo | El Modal de aviso (negro) como `role="alertdialog"`: Cancelar (foco inicial) y la acción. Primer uso: "¿Empezar de nuevo? Se borran tus respuestas." en el asistente |
+
+Regla nueva, **errores sobre negro**: el rojo #B42318 no llega a 3:1 sobre #111111 (2,9:1). En
+contexto oscuro (`dark-context`: pie, bloque negro, modal) `color-error` pasa al naranja
+`color-aviso-sobre-oscuro` #FF6A13 (6,6:1) y `color-error-suave` a transparente; el texto del mensaje va
+en blanco. `light-context` lo devuelve al rojo.
+
+Tokens nuevos: `--spacing-search-dropdown` (420 px, ancho mínimo de la lista desplegable) y
+`--spacing-dropdown` (`min(480px, 70vh)`, alto máximo). Variante `consent-pending:` (banner a la vista).
 
 ### 7.5 Comportamiento común
 

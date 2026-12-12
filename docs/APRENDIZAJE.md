@@ -70,3 +70,15 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
   de Amazon con la frase desactivada ("yo no me acordaré", 12-12-2026).
 - Los mensajes ambiguos ("hazlo todo de una") se interpretan con la opción recomendada y se dice
   explícitamente cómo se ha interpretado, para que el usuario pueda corregir.
+- Ronda 7 (12-12-2026): el consentimiento de cookies va como script en línea, primer hijo del `<body>`
+  dentro de un `<div hidden>` (en el `<head>` no llegaba a la 404 bajo demanda; como `<script>` en JSX,
+  `next dev` avisa al pintar la 404 en el cliente). Banner y panel funcionan sin React (delegación de
+  clics en `consent-script.ts`).
+- Pruebas e2e: `playwright.config.ts` pone la cookie `consent=denied` en todos los contextos para que el
+  banner no tape nada; las pruebas del banner abren un contexto sin ella.
+- Capturas: con el banner a la vista, las de página completa lo muestran encima del contenido; poner
+  la cookie `consent` en el contexto salvo en las capturas del banner.
+- Regalos va a 174,4 de 175 KB: el buscador de la cabecera se pinta en el servidor y solo
+  `SearchBoxEnhancer` va al cliente; los iconos de la cabecera móvil se pasan ya pintados.
+- `VERCEL_ENV=production pnpm --filter @repo/web build` falla mientras queden huecos legales o
+  "Relleno" (`scripts/check-legal.mjs`); en local, CI y vistas previas solo avisa.

@@ -666,8 +666,9 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       ui-agent diseñe la pantalla de hub. Origen: paso 11.
 - [ ] Crear el proyecto en Vercel: comprobar que el ajuste "Node.js Version" del proyecto es 26.x (si
       dice otra, manda sobre `engines`). Origen: pregunta 1 de 11-dev.md (07-12-2026).
-- [ ] Banner de cookies propio y GA4 con `lib/analytics/events.ts` (el atributo `data-track-id` ya está
+- [x] Banner de cookies propio y GA4 con `lib/analytics/events.ts` (el atributo `data-track-id` ya está
       en todos los elementos clicables con la forma `{zona}:{destino}`; se mantiene, usuario 07-12-2026). Origen: paso 11.
+      Hecho en la ronda 7 (12-12-2026): GA4 solo tras aceptar y solo con `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
 - [ ] Panel: acceso real con Supabase Auth, cookie limitada a su subdominio y `team_members`; hoy el
       proxy deja a todo el mundo en /login (falla cerrado). Origen: paso 11.
 - [ ] 410 de `redirects` desde un resolutor (Next no lo permite desde una página; hoy sale 404) y 301
@@ -698,11 +699,35 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       (e) tabla de tallas de balón y de las demás guías: sin fuente aprobada (RFEF o territorial con
       fecha) se pinta solo la nota; (f) páginas de jugador (botas por jugador) sin fuente con fecha: la
       guía "Botas de jugadores" no enlaza a ninguno; (g) asistente: fotos de las opciones (hueco gris),
-      modal "¿Empezar de nuevo?" (ahora "Empezar de nuevo" borra sin preguntar), botón "Ver precios" en
+      ~~modal "¿Empezar de nuevo?"~~ (hecho en la ronda 7), botón "Ver precios" en
       cada fila del resultado y "Guardar las 4" (no programados), tabla "Para varios campos" del equipo
       para "Juega en varios"; (h) `sitemap-products-2.xml…` al pasar de 50 000 fichas; (i) diseño propio
       de hubs nuevos, páginas de entrada ("Para mi hijo o hija", "Para regalar", "Para mí") e índice
       `/guias/` (ahora con la plantilla del listado y piezas aprobadas). Origen: ronda 6, 11-dev.md.
+
+- [ ] Ronda 7 (12-12-2026), de "Para PENDIENTES" de 08-ui ("Pantallas públicas restantes"), sin
+      repetir lo ya apuntado:
+      (a) Usuario: rellenar antes de publicar [Titular], [NIF], [Dirección], [Correo de contacto] y
+      [Fecha] en `packages/brand/src/brand.ts` (`holder`, `legalUpdatedAt`). La compilación de
+      producción (`VERCEL_ENV=production`) falla mientras quede alguno (`scripts/check-legal.mjs`).
+      (b) Revisión legal: redactar aviso legal, privacidad y cookies (hoy "Relleno"), el texto del
+      banner y del panel de cookies (hoy "Ejemplo" y "Relleno") y las duraciones de la tabla de cookies
+      ([Duración]; `apps/web/src/lib/legal/cookie-list.ts`). La compilación de producción también falla
+      mientras quede un "Relleno".
+      (c) Equipo: lista definitiva de "búsquedas populares" y de sinónimos del buscador (hoy una lista
+      de ejemplo marcada `isExample` en `packages/db/src/data/example-search-terms.json`, con los
+      sinónimos de 02 F6 y las búsquedas del boceto §9).
+      (d) Paso 10 (accessibility-agent [interface]): combobox del buscador con lectores de pantalla
+      (VoiceOver y NVDA) y banner y panel de cookies con teclado.
+      (e) Newsletter (08-ui 8 B): sin programar. Necesita proveedor de envío (decidir cuál), texto legal
+      de la casilla y la sección de la newsletter en la política de privacidad. Hasta entonces no se
+      recoge ningún correo. Sin dibujar: `/newsletter/` (alta y baja) y confirmación de alta.
+      (f) Duración de la cookie `consent` (180 días, provisional; pregunta de la ronda 7).
+      (g) "Afiliación" y "Autenticidad de camisetas": textos "Ejemplo" (aprobación humana) y noindex
+      mientras lo sean (03 pide Afiliación indexable).
+      (h) Buscador: sin "Filtrar" ni "Ordenar" en los resultados de `/buscar/` (boceto §9) y el campo
+      de la portada en el móvil sigue siendo un formulario simple (sin sugerencias). Ronda siguiente.
+      Origen: 08-ui y 11-dev.md, ronda 7.
 
 ## 17. Tests (paso 12, docs/pipeline/12-testing.md)
 
@@ -816,8 +841,8 @@ Origen: usuario, 08-12-2026, tras ver la web en local.
       junto a los botones de tienda (usuario, 12-12-2026, B). Origen: 11-dev.md, ronda 5.
 - [ ] Ronda 5: dejar de usar o borrar la rama `wip/ronda5-comparador` del repositorio (copia de
       seguridad del trabajo a medias; ya está todo en main y el entorno no dejó borrarla). Origen: ronda 5.
-- [ ] Ronda 4 (12-12-2026), aplazado: (a) las páginas `/aviso-legal/`, `/privacidad/` y `/cookies/`
-      que enlaza el pie dan 404 hasta que existan (ya en §16, "Páginas enlazadas que aún no existen");
+- [ ] Ronda 4 (12-12-2026), aplazado: (a) ~~las páginas `/aviso-legal/`, `/privacidad/` y `/cookies/`
+      que enlaza el pie dan 404 hasta que existan~~ (hechas en la ronda 7; la e2e recorre todos los enlaces);
       (b) el enlace "Aviso legal y privacidad" de la columna "Sobre nosotros" (datos de ejemplo) repite
       ahora la línea legal del pie: quitarlo o separarlo al cargar la navegación real; (c) el Chip va
       a 500 y 06 §7.2 dice 600 (se deja 500 por la escala de importancia; confirmar con

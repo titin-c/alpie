@@ -49,7 +49,7 @@ test.describe('cabecera (móvil)', () => {
     await page.goto('/botas-de-futbol/ninos/');
     await page.getByRole('button', { name: 'Buscar' }).first().click();
     const dialog = page.getByRole('dialog', { name: 'Buscar' });
-    const field = dialog.getByRole('searchbox').or(dialog.getByRole('textbox'));
+    const field = dialog.getByRole('combobox');
     await expect(field).toBeVisible();
     const action = await dialog.locator('form').getAttribute('action');
     expect(action).toMatch(/^\/buscar\/?$/);

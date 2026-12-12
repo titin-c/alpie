@@ -29,6 +29,11 @@ const defaults = [
   ['/guias/botas-de-futbol-baratas/', TOOL_JS],
   ['/encuentra-tu-bota/', TOOL_JS],
   ['/encuentra-tu-bota/resultado/?quien=nino&campo=ag&gasto=30&cordones=no', TOOL_JS],
+  // Ronda 7: textos legales, servicio, 404 y resultados de búsqueda (página pública, 175 KB).
+  ['/aviso-legal/', PUBLIC_JS],
+  ['/cookies/', PUBLIC_JS],
+  ['/afiliacion/', PUBLIC_JS],
+  ['/buscar/?q=regalo%2012%20a%C3%B1os', PUBLIC_JS],
 ];
 const paths = argPaths.length
   ? argPaths.map((arg) => {

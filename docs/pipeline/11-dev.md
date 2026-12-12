@@ -623,3 +623,95 @@ hidratar (antes la cifra salía corta).
 3. **Regalos en el móvil, casi en el límite de peso** (174,1 de 175 KB). A) Dejarlo y vigilarlo
    (recomendada; cualquier pieza nueva en regalos obliga a quitar otra). B) Subir regalos a 200 KB
    como los listados, porque filtra y tiene ruleta.
+
+## Ronda 7 (12-12-2026)
+
+Encargo: terminar la parte pública. El usuario respondió "avanza con todo lo recomendado" a las
+preguntas de 08-ui ("Pantallas públicas restantes": 1 A, 2 A, 3 B, 4 A, 5 A, 6 A, 7 A, 8 B) y a las de
+la ronda 6 (1 A migas por tema, 2 A aviso "¿Empezar de nuevo?", 3 A regalos sigue a 175 KB). Detalle en
+08-ui.md, "Respuestas del usuario a pantallas públicas restantes".
+
+### Qué se ha hecho (commits en main)
+
+- **Textos legales** (`/aviso-legal/`, `/privacidad/`, `/cookies/`; noindex): plantilla `LegalTemplate`
+  con índice en columna fija en escritorio (3 B) y plegable en el móvil; huecos [Titular], [NIF],
+  [Dirección], [Correo de contacto] y [Fecha] como `DatoPendiente`, leídos de `packages/brand`
+  (`holder`, `legalUpdatedAt`); texto legal solo como "Relleno"; créditos de las fotos en tabla con
+  miniatura, autor y web (4 A), última sección del aviso legal (5 A), generados desde `credits.json`.
+- **Comprobación automática** (`scripts/check-legal.mjs`, tras `next build`): con `VERCEL_ENV=production`
+  la compilación falla si queda un hueco o un "Relleno"; en local, CI y vistas previas solo avisa.
+  Probado: con la variable, salida 1; sin ella, 0.
+- **"Afiliación" y "Autenticidad de camisetas"** (enlazadas desde el pie): plantilla de texto largo,
+  borradores "Ejemplo" con las frases aprobadas (frase de afiliado vigente; la autenticidad es
+  responsabilidad de cada tienda) y "Relleno" donde falta dato. Noindex mientras sean ejemplo.
+- **404 y error** (§12, 6 A): buscador, los tres accesos de la portada e "Inicio"; el error, con
+  "Reintentar" e "Inicio".
+- **Asistente**: "Empezar de nuevo" abre el aviso "¿Empezar de nuevo? Se borran tus respuestas."
+  (`AlertDialog` nuevo en @repo/ui, `role="alertdialog"`, foco en Cancelar, carga diferida).
+- **Contraste**: en contexto oscuro el error pasa a #FF6A13 con texto blanco (registrado en 06 §7.8).
+- **Cookies** (§13, 7 A): franja abajo con "Rechazar" y "Aceptar" iguales y "Configurar" como enlace;
+  panel por la derecha con Analítica sin marcar, que se abre también desde "Configurar cookies" del pie
+  y de la política. Sin isla de React: script en línea con delegación de clics y `<dialog>` nativo.
+  Cookie `consent` (granted/denied). GA4 solo tras aceptar y solo si hay
+  `NEXT_PUBLIC_GA_MEASUREMENT_ID` (formato `G-…`; sin ID no se carga nada); al rechazar se borran las
+  cookies `_ga`. Eventos de `lib/analytics/events.ts`: `select_content` por cada `data-track-id` y
+  `outbound_click` en `/ir/` (ARCHITECTURE §4.6).
+- **Buscador** (§9): sugerencias en la cabecera (combobox ARIA 1.2: flechas con vuelta, Intro, Escape,
+  número de sugerencias anunciado; búsquedas populares y accesos sin escribir) y pantalla completa en
+  el móvil; `/buscar/` (noindex) con página destacada en bloque negro (1 A), solo productos, sinónimo
+  (2 A), corrección con "Buscar solo «…»", sin resultados ("¿Querías decir…?", "Mira en", búsquedas
+  populares), carga (esqueleto) y error. Motor en `packages/core/src/search` (normalización, raíces,
+  sinónimos, corrección por distancia de edición). Búsquedas populares y sinónimos: lista de
+  **ejemplo** en `packages/db/src/data/example-search-terms.json` (`isExample`), no en el código.
+- **Newsletter**: no se programa. Sin proveedor no hay adónde mandar los correos, y no se recogen datos
+  personales sin destino ni texto legal. Pregunta abajo; en PENDIENTES §16 (ronda 7, e).
+- **Enlaces**: la e2e de la ronda 6 pasa a recorrer toda la web pública desde la portada (122 URL, todas
+  200; fuera `/ir/` y `/api/`), sin excepciones "pendientes".
+
+### Cifras
+
+- Vitest 370; e2e 261 pasan y 9 se saltan (móvil y escritorio); axe limpio en las páginas nuevas, con el
+  banner, con el panel y con las sugerencias abiertas.
+- JS (gzip): regalos 174,4 de 175 KB (el buscador de la cabecera se pinta en el servidor y solo su
+  parte de comportamiento va al cliente; los iconos de la cabecera móvil, también desde el servidor);
+  portada 163,5; aviso legal y cookies 156,3; afiliación y `/buscar/` 163,6 de 175; listados 182,6 de
+  200; ficha 175,5; comparador 175,9. CSS 9,0 de 12 KB.
+- `next dev` sin errores en consola en las páginas nuevas (en la 404, solo el propio 404 de la página).
+
+### Textos "Ejemplo" y "Relleno" pendientes
+
+- "Relleno" (revisión legal): cuerpo de aviso legal, privacidad y cookies; descripciones de las
+  cookies necesarias y de analítica en el panel; introducción de los créditos; partes de Afiliación y
+  Autenticidad sin dato.
+- "Ejemplo" (aprobación humana): texto del banner y del panel de cookies; Afiliación y Autenticidad de
+  camisetas; búsquedas populares y sinónimos.
+- Huecos: [Titular], [NIF], [Dirección], [Correo de contacto], [Fecha] y [Duración] (tabla de cookies).
+
+### Desviaciones
+
+- Banner y panel de cookies sin isla de React ni Drawer de Radix (ARCHITECTURE §4.6 preveía
+  `CookieBannerActions`): un script en línea y `<dialog>` nativo, por el presupuesto de regalos. Mismo
+  aspecto y comportamiento.
+- GA4 en modo "básico" (no se carga nada hasta aceptar), en vez del modo avanzado por defecto de
+  ARCHITECTURE y de `NEXT_PUBLIC_CONSENT_MODE` (quitada): lo pidió el usuario.
+- Cookie `consent` a 180 días, provisional (pregunta 1); en la tabla, [Duración].
+- La confirmación tras elegir en las cookies solo se anuncia a lectores de pantalla (el banner
+  desaparece y no queda texto visible).
+- Privacidad sin la sección de newsletter (no hay newsletter).
+- `/buscar/` sin "Filtrar" ni "Ordenar" del boceto; el campo de la portada en el móvil sigue sin
+  sugerencias (envía a `/buscar/`). En el móvil, Escape cierra el buscador entero (pantalla completa).
+- "Afiliación" noindex mientras sea texto de ejemplo (03 la quiere indexable).
+- Tokens nuevos `--spacing-search-dropdown` y `--spacing-dropdown` (06 §7.8).
+- `playwright.config.ts` pone la cookie `consent` en todas las pruebas para que el banner no tape nada.
+
+### Preguntas para el usuario
+
+1. **Cuánto dura la elección de cookies.** Guardamos si aceptas o rechazas en una cookie. Al
+   caducar, el banner vuelve a salir. A) 6 meses (180 días): lo habitual, y vuelve a preguntar un par de
+   veces al año. **(Recomendada; es lo programado, provisional)** B) 12 meses: molesta menos, pero la
+   guía de la AEPD recomienda no pasar de 24 meses y revisar antes. C) 24 meses, el máximo orientativo.
+2. **Newsletter.** Para tenerla hace falta un servicio de envío de correos que guarde las altas y
+   permita darse de baja; sin él no la ponemos, porque recogeríamos correos que no van a ninguna parte.
+   A) Brevo (gratuito hasta 300 correos al día, servidores en la UE). **(Recomendada)** B) Mailchimp
+   (conocido, gratuito con límites, servidores en EE. UU.). C) Dejar la newsletter para después del
+   lanzamiento.

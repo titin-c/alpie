@@ -117,36 +117,37 @@ test.describe('asistente', () => {
   });
 });
 
-test('ningún enlace del menú, la portada ni el pie da 404 (salvo legales, buscador y cookies)', async ({
-  page,
+// Ronda 7: ya no hay páginas "pendientes"; se recorre toda la web pública desde la portada.
+test('ningún enlace interno de la web pública da 404 (recorrido completo desde la portada)', async ({
   request,
-}) => {
-  await page.goto('/');
-  const hrefs = await page.evaluate(() =>
-    [
-      ...document.querySelectorAll<HTMLAnchorElement>(
-        'header a[href], main a[href], footer a[href]',
-      ),
-    ]
-      .map((a) => new URL(a.href))
-      .filter((u) => u.origin === location.origin)
-      .map((u) => u.pathname),
-  );
-  // Ronda 6: legales, buscador y cookies los diseña ui-agent ahora; no se programan todavía.
-  const pending = [
-    '/afiliacion/',
-    '/autenticidad-camisetas/',
-    '/aviso-legal/',
-    '/privacidad/',
-    '/cookies/',
-    '/buscar/',
-  ];
-  const unique = [...new Set(hrefs)].filter((h) => !pending.includes(h));
-  expect(unique.length).toBeGreaterThan(20);
-  for (const href of unique) {
-    const response = await request.get(href);
-    expect(response.status(), href).toBe(200);
+}, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'el HTML es el mismo en los dos proyectos');
+  test.setTimeout(180_000);
+  const seen = new Set<string>(['/']);
+  const queue = ['/'];
+  const broken: string[] = [];
+  while (queue.length) {
+    const path = queue.shift()!;
+    const response = await request.get(path);
+    if (response.status() !== 200) {
+      broken.push(`${path} → ${response.status()}`);
+      continue;
+    }
+    if (!(response.headers()['content-type'] ?? '').includes('text/html')) continue;
+    const html = await response.text();
+    for (const [, raw] of html.matchAll(/<a\b[^>]*?\shref="([^"#]+)/g)) {
+      const url = new URL(raw!.replaceAll('&amp;', '&'), 'http://localhost:3100');
+      if (url.origin !== 'http://localhost:3100') continue;
+      // /ir/ redirige a la tienda (fuera de la web); /api/ no son páginas.
+      if (/^\/(ir|api)\//.test(url.pathname)) continue;
+      const key = url.pathname + url.search;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      queue.push(key);
+    }
   }
+  expect(broken).toEqual([]);
+  expect(seen.size).toBeGreaterThan(60);
 });
 
 test('sitemap: índice y urlset válidos; con datos de ejemplo (noindex), sin URL', async ({

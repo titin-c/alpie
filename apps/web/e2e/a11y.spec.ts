@@ -41,6 +41,15 @@ for (const [name, url] of [
   ['comparador con avisos', '/comparar/?ids=example-a,example-bal,example-zzz'],
   ['comparador sin ids', '/comparar/'],
   ['404', '/no-existe/'],
+  ['aviso legal', '/aviso-legal/'],
+  ['privacidad', '/privacidad/'],
+  ['política de cookies', '/cookies/'],
+  ['afiliación', '/afiliacion/'],
+  ['autenticidad de camisetas', '/autenticidad-camisetas/'],
+  ['buscar, con resultados', '/buscar/?q=regalo%2012%20a%C3%B1os'],
+  ['buscar, con corrección', '/buscar/?q=espinileras'],
+  ['buscar, sin resultados', '/buscar/?q=camiseta%20retro'],
+  ['buscar, sin búsqueda', '/buscar/'],
   ['regalos', '/guias/regalos-de-futbol-ninos-11-y-12-anos/'],
   ['regalos baratos', '/guias/regalos-de-futbol-baratos/'],
   ['guía', '/guias/tallas-de-balon-de-futbol/'],
@@ -77,6 +86,34 @@ test('axe sin fallos con el megamenú abierto (escritorio) o el menú por nivele
     await page.getByRole('dialog').getByRole('button', { name: 'Botas' }).click();
   }
   await expect(page.getByRole('link', { name: 'Ver todas las botas' }).first()).toBeVisible();
+  expect(summary(await axe(page))).toEqual([]);
+});
+
+test('axe sin fallos con el banner de cookies y con el panel abierto', async ({ browser }) => {
+  const context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+  const page = await context.newPage();
+  await page.goto('http://localhost:3100/');
+  await expect(page.getByRole('region', { name: 'Cookies' })).toBeVisible();
+  expect(summary(await axe(page))).toEqual([]);
+  await page
+    .getByRole('region', { name: 'Cookies' })
+    .getByRole('button', { name: 'Configurar' })
+    .click();
+  await expect(page.getByRole('dialog', { name: 'Configurar cookies' })).toBeVisible();
+  expect(summary(await axe(page))).toEqual([]);
+  await context.close();
+});
+
+test('axe sin fallos con las sugerencias del buscador abiertas', async ({ page }, testInfo) => {
+  await page.goto('/guias/');
+  if (testInfo.project.name === 'mobile') {
+    await page
+      .getByRole('button', { name: /Buscar/ })
+      .first()
+      .click();
+  }
+  await page.getByRole('combobox').first().fill('bota');
+  await expect(page.getByRole('option').first()).toBeVisible();
   expect(summary(await axe(page))).toEqual([]);
 });
 
