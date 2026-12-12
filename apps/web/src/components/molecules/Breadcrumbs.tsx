@@ -10,6 +10,11 @@ type BreadcrumbsProps = {
   items: Crumb[];
   /** La última miga es la página actual (aria-current) o su padre (ficha: la ficha no se repite). */
   lastIsCurrent: boolean;
+  /**
+   * Página actual sin dirección propia que enlazar (comparador: su URL cambia al quitar productos):
+   * se añade al final como texto con aria-current y `lastIsCurrent` debe ser false.
+   */
+  currentLabel?: string;
 };
 
 /**
@@ -18,7 +23,7 @@ type BreadcrumbsProps = {
  * oye el camino completo (usuario, 07-12-2026, pregunta 4 de 12-testing). Único elemento para volver.
  * Los datos salen de lib/seo/breadcrumbs.ts, la misma función que el BreadcrumbList.
  */
-export async function Breadcrumbs({ items, lastIsCurrent }: BreadcrumbsProps) {
+export async function Breadcrumbs({ items, lastIsCurrent, currentLabel }: BreadcrumbsProps) {
   const t = await getTranslations('Breadcrumbs');
   const previousIndex = lastIsCurrent ? items.length - 2 : items.length - 1;
   return (
@@ -60,6 +65,17 @@ export async function Breadcrumbs({ items, lastIsCurrent }: BreadcrumbsProps) {
             </li>
           );
         })}
+        {currentLabel && (
+          <li className="sr-only items-center gap-x-1 lg:not-sr-only lg:flex">
+            <span aria-hidden="true">/</span>
+            <span
+              aria-current="page"
+              className="inline-flex min-h-tag items-center whitespace-nowrap"
+            >
+              {currentLabel}
+            </span>
+          </li>
+        )}
       </ol>
     </nav>
   );

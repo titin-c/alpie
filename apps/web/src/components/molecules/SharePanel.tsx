@@ -16,14 +16,16 @@ type SharePanelProps = {
   title: string;
   /** Zona para el identificador de analítica ("listing", "product"). */
   trackZone: string;
+  /** Compartir también la búsqueda de la URL (comparador: `?ids=…`, sin `desde`). */
+  withQuery?: boolean;
 };
 
 /**
  * Compartir (CLAUDE.md: el botón se llama solo "Compartir"). En el móvil abre el menú del teléfono
  * (navigator.share); si no lo tiene, un drawer con el enlace, WhatsApp, correo y "Copiar enlace".
- * Se comparte la URL canónica de la página sin filtros.
+ * Se comparte la URL canónica de la página sin filtros (con `withQuery`, con su búsqueda).
  */
-export function SharePanel({ title, trackZone }: SharePanelProps) {
+export function SharePanel({ title, trackZone, withQuery = false }: SharePanelProps) {
   const t = useTranslations('SharePanel');
   const tCommon = useTranslations('Common');
   const [open, setOpen] = useState(false);
@@ -32,7 +34,10 @@ export function SharePanel({ title, trackZone }: SharePanelProps) {
   const [url, setUrl] = useState('');
 
   const share = async () => {
-    const pageUrl = `${window.location.origin}${window.location.pathname}`;
+    const query = new URLSearchParams(window.location.search);
+    query.delete('desde');
+    const search = withQuery && query.size > 0 ? `?${query.toString()}` : '';
+    const pageUrl = `${window.location.origin}${window.location.pathname}${search}`;
     setUrl(pageUrl);
     if (typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches) {
       try {

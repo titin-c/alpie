@@ -631,6 +631,10 @@ Alta de los componentes propuestos por ui-agent (08-ui, "Navegación y listado",
 | `MenuNiveles` (`LevelMenu`) | Organismo | Menú del móvil en el drawer de Menú: filas de 20 px 500 con `caret-right`; al tocar una, su nivel ("Menú" con `caret-left` para volver, título h3 que recibe el foco, `FotoCategoria` y `GrupoEnlaces` grandes). El acordeón (1 B) no se programa |
 | `Subcategorias` (`Subcategories`) | Molécula | Columna de 240 px a la izquierda del listado en escritorio (h2 con el nombre del hub, "Todas…" y `GrupoEnlaces`) y, en el móvil, fila desplazable de chips-enlace bajo el H1 (13 px 400, un escalón por debajo de Filtrar; la actual, negra rellena) |
 | Chip como enlace (`chipClassName({ link: true })`) | Átomo (variante) | La forma del `Chip` para enlaces: 400 en vez de 500, sin X |
+| `TablaComparar` (`CompareTable`, dentro de `CompareView`) | Organismo | `<table>` real del comparador: fila 1 con imagen (64/96 px) y X "Quitar de la comparación: {producto}"; fila 2 con los nombres en `th scope="col"`, fija arriba al desplazar con línea negra de 1 px (`CabeceraComparar`); un `tbody` por fila con su rótulo (`th scope="rowgroup"`, 12 px 600 mayúsculas) encima de los valores y `headers` en cada celda; "Sin dato" en gris. Columnas de 280 px en escritorio, ancho fijo en el móvil. `CompareView` añade H1 + Compartir, avisos, "Solo diferencias" / "Añadir más", región de estado con Deshacer y la frase de afiliación |
+| `PrecioComparar` (`ComparePrice`) | Molécula | Celda de precio: `Precio` + comprobación, tienda en metadato, botón primario compacto (md) de salida y "Todas las tiendas"; Amazon sin cifra + "Ver en Amazon"; agotado: aviso corto + "Ver alternativas"; más de 7 días: "Sin precio comprobado" + "Todas las tiendas" |
+| `Migas` con página actual sin enlace (`currentLabel`) | Molécula (variante) | La última miga como texto con `aria-current="page"` (comparador: su URL cambia al quitar productos) |
+| `Esqueleto` columnas (`Skeleton kind="compare"`) | Organismo (variante) | 3 columnas grises con imagen, dos líneas y botón (`aria-busy`) |
 
 Tokens nuevos o cambiados:
 - `ancho-aside` (`--spacing-aside`): 240 px (columna de subcategorías y columna de la foto del megamenú).
@@ -639,8 +643,14 @@ Tokens nuevos o cambiados:
 - Utilidad `light-context`: devuelve los tokens de color a su valor de `:root` dentro de un contexto
   oscuro (panel del megamenú en la portada).
 - Listado: filas en **dos columnas** en escritorio (32 px entre columnas), una en el móvil.
+- `ancho-col-comparar` (`--spacing-compare-col`): 280 px, columna del comparador en escritorio.
+- `--sticky-head-height` (variable sin espacio de nombres, la fija la tabla al medirse): alto de la fila
+  fija de nombres; `html:has([data-sticky-head])` la usa como `scroll-padding-top` (2.4.11, foco no tapado).
+- `OutboundLink` acepta `size="md"` (botón compacto del comparador).
+- Precio de ejemplo "00,00 €" con espacio de no separación (no parte la línea antes de "€").
 
-Iconos nuevos del juego Phosphor Light: `caret-down`, `caret-right`, `caret-left`.
+Iconos nuevos del juego Phosphor Light: `caret-down`, `caret-right`, `caret-left` (el comparador usa
+`plus` y `x`, que ya estaban en el juego).
 
 ### 7.5 Comportamiento común
 

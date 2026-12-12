@@ -5,8 +5,28 @@ import { useTranslations } from 'next-intl';
  * hueco de imagen y dos líneas grises sobre #F2F2F2, sin animación. El contenedor lleva aria-busy y
  * un texto solo para lectores de pantalla.
  */
-export function Skeleton({ kind, rows }: { kind: 'row'; rows: number }) {
+export function Skeleton({ kind, rows }: { kind: 'row' | 'compare'; rows: number }) {
   const t = useTranslations('Common');
+  // Comparador (08-ui, estado "Cargando"): `rows` columnas con imagen y líneas.
+  if (kind === 'compare') {
+    return (
+      <div aria-busy="true" data-skeleton={kind} className="flex gap-3 py-4">
+        <p className="sr-only">{t('loading')}</p>
+        {Array.from({ length: rows }, (_, i) => (
+          <div
+            key={i}
+            aria-hidden="true"
+            className="flex-1 lg:max-w-compare-col lg:flex-none lg:basis-compare-col"
+          >
+            <div className="size-16 bg-surface-subtle lg:size-24" />
+            <div className="mt-3 mb-2 h-4 bg-surface-subtle" />
+            <div className="mb-6 h-4 w-3/5 bg-surface-subtle" />
+            <div className="h-button-md bg-surface-subtle" />
+          </div>
+        ))}
+      </div>
+    );
+  }
   return (
     <div
       aria-busy="true"

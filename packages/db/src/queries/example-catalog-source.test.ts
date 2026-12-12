@@ -225,3 +225,30 @@ describe('datos de ejemplo: megamenú y subcategorías (08-ui 1 A y 2 A)', () =>
     expect(page!.subcategories!.rowGroupCount).toBe(3);
   });
 });
+
+describe('comparador de ejemplo', () => {
+  it('compara el tipo del primer id, separa otros tipos y cuenta los que no existen', async () => {
+    const page = await source.getComparePage('es', [
+      'example-a',
+      'example-bal',
+      'nada',
+      'example-c',
+    ]);
+    expect(page!.plural).toBe('botas');
+    expect(page!.products.map((p) => p.product.id)).toEqual(['example-a', 'example-c']);
+    expect(page!.otherType.map((l) => l.label)).toEqual(['Balón de entrenamiento, modelo B']);
+    expect(page!.missingCount).toBe(1);
+    expect(page!.attributes.map((a) => a.key)).toEqual(['audience', 'surface', 'closure']);
+    expect(page!.products[0]!.values).toEqual({
+      audience: 'Niño o niña',
+      surface: 'Césped artificial (AG)',
+      closure: 'Sin cordones',
+    });
+    expect(page!.products[1]!.price).toEqual({ kind: 'amazon', offerId: 'example-offer-amazon' });
+    expect(page!.isExample).toBe(true);
+  });
+
+  it('sin ningún id válido, null', async () => {
+    expect(await source.getComparePage('es', ['nada'])).toBeNull();
+  });
+});

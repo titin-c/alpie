@@ -144,7 +144,7 @@ describe('OfferTable (tabla de ofertas de la ficha)', () => {
     const example = offers.map((o) => ({ ...o, isExample: true }));
     const { container } = await renderTable({ offers: example, isExample: true });
     expect(container.textContent).not.toMatch(/29,99|31,99|19,99|15,00/);
-    expect(container.textContent).toContain('00,00 €');
+    expect(container.textContent).toContain('00,00\u00a0€');
     expect(screen.getByText('Enlace de ejemplo: todavía no hay tiendas de verdad.')).toBeTruthy();
     expect(screen.queryAllByRole('link', { name: /Ver en/ })).toHaveLength(0);
     const button = screen.getByRole('button', { name: 'Ver en la tienda: Tienda a' });

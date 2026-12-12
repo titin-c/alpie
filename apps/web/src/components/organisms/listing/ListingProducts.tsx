@@ -15,12 +15,20 @@ import { SizeOption, SizeOptionGrid } from '@repo/ui/size-option';
 import { ActionLink, textLinkClassName } from '@repo/ui/text-link';
 import { useTranslations } from 'next-intl';
 import { LISTING_PAGE_SIZE } from '@repo/core/product-query/listing-query';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { useListingFacets, useListingResults } from '@/hooks/use-listing-results';
 import { useLocationSearch } from '@/hooks/use-location-search';
 import { toLinkHref } from '@/i18n/href';
-import { Link } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { hrefTrackKey, trackId } from '@/lib/analytics/track-id';
+import {
+  COMPARE_MAX,
+  parseCompareTray,
+  readCompareTrayRaw,
+  subscribeCompareTray,
+  writeCompareTray,
+  type ComparedItem,
+} from '@/lib/compare/compare-tray';
 import {
   countSelected,
   parseState,
@@ -31,7 +39,7 @@ import {
 } from '@/lib/listing/filter-state';
 import { CompareButton } from '../../atoms/CompareButton';
 import { ExampleTag } from '../../atoms/ExampleTag';
-import { COMPARE_MAX, CompareTray } from '../CompareTray';
+import { CompareTray } from '../CompareTray';
 import { Skeleton } from '../Skeleton';
 import { SharePanel } from '../../molecules/SharePanel';
 import { LazyDrawer, preloadDrawer } from '../LazyDrawer';
@@ -114,11 +122,15 @@ export function ListingProducts({
   const focusRow = useRef<number | null>(null);
   // Comparar (usuario, 08-12-2026, §18.2): botón de icono en cada fila, siempre visible (sin modo
   // Comparar); la bandeja aparece al marcar el primero. `cleared`: lo quitado con "Quitar todos",
-  // para "Deshacer" (la bandeja sigue a la vista hasta que se marque otro).
-  type Compared = Pick<ProductSummary, 'id' | 'typeId'>;
-  const [compared, setCompared] = useState<Compared[]>([]);
-  const [cleared, setCleared] = useState<Compared[] | null>(null);
+  // para "Deshacer" (la bandeja sigue a la vista hasta que se marque otro). La bandeja se guarda en
+  // la pestaña: al volver del comparador con "Añadir más" sigue con los ya elegidos (08-ui 1 A).
+  // Estado en sessionStorage (useSyncExternalStore: en el servidor y al hidratar, vacía).
+  const comparedRaw = useSyncExternalStore(subscribeCompareTray, readCompareTrayRaw, () => null);
+  const compared = useMemo(() => parseCompareTray(comparedRaw), [comparedRaw]);
+  const setCompared = writeCompareTray;
+  const [cleared, setCleared] = useState<ComparedItem[] | null>(null);
   const [compareMessage, setCompareMessage] = useState('');
+  const router = useRouter();
 
   const results = useListingResults({
     products,
@@ -562,7 +574,7 @@ export function ListingProducts({
       {(compared.length > 0 || cleared) && (
         <CompareTray
           count={compared.length}
-          message={compareMessage}
+          message={compareMessage || compareHint(compared.length)}
           onClear={() => {
             setCleared(compared);
             setCompared([]);
@@ -577,10 +589,14 @@ export function ListingProducts({
                 }
               : undefined
           }
-          onCompare={() =>
-            // El comparador aún no tiene pantalla (PENDIENTES §13): se dice en la línea de estado.
-            setCompareMessage(compared.length < 2 ? tCompare('hintOneMore') : tCompare('soon'))
-          }
+          onCompare={() => {
+            if (compared.length < 2) return setCompareMessage(tCompare('hintOneMore'));
+            // Al comparador con la lista de la que se viene, para "Añadir más" (08-ui 1 A).
+            router.push({
+              pathname: '/compare',
+              query: { ids: compared.map((p) => p.id).join(','), desde: window.location.pathname },
+            });
+          }}
         />
       )}
     </>

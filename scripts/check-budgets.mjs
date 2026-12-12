@@ -18,6 +18,7 @@ const defaults = [
   ['/botas-de-futbol/ninos/', TOOL_JS],
   ['/botas-de-futbol/pagina/2/', TOOL_JS],
   ['/producto/ejemplo-bota-multitacos-nino-modelo-a/', TOOL_JS],
+  ['/comparar/?ids=example-a,example-b,example-c', TOOL_JS],
 ];
 const paths = argPaths.length
   ? argPaths.map((arg) => {

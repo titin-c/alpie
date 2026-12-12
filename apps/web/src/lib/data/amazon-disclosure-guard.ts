@@ -1,5 +1,10 @@
 import { brand } from '@repo/brand/brand';
-import type { CatalogPageData, ProductPageData, ProductSummary } from '@repo/db/catalog-types';
+import type {
+  CatalogPageData,
+  ComparePageData,
+  ProductPageData,
+  ProductSummary,
+} from '@repo/db/catalog-types';
 
 /**
  * Aviso de la frase de Amazon (usuario, 12-12-2026, PENDIENTES §18.5: "yo no me acordaré"). La frase
@@ -38,3 +43,11 @@ export const productAmazonOffers = (page: ProductPageData | null): AmazonOffer[]
 
 export const catalogAmazonOffers = (page: CatalogPageData | null): AmazonOffer[] =>
   page ? summaryAmazonOffers(page.products) : [];
+
+export const compareAmazonOffers = (page: ComparePageData | null): AmazonOffer[] =>
+  page
+    ? page.products.map(({ product, price }) => ({
+        isAmazon: price.kind === 'amazon',
+        isExample: product.isExample,
+      }))
+    : [];

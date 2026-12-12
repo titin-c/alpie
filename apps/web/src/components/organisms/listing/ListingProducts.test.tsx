@@ -9,7 +9,20 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { resetListingResults } from '@/hooks/use-listing-results';
 import { parseBatch, parseState } from '@/lib/listing/filter-state';
 import { renderWithIntl } from '@/test/intl';
+import type * as NavigationModule from '@/i18n/navigation';
 import { ListingProducts } from './ListingProducts';
+
+// "Comparar" de la bandeja navega al comparador con el enrutado de la web.
+const push = vi.hoisted(() => vi.fn());
+vi.mock('@/i18n/navigation', async (importOriginal) => ({
+  ...(await importOriginal<typeof NavigationModule>()),
+  useRouter: () => ({ push }),
+}));
+
+beforeEach(() => {
+  window.sessionStorage.clear();
+  push.mockClear();
+});
 
 let page: CatalogPageData;
 beforeAll(async () => {
@@ -366,6 +379,16 @@ describe('ListingProducts: comparar', () => {
     expect(screen.queryByRole('region', { name: /^Comparar \(/ })).toBeNull();
   });
 
+  it('la bandeja se guarda en la pestaña y vuelve al volver al listado (Añadir más)', async () => {
+    const first = await renderListing();
+    await userEvent.click(compareButtons()[0]!);
+    first.unmount();
+    await renderListing();
+    expect(screen.getByRole('heading', { name: 'Comparar (1 de 3)' })).toBeTruthy();
+    expect(compareButtons()[0]!.getAttribute('aria-pressed')).toBe('true');
+    expect(trayStatus()).toBe('Elige al menos otro producto para comparar.');
+  });
+
   it('nombre accesible "Comparar: {producto}" y aria-pressed', async () => {
     await renderListing();
     const name = page.products[0]!.name;
@@ -387,7 +410,11 @@ describe('ListingProducts: comparar', () => {
     expect(go.getAttribute('aria-disabled')).toBeNull();
     expect(trayStatus()).toBe('Listo para comparar.');
     await userEvent.click(go);
-    expect(trayStatus()).toBe('El comparador estará disponible muy pronto.');
+    // Al comparador con los dos y la lista de la que se viene (08-ui, Comparador, 1 A).
+    expect(push).toHaveBeenCalledWith({
+      pathname: '/compare',
+      query: { ids: `${page.products[0]!.id},${page.products[1]!.id}`, desde: '/' },
+    });
     await userEvent.click(first!);
     expect(first!.getAttribute('aria-pressed')).toBe('false');
     expect(screen.getByRole('heading', { name: 'Comparar (1 de 3)' })).toBeTruthy();

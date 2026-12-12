@@ -16,6 +16,10 @@ type OutboundLinkProps = {
   label: string;
   storeName: string;
   primary: boolean;
+  /** Tamaño del botón: lg en la tabla de ofertas; md (compacto) en el comparador. */
+  size?: 'lg' | 'md';
+  /** Texto oculto tras el nombre visible; por defecto ": {tienda}" (el comparador añade el producto). */
+  srLabel?: string;
 };
 
 /**
@@ -23,7 +27,14 @@ type OutboundLinkProps = {
  * pestaña nueva avisada ("(se abre en otra pestaña)" oculto + icono de salida) y
  * rel="sponsored nofollow". Al pulsar, 2 s desactivado con "Abriendo la tienda…", anunciado.
  */
-export function OutboundLink({ offerId, label, storeName, primary }: OutboundLinkProps) {
+export function OutboundLink({
+  offerId,
+  label,
+  storeName,
+  primary,
+  size = 'lg',
+  srLabel,
+}: OutboundLinkProps) {
   const t = useTranslations('Product');
   const tCommon = useTranslations('Common');
   const [opening, setOpening] = useState(false);
@@ -43,12 +54,16 @@ export function OutboundLink({ offerId, label, storeName, primary }: OutboundLin
         aria-disabled={opening || undefined}
         onClick={() => setOpening(true)}
         data-track-id={trackId('offer-outbound', offerId)}
-        className={buttonClassName({ variant: primary ? 'primary' : 'secondary', block: true })}
+        className={buttonClassName({
+          variant: primary ? 'primary' : 'secondary',
+          size,
+          block: true,
+        })}
       >
         <ButtonContent icon={<Icon icon={ArrowSquareOut} />}>
           {opening ? t('opening') : label}
           <span className="sr-only">
-            {t('storeSr', { store: storeName })} {tCommon('opensInNewTab')}
+            {srLabel ?? t('storeSr', { store: storeName })} {tCommon('opensInNewTab')}
           </span>
         </ButtonContent>
       </a>

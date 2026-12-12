@@ -37,6 +37,9 @@ for (const [name, url] of [
   ['listado', '/botas-de-futbol/ninos/'],
   ['listado, página 2', '/botas-de-futbol/pagina/2/'],
   ['ficha', '/producto/ejemplo-bota-multitacos-nino-modelo-a/'],
+  ['comparador', '/comparar/?ids=example-a,example-b,example-c'],
+  ['comparador con avisos', '/comparar/?ids=example-a,example-bal,example-zzz'],
+  ['comparador sin ids', '/comparar/'],
   ['404', '/no-existe/'],
 ] as const) {
   test(`axe sin fallos WCAG 2.2 AA: ${name}`, async ({ page }) => {

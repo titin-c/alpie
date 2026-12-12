@@ -37,6 +37,17 @@ describe('Breadcrumbs (migas)', () => {
     expect(screen.queryByRole('link', { current: 'page' })).toBeNull();
   });
 
+  it('comparador: la página actual va como texto al final, sin enlace', async () => {
+    await renderWithIntl(
+      <Breadcrumbs items={items.slice(0, 2)} lastIsCurrent={false} currentLabel="Comparar" />,
+    );
+    const nav = screen.getByRole('navigation', { name: 'Migas de pan' });
+    expect(within(nav).getAllByRole('link')).toHaveLength(2);
+    const current = within(nav).getByText('Comparar');
+    expect(current.getAttribute('aria-current')).toBe('page');
+    expect(current.tagName).toBe('SPAN');
+  });
+
   it('los separadores no se anuncian', async () => {
     const { container } = await renderWithIntl(<Breadcrumbs items={items} lastIsCurrent />);
     for (const span of container.querySelectorAll('li > span')) {

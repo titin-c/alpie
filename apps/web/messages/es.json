@@ -43,7 +43,7 @@
   },
   "Price": {
     "from": "Desde {price}",
-    "examplePrice": "00,00 €",
+    "examplePrice": "00,00\u00a0€",
     "amazonNoFigure": "Precio: consúltalo en Amazon",
     "inStores": "en {count, plural, one {# tienda} other {# tiendas}}",
     "checkedToday": "Precio comprobado hoy a las {time}",
@@ -156,7 +156,8 @@
     "alsoInTitle": "También está en",
     "noOffersTitle": "Ahora no está disponible",
     "noOffersText": "No lo encontramos disponible en las tiendas que seguimos.",
-    "opening": "Abriendo la tienda…"
+    "opening": "Abriendo la tienda…",
+    "storeProductSr": ": {store}, {product}"
   },
   "Home": {
     "productTypesTitle": "Por tipo de producto",
@@ -183,10 +184,29 @@
     "ready": "Listo para comparar.",
     "max": "Puedes comparar hasta 3. Quita uno para añadir este.",
     "sameType": "Solo se comparan productos del mismo tipo. Quita los que tienes para añadir este.",
-    "soon": "El comparador estará disponible muy pronto.",
     "clearAll": "Quitar todos",
     "cleared": "Quitados de la comparación.",
-    "undo": "Deshacer"
+    "undo": "Deshacer",
+    "pageTitle": "Comparar {plural}",
+    "toolsLabel": "Herramientas de la comparación",
+    "onlyDifferences": "Solo diferencias",
+    "addMore": "Añadir más",
+    "caption": "Comparación de {count} {plural}",
+    "remove": "Quitar de la comparación: {product}",
+    "removed": "Quitado de la comparación: {product}.",
+    "hiddenRows": "{count, plural, =0 {No hay filas iguales: se ven todas.} one {Oculta # fila igual en todas.} other {Ocultas # filas iguales en todas.}}",
+    "allRows": "Se ven todas las filas.",
+    "needOneMore": "Añade al menos otro producto para comparar.",
+    "otherType": "Solo se comparan productos del mismo tipo. Fuera de esta comparación:",
+    "missing": "{count, plural, one {# producto ya no está disponible.} other {# productos ya no están disponibles.}}",
+    "priceRow": "Precio",
+    "noData": "Sin dato",
+    "unchecked": "Sin precio comprobado",
+    "allStores": "Todas las tiendas",
+    "seeAlternatives": "Ver alternativas",
+    "loadError": "No hemos podido cargar la comparación. Inténtalo de nuevo.",
+    "invalidLink": "No hemos podido cargar la comparación.",
+    "productSr": ": {product}"
   },
   "SizePicker": {
     "open": "Elegir talla",

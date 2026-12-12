@@ -2,6 +2,7 @@ import type { ListingQuery } from '@repo/core/product-query/listing-query';
 import type {
   CatalogListingResult,
   CatalogPageData,
+  ComparePageData,
   HomePageData,
   Locale,
   NavigationData,
@@ -33,6 +34,11 @@ export type CatalogSource = {
   /** Rutas de catálogo que se compilan por adelantado (portada, hubs y servicio; ARCHITECTURE.md §4.9). */
   listPrebuiltCatalogPaths(locale: Locale): Promise<string[][]>;
   getProductPage(locale: Locale, slug: string): Promise<ProductPageData | null>;
+  /**
+   * Comparador: productos por id, en el orden pedido (como mucho 3, CLAUDE.md). Null si ningún id es
+   * de un producto que exista.
+   */
+  getComparePage(locale: Locale, ids: string[]): Promise<ComparePageData | null>;
   /** Redirección de una ruta que no existe (solo antes de dar 404; ARCHITECTURE.md §4.9). */
   findRedirect(locale: Locale, path: string): Promise<RedirectResult | null>;
 };
