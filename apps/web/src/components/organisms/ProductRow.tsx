@@ -24,13 +24,14 @@ type ProductRowProps = {
  * enlace, área extendida), motivo en metadato, etiquetas, precio + comprobación, Guardar y Comparar
  * en su columna de 44 px.
  * Ronda 4 (usuario, 08-12-2026, §18.2: "imágenes más grandes y filas más separadas"): imagen de 96 px
- * en móvil y 128 px en escritorio (tokens row-image / row-image-lg, antes 72 y 96) y 16 px de aire
- * arriba y abajo en móvil, 24 px en escritorio (antes 12), con 16 px entre columnas (antes 12). Líneas de 1 px #D6D6D6. Sin directiva: la pinta el servidor (primera página) y
+ * en móvil y 128 px en escritorio (tokens row-image / row-image-lg, antes 72 y 96) y 24 px de aire
+ * arriba y abajo en escritorio; en móvil se queda en 12 px para que quepan casi 3 filas en la primera
+ * pantalla (usuario, 12-12-2026, ronda 4, pregunta 3: B), con 16 px entre columnas (antes 12). Líneas de 1 px #D6D6D6. Sin directiva: la pinta el servidor (primera página) y
  * el navegador (filas pedidas a la dirección de resultados), con el mismo HTML.
  */
 export function ProductRow({ product, priority = false, compare }: ProductRowProps) {
   return (
-    <article className="relative flex items-start gap-4 border-b border-divider py-4 lg:py-6">
+    <article className="relative flex items-start gap-4 border-b border-divider py-3 lg:py-6">
       <ProductImage
         image={product.image}
         typeLabel={product.typeLabel}
