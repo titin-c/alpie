@@ -697,10 +697,9 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       cuando esté la fuente de Supabase. Origen: paso 12.
 - [x] ~~Preguntas 3 y 4 de 12-testing.md~~: respondidas (07-12-2026): 3 A (sin aviso intermedio; sin
       cambios) y 4 B (migas completas para lectores de pantalla, aplicado). Origen: paso 12.
-- [ ] Retomar (pausado el 08-12-2026 para ahorrar uso): avisos opción C en el código (trabajo a medias
-      en la rama `wip/avisos-opcion-c`, sin probar), en el boceto 08-ui-pantallas.html y en 06; y
-      paginación con "…" (pregunta 1 de la ronda 3: B) y textos de la categoría solo en la página 1
-      (pregunta 2: A). Después: programar el comparador y el paso 13 (seguridad). Origen: usuario, 08-12-2026.
+- [x] ~~Retomar (pausado el 08-12-2026): avisos opción C en el código y en 06; paginación con "…" y textos
+      de la categoría solo en la página 1~~: hechos en la ronda 4 (12-12-2026; el boceto lo hace ui-agent).
+- [ ] Después de la ronda 4: programar el comparador y el paso 13 (seguridad). Origen: usuario, 08-12-2026.
 - [ ] testing: las pruebas e2e solo corren sobre la web compilada; un fallo que solo sale en `next dev`
       (p. ej. `t.raw` con mensajes precompilados, visto por el usuario el 08-12-2026 y ya arreglado) no
       se detecta. Añadir a la CI una pasada rápida en modo desarrollo por las páginas principales
@@ -713,26 +712,39 @@ El usuario pidió no hacer nada de esto hasta el viernes. Sus palabras, resumida
       página ni categoría, aplicada en H1, H2, H3, alts, textos, FAQ, schema, meta title y description
       (regla ya en CLAUDE.md y seo-agent). Revisar con la misma regla el resto de páginas.
 - [ ] 2. Listados (p. ej. botas): aside con subcategorías ("¿cómo vas a botas de mujer o de niño desde
-      ahí si no hay navegación?"); imágenes más grandes y filas más separadas; en escritorio sobra
-      espacio a la derecha: ¿dos columnas?; "Comparar" como icono bajo el corazón, siempre visible (no
-      solo al pulsar el botón Comparar).
+      ahí si no hay navegación?"); en escritorio sobra espacio a la derecha: ¿dos columnas? (necesitan
+      diseño: ui-agent). ~~Imágenes más grandes y filas más separadas; "Comparar" como icono bajo el
+      corazón, siempre visible~~: hecho en la ronda 4 de 11-dev.md (12-12-2026).
 - [ ] 3. Portada: buscador a la derecha. Créditos de las fotos: ¿pueden ir en los textos legales en vez
-      de sobre la foto? (comprobar licencias de Unsplash/Pexels). Carruseles con pocos productos: que se
-      repartan el ancho y desaparezcan flechas, barra, contador y pausa; que no quede hueco a la derecha
-      (como en "Por presupuesto").
-- [ ] 4. Dos secciones oscuras seguidas: sin margen blanco entre ellas.
-- [ ] 5. Pie: letras "muy bastas" (revisar grosor); añadir línea de copyright provisional y enlaces a
-      los textos legales. ¿Son obligatorias las frases "Si compras desde nuestros enlaces, la tienda nos
+      de sobre la foto? (comprobar licencias de Unsplash/Pexels). ~~Carruseles con pocos productos: que
+      se repartan el ancho y desaparezcan flechas, barra, contador y pausa~~: hecho en la ronda 4.
+- [x] ~~4. Dos secciones oscuras seguidas: sin margen blanco entre ellas.~~ Hecho en la ronda 4 (regla en
+      el bloque; 06 §8.1, regla 2, y CLAUDE.md al día).
+- [ ] 5. Pie: ~~letras "muy bastas" (revisar grosor); añadir línea de copyright provisional y enlaces
+      a los textos legales~~ (hecho en la ronda 4: 300/500, "© {año} {marca}", Aviso legal, Privacidad y
+      Cookies en `/aviso-legal/`, `/privacidad/` y `/cookies/`, rutas de 03, páginas aún sin hacer).
+      Queda: ¿son obligatorias las frases "Si compras desde nuestros enlaces, la tienda nos
       paga una pequeña comisión. A ti no te cuesta más." y "Como afiliado de Amazon, obtengo ingresos…"?
       Si no lo son, quitarlas (comprobar requisitos de Amazon Afiliados y de la ley española de
       publicidad antes de decidir; responder con fuentes).
 - [ ] 6. Cabecera: las categorías del menú (las de SEO) con megamenú: imagen de la categoría y
       subcategorías de productos ordenadas por tipos ("veo complicada la navegación tal cual está").
-- [ ] 7. Limpiar el comparador desde la bandeja (drawer inferior).
-- [ ] 8. Botones de filtros aplicados más pequeños que los botones de Filtrar: respetar siempre la
-      escala de importancia (si los de arriba son S, los de debajo XS o XXS). Regla general.
+- [x] ~~7. Limpiar el comparador desde la bandeja (drawer inferior).~~ Ronda 4: "Quitar todos" con Deshacer.
+- [x] ~~8. Botones de filtros aplicados más pequeños que los botones de Filtrar: respetar siempre la
+      escala de importancia (si los de arriba son S, los de debajo XS o XXS). Regla general.~~ Ronda 4:
+      chips S (32 px) bajo Filtrar/Ordenar M (40 px); regla 13 de 06 §8.1.
 Origen: usuario, 08-12-2026, tras ver la web en local.
-- [ ] CI en rojo desde el commit 05a19e4 (arreglo del carrusel): falla 1 prueba, `e2e/header.spec.ts`
+- [ ] Ronda 4 (12-12-2026), aplazado: (a) las páginas `/aviso-legal/`, `/privacidad/` y `/cookies/`
+      que enlaza el pie dan 404 hasta que existan (ya en §16, "Páginas enlazadas que aún no existen");
+      (b) el enlace "Aviso legal y privacidad" de la columna "Sobre nosotros" (datos de ejemplo) repite
+      ahora la línea legal del pie: quitarlo o separarlo al cargar la navegación real; (c) el Chip va
+      a 500 y 06 §7.2 dice 600 (se deja 500 por la escala de importancia; confirmar con
+      design-system-agent); (d) "Al menos 3 filas visibles en la primera pantalla del móvil" (06,
+      `FilaProducto`): con filas más altas se ven unas 2,5 en 375 × 812 (ya no se cumplía del todo
+      antes); pregunta 3 de la ronda 4; (e) el aviso del listado sin filas de ejemplo con precio antiguo
+      no se puede ver en el listado (los datos de ejemplo no lo traen). Origen: ronda 4 de 11-dev.md.
+- [ ] (Probablemente resuelto por `9e72020`: en la ronda 4 los e2e pasan en local, también
+      `header.spec.ts` en móvil; confirmar en la CI y cerrar.) CI en rojo desde el commit 05a19e4 (arreglo del carrusel): falla 1 prueba, `e2e/header.spec.ts`
       "cabecera (móvil) › Buscar abre un campo con etiqueta…": el clic en Buscar no responde en 30 s
       (también al reintentar). Averiguar si lo causa el cambio del carrusel o es inestable, y arreglarlo
       antes de nada. Origen: usuario, 08-12-2026 (captura de GitHub Actions).

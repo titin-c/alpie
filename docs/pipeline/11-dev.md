@@ -351,3 +351,77 @@ una categoría de 300 productos serían 13 enlaces seguidos; con 1.000, 42.
   no se anuncian. Con 7 páginas o menos, todas y sin "…" (ver ronda 4).
 - **2: A.** Respuesta corta, "También te puede servir", preguntas frecuentes y su `FAQPage`, solo en
   la página 1.
+
+## Ronda 4 (12-12-2026)
+
+Encargo: avisos opción C en el código, respuestas de la ronda 3 (paginación) y los ajustes de la
+revisión del usuario en local que no necesitan diseño nuevo (PENDIENTES §18.2 en parte, 18.3, 18.4,
+18.5 en parte, 18.7 y 18.8).
+
+### Qué se ha hecho
+
+| Pieza | Qué hace |
+| --- | --- |
+| Avisos opción C | Traído el trabajo de `wip/avisos-opcion-c` (cherry-pick, probado y completado). `InlineAlert`: `short` (icono #C84A00 y texto #A63A00, 13 px 500, sin fondo), `alert` (línea #C84A00 de 3 px a la izquierda, 12 px de aire, icono naranja y texto negro) y `note`. En contexto oscuro los naranjas pasan a #FF6A13 sin cambiar de clase. `PriceCheck` ("Hace 3 días") y "Agotado" de la tabla de ofertas usan el corto; talla agotada, sin datos de talla y fallo al cargar, el largo. Los diálogos no cambian. 06 pasa a v3.1. |
+| Paginación (ronda 3, 1 B) | `pageWindow`: primera, última y vecinas de la actual con "…" (`<li aria-hidden>`, no es enlace ni se anuncia). Con 7 páginas o menos, todas (caben en los mismos 7 huecos que el pie recortado más largo). Un "…" nunca sustituye a una sola página. Tests con 1, 2, 7, 8 y 13 páginas. |
+| Paginación (ronda 3, 2 A) | `withFirstPageContent`: en la página 2 y siguientes no hay Respuesta corta, "También te puede servir" ni preguntas frecuentes, ni `FAQPage` (el JSON-LD sale de los mismos datos). El bloque negro del asistente sí sigue. |
+| Bloques oscuros seguidos (§18.4) | `data-dark-section` en `FeatureBlock`, `Hero` y el pie, y la variante `after-dark` (base.css): un bloque oscuro justo detrás de otro, o el pie tras un último bloque oscuro, va sin margen. Portada ("Cómo elegimos" + pie) y página 2 del listado (bloque del asistente + pie), pegados. |
+| Carrusel corto (§18.3) | `carouselFit`: si caben todos (escritorio: 4 productos o 5 colecciones; móvil: 1), los elementos se reparten el ancho (`basis-0 grow`) y se ocultan posición, barra, flechas y pausa. Se decide en el servidor por número de elementos: sin salto al cargar. "Por presupuesto" (4) ya no deja hueco en escritorio; en el móvil sigue como carrusel (no caben). |
+| Pie (§18.5) | Párrafos y enlaces a 300 (antes, enlaces y botón a 400 por herencia), rótulos a 500 (`Overline weight="medium"`). Línea final "© {año} {marca}" (`brand.name`, año del sistema al generar la página) y `nav` "Textos legales": Aviso legal, Privacidad y Cookies en `/aviso-legal/`, `/privacidad/` y `/cookies/` (rutas de 03, páginas aún sin hacer), con `data-track-id="footer-legal:…"`. Frases de afiliación sin tocar. Contraste: blanco 18,9:1 y verde 6,9:1 sobre #111111. |
+| Quitar todos (§18.7) | En la bandeja, enlace de acción "Quitar todos" (texto y aspecto de Filtrar) con el patrón Deshacer de Guardar y del comparador: "Quitados de la comparación. Deshacer" en la región de estado, sin desaparecer solo; la bandeja sigue a la vista con 0 hasta que se marque otro. Foco a "Deshacer" y, al deshacer, a "Quitar todos". |
+| Escala de importancia (§18.8) | Chip de filtro aplicado: de 44 px y 14 px a S (32 px, 13 px; zona táctil de 40 px, como el Botón S y como dice 06 §7.2). Filtrar y Ordenar son M (40 px). Regla 13 en 06 §8.1. Revisado el listado: el botón "Comparar" M de cada fila (más grande que su fila de metadatos) desaparece; no hay más casos de un hijo más grande que su padre. |
+| Filas y Comparar (§18.2) | Ver "Valores propuestos". "Comparar" es un botón de icono de 44 px (Phosphor Light `scales`, `IconButton appearance="toggle"`) bajo el corazón, siempre visible, con `aria-pressed` y nombre "Comparar: {producto}"; pulsado, negro con icono blanco y foco de anillo separado. La bandeja aparece al marcar el primero y se va al quitar el último. |
+
+### Valores propuestos (§18.2)
+
+- **Imagen de la fila: 96 px en móvil y 128 px en escritorio** (antes 72 y 96). Mismos tokens
+  (`--spacing-row-image`, `--spacing-row-image-lg`) con valor nuevo: el esqueleto de carga y el hueco
+  del estado vacío crecen a la vez. 96 es el tamaño que ya tenía escritorio (escalón conocido) y 128
+  sube un tercio, múltiplo de 4/8 de la rejilla; en el móvil, 96 + 16 + 44 deja unos 200 px para el
+  texto en 375 px, que sigue en dos o tres líneas. Se añaden 128 y 256 a `images.imageSizes` (1× y 2×).
+- **Aire: 16 px arriba y abajo en móvil, 24 px en escritorio** (antes 12) y 16 px entre columnas
+  (antes 12). Escalones de la escala de 4 px (`spacing-4`, `spacing-6`); 24 px es el aire interior que
+  ya usan los bloques en escritorio.
+- **Barra superior:** queda "Filtrar" y "Ordenar" (cada uno la mitad en móvil). El botón "Comparar" de
+  la barra ya no hace falta: el modo Comparar desaparece porque cada fila tiene su botón.
+
+### Cifras
+
+- Vitest: 305 pruebas en 43 archivos (antes 285 en 42). Playwright: 105 en verde y 3 omitidas (antes
+  90), con `e2e/layout.spec.ts` nuevo (bloques oscuros, carrusel corto y pie) y axe sin fallos en
+  portada, listado, página 2, ficha, 404, filtros, bandeja de comparar y "Elegir talla".
+- Presupuestos (gzip): CSS 8,0 KB de 12; JS portada 162,3 de 175; listados 179,9 de 200 (+1,5 KB:
+  bandeja con Quitar todos y Deshacer); ficha 174,5 de 200.
+- `next dev`: portada, `/botas-de-futbol/`, `/pagina/2/`, `/ninos/` y ficha sin errores de consola
+  (también al marcar, Quitar todos y Deshacer).
+
+### Desviaciones
+
+| Desviación | Motivo |
+| --- | --- |
+| Paginación: una página a cada lado de la actual | El encargo dice "las dos de cada lado", pero el ejemplo elegido por el usuario ("1 · … · 4 · 5 · 6 · … · 13") muestra una a cada lado; se sigue el ejemplo (pregunta 1) |
+| Paginación: los enlaces siguen diciendo "Página N" | Es el texto del boceto; el ejemplo de la pregunta usaba solo números (pregunta 2) |
+| "Comparar: {producto}" con dos puntos | Igual que "Guardar en mi lista: {producto}" |
+| Icono `scales` y la bandeja con su flecha de siempre | El de la fila es un estado (marcado o no); el de la bandeja es el icono de acción del botón |
+| Chip a 500 (06 §7.2 dice 600) | Ya estaba a 500; con 600 pesaría más que Filtrar (400) y va contra la escala de importancia. Apuntado en PENDIENTES |
+| CLAUDE.md: "nunca dos oscuros pegados" → "pegados, sin margen blanco" | Lo pidió el usuario (§18.4); cambia también 06 §8.1, regla 2 |
+| Bandeja vacía tras "Quitar todos" sigue a la vista | Patrón de Deshacer del proyecto: el mensaje no desaparece solo (WCAG 2.2.1) |
+
+### Preguntas para el usuario
+
+**1. ¿Cuántas páginas junto a la actual en el pie de paginación?** Tu ejemplo era "1 · … · 4 · 5 · 6 ·
+… · 13" (una a cada lado), y es lo que está hecho. La pregunta decía "las dos de cada lado".
+- A) Una a cada lado, como tu ejemplo. Más corto en el móvil. **(Recomendada)**
+- B) Dos a cada lado ("1 · … · 3 · 4 · 5 · 6 · 7 · … · 13").
+
+**2. ¿Texto de los enlaces de página?** Hoy: "Página 1 · … · Página 4 · Página 5 · Página 6 · … · Página
+13" (en el móvil ocupa dos líneas).
+- A) Solo números, como tu ejemplo ("1 · … · 4 · 5 · 6 · … · 13"); el lector de pantalla sigue oyendo
+  "Página 4". **(Recomendada)**
+- B) Dejar "Página N" en todos (como el boceto).
+
+**3. Filas más grandes en el móvil.** Con imagen de 96 px y más aire se ven unas 2,5 filas en la
+primera pantalla de un móvil de 375 × 812 (el design system pedía al menos 3; antes ya se quedaba
+cerca de 3).
+- A) Aceptarlo: prima que se vean más grandes, como pediste. **(Recomendada)**
+- B) Volver a 12 px de aire en el móvil (solo escritorio con 24 px) para ganar unas 0,2 filas.
