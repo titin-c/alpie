@@ -655,6 +655,35 @@ Tokens nuevos o cambiados:
 Iconos nuevos del juego Phosphor Light: `caret-down`, `caret-right`, `caret-left` (el comparador usa
 `plus` y `x`, que ya estaban en el juego).
 
+### 7.7 Regalos, asistente y guías (ronda 6 de dev-agent, 12-12-2026)
+
+Alta en código de piezas ya especificadas (§7.2-§7.4, boceto 4, 5 y 6) y de las que faltaban para
+programarlas. Nombre en código entre paréntesis.
+
+| Componente | Nivel | Qué es |
+| --- | --- | --- |
+| `Tramo` (`TierButton`) | Átomo | §7.2: alternancia de 40 px, borde negro de 1 px, 14 px 500, activa negra (`aria-pressed`); en el móvil, fila que se desliza |
+| `OpcionAsistente` (`FinderOption`) | Molécula | §7.2: botón a todo el ancho, borde de 1 px, hueco de foto de 56 px (gris mientras no haya fotos), título 18 px y ayuda 14 px; elegida negra. Salidas sin foto y 500 |
+| `Desplegable` (`Disclosure`) | Molécula | `<details>` nativo con resumen de 44 px 600 y "+" que gira: "En esta guía" y "Cómo saber en qué campo juega" |
+| `TablaGuia` (`GuideTable`) | Organismo | Región con nombre y foco que se desplaza en horizontal, caption visible, `th scope` de columna y fila. Sin filas con fuente aprobada, solo la nota (nunca una tabla inventada) |
+| `Ruleta` (`Roulette`) | Organismo | §7.4: bloque negro, título, línea de criterio, botón blanco con `shuffle`; hueco reservado (`--spacing-roulette-name` 3 líneas, `--spacing-roulette-reason` 2, `min-h-tag` 1); giro = nombres cada `--duration-fast` durante `--duration-roulette` (los dos a 0 con reducir movimiento); foco al nombre la primera vez, anuncio después |
+| `IdeasRegalo` (`GiftIdeas`) | Organismo | Tramos + "Si no sabes cuál elegir" (filas) + carruseles por tipo de idea + Ruleta tras el primero; tramo sin ideas con los tramos de al lado |
+| `Asistente` (`BootFinder`) y `ResultadoAsistente` (`BootFinderResult`) | Organismo | Pregunta (‹, X, progreso de 4 segmentos, "Pregunta N de 4", pregunta como h2 en estilo de título con foco al cambiar, ayuda, opciones) y resultado (respuestas en una línea, "Cambiar respuestas", Compartir, filas; por campo si "No lo sé" o "Juega en varios") |
+| `TusRespuestas` (`AnswersDrawer`) | Organismo | Botón de icono `sliders-horizontal` y drawer por la izquierda con las respuestas en `<dl>` y "Cambiar" en cada una |
+| `MarcoCarrusel` (`CarouselFrame`) | Organismo | El Carrusel sin sus textos, para pintarlo también desde una isla de cliente (mismo HTML que `Carousel`) |
+| Plantillas `Guia`, `Regalos`, `IndiceGuias`, `Asistente` | Plantilla | `GuideTemplate` (también "Cómo elegimos"), `GiftTemplate`, `ContentIndexTemplate`, `BootFinderTemplate` |
+
+Tokens nuevos o cambiados:
+- `--color-text-on-tag`: texto de la Etiqueta, negro también dentro de un bloque oscuro (su fondo sigue
+  siendo #F2F2F2; antes, en "Si no sabes su talla", salía blanco sobre gris claro).
+- `--spacing-roulette-name` y `--spacing-roulette-reason`: hueco reservado de la Ruleta, en rem.
+- `--spacing-hero-photo`: 320 px, foto de la cabecera compacta de regalos (solo escritorio).
+- `iconButtonClassName()` (Botón de icono como enlace: X "Salir del asistente") y
+  `featureBlockClassName()` (Bloque destacado sin la foto, para la Ruleta) se exportan como clases.
+
+Iconos nuevos del juego Phosphor Light: `shuffle`, `arrow-clockwise` ("Otra idea"), `clock`
+(personalizados) y `sliders-horizontal` ("Cambiar respuestas").
+
 ### 7.5 Comportamiento común
 
 - **Regiones de estado**: todo mensaje que aparece sin mover el foco va en un `role="status"` presente

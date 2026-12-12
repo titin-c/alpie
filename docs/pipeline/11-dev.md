@@ -526,3 +526,100 @@ el orden del informe de dev-agent; donde no coincide se indica abajo):
 Cifras tras aplicarlas: Vitest 336; e2e 150 pasan y 8 se saltan; presupuestos: portada JS 162,8 de 175 KB,
 listados 181,6 de 200, ficha 175,4 de 200, comparador 174,0 de 200, CSS 8,4 de 12 KB; `next dev` sin
 errores en consola.
+
+## Ronda 6 (12-12-2026)
+
+Encargo: acabar la parte pública ya diseñada (boceto 4, 5 y 6): regalos con ruleta, asistente, guías,
+los hubs y categorías que daban 404 y el sitemap. Legales, buscador, 404/error y cookies, no (los
+diseña ui-agent ahora); sus enlaces se quedan como estaban.
+
+### Qué se ha hecho (commits en main)
+
+- `a9722da` **Hubs, guías y regalos.** Datos de ejemplo de todos los hubs y categorías del menú y de
+  la portada (botas por campo y cierre, fútbol sala, balones por talla, guantes, espinilleras,
+  camisetas, entrenamiento, porterías, árbitro y las tres entradas "Para…"), con URL, title y H1 de 03
+  §3; el nombre del producto lleva género ("Todos los balones", "Todas las botas"). `/guias/{slug}/`
+  pinta guía (boceto 6), regalos (boceto 4) o lista (`botas-de-futbol-baratas`, `…-por-menos-de-30/50/100-euros`,
+  `mejores-botas-de-futbol`, con la plantilla del listado); índice `/guias/`; "Cómo elegimos" en el
+  resolutor `[...path]`. Regalos: tramos (`TierButton`, estado anunciado, nota de Amazon), tramo sin
+  ideas con los tramos de al lado, "Si no sabes cuál elegir", carruseles por tipo de idea, Ruleta
+  (más de 6 ideas seguras para la edad y el tramo; giro de 900 ms con nombres cada 120 ms, nada con
+  reducir movimiento; nunca repite la anterior; foco al nombre la primera vez y anuncio después;
+  Guardar y Compartir de la idea), "Si no sabes su talla", "Otras edades y para quién" y FAQ. JSON-LD
+  por tipo (03 §7.6.2): guía WebPage + Article (+ FAQPage), regalos CollectionPage + ItemList, lista
+  CollectionPage + ItemList + Article, índice CollectionPage, "Cómo elegimos" AboutPage. Migas
+  temáticas (03 §7.1.2). Enlace del pie "Talla de balón" corregido (daba 404).
+- `4aedaea` **Asistente.** `/encuentra-tu-bota/` (isla de cliente, respuestas en el navegador con
+  `useSyncExternalStore`) y `/encuentra-tu-bota/resultado/?quien=…&campo=…&gasto=…&cordones=…`
+  (servidor, noindex, follow). Lógica en `apps/web/src/lib/boot-finder/` con pruebas: hasta 3 botas en
+  orden editorial; si faltan, el tramo de gasto siguiente (se dice en la fila y arriba) y después sin
+  la pregunta 4; nunca se cambia quién juega ni el campo; con tope de gasto, nada sin precio válido
+  (Amazon); pista = zapatillas de fútbol sala; "No lo sé" / "Juega en varios" = una sección por campo
+  con "Cómo saber en qué campo juega"; sin botas, E7.
+- `a9d8aa4` **Sitemap y pruebas.** `/sitemap.xml` + `sitemap-catalog.xml`, `sitemap-content.xml`,
+  `sitemap-products-1.xml`: solo URL canónicas indexables con lastmod, nunca páginas numeradas; con
+  datos de ejemplo (todo noindex) salen vacíos, que es lo correcto. e2e nuevos (`ronda6.spec.ts`, axe y
+  consola en las 12 páginas nuevas).
+
+### Cifras
+
+Vitest 357 (antes 336); e2e 218 pasan y 8 se saltan; `check-static` 11 rutas; `db:check` OK; `next dev`
+sin errores de consola en las páginas nuevas (375 y 1280). Presupuestos (JS gzip; CSS 8,6 de 12 KB):
+
+| Página | JS | Límite |
+| --- | --- | --- |
+| Regalos 11 y 12 años | 174,1 KB | 175 |
+| Guía talla de balón | 167,8 KB | 175 |
+| Índice `/guias/` | 155,7 KB | 175 |
+| Cómo elegimos | 163,1 KB | 175 |
+| Hub de balones / listados | 182,1 KB | 200 |
+| Lista "botas baratas" | 182,1 KB | 200 |
+| Asistente / resultado | 160,3 / 167,1 KB | 200 |
+
+Regalos cabe con 0,9 KB de margen: primero pesaba 187,6 KB (la ruta cargaba también el JS del listado).
+Se arregló sin subir límites: islas grandes con carga diferida, teselas y filas pintadas en el servidor
+y la Ruleta sin la foto del bloque. `check-budgets.mjs` cuenta ahora también los trozos cargados al
+hidratar (antes la cifra salía corta).
+
+### Textos "Ejemplo" pendientes de aprobación (PENDIENTES §16)
+
+- Respuestas cortas, "Qué mirar" y preguntas frecuentes de cada hub y categoría nuevos (las respuestas
+  dicen "Respuesta aprobada por el equipo.").
+- Guías: "Respuesta corta" de cada una (las de talla de botas, tacos y primeras botas son frases
+  nuevas; la de talla de balón es la del boceto); secciones con "Texto de la guía aprobado por el
+  equipo, con su fuente."; pasos de "Cómo medir el pie"; tabla de tacos (siglas y campos de la
+  respuesta A1 del 05-12-2026; MG sin fuente); preguntas frecuentes.
+- Regalos: motivos de las ideas nuevas (pizarra táctica, calendario de adviento, guantes, espinilleras,
+  camisetas), preguntas frecuentes por página, "Ver todas las ideas" (cuando no hay tramo al lado con ideas).
+- "Cómo elegimos": "Precios que ya no cuentan" y "Quiénes somos" (este con la frase aprobada de
+  CLAUDE.md); el resto son frases ya aprobadas (portada y pie).
+- Asistente: "Te recomendamos esta/estas N", "No es como pediste en los cordones…", "…de más precio",
+  "Ahora no tenemos botas para este campo con tus respuestas." y el resumen de respuestas en una línea.
+
+### Desviaciones
+
+- Migas de guías temáticas (03 §7.1.2: "Inicio › Balones de fútbol › Talla de balón"); el boceto 6
+  dice "Inicio › Guías › Talla de balón". Pregunta 1.
+- Regalos: sin "Vista compartida" (necesita `/seleccion/`), sin estados de carga y error (el tramo
+  filtra en el navegador, no pide nada) y sin la foto en el móvil (el boceto la oculta allí).
+- Asistente: sin modal "¿Empezar de nuevo?" (borra al pulsar), sin "Ver precios" por fila (el nombre ya
+  lleva a la ficha), sin "Guardar las 4" y sin fotos en las opciones (hueco gris). La pregunta va como
+  h2 en estilo de título (el H1 es "¿Qué botas necesitas?", como el boceto; 06 decía H1).
+- Índice `/guias/`, páginas de entrada y hubs nuevos, sin boceto propio: plantilla del listado y piezas
+  aprobadas.
+- "Regalos para árbitros de fútbol" (H1) en vez de "Regalos para árbitros" (03), para llevar la palabra
+  clave; título de temporada del hub de regalos sin año.
+- Tabla de tallas de balón: sin fuente aprobada se pinta solo la nota del estado "Sin fuente" (no la
+  tabla con "Pendiente de fuente aprobada").
+
+### Preguntas para el usuario
+
+1. **Migas de las guías.** El boceto pone "Inicio › Guías › Talla de balón"; la estrategia SEO (03)
+   pide colgar la guía del tema ("Inicio › Balones de fútbol › Talla de balón") para reforzar el hub.
+   A) Por tema, como 03 (recomendada; es lo programado). B) Siempre "Guías", como el boceto.
+2. **"Empezar de nuevo" en el asistente.** El boceto pide un aviso "¿Empezar de nuevo? Se borran tus
+   respuestas" antes de borrar. A) Programar el aviso en la próxima ronda (recomendada). B) Dejarlo
+   así: el botón ya dice lo que hace y solo hay 4 preguntas.
+3. **Regalos en el móvil, casi en el límite de peso** (174,1 de 175 KB). A) Dejarlo y vigilarlo
+   (recomendada; cualquier pieza nueva en regalos obliga a quitar otra). B) Subir regalos a 200 KB
+   como los listados, porque filtra y tiene ruleta.

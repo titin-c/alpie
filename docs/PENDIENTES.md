@@ -682,6 +682,27 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] CI: presupuesto de JS al límite en la ficha (174,2 de 175 KB tras Elegir talla, ronda 2); el
       listado tiene ahora 200 KB (usuario, 07-12-2026) y va por 178,2. Cada isla nueva debe medirse
       con `pnpm check:budgets`. Origen: paso 11 y ronda 2.
+- [ ] Ronda 6 (12-12-2026), textos "Ejemplo" pendientes de aprobación humana (CLAUDE.md: textos en
+      nombre de la marca): respuestas cortas, "Qué mirar" y preguntas frecuentes de todos los hubs y
+      categorías nuevos; textos de las 11 guías (`/guias/…`; las secciones dicen "Texto de la guía
+      aprobado por el equipo, con su fuente"); motivos de las ideas de regalo nuevas; "Cómo elegimos"
+      (secciones "Precios que ya no cuentan" y "Quiénes somos", esta con la frase aprobada); textos de
+      la ruleta y de los tramos del boceto 4, del asistente (boceto 5) y de las guías (boceto 6), que se
+      usan tal cual. Listado completo en 11-dev.md, ronda 6. Origen: ronda 6.
+- [ ] Ronda 6, aplazado (decidirlo o diseñarlo antes de publicar): (a) "Vista compartida" de regalos
+      ("Te han compartido esta selección de 3 regalos"): necesita la página `/seleccion/` y su enlace;
+      (b) ideas seguras de la ruleta: con datos reales, una marca del equipo en `gift_ideas` (en los de
+      ejemplo, las ideas que no piden saber la talla); (c) ideas de regalo aprobadas por edad y tramo
+      (en los de ejemplo, las mismas ideas repartidas; todas a 0 € salen en "Hasta 10 €"); (d) título
+      de temporada de regalos (Navidad y Reyes de noviembre a enero) sin año: decidir si lleva año;
+      (e) tabla de tallas de balón y de las demás guías: sin fuente aprobada (RFEF o territorial con
+      fecha) se pinta solo la nota; (f) páginas de jugador (botas por jugador) sin fuente con fecha: la
+      guía "Botas de jugadores" no enlaza a ninguno; (g) asistente: fotos de las opciones (hueco gris),
+      modal "¿Empezar de nuevo?" (ahora "Empezar de nuevo" borra sin preguntar), botón "Ver precios" en
+      cada fila del resultado y "Guardar las 4" (no programados), tabla "Para varios campos" del equipo
+      para "Juega en varios"; (h) `sitemap-products-2.xml…` al pasar de 50 000 fichas; (i) diseño propio
+      de hubs nuevos, páginas de entrada ("Para mi hijo o hija", "Para regalar", "Para mí") e índice
+      `/guias/` (ahora con la plantilla del listado y piezas aprobadas). Origen: ronda 6, 11-dev.md.
 
 ## 17. Tests (paso 12, docs/pipeline/12-testing.md)
 

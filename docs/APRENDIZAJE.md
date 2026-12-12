@@ -45,6 +45,20 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
 - Frase de afiliación: átomo `AffiliateNote`; la del pie se oculta sola si la página pinta la de `offers`.
 - `pnpm build` silencioso (`-s`) puede devolver un código raro sin salida: repetir sin `-s` para ver el error.
 - Pendiente borrar en GitHub la rama `wip/ronda5-comparador` (el borrado desde la sesión da 403).
+- Ronda 6: `/guias/[slug]/` y `[...path]` pintan plantillas distintas (guía, regalos, listado, "Cómo
+  elegimos"): Next carga el JS de **todos** los componentes de cliente que importa la ruta, se pinten o
+  no. Las islas grandes (`ListingProducts`, `GiftIdeas`) van con `next/dynamic` (archivos `*Lazy.tsx`).
+  `check-budgets.mjs` cuenta también esos trozos (están nombrados en el HTML); antes solo leía los
+  `<script src>` y la cifra salía corta.
+- Lo que una isla de cliente solo muestra (teselas, filas, precio) se pinta en el servidor y se le pasa
+  como `ReactNode` (regalos: `tiles`, `rows`, `rouletteViews`): así su código no viaja en el JS.
+- `PlannedPhoto` ya no es `async` (usa `useTranslations`): `Photo.tsx` sirve en islas de cliente.
+  `FeatureBlock` arrastra las 5 fotos de banco: en una isla, usar `featureBlockClassName()`.
+- La Etiqueta (`Tag`) usa `text-text-on-tag`: dentro de `dark-context` `text-text` es blanco.
+- `db:check` en local: `su postgres -c "cd /home/user/alpie && DATABASE_URL='postgresql:///postgres?host=/var/run/postgresql' node scripts/check-db.mjs"`
+  (con `postgres://postgres@localhost` pide contraseña).
+- Los selectores de Playwright por texto chocan con el megamenú ("Césped artificial" está en los dos):
+  acotar a `main`.
 
 ## Gustos y decisiones del usuario en este proyecto
 
