@@ -779,6 +779,13 @@ Solo se emite tras aprobación explícita del usuario en el paso 17.
 **Aportaciones del usuario incorporadas:**
 - [resumen de todas las decisiones y cambios que el usuario introdujo]
 
+## Regla del porqué (usuario, 12-12-2026)
+
+Cada petición del usuario tiene un motivo. Si no lo entiendes, pregúntalo antes de actuar. Si lo
+conoces, todo lo que hagas (y lo que encargues a cada agente) tiene que servir a ese fin, sin
+perjudicar los fines de otras peticiones. Si dos fines chocan, explícaselo al usuario antes de hacer
+nada. Al encargar trabajo a un agente, incluye el motivo de cada petición, no solo la tarea.
+
 ## Lecciones aprendidas (errores corregidos)
 
 Regla del usuario (12-12-2026): cada error cometido y corregido, y cada corrección del usuario, se

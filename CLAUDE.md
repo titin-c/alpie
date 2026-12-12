@@ -228,6 +228,11 @@ equipo) y Google Search Console cuando la web esté publicada.
   apunta en la sección "Lecciones aprendidas (errores corregidos)" del agente que corresponda
   (.claude/agents/*.md), para no repetirlo en este ni en otros proyectos.
 
+- REGLA (usuario, 12-12-2026): cada petición tiene un porqué. Si no se entiende el motivo, se
+  pregunta antes. Si se conoce, todo lo que se haga al respecto debe servir a ese fin, sin perjudicar
+  los fines de otras peticiones. Si un fin choca con otro, se le explica al usuario antes de hacer
+  nada.
+
 - Cada pregunta al equipo debe entenderse sola: incluir el resumen o el dato necesario junto a
   la pregunta. Nunca "mira arriba" ni "ver sección X" como única explicación.
 
