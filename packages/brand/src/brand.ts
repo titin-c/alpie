@@ -19,10 +19,24 @@ export const brand = {
   holder: null as null | { legalName: string; taxId: string; address: string; email: string },
   /** Color del favicon (el mismo valor que --brand-ink de brand.css; el favicon se genera sin CSS). */
   faviconColor: '#111111',
+  /**
+   * ¿Estamos dados de alta en Amazon Afiliados (Amazon Associates)? Mientras sea `false`, la frase de
+   * Amazon no se muestra: diría algo falso. El acuerdo operativo del programa (Associates Program
+   * Operating Agreement) exige mostrarla en cuanto se entra en él, así que el día del alta se pone a
+   * `true` aquí, sin tocar el código (usuario, 12-12-2026; PENDIENTES §18.5).
+   */
+  amazonAssociatesEnrolled: false as boolean,
   /** Frase obligatoria de Amazon, en singular (excepción aceptada en CLAUDE.md). */
   amazonDisclosure:
     'Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.',
 } as const;
+
+/** Frase de Amazon que se muestra: solo con el alta en Amazon Afiliados; si no, ninguna. */
+export function amazonDisclosureText(
+  config: Pick<typeof brand, 'amazonAssociatesEnrolled' | 'amazonDisclosure'> = brand,
+): string | null {
+  return config.amazonAssociatesEnrolled ? config.amazonDisclosure : null;
+}
 
 /** Firma de contenidos: "Equipo {marca}" (CLAUDE.md, sin revelar cuántos somos). */
 export const brandSignature = `Equipo ${brand.name}`;

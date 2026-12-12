@@ -43,8 +43,12 @@ describe('SiteFooter (pie; PENDIENTES §18.5)', () => {
     expect(screen.getByRole('link', { name: 'Talla de balón' }).className).toMatch(
       /\bfont-light\b/,
     );
-    // Las frases de afiliación siguen (las decide el usuario aparte).
-    expect(screen.getByText(brand.amazonDisclosure)).toBeTruthy();
+  });
+
+  it('frase general de afiliación siempre; la de Amazon, no sin el alta en el programa', async () => {
+    await renderWithIntl(<SiteFooter columns={columns} />);
+    expect(screen.getByText(/la tienda nos paga una pequeña comisión/)).toBeTruthy();
+    expect(screen.queryByText(brand.amazonDisclosure)).toBeNull();
   });
 
   it('marca de bloque oscuro: se pega al bloque oscuro anterior (§18.4)', async () => {

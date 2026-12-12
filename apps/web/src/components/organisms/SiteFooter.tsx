@@ -1,4 +1,4 @@
-import { brand, brandSignature } from '@repo/brand/brand';
+import { amazonDisclosureText, brand, brandSignature } from '@repo/brand/brand';
 import type { Href, NavigationData } from '@repo/db/catalog-types';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
@@ -18,7 +18,8 @@ const LEGAL_LINKS = [
 
 /**
  * Pie (06 §7.4): negro a sangre; logo de texto blanco (600); columnas con rótulo verde, enlaces
- * blancos con objetivos de 44 px; aviso de afiliación, frase de Amazon, firma y "Configurar cookies";
+ * blancos con objetivos de 44 px; aviso de afiliación (siempre: LSSI art. 20 exige identificar la
+ * comunicación comercial), frase de Amazon (solo con el alta en el programa), firma y "Configurar cookies";
  * línea de copyright y textos legales.
  * Grosores (usuario, 08-12-2026, PENDIENTES §18.5: "letras muy bastas"): párrafos y enlaces a 300 y
  * rótulos a 500 (antes 600). Contraste AA sobre negro: blanco 18,9:1; verde de los rótulos 6,9:1.
@@ -27,6 +28,7 @@ export async function SiteFooter({ columns }: { columns: NavigationData['footerC
   const t = await getTranslations('SiteFooter');
   // Año del sistema al generar la página (la página se cachea: se renueva al revalidar o compilar).
   const year = new Date().getFullYear();
+  const amazonDisclosure = amazonDisclosureText();
   return (
     <footer
       data-dark-section
@@ -57,7 +59,8 @@ export async function SiteFooter({ columns }: { columns: NavigationData['footerC
           ))}
         </div>
         <p className="mt-8 mb-0 text-xs text-text-meta">{t('affiliate')}</p>
-        <p className="mt-4 mb-0 text-xs text-text-meta">{brand.amazonDisclosure}</p>
+        {/* Solo con el alta en Amazon Afiliados (bandera de @repo/brand; LSSI art. 20 la frase general). */}
+        {amazonDisclosure && <p className="mt-4 mb-0 text-xs text-text-meta">{amazonDisclosure}</p>}
         <p className="mt-6 mb-0 text-xs text-text-meta">
           {brandSignature} ·{' '}
           {/* El banner de cookies propio (ARCHITECTURE.md §4.6) aún no existe: el botón no hace nada todavía. */}

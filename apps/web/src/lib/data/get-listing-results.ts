@@ -2,6 +2,7 @@ import type { ListingQuery } from '@repo/core/product-query/listing-query';
 import { getCatalogSource } from '@repo/db/catalog';
 import type { Locale } from '@repo/db/catalog-types';
 import { unstable_cache } from 'next/cache';
+import { reportAmazonDisclosure, summaryAmazonOffers } from './amazon-disclosure-guard';
 
 /** Clave estable de una consulta: grupos y valores en orden, para una sola entrada por combinación. */
 export function listingQueryKey({ selection, sort, offset, limit }: ListingQuery): string {
@@ -19,7 +20,11 @@ export function listingQueryKey({ selection, sort, offset, limit }: ListingQuery
  */
 export const getListingResults = (locale: Locale, path: string[], query: ListingQuery) =>
   unstable_cache(
-    () => getCatalogSource().queryCatalogListing(locale, path, query),
+    async () =>
+      reportAmazonDisclosure(
+        await getCatalogSource().queryCatalogListing(locale, path, query),
+        (result) => (result ? summaryAmazonOffers(result.items) : []),
+      ),
     ['listing-results', locale, ...path, listingQueryKey(query)],
     { revalidate: 3600, tags: ['listing'] },
   )();

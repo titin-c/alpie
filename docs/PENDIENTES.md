@@ -579,6 +579,13 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       usuario. Decidir dónde va el aviso de plazos de entrega ("¿Es para Reyes?", quitado de regalos):
       quizá en la tabla de ofertas en temporada. Origen: usuario, 06-12-2026.
 
+- [ ] Panel, resumen diario y alertas (aún no existen): añadir la alerta "Hay ofertas de Amazon
+      publicadas y la frase de afiliado de Amazon está desactivada" cuando haya ofertas reales de
+      Amazon publicadas y `amazonAssociatesEnrolled` siga en `false` en `packages/brand/src/brand.ts`
+      (misma consulta que `scripts/check-amazon-disclosure.mjs`). Mientras, avisan el registro del
+      servidor de la web y la comprobación de la compilación. Origen: usuario, 12-12-2026 ("yo no me
+      acordaré"), ronda 5 de 11-dev.md.
+
 ## 16. Desarrollo: esqueleto y primeras pantallas (paso 11, docs/pipeline/11-dev.md)
 
 - [ ] Crear el proyecto de Supabase (región UE), aplicar `supabase/migrations/` y generar
@@ -726,10 +733,20 @@ El usuario pidió no hacer nada de esto hasta el viernes. Sus palabras, resumida
 - [ ] 5. Pie: ~~letras "muy bastas" (revisar grosor); añadir línea de copyright provisional y enlaces
       a los textos legales~~ (hecho en la ronda 4: 300/500, "© {año} {marca}", Aviso legal, Privacidad y
       Cookies en `/aviso-legal/`, `/privacidad/` y `/cookies/`, rutas de 03, páginas aún sin hacer).
-      Queda: ¿son obligatorias las frases "Si compras desde nuestros enlaces, la tienda nos
-      paga una pequeña comisión. A ti no te cuesta más." y "Como afiliado de Amazon, obtengo ingresos…"?
-      Si no lo son, quitarlas (comprobar requisitos de Amazon Afiliados y de la ley española de
-      publicidad antes de decidir; responder con fuentes).
+      ~~Queda: ¿son obligatorias las frases "Si compras desde nuestros enlaces, la tienda nos
+      paga una pequeña comisión. A ti no te cuesta más." y "Como afiliado de Amazon, obtengo ingresos…"?~~
+      Decidido (usuario, 12-12-2026; ronda 5 de 11-dev.md): (1) la frase general se queda en el pie y
+      va también junto a los botones "Ver en la tienda" (tabla de ofertas de la ficha y comparador),
+      porque la LSSI (art. 20) obliga a identificar las comunicaciones comerciales; (2) la de Amazon
+      solo se muestra con el alta en Amazon Afiliados, con la bandera `amazonAssociatesEnrolled` de
+      `packages/brand/src/brand.ts` (hoy `false`: aún no estamos dados de alta y la frase sería falsa;
+      el acuerdo operativo del programa exige mostrarla desde el alta).
+- [ ] Al darnos de alta en Amazon Afiliados: poner `amazonAssociatesEnrolled: true` en
+      `packages/brand/src/brand.ts` y comprobar la frase exacta con el acuerdo operativo completo y
+      vigente del programa (Associates Program Operating Agreement) ese día. Origen: usuario,
+      12-12-2026 (PENDIENTES §18.5). Recordatorio automático: si se publican ofertas reales de Amazon
+      con la bandera apagada, falla la compilación (`scripts/check-amazon-disclosure.mjs`, antes de
+      `next build` y en la CI) y el servidor de la web escribe un error que nombra el ajuste.
 - [ ] 6. Cabecera: las categorías del menú (las de SEO) con megamenú: imagen de la categoría y
       subcategorías de productos ordenadas por tipos ("veo complicada la navegación tal cual está").
 - [x] ~~7. Limpiar el comparador desde la bandeja (drawer inferior).~~ Ronda 4: "Quitar todos" con Deshacer.

@@ -425,3 +425,32 @@ primera pantalla de un móvil de 375 × 812 (el design system pedía al menos 3;
 cerca de 3).
 - A) Aceptarlo: prima que se vean más grandes, como pediste. **(Recomendada)**
 - B) Volver a 12 px de aire en el móvil (solo escritorio con 24 px) para ganar unas 0,2 filas.
+
+## Ronda 5 (12-12-2026)
+
+Encargo del usuario ("todo de una vez"): textos SEO de la portada (03 §14), navegación y listado
+(08-ui, "Navegación y listado", respuestas 1 A, 2 A, 3 C y 4 A), comparador (pantalla 7 del boceto) y
+las dos frases de afiliación del pie (PENDIENTES §18.5).
+
+### Frases de afiliación (PENDIENTES §18.5)
+
+| Frase | Decisión (usuario, 12-12-2026) | En el código |
+| --- | --- | --- |
+| "Si compras desde nuestros enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más." | Se queda en el pie y va también junto a los botones "Ver en la tienda": la LSSI (art. 20) obliga a identificar las comunicaciones comerciales | Pie (`SiteFooter.affiliate`) y, junto a los botones de tienda, la línea `Offers.affiliate` bajo la tabla de ofertas de la ficha (ya estaba) y bajo la tabla del comparador (nueva, el mismo texto y estilo). Los listados no tienen botones de tienda |
+| "Como afiliado de Amazon, obtengo ingresos…" | Solo con el alta en Amazon Afiliados | Bandera `amazonAssociatesEnrolled` en `packages/brand/src/brand.ts` (hoy `false`) y `amazonDisclosureText()`; el pie la pinta solo si está encendida. El acuerdo operativo del programa exige mostrarla desde el alta. Pruebas con la bandera apagada y encendida |
+
+Recordatorio automático del alta en Amazon (usuario: "programa recordarte de ponerlo cuando lo demos de
+alta. yo no me acordaré"). Salta por el hecho, no por una fecha:
+- **Registro del servidor**: `apps/web/src/lib/data/amazon-disclosure-guard.ts`. Al leer la portada, un
+  listado, sus resultados o una ficha, si hay una oferta real de Amazon (no de ejemplo) con la bandera
+  apagada, `console.error` con el ajuste (`amazonAssociatesEnrolled: true`) y su archivo.
+- **Compilación**: `scripts/check-amazon-disclosure.mjs` falla si hay ofertas reales de Amazon de
+  productos publicados con la bandera apagada. Corre antes de `next build` de la web (también en
+  Vercel) y en la CI (`pnpm check:amazon`). Mira `CATALOG_DATABASE_URL` o, si no, la API pública de
+  Supabase; sin ninguna (hoy), solo hay datos de ejemplo y pasa. Los datos de ejemplo (`is_example`)
+  nunca cuentan: el seed y los datos de ejemplo ya traen ofertas de Amazon.
+- **Pruebas**: Vitest de la bandera (encendida y apagada) y del aviso; `db:check` crea la base con el
+  seed (pasa), inserta una oferta real de Amazon publicada y comprueba que el script falla.
+- **Panel**: no tiene todavía resumen diario ni alertas; apuntado en PENDIENTES §15.
+- **CLAUDE.md** ("Afiliación"): la línea sobre poner la bandera al darse de alta no la escribe dev-agent
+  (CLAUDE.md solo lo cambia el usuario); propuesta en el informe de la ronda.

@@ -20,6 +20,7 @@
     "check:brand": "node scripts/check-brand.mjs",
     "check:budgets": "node scripts/check-budgets.mjs",
     "check:static": "node scripts/check-static-routes.mjs",
+    "check:amazon": "node scripts/check-amazon-disclosure.mjs",
     "db:new": "supabase migration new",
     "db:reset": "supabase db reset",
     "db:types": "supabase gen types typescript --local > packages/db/src/database.types.ts",

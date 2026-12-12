@@ -38,6 +38,7 @@ jobs:
           DATABASE_URL: postgres://postgres@localhost:5432/postgres
       - run: pnpm build
       - run: pnpm check:static
+      - run: pnpm check:amazon
       - name: Tests de extremo a extremo y accesibilidad (Playwright + axe)
         run: |
           pnpm --filter @repo/web exec playwright install --with-deps chromium
