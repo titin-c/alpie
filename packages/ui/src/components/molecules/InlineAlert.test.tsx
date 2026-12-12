@@ -26,7 +26,7 @@ describe('InlineAlert', () => {
     expect(el.firstElementChild!.className).toMatch(/\btext-alert-icon\b/);
   });
 
-  it('aviso corto (opción C): sin fondo ni línea, texto #A63A00 e icono #C84A00, 13 px 500', () => {
+  it('aviso corto (opción C): sin fondo ni línea, texto e icono naranjas, 13 px 500', () => {
     const el = first(
       <InlineAlert tone="short" as="span" icon={<svg />}>
         Agotado
