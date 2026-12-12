@@ -234,6 +234,9 @@ equipo) y Google Search Console cuando la web esté publicada.
   los fines de otras peticiones. Si un fin choca con otro, se le explica al usuario antes de hacer
   nada.
 
+- REGLA (usuario, 12-12-2026): al dar comandos para ver la web en local, incluir siempre la ruta de la
+  carpeta (`cd ~/alpie`) y la alternativa por si el puerto 3000 está ocupado.
+
 - Cada pregunta al equipo debe entenderse sola: incluir el resumen o el dato necesario junto a
   la pregunta. Nunca "mira arriba" ni "ver sección X" como única explicación.
 
