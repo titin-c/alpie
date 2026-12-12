@@ -106,3 +106,23 @@ export function PlannedPhoto({
     </span>
   );
 }
+
+/**
+ * Miniatura de una foto de banco (anexo de créditos, 08-ui 4 A: 64 × 48 px). Decorativa: la
+ * descripción de la foto va en texto al lado.
+ */
+export function PhotoThumbnail({ photo }: { photo: PhotoKey }) {
+  return (
+    <span aria-hidden="true" className="relative block h-12 w-16 shrink-0 bg-photo-placeholder">
+      <Image
+        src={photos[photo]}
+        alt=""
+        fill
+        sizes="64px"
+        quality={60}
+        loading="lazy"
+        className="object-cover"
+      />
+    </span>
+  );
+}

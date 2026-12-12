@@ -21,7 +21,8 @@
     "./inline-alert": "./src/components/molecules/InlineAlert.tsx",
     "./drawer": "./src/components/organisms/Drawer.tsx",
     "./chip": "./src/components/atoms/Chip.tsx",
-    "./size-option": "./src/components/atoms/SizeOption.tsx"
+    "./size-option": "./src/components/atoms/SizeOption.tsx",
+    "./alert-dialog": "./src/components/organisms/AlertDialog.tsx"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

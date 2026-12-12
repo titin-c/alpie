@@ -14,6 +14,7 @@ import { Byline } from '../molecules/Byline';
 import { CollectionLink } from '../molecules/CollectionLink';
 import { Disclosure } from '../molecules/Disclosure';
 import { PageTitle } from '../molecules/PageTitle';
+import { sectionTitleClassName } from '../molecules/SectionTitle';
 import { ProductTile } from '../molecules/ProductTile';
 import { ShortAnswer } from '../molecules/ShortAnswer';
 import { Carousel } from '../organisms/carousel/Carousel';
@@ -21,8 +22,7 @@ import { FaqSection } from '../organisms/FaqSection';
 import { FeatureBlock } from '../organisms/FeatureBlock';
 import { GuideTable } from '../organisms/GuideTable';
 
-const sectionTitle =
-  'mt-12 mb-4 scroll-mt-24 text-section-title font-semibold uppercase tracking-title lg:text-section-title-lg';
+const sectionTitle = sectionTitleClassName;
 
 /**
  * Guía (boceto 6, 08-ui §2.6): migas, H1 de SEO, firma, Respuesta corta, "En esta guía", tabla (si

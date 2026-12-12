@@ -6,7 +6,8 @@
     "opensInNewTab": "(se abre en otra pestaña)",
     "plannedPhoto": "Foto prevista: {description}",
     "skipToContent": "Saltar al contenido",
-    "loading": "Cargando…"
+    "loading": "Cargando…",
+    "placeholder": "Relleno"
   },
   "Logo": {
     "homeSuffix": ", inicio"
@@ -323,6 +324,143 @@
     "sectionEmpty": "Ahora no tenemos botas para este campo con tus respuestas.",
     "resultPageTitle": "Tu recomendación de botas",
     "relaxedNextTier": "hasta {amount} €",
-    "relaxedNextAny": "de más precio"
+    "relaxedNextAny": "de más precio",
+    "restartTitle": "¿Empezar de nuevo?",
+    "restartText": "Se borran tus respuestas.",
+    "restartCancel": "Cancelar",
+    "restartConfirm": "Sí, empezar"
+  },
+  "Legal": {
+    "placeholder": "Texto pendiente de redactar y de la revisión legal. Aquí irá el texto aprobado; este párrafo solo ocupa su sitio para ver la página con una longitud parecida a la real.",
+    "updated": "Actualizado el",
+    "pendingDate": "Fecha",
+    "tocTitle": "En esta página",
+    "othersTitle": "Textos legales",
+    "asideLabel": "Índice y textos legales",
+    "contact": "Escríbenos a",
+    "docs": {
+      "legalNotice": "Aviso legal",
+      "privacy": "Privacidad",
+      "cookies": "Cookies",
+      "affiliate": "Afiliación",
+      "authenticity": "Autenticidad de camisetas"
+    },
+    "holder": {
+      "legalName": "Titular",
+      "taxId": "NIF",
+      "address": "Dirección",
+      "email": "Correo de contacto"
+    },
+    "credits": {
+      "caption": "Créditos de las fotografías",
+      "photo": "Foto",
+      "author": "Autor",
+      "web": "Web"
+    },
+    "legalNotice": {
+      "title": "Aviso legal",
+      "description": "Datos del titular, condiciones de uso, enlaces de afiliación y créditos de las fotografías.",
+      "sections": {
+        "holder": "Datos del titular",
+        "use": "Condiciones de uso",
+        "affiliate": "Enlaces de afiliación",
+        "shirts": "Camisetas de club y de selección",
+        "ip": "Propiedad intelectual",
+        "credits": "Créditos de las fotografías"
+      },
+      "holderNote": "Datos que exige la LSSI (artículo 10). Se rellenan antes de publicar.",
+      "affiliateLink": "Cómo nos financiamos (afiliación)",
+      "shirtsLink": "Autenticidad de camisetas",
+      "creditsIntro": "Las fotos son de bancos de imágenes con licencia de uso libre (Unsplash, Pexels). Texto pendiente de la revisión legal."
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "description": "Quién es el responsable, qué datos tratamos, tus derechos y cuánto tiempo guardamos los datos.",
+      "sections": {
+        "controller": "Responsable",
+        "data": "Qué datos tratamos y para qué",
+        "rights": "Tus derechos",
+        "retention": "Cuánto tiempo los guardamos"
+      }
+    },
+    "cookies": {
+      "title": "Política de cookies",
+      "description": "Qué cookies usamos, para qué y cómo cambiar tu elección.",
+      "sections": {
+        "what": "Qué son las cookies",
+        "list": "Cookies que usamos",
+        "change": "Cómo cambiar tu elección"
+      },
+      "tableCaption": "Cookies de esta web",
+      "colName": "Cookie",
+      "colPurpose": "Para qué",
+      "colDuration": "Duración",
+      "colOwner": "De quién",
+      "consentPurpose": "Guardar tu elección sobre las cookies",
+      "analyticsPurpose": "Analítica, solo si la aceptas",
+      "ours": "Nuestra",
+      "google": "Google Analytics",
+      "duration": "Duración",
+      "tableNote": "Lista por confirmar en la revisión legal.",
+      "changeText": "Puedes cambiarla cuando quieras.",
+      "settingsButton": "Configurar cookies"
+    }
+  },
+  "Cookies": {
+    "bannerTitle": "Cookies",
+    "bannerText": "Usamos cookies de analítica para saber qué páginas sirven y mejorarlas. Solo si las aceptas.",
+    "policyLink": "Política de cookies",
+    "groupLabel": "Cookies de analítica",
+    "reject": "Rechazar",
+    "accept": "Aceptar",
+    "configure": "Configurar",
+    "savedGranted": "Guardado: aceptas las cookies de analítica. Puedes cambiarlo en «Configurar cookies», al pie.",
+    "savedDenied": "Guardado: no aceptas las cookies de analítica. Puedes cambiarlo en «Configurar cookies», al pie.",
+    "panelTitle": "Configurar cookies",
+    "panelIntro": "Elige qué cookies aceptas. Puedes cambiarlo cuando quieras desde el pie de cualquier página.",
+    "typesLegend": "Tipos de cookies",
+    "necessary": "Necesarias",
+    "alwaysOn": "Siempre activas",
+    "necessaryText": "Guardan tu elección sobre las cookies. Sin ellas la web no recuerda lo que has elegido.",
+    "analytics": "Analítica",
+    "analyticsText": "Google Analytics: cuenta las visitas y las páginas más usadas, para mejorar la web. Solo si las aceptas.",
+    "allLabel": "Todas a la vez",
+    "rejectAll": "Rechazar todas",
+    "acceptAll": "Aceptar todas",
+    "save": "Guardar mi elección"
+  },
+  "SearchBox": {
+    "listLabel": "Sugerencias",
+    "popular": "Búsquedas populares",
+    "shortcuts": "Accesos",
+    "pages": "Páginas",
+    "products": "Productos",
+    "guides": "Guías",
+    "allResults": "Ver todos los resultados de «{query}»",
+    "count": "{count, plural, =0 {Sin sugerencias} one {# sugerencia} other {# sugerencias}}",
+    "searchTitle": "Buscar",
+    "loadError": "No hemos podido cargar los resultados. Inténtalo de nuevo."
+  },
+  "Search": {
+    "title": "Buscar",
+    "resultsTitle": "Resultados de «{query}»",
+    "emptyTitle": "No encontramos «{query}»",
+    "metaDescription": "Busca botas, balones, guantes, regalos y guías.",
+    "synonym": "También buscamos «{term}», que es lo mismo.",
+    "correction": "Mostramos resultados de «{term}».",
+    "searchOnly": "Buscar solo «{query}»",
+    "featured": "Página destacada",
+    "seePage": "Ver la página",
+    "products": "Productos",
+    "moreProducts": "Ver más productos",
+    "guides": "Guías",
+    "notYet": "Puede que aún no lo tengamos.",
+    "didYouMean": "¿Querías decir <link>«{term}»</link>?",
+    "lookIn": "Mira en",
+    "popular": "Búsquedas populares",
+    "start": "Escribe lo que buscas: botas, balones, regalos…",
+    "countPages": "{count, plural, one {# página} other {# páginas}}",
+    "countProducts": "{count, plural, one {# producto} other {# productos}}",
+    "countGuides": "{count, plural, one {# guía} other {# guías}}"
   }
 }

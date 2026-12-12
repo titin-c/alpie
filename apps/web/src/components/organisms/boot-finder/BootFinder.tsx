@@ -7,6 +7,7 @@ import { cx } from '@repo/ui/cx';
 import { Icon } from '@repo/ui/icon';
 import { iconButtonClassName, IconButton } from '@repo/ui/icon-button';
 import { useTranslations } from 'next-intl';
+import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -24,6 +25,11 @@ import {
   readAnswers,
 } from '@/lib/boot-finder/answers';
 import { FinderOption } from '../../molecules/FinderOption';
+
+// El aviso (Radix Dialog) se descarga al acercarse a "Empezar de nuevo", no con la página.
+const loadAlertDialog = () => import('@repo/ui/alert-dialog').then((m) => m.AlertDialog);
+const AlertDialog = dynamic(loadAlertDialog, { ssr: false });
+const preloadAlertDialog = () => void loadAlertDialog();
 
 /** Pausa antes de pasar a la siguiente pregunta, para ver la opción marcada (02-ux F5). */
 const ADVANCE_MS = 250;
@@ -55,6 +61,8 @@ export function BootFinder() {
     requested >= 1 && requested <= 4 ? requested - 1 : null,
   );
   const [status, setStatus] = useState('');
+  const [confirmRestart, setConfirmRestart] = useState(false);
+  const restartButton = useRef<HTMLButtonElement>(null);
   const questionRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
   const timer = useRef<number | undefined>(undefined);
@@ -118,18 +126,36 @@ export function BootFinder() {
           >
             {t('resumeContinue')}
           </Button>
+          {/* Ronda 6, respuesta 2 A: antes de borrar, el aviso "¿Empezar de nuevo?" (boceto 5). */}
           <Button
+            ref={restartButton}
             variant="secondary"
-            onClick={() => {
-              save({});
-              setDraft({});
-              goTo(0);
-            }}
+            aria-haspopup="dialog"
+            onPointerEnter={preloadAlertDialog}
+            onFocus={preloadAlertDialog}
+            onClick={() => setConfirmRestart(true)}
             data-track-id={trackId('boot-finder-resume', 'restart')}
           >
             {t('resumeRestart')}
           </Button>
         </div>
+        {confirmRestart && (
+          <AlertDialog
+            open
+            onOpenChange={setConfirmRestart}
+            title={t('restartTitle')}
+            description={t('restartText')}
+            cancelLabel={t('restartCancel')}
+            confirmLabel={t('restartConfirm')}
+            returnFocusRef={restartButton}
+            trackZone="boot-finder-restart"
+            onConfirm={() => {
+              save({});
+              setDraft({});
+              goTo(0);
+            }}
+          />
+        )}
       </section>
     );
   }

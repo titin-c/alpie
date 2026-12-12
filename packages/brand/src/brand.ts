@@ -26,8 +26,19 @@ export const brand = {
       string | null,
   /** Perfiles sociales reales (`sameAs`). Vacío hasta reservarlos (docs/PENDIENTES.md §1). */
   socialProfiles: [] as readonly string[],
-  /** Datos del titular para el aviso legal: pendientes (docs/PENDIENTES.md §1). */
-  holder: null as null | { legalName: string; taxId: string; address: string; email: string },
+  /**
+   * Datos del titular de los textos legales (LSSI art. 10; usuario, 12-12-2026, 08-ui "Pantallas públicas
+   * restantes", decisión A). Mientras un dato sea `null`, la web pinta su hueco marcado ("[Titular]") y la
+   * compilación de producción falla (scripts/check-legal.mjs). Se rellenan aquí, no en los textos.
+   */
+  holder: {
+    legalName: null as string | null,
+    taxId: null as string | null,
+    address: null as string | null,
+    email: null as string | null,
+  },
+  /** Fecha de la última actualización de los textos legales ("12-12-2026"); null = "[Fecha]". */
+  legalUpdatedAt: null as string | null,
   /** Color del favicon (el mismo valor que --brand-ink de brand.css; el favicon se genera sin CSS). */
   faviconColor: '#111111',
   /**

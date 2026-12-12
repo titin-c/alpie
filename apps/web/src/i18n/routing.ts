@@ -22,6 +22,10 @@ export const routing = defineRouting({
     '/boot-finder/result': { es: '/encuentra-tu-bota/resultado' },
     '/search': { es: '/buscar' },
     '/compare': { es: '/comparar' },
+    // Textos legales (ronda 7; 03 §7, "Legales"): rutas propias, contenido en messages y @repo/brand.
+    '/legal-notice': { es: '/aviso-legal' },
+    '/privacy': { es: '/privacidad' },
+    '/cookies': { es: '/cookies' },
     '/[...path]': '/[...path]',
   },
 });
