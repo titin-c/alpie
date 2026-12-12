@@ -26,6 +26,8 @@ import type {
   OfferView,
   ProductPageData,
   RedirectResult,
+  SearchHit,
+  SearchResults,
   ProductNoun,
   ProductSummary,
   SubcategoryNav,
@@ -33,6 +35,8 @@ import type {
 } from './catalog-types';
 import { LISTING_PAGE_SIZE, runListingQuery } from '@repo/core/product-query/listing-query';
 import type { SizeKind } from '@repo/core/types/product';
+import { buildIndex, related, search, type SearchDoc } from '@repo/core/search/search';
+import searchTerms from '../data/example-search-terms.json';
 
 const HOUR = 3_600_000;
 const ago = (hours: number) => new Date(Date.now() - hours * HOUR).toISOString();
@@ -2839,7 +2843,113 @@ const howWeChoosePage: GuidePageData = {
   collections: null,
   products: null,
 };
-const servicePages: Record<string, GuidePageData> = { 'como-elegimos': howWeChoosePage };
+// "Afiliación" y "Autenticidad de camisetas" (ronda 7, enlazadas desde el pie y los textos legales):
+// plantilla de texto largo. Borrador "Ejemplo" salvo las frases ya aprobadas (frase de afiliación del
+// pie y "Recomendamos lo que encaja…" de "Cómo elegimos"). Nada de texto legal redactado.
+const servicePage = (
+  slug: string,
+  label: string,
+  page: Pick<GuidePageData, 'seo' | 'h1' | 'shortAnswer' | 'shortAnswerIsExample' | 'sections'>,
+): GuidePageData => ({
+  pageId: `example-page-${slug}`,
+  kind: 'static',
+  href: catalog(slug),
+  breadcrumbs: [home, { label, href: catalog(slug) }],
+  datePublished: TODAY,
+  dateModified: TODAY,
+  table: null,
+  faq: [],
+  faqIsExample: false,
+  aside: null,
+  collections: null,
+  products: null,
+  ...page,
+});
+
+const affiliatePage = servicePage('afiliacion', 'Afiliación', {
+  seo: {
+    title: 'Afiliación: cómo nos financiamos',
+    description:
+      'Si compras desde nuestros enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.',
+    // 03 §7: /afiliacion/ es indexable; con texto de ejemplo, noindex como el resto de datos de ejemplo.
+    noindex: true,
+  },
+  h1: 'Afiliación: cómo nos financiamos',
+  shortAnswer:
+    'Si compras desde nuestros enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.',
+  shortAnswerIsExample: false,
+  sections: [
+    {
+      id: 'enlaces',
+      title: 'Cómo funcionan los enlaces',
+      paragraphs: [
+        'Cuando pulsas «Ver en la tienda», vas a la web de la tienda con un enlace que dice que vienes de aquí. Si compras, la tienda nos paga una comisión por esa venta.',
+      ],
+      link: null,
+      isExample: true,
+    },
+    {
+      id: 'criterio',
+      title: 'La comisión no decide lo que recomendamos',
+      paragraphs: ['Recomendamos lo que encaja con cada jugador, no lo que más comisión deja.'],
+      link: link('Cómo elegimos', catalog('como-elegimos')),
+      isExample: false,
+    },
+    {
+      id: 'tiendas',
+      title: 'Con qué tiendas trabajamos',
+      paragraphs: [
+        'Trabajamos con programas de afiliación de tiendas de fútbol online. La lista de tiendas se completará aquí cuando nos demos de alta en cada programa.',
+      ],
+      link: null,
+      isExample: true,
+    },
+  ],
+});
+
+const authenticityPage = servicePage('autenticidad-camisetas', 'Autenticidad de camisetas', {
+  seo: {
+    title: 'Autenticidad de camisetas de fútbol',
+    description:
+      'Enlazamos camisetas de club y de selección de varias tiendas. Que sean originales es responsabilidad de la tienda que las vende.',
+    noindex: true,
+  },
+  h1: 'Autenticidad de camisetas de fútbol',
+  shortAnswer:
+    'Enlazamos camisetas de club y de selección de varias tiendas, no solo de las oficiales. Que la camiseta sea original es responsabilidad de la tienda que la vende.',
+  shortAnswerIsExample: true,
+  sections: [
+    {
+      id: 'responsabilidad',
+      title: 'Quién responde de la autenticidad',
+      paragraphs: [
+        'La tienda que vende la camiseta. Nosotros no vendemos ni enviamos productos: te enseñamos dónde comprarlos y a qué precio.',
+      ],
+      link: null,
+      isExample: true,
+    },
+    {
+      id: 'replicas',
+      title: 'No enlazamos réplicas',
+      paragraphs: ['No recomendamos camisetas que la tienda anuncia como réplicas.'],
+      link: null,
+      isExample: true,
+    },
+    {
+      id: 'antes-de-comprar',
+      title: 'Antes de comprar',
+      paragraphs: ['Revisa en la tienda sus condiciones de devolución y garantía antes de pagar.'],
+      link: link('Aviso legal', catalog('aviso-legal')),
+      isExample: true,
+    },
+  ],
+});
+
+const servicePages: Record<string, GuidePageData> = {
+  'como-elegimos': howWeChoosePage,
+  afiliacion: affiliatePage,
+  'autenticidad-camisetas': authenticityPage,
+};
 
 // Las listas se generan una vez: así sus productos quedan en `listingKeys` y la API de resultados
 // (`queryCatalogListing`, con la ruta `[slug]`) también las encuentra.
@@ -2983,6 +3093,102 @@ function sitemapEntries(): SitemapEntry[] {
   ];
 }
 
+// --- Buscador (02-ux F6; ronda 7) -------------------------------------------------------------
+// Índice de ejemplo: colecciones y categorías, guías y productos. Sinónimos y búsquedas populares de
+// data/example-search-terms.json (lista de EJEMPLO hasta que la dé el equipo; PENDIENTES §13).
+
+type SearchEntry =
+  | { kind: 'page'; hit: SearchHit; products: ProductSummary[]; isHub: boolean }
+  | { kind: 'guide'; hit: SearchHit }
+  | { kind: 'product'; product: ProductSummary };
+
+let searchIndexCache: ReturnType<typeof buildIndex<SearchEntry>> | null = null;
+function searchIndex() {
+  if (searchIndexCache) return searchIndexCache;
+  const docs: SearchDoc<SearchEntry>[] = [];
+  for (const page of Object.values(catalogPages)) {
+    if (page.kind === 'entry') continue;
+    docs.push({
+      id: `page:${page.path.join('/')}`,
+      title: page.h1,
+      keywords: page.seo.title,
+      data: {
+        kind: 'page',
+        hit: { title: page.h1, description: page.seo.description, href: catalog(...page.path) },
+        products: page.products,
+        isHub: page.kind === 'hub',
+      },
+    });
+  }
+  for (const [slug, page] of Object.entries(contentPages())) {
+    const hit = { title: page.h1, description: page.seo.description, href: content(slug) };
+    if (page.kind === 'guide') {
+      docs.push({
+        id: `guide:${slug}`,
+        title: page.h1,
+        keywords: page.seo.title,
+        data: { kind: 'guide', hit },
+      });
+      continue;
+    }
+    const pageProducts: ProductSummary[] =
+      page.kind === 'gift'
+        ? [...page.featured, ...page.sections.flatMap((x) => x.products)]
+        : Array.isArray(page.products)
+          ? page.products
+          : [];
+    docs.push({
+      id: `page:${slug}`,
+      title: page.h1,
+      keywords: page.seo.title,
+      data: { kind: 'page', hit, products: pageProducts, isHub: false },
+    });
+  }
+  for (const key of Object.keys(products)) {
+    const product = summary(key);
+    docs.push({
+      id: `product:${key}`,
+      title: product.name,
+      keywords: [product.typeLabel, ...product.tags].join(' '),
+      data: { kind: 'product', product },
+    });
+  }
+  searchIndexCache = buildIndex(docs);
+  return searchIndexCache;
+}
+
+const SEARCH_PRODUCTS_LIMIT = 24;
+
+function exampleSearch(query: string, exact: boolean): SearchResults {
+  const index = searchIndex();
+  const outcome = search(index, query, searchTerms.synonyms, { exact });
+  const pages = outcome.matches.flatMap((m) => (m.kind === 'page' ? [m] : []));
+  const guides = outcome.matches.flatMap((m) => (m.kind === 'guide' ? [m.hit] : []));
+  const featured = pages[0] ?? null;
+  let found = outcome.matches.flatMap((m) => (m.kind === 'product' ? [m.product] : []));
+  // Sin productos que coincidan, los de la página destacada (02 F6: primero esa colección).
+  if (found.length === 0 && featured) found = featured.products;
+  const unique = [...new Map(found.map((p) => [p.id, p])).values()].slice(0, SEARCH_PRODUCTS_LIMIT);
+  const empty = outcome.matches.length === 0;
+  const relatedPages = empty
+    ? related(index, query, 6).flatMap((m) => (m.kind === 'page' ? [m.hit] : []))
+    : [];
+  const hubs = index.docs.flatMap((d) =>
+    d.data.kind === 'page' && d.data.isHub ? [d.data.hit] : [],
+  );
+  const fallback = empty && exact ? search(index, query, searchTerms.synonyms) : null;
+  return {
+    synonym: outcome.synonym,
+    correction: outcome.correction,
+    featured: featured?.hit ?? null,
+    pages: pages.map((p) => p.hit),
+    products: unique,
+    guides,
+    related: empty ? (relatedPages.length > 0 ? relatedPages : hubs).slice(0, 3) : [],
+    didYouMean: fallback?.correction ?? null,
+  };
+}
+
 const productBySlug = new Map(Object.entries(products).map(([key, p]) => [p.slug, key]));
 
 // --- Fuente ----------------------------------------------------------------------------------
@@ -3113,6 +3319,16 @@ export const exampleCatalogSource: CatalogSource = {
   },
   async listSitemapEntries() {
     return sitemapEntries();
+  },
+  async search(_locale, query, options) {
+    return exampleSearch(query, options?.exact ?? false);
+  },
+  async getSearchSettings() {
+    return {
+      popular: searchTerms.popular,
+      isExample: searchTerms.isExample,
+      shortcuts: [link('Regalos de fútbol', content('regalos-de-futbol'))],
+    };
   },
   async findRedirect(_locale, path) {
     // La misma redirección de ejemplo que supabase/seed.sql.

@@ -7,7 +7,8 @@
     "./types/offer": "./src/types/offer.ts",
     "./types/product": "./src/types/product.ts",
     "./types/page": "./src/types/page.ts",
-    "./product-query/listing-query": "./src/product-query/listing-query.ts"
+    "./product-query/listing-query": "./src/product-query/listing-query.ts",
+    "./search/search": "./src/search/search.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

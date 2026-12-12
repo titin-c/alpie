@@ -1,0 +1,15 @@
+{
+  "isExample": true,
+  "note": "EJEMPLO, no aprobado. La lista definitiva de búsquedas populares y de sinónimos la da el equipo (PENDIENTES §13). Los sinónimos son los de 02-ux F6 (uso real y Keyword Planner); las búsquedas populares, las del boceto §9.",
+  "popular": ["botas multitacos", "regalo 12 años", "balón talla 4", "espinilleras pequeñas"],
+  "synonyms": [
+    { "canonical": "botas", "variants": ["tacos", "zapatos de fútbol", "botines"] },
+    {
+      "canonical": "zapatillas de fútbol sala",
+      "variants": ["bambas de fútbol", "bambas", "futsal", "indoor"]
+    },
+    { "canonical": "balón", "variants": ["pelota"] },
+    { "canonical": "espinilleras", "variants": ["canilleras"] },
+    { "canonical": "multitacos", "variants": ["turf"] }
+  ]
+}

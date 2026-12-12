@@ -1,4 +1,7 @@
+import { List } from '@phosphor-icons/react/dist/ssr/List';
+import { MagnifyingGlass } from '@phosphor-icons/react/dist/ssr/MagnifyingGlass';
 import { brand } from '@repo/brand/brand';
+import { Icon } from '@repo/ui/icon';
 import type { Href, NavMenuItem } from '@repo/db/catalog-types';
 import { getTranslations } from 'next-intl/server';
 import { getPathname } from '@/i18n/navigation';
@@ -7,6 +10,8 @@ import type { AppLocale } from '@/i18n/routing';
 import { slugifyTarget } from '@/lib/analytics/track-id';
 import { Logo } from '../atoms/Logo';
 import { SearchField } from '../atoms/SearchField';
+import { getSearchSettings } from '@/lib/data/get-search';
+import { SearchBox } from './search/SearchBox';
 import { HeaderActions } from './header/HeaderActions';
 import { MegaMenu } from './header/MegaMenu';
 import { MegaPanel, type ResolvedPanel } from './header/MegaPanel';
@@ -21,9 +26,22 @@ type SiteHeaderProps = { locale: AppLocale; menu: NavMenuItem[] };
  * por niveles en el drawer. En la portada va transparente en blanco sobre la foto (over-photo).
  */
 export async function SiteHeader({ locale, menu }: SiteHeaderProps) {
-  const t = await getTranslations('SiteHeader');
+  const [t, settings] = await Promise.all([
+    getTranslations('SiteHeader'),
+    getSearchSettings(locale),
+  ]);
   const searchAction = getPathname({ href: '/search', locale });
   const url = (href: Href) => getPathname({ href: toLinkHref(href), locale });
+  // Buscador con sugerencias (ronda 7, boceto §9 a): lo mismo en escritorio y en el drawer del móvil.
+  const search = {
+    action: searchAction,
+    apiUrl: `/api/search/${locale}/`,
+    label: t('searchLabel', { brand: brand.name }),
+    placeholder: t('searchPlaceholder'),
+    popular: settings.popular,
+    popularIsExample: settings.isExample,
+    shortcuts: settings.shortcuts.map((s) => ({ label: s.label, url: url(s.href) })),
+  };
   const items = menu.map((item) => {
     const key = slugifyTarget(item.label);
     const panel: ResolvedPanel | null = item.panel && {
@@ -41,11 +59,10 @@ export async function SiteHeader({ locale, menu }: SiteHeaderProps) {
       <div className="mx-auto max-w-page px-4 lg:px-8">
         <div className="flex items-center justify-between gap-4 py-3 lg:gap-6 lg:py-4">
           <Logo />
-          <SearchField
+          <SearchBox
+            {...search}
             id="search-desktop"
-            action={searchAction}
-            label={t('searchLabel', { brand: brand.name })}
-            placeholder={t('searchPlaceholder')}
+            variant="dropdown"
             className="hidden w-full max-w-search lg:block"
           />
           <HeaderActions
@@ -56,11 +73,13 @@ export async function SiteHeader({ locale, menu }: SiteHeaderProps) {
               href,
               level: panel && <MegaPanel idPrefix={`level-${key}`} panel={panel} layout="mobile" />,
             }))}
-            searchAction={searchAction}
+            search={<SearchBox {...search} id="search-drawer" variant="fixed" autoFocus />}
+            icons={{
+              search: <Icon icon={MagnifyingGlass} size="lg" />,
+              menu: <Icon icon={List} size="lg" />,
+            }}
             labels={{
               search: t('search'),
-              searchLabel: t('searchLabel', { brand: brand.name }),
-              searchPlaceholder: t('searchPlaceholder'),
               menu: t('menu'),
               close: (await getTranslations('Common'))('close'),
               navDrawer: t('mainNavDrawer'),

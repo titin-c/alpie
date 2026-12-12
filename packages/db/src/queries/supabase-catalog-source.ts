@@ -27,5 +27,7 @@ export const supabaseCatalogSource: CatalogSource = {
   listServicePaths: async () => notReady(),
   getBootFinder: async () => notReady(),
   listSitemapEntries: async () => notReady(),
+  search: async () => notReady(),
+  getSearchSettings: async () => notReady(),
   findRedirect: async () => notReady(),
 };

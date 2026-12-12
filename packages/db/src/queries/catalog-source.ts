@@ -13,6 +13,8 @@ import type {
   NavigationData,
   ProductPageData,
   RedirectResult,
+  SearchResults,
+  SearchSettings,
 } from './catalog-types';
 import { exampleCatalogSource } from './example-catalog-source';
 import { supabaseCatalogSource } from './supabase-catalog-source';
@@ -56,6 +58,13 @@ export type CatalogSource = {
   getBootFinder(locale: Locale): Promise<BootFinderData>;
   /** Sitemap (03 §7.8): todas las páginas con su indexación; la web deja solo las indexables. */
   listSitemapEntries(locale: Locale): Promise<SitemapEntry[]>;
+  /**
+   * Buscador (02-ux F6): páginas, productos y guías que coinciden con lo escrito, con sinónimos y
+   * corrección de faltas. `exact`: sin corregir ("Buscar solo «…»").
+   */
+  search(locale: Locale, query: string, options?: { exact?: boolean }): Promise<SearchResults>;
+  /** Búsquedas populares del buscador abierto y de "sin resultados". */
+  getSearchSettings(locale: Locale): Promise<SearchSettings>;
   /** Redirección de una ruta que no existe (solo antes de dar 404; ARCHITECTURE.md §4.9). */
   findRedirect(locale: Locale, path: string): Promise<RedirectResult | null>;
 };

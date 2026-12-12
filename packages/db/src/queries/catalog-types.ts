@@ -462,3 +462,32 @@ export type SitemapEntry = {
   lastModified: string;
   noindex: boolean;
 };
+
+/** Resultado de página o guía del buscador (02-ux F6). */
+export type SearchHit = { title: string; description: string; href: Href };
+
+/** Lo que pinta `/buscar/?q=` y las sugerencias de la cabecera (02-ux F6 y E4; ronda 7). */
+export type SearchResults = {
+  /** Forma principal del sinónimo usado ("zapatillas de fútbol sala"), o null. */
+  synonym: string | null;
+  /** Búsqueda corregida ("espinilleras"), o null. */
+  correction: string | null;
+  /** Página destacada: una colección o categoría que coincide con todo lo buscado. */
+  featured: SearchHit | null;
+  /** Páginas (colecciones y categorías) que coinciden, para las sugerencias. */
+  pages: SearchHit[];
+  products: ProductSummary[];
+  guides: SearchHit[];
+  /** Sin resultados (E4): "Mira en", hasta 3 categorías relacionadas por palabras. */
+  related: SearchHit[];
+  /** Sin resultados tras "Buscar solo «…»": la corrección que sí tendría resultados. */
+  didYouMean: string | null;
+};
+
+/** Búsquedas populares (las define el equipo; hoy, lista de ejemplo marcada). */
+export type SearchSettings = {
+  popular: string[];
+  isExample: boolean;
+  /** "Accesos" del buscador abierto (02 F6: Regalos; "Más vendidos" no sale sin fuente válida). */
+  shortcuts: NavLink[];
+};

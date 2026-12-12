@@ -10,6 +10,8 @@ type SearchFieldProps = {
   placeholder: string;
   className?: string;
   autoFocus?: boolean;
+  /** Lo ya buscado (campo de /buscar/). */
+  defaultValue?: string;
 };
 
 /**
@@ -23,6 +25,7 @@ export function SearchField({
   placeholder,
   className,
   autoFocus,
+  defaultValue,
 }: SearchFieldProps) {
   return (
     <form role="search" action={action} method="get" className={className}>
@@ -42,6 +45,7 @@ export function SearchField({
           type="search"
           placeholder={placeholder}
           autoFocus={autoFocus}
+          defaultValue={defaultValue}
           data-initial-focus={autoFocus ? '' : undefined}
           className="min-w-0 flex-1 bg-transparent py-2 text-md font-light text-current outline-none focus-visible:outline-none"
         />

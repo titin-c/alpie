@@ -15,6 +15,8 @@ export const CLIENT_NAMESPACES = [
   'Listing',
   'Compare',
   'SharePanel',
+  // Sugerencias del buscador de la cabecera (todas las páginas; ronda 7).
+  'SearchBox',
 ] as const;
 
 type ClientMessagesProps = {
