@@ -95,6 +95,23 @@
   --color-alert-icon: var(--color-alert-on-dark);
   --color-alert-text: var(--color-alert-on-dark);
 }
+/* Contexto claro dentro de uno oscuro (ronda 5): el panel del megamenú cuelga de la cabecera
+   transparente de la portada, pero es blanco. Devuelve los tokens a su valor de :root. */
+@utility light-context {
+  color: --theme(--color-text inline);
+  --color-text: --theme(--color-text inline);
+  --color-text-meta: --theme(--color-text inline);
+  --color-text-secondary: --theme(--color-text-secondary inline);
+  --color-divider: --theme(--color-divider inline);
+  --color-divider-strong: --theme(--color-divider-strong inline);
+  --color-focus: --theme(--color-focus inline);
+  --color-action: --theme(--color-action inline);
+  --color-on-action: --theme(--color-on-action inline);
+  --color-action-hover: --theme(--color-action-hover inline);
+  --color-border-control: --theme(--color-border-control inline);
+  --color-alert-icon: --theme(--color-alert-icon inline);
+  --color-alert-text: --theme(--color-alert-text inline);
+}
 /* Sobre foto, solo blanco (§2.3). */
 @utility photo-context {
   --color-text-secondary: var(--color-text-on-dark);

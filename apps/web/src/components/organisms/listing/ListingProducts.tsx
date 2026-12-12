@@ -345,7 +345,8 @@ export function ListingProducts({
       )}
 
       {results.status === 'ready' && results.total > 0 && (
-        <ul ref={list} className="m-0 list-none p-0">
+        // Dos columnas de filas en escritorio (usuario, 12-12-2026, 08-ui 3 C); en el móvil, una.
+        <ul ref={list} className="m-0 list-none p-0 lg:grid lg:grid-cols-2 lg:gap-x-8">
           {results.items.map((product, index) => (
             <li key={product.id}>
               <ProductRow

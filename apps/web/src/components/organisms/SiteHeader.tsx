@@ -1,33 +1,45 @@
 import { brand } from '@repo/brand/brand';
-import type { NavLink } from '@repo/db/catalog-types';
+import type { Href, NavMenuItem } from '@repo/db/catalog-types';
 import { getTranslations } from 'next-intl/server';
 import { getPathname } from '@/i18n/navigation';
 import { toLinkHref } from '@/i18n/href';
 import type { AppLocale } from '@/i18n/routing';
+import { slugifyTarget } from '@/lib/analytics/track-id';
 import { Logo } from '../atoms/Logo';
 import { SearchField } from '../atoms/SearchField';
 import { HeaderActions } from './header/HeaderActions';
-import { MainNav } from './header/MainNav';
+import { MegaMenu } from './header/MegaMenu';
+import { MegaPanel, type ResolvedPanel } from './header/MegaPanel';
 
-type SiteHeaderProps = { locale: AppLocale; menu: NavLink[] };
+type SiteHeaderProps = { locale: AppLocale; menu: NavMenuItem[] };
 
 /**
- * Cabecera (06 §7.4): blanca, sin líneas, no fija. Logo a la izquierda; buscador (visible en portada
- * y en escritorio; lupa en interiores en móvil) y botones de icono a la derecha; en escritorio, menú
- * en una segunda fila (14 px 500, mayúsculas, +0,02 em; la actual subrayada 2 px). En la portada va
- * transparente en blanco sobre la foto (variante over-photo, boceto aprobado).
+ * Cabecera (06 §7.4): blanca, sin líneas, no fija. Logo a la izquierda y buscador al otro extremo de
+ * la misma fila, igual en todas las páginas (usuario, 12-12-2026, 08-ui 4 A; en el móvil, lupa en
+ * interiores y campo bajo el logo en la portada); en escritorio, megamenú en una segunda fila
+ * (14 px 500, mayúsculas, +0,02 em; la sección actual subrayada 2 px; 08-ui 1 A). En el móvil, menú
+ * por niveles en el drawer. En la portada va transparente en blanco sobre la foto (over-photo).
  */
 export async function SiteHeader({ locale, menu }: SiteHeaderProps) {
   const t = await getTranslations('SiteHeader');
   const searchAction = getPathname({ href: '/search', locale });
-  const links = menu.map((item) => ({
-    label: item.label,
-    href: getPathname({ href: toLinkHref(item.href), locale }),
-  }));
+  const url = (href: Href) => getPathname({ href: toLinkHref(href), locale });
+  const items = menu.map((item) => {
+    const key = slugifyTarget(item.label);
+    const panel: ResolvedPanel | null = item.panel && {
+      ...item.panel,
+      all: item.panel.all && { label: item.panel.all.label, href: url(item.panel.all.href) },
+      groups: item.panel.groups.map((group) => ({
+        label: group.label,
+        links: group.links.map((link) => ({ label: link.label, href: url(link.href) })),
+      })),
+    };
+    return { key, label: item.label, href: url(item.href), panel };
+  });
   return (
     <header className="relative bg-background text-text over-photo:absolute over-photo:inset-x-0 over-photo:top-0 over-photo:z-(--z-header) over-photo:bg-transparent over-photo:dark-context over-photo:photo-context">
       <div className="mx-auto max-w-page px-4 lg:px-8">
-        <div className="flex items-center justify-between gap-4 py-3 lg:justify-start lg:gap-6 lg:py-4">
+        <div className="flex items-center justify-between gap-4 py-3 lg:gap-6 lg:py-4">
           <Logo />
           <SearchField
             id="search-desktop"
@@ -38,7 +50,12 @@ export async function SiteHeader({ locale, menu }: SiteHeaderProps) {
           />
           <HeaderActions
             locale={locale}
-            links={links}
+            menu={items.map(({ key, label, href, panel }) => ({
+              key,
+              label,
+              href,
+              level: panel && <MegaPanel idPrefix={`level-${key}`} panel={panel} layout="mobile" />,
+            }))}
             searchAction={searchAction}
             labels={{
               search: t('search'),
@@ -57,7 +74,15 @@ export async function SiteHeader({ locale, menu }: SiteHeaderProps) {
           placeholder={t('searchPlaceholder')}
           className="hidden pb-3 over-photo:block lg:over-photo:hidden"
         />
-        <MainNav label={t('mainNav')} links={links} />
+        <MegaMenu
+          label={t('mainNav')}
+          items={items.map(({ key, label, href, panel }) => ({
+            key,
+            label,
+            href,
+            panel: panel && <MegaPanel idPrefix={`mega-${key}`} panel={panel} layout="desktop" />,
+          }))}
+        />
       </div>
     </header>
   );

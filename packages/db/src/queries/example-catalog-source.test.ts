@@ -194,3 +194,34 @@ describe('datos de ejemplo: rutas y redirecciones', () => {
     expect(await source.findRedirect('es', 'botas-de-futbol/ninos')).toBeNull();
   });
 });
+
+describe('datos de ejemplo: megamenú y subcategorías (08-ui 1 A y 2 A)', () => {
+  const paths = (links: { href: { kind: string; path?: string[]; slug?: string } }[]) =>
+    links.map((l) => (l.href.kind === 'path' ? l.href.path!.join('/') : `guias/${l.href.slug}`));
+
+  it('ningún enlace a páginas de prioridad 2 (Hombre, marcas, ofertas, conos, ropa)', async () => {
+    const { menu } = await source.getNavigation('es');
+    const all = menu.flatMap((item) => paths(item.panel?.groups.flatMap((g) => g.links) ?? []));
+    expect(all.length).toBeGreaterThan(30);
+    for (const p2 of ['hombre', 'nike', 'adidas', 'ofertas', 'conos', 'petos', 'ropa-de-futbol']) {
+      expect(all.some((path) => path.split('/').includes(p2))).toBe(false);
+    }
+    // Guías es un enlace sin panel.
+    expect(menu.at(-1)).toMatchObject({ label: 'Guías', panel: null });
+  });
+
+  it('solo Botas y Regalos tienen foto de banco; el resto, foto prevista', async () => {
+    const { menu } = await source.getNavigation('es');
+    const withPhoto = menu.filter((item) => item.panel?.photo).map((item) => item.label);
+    expect(withPhoto).toEqual(['Regalos', 'Botas']);
+    for (const item of menu) if (item.panel) expect(item.panel.photoDescription).not.toBe('');
+  });
+
+  it('los listados de botas llevan las mismas subcategorías que el megamenú', async () => {
+    const { menu } = await source.getNavigation('es');
+    const boots = menu.find((item) => item.label === 'Botas')!;
+    const page = await source.getCatalogPage('es', ['botas-de-futbol', 'ninos']);
+    expect(page!.subcategories!.groups).toEqual(boots.panel!.groups);
+    expect(page!.subcategories!.rowGroupCount).toBe(3);
+  });
+});

@@ -1,19 +1,18 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { ArrowRight } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 import { List } from '@phosphor-icons/react/dist/ssr/List';
 import { MagnifyingGlass } from '@phosphor-icons/react/dist/ssr/MagnifyingGlass';
 import { Icon } from '@repo/ui/icon';
 import { IconButton } from '@repo/ui/icon-button';
 import type { AppLocale } from '@/i18n/routing';
-import { trackId } from '@/lib/analytics/track-id';
 import { SearchField } from '../../atoms/SearchField';
 import { LazyDrawer, preloadDrawer } from '../LazyDrawer';
+import { LevelMenu, type LevelMenuItem } from './LevelMenu';
 
 type HeaderActionsProps = {
   locale: AppLocale;
-  links: { label: string; href: string }[];
+  menu: LevelMenuItem[];
   searchAction: string;
   labels: {
     search: string;
@@ -28,9 +27,9 @@ type HeaderActionsProps = {
 /**
  * Botones de icono de la cabecera en móvil: lupa (Buscar, drawer por la derecha; no en la portada,
  * que ya muestra el buscador) y Menú (drawer a pantalla completa con índice de 20 px 500 en
- * mayúsculas y líneas de 1 px; 06 §7.4).
+ * mayúsculas y líneas de 1 px; 06 §7.4), con el menú por niveles (08-ui 1 A, LevelMenu).
  */
-export function HeaderActions({ links, searchAction, labels }: HeaderActionsProps) {
+export function HeaderActions({ menu, searchAction, labels }: HeaderActionsProps) {
   const [open, setOpen] = useState<'search' | 'menu' | null>(null);
   const searchButton = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -86,22 +85,7 @@ export function HeaderActions({ links, searchAction, labels }: HeaderActionsProp
         side="full"
         returnFocusRef={menuButton}
       >
-        <nav aria-label={labels.navDrawer}>
-          <ul className="m-0 list-none border-t border-divider p-0">
-            {links.map((link) => (
-              <li key={link.href + link.label} className="border-b border-divider">
-                <a
-                  href={link.href}
-                  data-track-id={trackId('menu-drawer', link.href)}
-                  className="flex min-h-control items-center justify-between py-3 text-title-sm font-medium uppercase tracking-title text-text no-underline"
-                >
-                  {link.label}
-                  <Icon icon={ArrowRight} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <LevelMenu label={labels.navDrawer} backLabel={labels.menu} items={menu} />
       </LazyDrawer>
     </div>
   );

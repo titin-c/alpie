@@ -79,16 +79,23 @@ export function Photo({
 /** Hueco de foto prevista (06 §6: "Foto prevista: …") mientras falta la foto real. */
 export async function PlannedPhoto({
   description,
+  fill = false,
   className,
 }: {
   description: string;
+  /** Ocupa todo su contenedor (posicionado), como Photo: hueco bajo un texto (FotoCategoria). */
+  fill?: boolean;
   className?: string;
 }) {
   const t = await getTranslations('Common');
   return (
     <span
       aria-hidden="true"
-      className={cx('relative block overflow-hidden bg-surface-subtle', className)}
+      className={cx(
+        'block overflow-hidden bg-surface-subtle',
+        fill ? 'absolute inset-0' : 'relative',
+        className,
+      )}
     >
       <span className="absolute inset-x-3 bottom-3 text-2xs text-text-on-subtle">
         {t('plannedPhoto', { description })}

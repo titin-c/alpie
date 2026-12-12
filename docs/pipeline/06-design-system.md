@@ -1,6 +1,6 @@
 # Cortita y al pie: design system (paso 6 del pipeline)
 
-Versión: **v3.1** (12-12-2026). Autor: design-system-agent (v3.0); la v3.1 la aplica dev-agent con las
+Versión: **v3.2** (12-12-2026). Autor: design-system-agent (v3.0); la v3.1 la aplica dev-agent con las
 decisiones del usuario. Estado: **vigente**. Recoge en una sola versión todo lo aprobado por el usuario
 hasta el cierre del paso 8 y la tipografía definitiva.
 
@@ -14,6 +14,10 @@ hasta el cierre del paso 8 y la tipografía definitiva.
 > entran en la v3.1 los ajustes de la revisión del usuario del 08-12-2026 (PENDIENTES §18; detalle en
 > 11-dev.md, ronda 4): bloques oscuros seguidos sin aire (8.1, regla 2), pie más fino (7.4) y escala de
 > importancia de botones y chips (8.1, regla 13).
+> **Nota de versión v3.2 (12-12-2026, ronda 5 de 11-dev.md).** Navegación y listado elegidos por el
+> usuario (08-ui, "Navegación y listado": 1 A, 2 A, 3 C, 4 A) y comparador (pantalla 7): componentes
+> nuevos y tokens en la sección 7.6.
+
 Historial: ver git (resumen de hitos y respuestas literales del usuario en el anexo B).
 
 - **Referencia visual real:** el boceto aprobado `docs/pipeline/08-ui-pantallas.html` (su CSS es lo
@@ -612,6 +616,31 @@ de banco y con densidad mayor (filas de 40 px con objetivos de 44 px). No partic
 **Rejilla de productos** (`RejillaProductos`): 2 columnas en móvil, 4 en escritorio, con `Tesela`. No
 sale en las pantallas aprobadas, pero es uno de los tres formatos del bloque de productos del panel
 (carrusel, rejilla o filas; 09b, pregunta 4 = A). La tarjeta editorial se quita (pregunta 2 = A).
+
+### 7.6 Navegación, listado y comparador (v3.2, ronda 5)
+
+Alta de los componentes propuestos por ui-agent (08-ui, "Navegación y listado", §4, y "Comparador",
+"Componentes"), con las variantes que eligió el usuario. Nombre en código entre paréntesis.
+
+| Componente | Nivel | Qué es |
+| --- | --- | --- |
+| `GrupoEnlaces` (`LinkGroup`) | Molécula | Rótulo de 12 px 600 en mayúsculas (`Overline`) + lista de enlaces nombrada por él (`aria-labelledby`). Por defecto 14 px 300 y 32 px de alto (megamenú, columna del listado); `grande` 16 px y 44 px (menú del móvil). Página actual: 600 y subrayada, con `aria-current="page"` (no solo color) |
+| `EnlaceActual` (`CurrentLink`) | Átomo | Enlace de navegación que se marca solo como página actual (la cabecera va en el layout y no sabe en qué página está). Lo usan `GrupoEnlaces` y `Subcategorias` |
+| `FotoCategoria` (`CategoryPhoto`) | Molécula | Foto de banco 4:3 con velo, nombre de la categoría (16 px 600, mayúsculas) y "Ver todas…" con flecha, en blanco. Sin foto: hueco gris "Foto prevista: …" (`PlannedPhoto` con `fill`) y texto negro arriba. Sin crédito encima |
+| `Megamenu` (`MegaMenu` + `MegaPanel`) | Organismo | Barra de escritorio: un botón disclosure por categoría (14 px 500, mayúsculas, flecha `caret-down` que gira) y Guías como enlace. Panel blanco a todo el ancho bajo la cabecera (`light-context` aunque la cabecera vaya sobre la foto), con `FotoCategoria` en una columna de 240 px y los grupos en 4 columnas. Variante elegida: con foto (1 A) |
+| `MenuNiveles` (`LevelMenu`) | Organismo | Menú del móvil en el drawer de Menú: filas de 20 px 500 con `caret-right`; al tocar una, su nivel ("Menú" con `caret-left` para volver, título h3 que recibe el foco, `FotoCategoria` y `GrupoEnlaces` grandes). El acordeón (1 B) no se programa |
+| `Subcategorias` (`Subcategories`) | Molécula | Columna de 240 px a la izquierda del listado en escritorio (h2 con el nombre del hub, "Todas…" y `GrupoEnlaces`) y, en el móvil, fila desplazable de chips-enlace bajo el H1 (13 px 400, un escalón por debajo de Filtrar; la actual, negra rellena) |
+| Chip como enlace (`chipClassName({ link: true })`) | Átomo (variante) | La forma del `Chip` para enlaces: 400 en vez de 500, sin X |
+
+Tokens nuevos o cambiados:
+- `ancho-aside` (`--spacing-aside`): 240 px (columna de subcategorías y columna de la foto del megamenú).
+- `fila-img-grande` → `--spacing-row-image-lg` pasa de 128 a **140 px** (dos columnas de filas, 3 C); en
+  el móvil sigue `--spacing-row-image` (96 px). No se crea `fila-img-grande-movil`: es el mismo valor.
+- Utilidad `light-context`: devuelve los tokens de color a su valor de `:root` dentro de un contexto
+  oscuro (panel del megamenú en la portada).
+- Listado: filas en **dos columnas** en escritorio (32 px entre columnas), una en el móvil.
+
+Iconos nuevos del juego Phosphor Light: `caret-down`, `caret-right`, `caret-left`.
 
 ### 7.5 Comportamiento común
 

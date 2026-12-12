@@ -17,6 +17,27 @@ type ChipProps = ComponentProps<'button'> & {
  * 44 px y quedaba más grande que ellos.
  * Pulsarlo quita el filtro; el nombre accesible lo pone quien lo usa ("Quitar filtro: Velcro").
  */
+/**
+ * Clases del Chip, también para enlaces con su forma (subcategorías del listado en el móvil, 08-ui 2 A):
+ * `link` baja el texto a 400 (escala de importancia: más pequeño que Filtrar).
+ */
+export function chipClassName({
+  variant = 'primary',
+  link = false,
+  className,
+}: { variant?: 'primary' | 'secondary'; link?: boolean; className?: string } = {}) {
+  return cx(
+    'relative inline-flex min-h-button-sm items-center gap-2 rounded-tag border px-3 py-1 text-xs transition-colors motion-fast',
+    link ? 'font-normal whitespace-nowrap no-underline' : 'font-medium',
+    // Zona táctil ampliada 4 px por lado (como el Botón S, §7.2): 40 px.
+    'before:absolute before:-inset-1',
+    variant === 'primary'
+      ? 'border-action bg-action text-on-action hover:bg-action-hover focus-filled'
+      : 'border-text bg-transparent text-text hover:bg-surface-subtle focus-control',
+    className,
+  );
+}
+
 export function Chip({
   variant = 'primary',
   removable = true,
@@ -26,19 +47,7 @@ export function Chip({
   ...rest
 }: ChipProps) {
   return (
-    <button
-      type={type}
-      className={cx(
-        'relative inline-flex min-h-button-sm items-center gap-2 rounded-tag border px-3 py-1 text-xs font-medium transition-colors motion-fast',
-        // Zona táctil ampliada 4 px por lado (como el Botón S, §7.2): 40 px.
-        'before:absolute before:-inset-1',
-        variant === 'primary'
-          ? 'border-action bg-action text-on-action hover:bg-action-hover focus-filled'
-          : 'border-text bg-transparent text-text hover:bg-surface-subtle focus-control',
-        className,
-      )}
-      {...rest}
-    >
+    <button type={type} className={chipClassName({ variant, className })} {...rest}>
       {children}
       {removable && <Icon icon={X} size="sm" />}
     </button>

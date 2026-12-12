@@ -104,8 +104,47 @@ export type SeoData = {
   noindex: boolean;
 };
 
+/** Grupo de enlaces con rótulo ("Por campo": Césped natural, Césped artificial…). */
+export type NavGroup = { label: string; links: NavLink[] };
+
+/**
+ * Entrada del menú principal (08-ui, "Navegación y listado", 1 A): botón que abre el panel del
+ * megamenú (foto de la categoría y subcategorías agrupadas por tipo), o enlace simple sin panel
+ * (Guías). Los enlaces son páginas del plan SEO (03 §3); las de prioridad 2 solo entran cuando se
+ * publican.
+ */
+export type NavMenuItem = {
+  label: string;
+  href: Href;
+  panel: {
+    /** Nombre de la categoría sobre la foto ("Botas de fútbol"). */
+    title: string;
+    /** "Ver todas las botas" → hub; null si la entrada no tiene una sola página (Entrenador y árbitro). */
+    all: NavLink | null;
+    photo: PhotoKey | null;
+    /** Foto prevista mientras no hay foto de banco ("Foto prevista: …"). */
+    photoDescription: string;
+    groups: NavGroup[];
+  } | null;
+};
+
+/**
+ * Subcategorías de un listado (08-ui 2 A): columna a la izquierda en escritorio y fila de enlaces
+ * bajo el H1 en el móvil (solo los `rowGroupCount` primeros grupos).
+ */
+export type SubcategoryNav = {
+  /** Encabezado de la columna ("Botas de fútbol"). */
+  title: string;
+  /** Nombre de la fila del móvil para el lector de pantalla ("Más botas de fútbol"). */
+  rowLabel: string;
+  /** "Todas las botas de fútbol" (columna) y "Todas las botas" (fila). */
+  all: NavLink & { shortLabel: string };
+  groups: NavGroup[];
+  rowGroupCount: number;
+};
+
 export type NavigationData = {
-  menu: NavLink[];
+  menu: NavMenuItem[];
   footerColumns: { title: string; links: NavLink[] }[];
 };
 
@@ -166,6 +205,8 @@ export type CatalogPageData = {
   related: CollectionLinkData[];
   faq: FaqItem[];
   faqIsExample: boolean;
+  /** Subcategorías hermanas (08-ui 2 A); null si la categoría no tiene. */
+  subcategories: SubcategoryNav | null;
 };
 
 export type OfferView = {

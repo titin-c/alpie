@@ -9,11 +9,14 @@ import type {
   CollectionLinkData,
   FilterGroup,
   Href,
+  NavGroup,
   NavLink,
+  NavMenuItem,
   OfferView,
   ProductPageData,
   RedirectResult,
   ProductSummary,
+  SubcategoryNav,
   SummaryPrice,
 } from './catalog-types';
 import { LISTING_PAGE_SIZE, runListingQuery } from '@repo/core/product-query/listing-query';
@@ -253,18 +256,241 @@ function summary(key: string): ProductSummary {
 
 // --- Navegación (en la base de datos: navigation_items) ------------------------------------
 
-const menu: NavLink[] = [
-  { label: 'Regalos', href: content('regalos-de-futbol') },
-  { label: 'Botas', href: catalog('botas-de-futbol') },
-  { label: 'Fútbol sala', href: catalog('zapatillas-futbol-sala') },
-  { label: 'Balones', href: catalog('balones-de-futbol') },
-  { label: 'Guantes de portero', href: catalog('guantes-de-portero') },
-  { label: 'Espinilleras', href: catalog('espinilleras') },
-  { label: 'Camisetas', href: catalog('camisetas-de-futbol') },
-  // Provisional: un solo enlace para "Entrenador y árbitro" (hay dos hubs; docs/PENDIENTES.md §16).
-  { label: 'Entrenador y árbitro', href: catalog('material-de-entrenamiento') },
-  { label: 'Guías', href: { kind: 'contentIndex' } },
+const link = (label: string, href: Href): NavLink => ({ label, href });
+
+// Megamenú (08-ui 1 A, boceto §8 MEGA). Solo páginas de prioridad 1 de 03 §3.2-3.10: las de
+// prioridad 2 (Hombre, marcas, ofertas, "baratos" que no son botas, conos, petos, ropa…) entran
+// cuando se publiquen (docs/PENDIENTES.md §13). Etiquetas cortas del boceto, pendientes de seo-agent.
+const bootGroups: NavGroup[] = [
+  {
+    label: 'Para quién',
+    links: [
+      link('Niños y niñas', catalog('botas-de-futbol', 'ninos')),
+      link('Mujer', catalog('botas-de-futbol', 'mujer')),
+    ],
+  },
+  {
+    label: 'Por campo',
+    links: [
+      link('Césped natural (FG)', catalog('botas-de-futbol', 'cesped-natural')),
+      link('Césped artificial', catalog('botas-de-futbol', 'cesped-artificial')),
+      link('Multitacos', catalog('botas-de-futbol', 'multitacos')),
+    ],
+  },
+  {
+    label: 'Por cierre',
+    links: [link('Sin cordones', catalog('botas-de-futbol', 'sin-cordones'))],
+  },
+  {
+    label: 'Por precio',
+    links: [
+      link('Botas baratas', content('botas-de-futbol-baratas')),
+      link('Por menos de 30 €', content('botas-de-futbol-por-menos-de-30-euros')),
+      link('Por menos de 50 €', content('botas-de-futbol-por-menos-de-50-euros')),
+      link('Por menos de 100 €', content('botas-de-futbol-por-menos-de-100-euros')),
+    ],
+  },
+  {
+    label: 'Guías',
+    links: [
+      link('Las mejores botas', content('mejores-botas-de-futbol')),
+      link('Botas de jugadores', content('botas-de-jugadores')),
+      link('Tipos de tacos', content('tacos-fg-ag-mg-tf')),
+      link('Talla de botas', content('talla-de-botas-de-futbol')),
+    ],
+  },
 ];
+
+const menu: NavMenuItem[] = [
+  {
+    label: 'Regalos',
+    href: content('regalos-de-futbol'),
+    panel: {
+      title: 'Regalos de fútbol',
+      all: link('Ver todos los regalos', content('regalos-de-futbol')),
+      photo: 'unsplash-120',
+      photoDescription: 'niñas y niños jugando un partido',
+      groups: [
+        {
+          label: 'Por edad',
+          links: [
+            link('De 5 a 7 años', content('regalos-de-futbol-ninos-5-a-7-anos')),
+            link('De 8 a 10 años', content('regalos-de-futbol-ninos-8-a-10-anos')),
+            link('De 11 y 12 años', content('regalos-de-futbol-ninos-11-y-12-anos')),
+            link('Adolescentes', content('regalos-para-adolescentes-futboleros')),
+          ],
+        },
+        {
+          label: 'Para quién',
+          links: [
+            link('Niñas futboleras', content('regalos-para-ninas-futboleras')),
+            link('Entrenadores', content('regalos-para-entrenadores-de-futbol')),
+            link('Árbitros', content('regalos-para-arbitros-de-futbol')),
+          ],
+        },
+        {
+          label: 'Por precio',
+          links: [link('Regalos baratos', content('regalos-de-futbol-baratos'))],
+        },
+        {
+          label: 'De temporada',
+          links: [link('Calendarios de adviento', content('calendarios-de-adviento-de-futbol'))],
+        },
+      ],
+    },
+  },
+  {
+    label: 'Botas',
+    href: catalog('botas-de-futbol'),
+    panel: {
+      title: 'Botas de fútbol',
+      all: link('Ver todas las botas', catalog('botas-de-futbol')),
+      photo: 'unsplash-103',
+      photoDescription: 'botas golpeando el balón en césped, plano bajo',
+      groups: bootGroups,
+    },
+  },
+  {
+    label: 'Fútbol sala',
+    href: catalog('zapatillas-futbol-sala'),
+    panel: {
+      title: 'Zapatillas de fútbol sala',
+      all: link('Ver todas las zapatillas', catalog('zapatillas-futbol-sala')),
+      photo: null,
+      photoDescription: 'partido de fútbol sala en un pabellón',
+      groups: [
+        {
+          label: 'Para quién',
+          links: [
+            link('Niños y niñas', catalog('zapatillas-futbol-sala', 'ninos')),
+            link('Mujer', catalog('zapatillas-futbol-sala', 'mujer')),
+          ],
+        },
+      ],
+    },
+  },
+  {
+    label: 'Balones',
+    href: catalog('balones-de-futbol'),
+    panel: {
+      title: 'Balones de fútbol',
+      all: link('Ver todos los balones', catalog('balones-de-futbol')),
+      photo: null,
+      photoDescription: 'balón en movimiento sobre césped',
+      groups: [
+        {
+          label: 'Por talla',
+          links: [
+            link('Talla 3', catalog('balones-de-futbol', 'talla-3')),
+            link('Talla 4', catalog('balones-de-futbol', 'talla-4')),
+            link('Talla 5', catalog('balones-de-futbol', 'talla-5')),
+          ],
+        },
+        {
+          label: 'Por uso',
+          links: [link('Fútbol sala', catalog('balones-de-futbol', 'futbol-sala'))],
+        },
+        {
+          label: 'Balones oficiales',
+          links: [
+            link('Balón del Mundial 2026', content('balon-del-mundial')),
+            link('Balón de la Champions', content('balon-de-la-champions')),
+            link('Balón de LaLiga', content('balon-de-la-liga')),
+          ],
+        },
+        { label: 'Guías', links: [link('Talla de balón', content('tallas-de-balon-de-futbol'))] },
+      ],
+    },
+  },
+  {
+    label: 'Guantes de portero',
+    href: catalog('guantes-de-portero'),
+    panel: {
+      title: 'Guantes de portero',
+      all: link('Ver todos los guantes', catalog('guantes-de-portero')),
+      photo: null,
+      photoDescription: 'portera atrapando el balón',
+      groups: [
+        {
+          label: 'Para quién',
+          links: [link('Niños y niñas', catalog('guantes-de-portero', 'ninos'))],
+        },
+      ],
+    },
+  },
+  {
+    label: 'Espinilleras',
+    href: catalog('espinilleras'),
+    panel: {
+      title: 'Espinilleras',
+      all: link('Ver todas las espinilleras', catalog('espinilleras')),
+      photo: null,
+      photoDescription: 'espinilleras y medias en plena jugada, plano bajo',
+      groups: [
+        {
+          label: 'Por tipo',
+          links: [
+            link('Pequeñas', catalog('espinilleras', 'pequenas')),
+            link('Personalizadas', catalog('espinilleras', 'personalizadas')),
+          ],
+        },
+        { label: 'Para quién', links: [link('Niños y niñas', catalog('espinilleras', 'ninos'))] },
+      ],
+    },
+  },
+  {
+    label: 'Camisetas',
+    href: catalog('camisetas-de-futbol'),
+    panel: {
+      title: 'Camisetas de fútbol',
+      all: link('Ver todas las camisetas', catalog('camisetas-de-futbol')),
+      photo: null,
+      photoDescription: 'jugadoras con la camiseta de su equipo en un partido',
+      groups: [
+        { label: 'Para quién', links: [link('Mujer', catalog('camisetas-de-futbol', 'mujer'))] },
+        {
+          label: 'Selecciones',
+          links: [link('Selección española', catalog('camisetas-de-futbol', 'seleccion-espanola'))],
+        },
+      ],
+    },
+  },
+  {
+    label: 'Entrenador y árbitro',
+    // Dos hubs (entrenamiento y árbitro): el botón no lleva a una sola página (docs/PENDIENTES.md §16).
+    href: catalog('material-de-entrenamiento'),
+    panel: {
+      title: 'Entrenador y árbitro',
+      all: null,
+      photo: null,
+      photoDescription: 'entrenamiento con conos en el campo',
+      groups: [
+        {
+          label: 'Entrenamiento',
+          links: [
+            link('Material de entrenamiento', catalog('material-de-entrenamiento')),
+            link('Pizarras tácticas', catalog('material-de-entrenamiento', 'pizarras-tacticas')),
+          ],
+        },
+        { label: 'Porterías', links: [link('Mini porterías', catalog('porterias-de-futbol'))] },
+        { label: 'Árbitro', links: [link('Material de árbitro', catalog('material-de-arbitro'))] },
+      ],
+    },
+  },
+  { label: 'Guías', href: { kind: 'contentIndex' }, panel: null },
+];
+
+/** Subcategorías de los listados de botas (08-ui 2 A): las mismas del megamenú. */
+const bootSubcategories: SubcategoryNav = {
+  title: 'Botas de fútbol',
+  rowLabel: 'Más botas de fútbol',
+  all: {
+    ...link('Todas las botas de fútbol', catalog('botas-de-futbol')),
+    shortLabel: 'Todas las botas',
+  },
+  groups: bootGroups,
+  rowGroupCount: 3,
+};
 
 const footerColumns = [
   {
@@ -595,6 +821,7 @@ const catalogPages: Record<string, CatalogPageData> = {
     related: bootsRelated,
     faq: bootsFaq,
     faqIsExample: true,
+    subcategories: bootSubcategories,
   },
   'botas-de-futbol/ninos': {
     pageId: 'example-page-boots-kids',
@@ -622,6 +849,7 @@ const catalogPages: Record<string, CatalogPageData> = {
     related: bootsRelated,
     faq: bootsFaq,
     faqIsExample: true,
+    subcategories: bootSubcategories,
   },
 };
 

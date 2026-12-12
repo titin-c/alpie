@@ -11,7 +11,7 @@ export const getCatalogPage = (locale: Locale, path: string[]) =>
         await getCatalogSource().getCatalogPage(locale, path),
         catalogAmazonOffers,
       ),
-    ['catalog', locale, ...path],
+    ['catalog', 'v2', locale, ...path],
     {
       revalidate: 3600,
       tags: ['listing'],

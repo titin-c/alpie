@@ -13,6 +13,7 @@ import { CollectionLink } from '../molecules/CollectionLink';
 import { PageTitle } from '../molecules/PageTitle';
 import { Pagination } from '../molecules/Pagination';
 import { ShortAnswer } from '../molecules/ShortAnswer';
+import { Subcategories } from '../molecules/Subcategories';
 import { Carousel } from '../organisms/carousel/Carousel';
 import { FaqSection } from '../organisms/FaqSection';
 import { FeatureBlock } from '../organisms/FeatureBlock';
@@ -26,7 +27,7 @@ export type ListingPagination = { page: number; pageCount: number };
 
 /**
  * Listado (08-ui §7.4 PlantillaListado, boceto aprobado): migas, H1 de SEO como único título,
- * Filtrar/Ordenar, contador y Compartir, filas, bloque negro hacia el asistente (solo botas),
+ * subcategorías (fila en el móvil, columna en escritorio; 08-ui 2 A), Filtrar/Ordenar, contador y Compartir, filas, bloque negro hacia el asistente (solo botas),
  * Respuesta corta con firma, "También te puede servir" y preguntas frecuentes.
  * En una página numerada (`/pagina/2/`), `data.products` son los 24 de esa página y "Ver más" sigue
  * desde ahí; las páginas se enlazan junto a "Ver más".
@@ -50,36 +51,42 @@ export async function ListingTemplate({
         <PageTitle size="compact" className="mt-2">
           {data.h1}
         </PageTitle>
+        {data.subcategories && (
+          <Subcategories data={data.subcategories} locale={locale} variant="row" />
+        )}
       </div>
 
-      <section
-        aria-labelledby="listing-all-title"
-        className="mx-auto max-w-page px-4 pt-2 pb-12 lg:px-8 lg:pb-16"
-      >
-        <h2 id="listing-all-title" className="sr-only">
-          {t('allProductsTitle', { plural: data.productNoun.plural })}
-        </h2>
-        <ListingProducts
-          groups={data.filters}
-          products={data.products}
-          productCount={data.productCount}
-          firstOffset={pageOffset(pagination.page)}
-          pagination={
-            <Pagination
-              basePath={data.path}
-              page={pagination.page}
-              pageCount={pagination.pageCount}
-              locale={locale}
-            />
-          }
-          hasPagination={pagination.pageCount > 1}
-          resultsUrl={listingResultsUrl(locale, data.path)}
-          noun={data.productNoun}
-          isExample={data.products.some((p) => p.isExample)}
-          shareTitle={data.h1}
-          typeLabel={typeLabel}
-        />
-      </section>
+      {/* Columna de subcategorías a la izquierda en escritorio (usuario, 12-12-2026, 08-ui 2 A). */}
+      <div className="mx-auto max-w-page px-4 lg:flex lg:gap-8 lg:px-8">
+        {data.subcategories && (
+          <Subcategories data={data.subcategories} locale={locale} variant="column" />
+        )}
+        <section aria-labelledby="listing-all-title" className="min-w-0 flex-1 pt-2 pb-12 lg:pb-16">
+          <h2 id="listing-all-title" className="sr-only">
+            {t('allProductsTitle', { plural: data.productNoun.plural })}
+          </h2>
+          <ListingProducts
+            groups={data.filters}
+            products={data.products}
+            productCount={data.productCount}
+            firstOffset={pageOffset(pagination.page)}
+            pagination={
+              <Pagination
+                basePath={data.path}
+                page={pagination.page}
+                pageCount={pagination.pageCount}
+                locale={locale}
+              />
+            }
+            hasPagination={pagination.pageCount > 1}
+            resultsUrl={listingResultsUrl(locale, data.path)}
+            noun={data.productNoun}
+            isExample={data.products.some((p) => p.isExample)}
+            shareTitle={data.h1}
+            typeLabel={typeLabel}
+          />
+        </section>
+      </div>
 
       {data.finderCta && (
         <FeatureBlock background="dark" labelledBy="listing-finder">

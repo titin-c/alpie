@@ -22,7 +22,7 @@ const config: NextConfig = {
     minimumCacheTTL: 2_678_400, // 31 días
     // Anchos que usa el diseño: héroe y bloques a sangre (375-1280 px y pantallas de 2×) y miniaturas.
     deviceSizes: [640, 750, 828, 1080, 1280, 1920, 2560],
-    imageSizes: [56, 72, 96, 112, 128, 192, 256, 384],
+    imageSizes: [56, 72, 96, 112, 128, 140, 192, 256, 280, 384],
     qualities: [60, 75],
     // Un dominio por red de afiliación, uno a uno, cuando se den de alta (ARCHITECTURE.md §4.9).
     remotePatterns: [],

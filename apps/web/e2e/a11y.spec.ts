@@ -45,6 +45,20 @@ for (const [name, url] of [
   });
 }
 
+test('axe sin fallos con el megamenú abierto (escritorio) o el menú por niveles (móvil)', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/');
+  if (testInfo.project.name === 'desktop') {
+    await page.getByRole('button', { name: 'Botas', exact: true }).click();
+  } else {
+    await page.getByRole('button', { name: 'Menú' }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Botas' }).click();
+  }
+  await expect(page.getByRole('link', { name: 'Ver todas las botas' }).first()).toBeVisible();
+  expect(summary(await axe(page))).toEqual([]);
+});
+
 test('axe sin fallos con el drawer de filtros abierto', async ({ page }) => {
   await page.goto('/botas-de-futbol/ninos/');
   await page.getByRole('button', { name: 'Filtrar' }).click();

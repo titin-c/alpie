@@ -8,8 +8,12 @@ import { useTranslations } from 'next-intl';
 export function Skeleton({ kind, rows }: { kind: 'row'; rows: number }) {
   const t = useTranslations('Common');
   return (
-    <div aria-busy="true" data-skeleton={kind} className="m-0 p-0">
-      <p className="sr-only">{t('loading')}</p>
+    <div
+      aria-busy="true"
+      data-skeleton={kind}
+      className="m-0 p-0 lg:grid lg:grid-cols-2 lg:gap-x-8"
+    >
+      <p className="sr-only lg:col-span-2">{t('loading')}</p>
       {Array.from({ length: rows }, (_, i) => (
         <div
           key={i}
