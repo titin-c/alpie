@@ -14,10 +14,10 @@ insert into public.product_type_translations (type_id, locale, name_singular, na
   ('00000000-0000-4000-a000-000000000002', 'es', 'bota', 'botas');
 
 -- Atributos filtrables de botas
-insert into public.attribute_definitions (id, type_id, key, value_kind, filterable, in_row, filter_presentation, sort_order) values
-  ('00000000-0000-4000-a100-000000000001', '00000000-0000-4000-a000-000000000002', 'audience', 'enum', true, false, 'checkbox', 1),
-  ('00000000-0000-4000-a100-000000000002', '00000000-0000-4000-a000-000000000002', 'surface', 'enum', true, true, 'checkbox', 2),
-  ('00000000-0000-4000-a100-000000000003', '00000000-0000-4000-a000-000000000002', 'closure', 'enum', true, true, 'checkbox', 3);
+insert into public.attribute_definitions (id, type_id, key, value_kind, filterable, in_row, filter_presentation, comparable, sort_order) values
+  ('00000000-0000-4000-a100-000000000001', '00000000-0000-4000-a000-000000000002', 'audience', 'enum', true, false, 'checkbox', true, 1),
+  ('00000000-0000-4000-a100-000000000002', '00000000-0000-4000-a000-000000000002', 'surface', 'enum', true, true, 'checkbox', true, 2),
+  ('00000000-0000-4000-a100-000000000003', '00000000-0000-4000-a000-000000000002', 'closure', 'enum', true, true, 'checkbox', true, 3);
 insert into public.attribute_options (id, attribute_id, value, abbreviation, sort_order) values
   ('00000000-0000-4000-a200-000000000001', '00000000-0000-4000-a100-000000000001', 'girl', null, 1),
   ('00000000-0000-4000-a200-000000000002', '00000000-0000-4000-a100-000000000001', 'boy', null, 2),

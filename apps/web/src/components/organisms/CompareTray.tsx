@@ -6,9 +6,7 @@ import { Icon } from '@repo/ui/icon';
 import { ActionLink } from '@repo/ui/text-link';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef } from 'react';
-
-/** Máximo de productos en el comparador (CLAUDE.md: hasta 3 del mismo tipo). */
-export const COMPARE_MAX = 3;
+import { COMPARE_MAX } from '@/lib/compare/compare-tray';
 
 type CompareTrayProps = {
   count: number;

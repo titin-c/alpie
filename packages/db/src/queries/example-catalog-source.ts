@@ -7,6 +7,9 @@ import type { CatalogSource } from './catalog-source';
 import type {
   CatalogPageData,
   CollectionLinkData,
+  ComparePageData,
+  ComparePrice,
+  CompareProduct,
   FilterGroup,
   Href,
   NavGroup,
@@ -994,6 +997,90 @@ function productPage(key: string): ProductPageData | null {
   };
 }
 
+// --- Comparador -------------------------------------------------------------------------------
+
+/**
+ * Atributos comparables de botas (en la base de datos, `attribute_definitions.comparable`; el seed
+ * los marca así desde la ronda 5) en su `sort_order` del seed: audience, surface, closure.
+ */
+const bootCompareAttributes = [
+  { key: 'audience', label: 'Para quién' },
+  { key: 'surface', label: 'Tipo de campo' },
+  { key: 'closure', label: 'Cierre' },
+];
+
+/** Valor visible de cada atributo (las mismas etiquetas que la ficha y los filtros de ejemplo). */
+function compareValue(key: string, values: string[] | undefined): string | null {
+  if (!values || values.length === 0) return null;
+  if (key === 'audience') {
+    if (values.includes('adult')) return 'Adulto';
+    return values.includes('girl') && values.includes('boy')
+      ? 'Niño o niña'
+      : values.includes('girl')
+        ? 'Niña'
+        : 'Niño';
+  }
+  const labels: Record<string, Record<string, string>> = {
+    surface: {
+      ag: 'Césped artificial (AG)',
+      fg: 'Hierba natural (FG)',
+      tf: 'Tierra (TF)',
+      ic: 'Pista o pabellón (IC)',
+    },
+    closure: { laces: 'Con cordones', velcro: 'Velcro', laceless: 'Sin cordones' },
+  };
+  return values.map((v) => labels[key]?.[v] ?? v).join(', ');
+}
+
+/** Precio de la columna: la oferta que da el "desde" en exampleOffers (A comprobada, B de hace 2 días). */
+function comparePrice(p: ExampleProduct): ComparePrice {
+  if (p.price === 'amazon') return { kind: 'amazon', offerId: 'example-offer-amazon' };
+  const offer = exampleOffers(p).find((o) => o.status === p.price && o.availability === 'in_stock');
+  if (!offer?.checkedAt) return { kind: 'unchecked' };
+  return {
+    kind: 'from',
+    fromCents: 0,
+    status: p.price,
+    checkedAt: offer.checkedAt,
+    offerId: offer.id,
+    storeName: offer.storeName,
+  };
+}
+
+function compareProduct(key: string): CompareProduct {
+  const p = products[key]!;
+  return {
+    product: summary(key),
+    price: comparePrice(p),
+    values: Object.fromEntries(
+      bootCompareAttributes.map(({ key: attr }) => [attr, compareValue(attr, p.filterValues?.[attr])]),
+    ),
+  };
+}
+
+function comparePage(ids: string[]): ComparePageData | null {
+  const keys = ids.map((id) => id.replace(/^example-/, '')).filter((key) => key in products);
+  const [first] = keys;
+  if (first === undefined) return null;
+  const typeLabel = products[first]!.typeLabel;
+  const sameType = keys.filter((key) => products[key]!.typeLabel === typeLabel);
+  const isBoots = typeLabel === 'Botas';
+  return {
+    typeId: typeIdOf(typeLabel),
+    // Solo las botas tienen hub en los datos de ejemplo; el resto, el nombre del tipo en minúscula.
+    plural: isBoots ? 'botas' : typeLabel.toLocaleLowerCase('es'),
+    breadcrumbs: isBoots ? [home, bootsHubCrumb] : [home],
+    listHref: isBoots ? bootsHubCrumb.href : home.href,
+    attributes: isBoots ? bootCompareAttributes : [],
+    products: sameType.map(compareProduct),
+    otherType: keys
+      .filter((key) => products[key]!.typeLabel !== typeLabel)
+      .map((key) => link(products[key]!.name, { kind: 'product', slug: products[key]!.slug })),
+    missingCount: ids.length - keys.length,
+    isExample: true,
+  };
+}
+
 const productBySlug = new Map(Object.entries(products).map(([key, p]) => [p.slug, key]));
 
 // --- Fuente ----------------------------------------------------------------------------------
@@ -1099,6 +1186,9 @@ export const exampleCatalogSource: CatalogSource = {
   async getProductPage(_locale, slug) {
     const key = productBySlug.get(slug);
     return key ? productPage(key) : null;
+  },
+  async getComparePage(_locale, ids) {
+    return comparePage(ids);
   },
   async findRedirect(_locale, path) {
     // La misma redirección de ejemplo que supabase/seed.sql.

@@ -190,6 +190,11 @@
   body:has([data-bottom-layer]) {
     padding-bottom: var(--bottom-layer-height);
   }
+  /* Comparador (08-ui, 2.4.11 Foco no tapado): la fila de nombres queda fija arriba al desplazar;
+     al llevar el foco a una celda, el navegador deja ese alto libre arriba. */
+  html:has([data-sticky-head]) {
+    scroll-padding-top: var(--sticky-head-height);
+  }
 }
 
 /* Cifras tabulares en precios (§3.1). */

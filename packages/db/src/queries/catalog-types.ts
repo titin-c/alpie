@@ -267,3 +267,54 @@ export type ProductPageData = {
 export type CatalogListingResult = ListingResult<ProductSummary>;
 
 export type RedirectResult = { toPath: string; statusCode: 301 | 308 | 410 };
+
+/**
+ * Precio de una columna del comparador (08-ui "Comparador", boceto 7), ya con la regla aplicada:
+ * - `from`: "Desde X €" con la tienda más barata que cuenta y su oferta (salida /ir/{oferta}/).
+ * - `amazon`: solo Amazon sin API: "Precio: consúltalo en Amazon" + "Ver en Amazon".
+ * - `soldOut`: agotado en todas las tiendas: "Agotado" + "Ver alternativas" (a la ficha).
+ * - `unchecked`: ninguna oferta comprobada en 7 días (usuario, 08-12-2026, pregunta 3 A): "Sin precio
+ *   comprobado" + "Todas las tiendas".
+ */
+export type ComparePrice =
+  | {
+      kind: 'from';
+      fromCents: number;
+      status: Extract<PriceStatus, 'checked' | 'may_have_changed'>;
+      checkedAt: string;
+      offerId: string;
+      storeName: string;
+    }
+  | { kind: 'amazon'; offerId: string }
+  | { kind: 'soldOut' }
+  | { kind: 'unchecked' };
+
+/** Atributo comparable del tipo (`attribute_definitions.comparable`), en su `sort_order`. */
+export type CompareAttribute = { key: string; label: string };
+
+export type CompareProduct = {
+  product: ProductSummary;
+  price: ComparePrice;
+  /** Valor visible por clave de atributo ("Césped artificial (AG)"); null = "Sin dato". */
+  values: Record<string, string | null>;
+};
+
+/**
+ * Comparador (`/comparar/?ids=…`): hasta 3 productos del mismo tipo, el del primer id válido. Los ids
+ * de otro tipo van a `otherType` (aviso con enlace a su ficha) y los que no existen cuentan en
+ * `missingCount` ("1 producto ya no está disponible.").
+ */
+export type ComparePageData = {
+  typeId: string;
+  /** Tipo en plural para el H1 y los textos ("Comparar botas"; `name_plural`). */
+  plural: string;
+  /** Migas sin la página actual: Inicio y el hub del tipo (la web añade "Comparar"). */
+  breadcrumbs: Crumb[];
+  /** Listado del tipo para "Añadir más" cuando no se sabe de qué lista se venía (08-ui 1 A). */
+  listHref: Href;
+  attributes: CompareAttribute[];
+  products: CompareProduct[];
+  otherType: NavLink[];
+  missingCount: number;
+  isExample: boolean;
+};

@@ -143,6 +143,7 @@
   --spacing-row-image: 96px;
   --spacing-row-image-lg: 140px;
   --spacing-aside: 240px; /* columna de subcategorías del listado en escritorio (08-ui 2 A) */
+  --spacing-compare-col: 280px; /* columna del comparador en escritorio (08-ui, ancho-col-comparar) */
   --spacing-button-min: 240px; /* ancho mínimo del botón que es la acción del bloque (escritorio) */
   --spacing-hero: 560px; /* Héroe de portada con cabecera transparente, móvil (boceto, ronda 8) */
   --spacing-hero-lg: 680px; /* ídem en escritorio */
@@ -207,6 +208,8 @@
   --size-grid: repeat(auto-fill, minmax(72px, 1fr));
   /* Alto de la capa inferior visible (bandeja de comparar): lo fija el componente al medirse. */
   --bottom-layer-height: 0px;
+  /* Alto de la fila fija de nombres del comparador: lo fija la tabla al medirse (scroll-padding-top). */
+  --sticky-head-height: 0px;
 }
 
 @media (prefers-reduced-motion: reduce) {

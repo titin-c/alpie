@@ -20,6 +20,7 @@ export const routing = defineRouting({
     '/product/[slug]': { es: '/producto/[slug]' },
     '/boot-finder': { es: '/encuentra-tu-bota' },
     '/search': { es: '/buscar' },
+    '/compare': { es: '/comparar' },
     '/[...path]': '/[...path]',
   },
 });
