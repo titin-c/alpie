@@ -17,7 +17,7 @@ import { Subcategories } from '../molecules/Subcategories';
 import { Carousel } from '../organisms/carousel/Carousel';
 import { FaqSection } from '../organisms/FaqSection';
 import { FeatureBlock } from '../organisms/FeatureBlock';
-import { ListingProducts } from '../organisms/listing/ListingProducts';
+import { ListingProductsLazy as ListingProducts } from '../organisms/listing/ListingProductsLazy';
 import { pageOffset } from '@/lib/listing/pagination';
 import { listingResultsUrl } from '@/lib/listing/results-url';
 import type { AppLocale } from '@/i18n/routing';
@@ -63,7 +63,10 @@ export async function ListingTemplate({
         )}
         <section aria-labelledby="listing-all-title" className="min-w-0 flex-1 pt-2 pb-12 lg:pb-16">
           <h2 id="listing-all-title" className="sr-only">
-            {t('allProductsTitle', { plural: data.productNoun.plural })}
+            {t('allProductsTitle', {
+              plural: data.productNoun.plural,
+              gender: data.productNoun.gender,
+            })}
           </h2>
           <ListingProducts
             groups={data.filters}

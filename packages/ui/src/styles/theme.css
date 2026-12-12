@@ -31,6 +31,9 @@
   --color-text-meta: var(--color-text);
   --color-text-secondary: #595959;
   --color-text-on-subtle: #595959;
+  /* Texto de la Etiqueta: negro también dentro de un bloque oscuro (su fondo sigue siendo #F2F2F2;
+     ronda 6, "Si no sabes su talla" y la Ruleta). */
+  --color-text-on-tag: var(--brand-ink);
   --color-surface-dark: var(--brand-ink);
   --color-text-on-dark: var(--brand-paper);
   --color-text-secondary-on-dark: #bdbdbd;
@@ -149,6 +152,11 @@
   --spacing-hero-lg: 680px; /* ídem en escritorio */
   --spacing-hero-offset: 180px; /* aire sobre el texto del héroe para la cabecera transparente */
   --spacing-header-fade: 220px; /* alto del oscurecido bajo la cabecera transparente */
+  /* Hueco reservado de la Ruleta (06 §7.4): nombre 3 líneas, motivo 2, etiqueta 1; en rem, para que
+     la idea no mueva lo de debajo al girar (ronda 6). */
+  --spacing-hero-photo: 320px; /* foto de la cabecera compacta (regalos; boceto .heroe--compacto) */
+  --spacing-roulette-name: calc(3 * 1.2 * 1.5rem);
+  --spacing-roulette-reason: calc(2 * 1.45 * 0.875rem);
 
   --container-panel: 440px;
   --container-dialog: 480px;

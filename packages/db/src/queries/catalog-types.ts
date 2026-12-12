@@ -27,6 +27,12 @@ export type Crumb = { label: string; href: Href };
 export type PhotoKey =
   'unsplash-101' | 'unsplash-102' | 'unsplash-103' | 'unsplash-120' | 'unsplash-125';
 
+/**
+ * Nombre del tipo de producto en los textos del listado ("24 botas", "Todos los balones"): el género
+ * gramatical elige el artículo (castellano: masculino "los", femenino "las").
+ */
+export type ProductNoun = { singular: string; plural: string; gender: 'masculine' | 'feminine' };
+
 export type ProductImage = { src: string; alt: string; width: number; height: number };
 
 /** Precio de un producto en listas (de `product_price_summary`, ya con la regla aplicada). */
@@ -185,13 +191,20 @@ export type HomePageData = {
 
 export type CatalogPageData = {
   pageId: string;
-  kind: Extract<PageKind, 'hub' | 'subcategory'>;
+  /**
+   * hub y subcategory: catálogo (`/botas-de-futbol/`); collection: lista de contenido en `/guias/`
+   * ("por menos de 30 €", "las mejores…") con la misma plantilla del listado (08-ui §7.4: "todas las
+   * categorías y colecciones"); entry: página de entrada de la portada (`/para-ninos-y-ninas/`).
+   */
+  kind: Extract<PageKind, 'hub' | 'subcategory' | 'collection'> | 'entry';
   path: string[];
+  /** Destino canónico si no es la ruta de catálogo (`collection`: `/guias/{slug}/`). */
+  href?: Href;
   seo: SeoData;
   h1: string;
   breadcrumbs: Crumb[];
   /** Nombre del tipo para los textos del listado ("24 botas", "Ver más botas"). */
-  productNoun: { singular: string; plural: string };
+  productNoun: ProductNoun;
   /** Primera página del listado (como mucho LISTING_PAGE_SIZE, en orden editorial). */
   products: ProductSummary[];
   /** Productos de la categoría sin filtros. Si pasa de `products.length`, el resto se pide a la dirección de resultados. */
@@ -317,4 +330,135 @@ export type ComparePageData = {
   otherType: NavLink[];
   missingCount: number;
   isExample: boolean;
+};
+
+// --- Contenido (`/guias/`), páginas de servicio, asistente y sitemap (ronda 6, 12-12-2026) ---------
+
+/** Párrafo o lista de una sección de guía. `isExample`: borrador pendiente de aprobación (CLAUDE.md). */
+export type GuideSection = {
+  /** Ancla del índice "En esta guía". */
+  id: string;
+  title: string;
+  paragraphs: string[];
+  /** Enlace al final de la sección ("Ver balones de fútbol sala"). */
+  link: NavLink | null;
+  isExample: boolean;
+};
+
+/**
+ * Tabla de una guía (08-ui §7.3 TablaGuia). Sin fuente aprobada (`sourced: false`), las celdas dicen
+ * "Pendiente" y la tabla lleva su nota; el boceto 6 enseña así la de talla de balón.
+ */
+export type GuideTable = {
+  id: string;
+  title: string;
+  caption: string;
+  columns: string[];
+  rows: { header: string; cells: string[] }[];
+  note: string | null;
+  isExample: boolean;
+};
+
+/** Guía editorial (boceto 6, 08-ui §2.6) y páginas de servicio con la misma forma ("Cómo elegimos"). */
+export type GuidePageData = {
+  pageId: string;
+  kind: 'guide' | 'static';
+  /** Destino canónico (`/guias/{slug}/` o `/como-elegimos/`). */
+  href: Href;
+  seo: SeoData;
+  h1: string;
+  /** Migas temáticas (03 §7.1.2), con la página actual al final. */
+  breadcrumbs: Crumb[];
+  datePublished: string;
+  dateModified: string;
+  shortAnswer: string | null;
+  shortAnswerIsExample: boolean;
+  table: GuideTable | null;
+  sections: GuideSection[];
+  faq: FaqItem[];
+  faqIsExample: boolean;
+  /** Lateral de escritorio: foto (o foto prevista) y el botón hacia los productos. */
+  aside: { photo: PhotoKey | null; photoDescription: string; cta: NavLink } | null;
+  /** Colecciones en bloque negro ("Balones por talla"). */
+  collections: { title: string; items: CollectionLinkData[] } | null;
+  /** Productos recomendados en carrusel ("Balones que recomendamos"). */
+  products: { title: string; items: ProductSummary[] } | null;
+};
+
+/** Tramo de precio de regalos (02-ux F2: hasta 10, 10-20, 20-40, 40-70 y más de 70 €). */
+export type GiftTier = { value: string; label: string };
+
+/** Grupo de ideas por tipo ("Para jugar en casa"), en carrusel. */
+export type GiftSection = {
+  id: string;
+  title: string;
+  /** Nota bajo el carrusel ("Los personalizados suelen tardar más…"). */
+  note: string | null;
+  products: ProductSummary[];
+};
+
+/**
+ * Regalos (boceto 4, 08-ui §2.4 y "Regalos: menos ruido"): `filterValues.giftTier` de cada producto
+ * dice en qué tramos entra su "desde" válido (Amazon sin cifra, en ninguno).
+ */
+export type GiftPageData = {
+  pageId: string;
+  kind: 'gift';
+  slug: string;
+  seo: SeoData;
+  h1: string;
+  breadcrumbs: Crumb[];
+  photo: PhotoKey | null;
+  tiers: GiftTier[];
+  /** "Si no sabes cuál elegir": las ideas seguras que el equipo pone primero. */
+  featured: ProductSummary[];
+  sections: GiftSection[];
+  /**
+   * Ruleta (CLAUDE.md): ids de las ideas seguras aprobadas por el equipo para esta edad o persona. Solo
+   * se muestra con más de 6 en el tramo elegido.
+   */
+  rouletteIds: string[];
+  /** Para quién en la línea de la ruleta ("para 11 y 12 años"). */
+  rouletteAudience: string;
+  /** Enlace de "Si no sabes su talla". */
+  sizeGuide: NavLink | null;
+  others: CollectionLinkData[];
+  faq: FaqItem[];
+  faqIsExample: boolean;
+  dateModified: string;
+};
+
+export type ContentPageData = GuidePageData | GiftPageData | CatalogPageData;
+
+/** Índice `/guias/`: grupos de enlaces a todo el contenido publicado. */
+export type ContentIndexData = {
+  seo: SeoData;
+  h1: string;
+  breadcrumbs: Crumb[];
+  groups: { title: string; links: NavLink[] }[];
+};
+
+/** Producto candidato del asistente, con los atributos que filtran (02-ux F5). */
+export type BootFinderProduct = ProductSummary & {
+  /** `boots` o `futsal` (pista o pabellón: zapatillas de fútbol sala). */
+  family: 'boots' | 'futsal';
+};
+
+export type BootFinderData = {
+  seo: SeoData;
+  h1: string;
+  breadcrumbs: Crumb[];
+  photo: PhotoKey | null;
+  /** Candidatos en el orden editorial (el primero, el que más recomendamos). */
+  products: BootFinderProduct[];
+  /** Categoría de cada tipo de campo, para "Ver la categoría con tu tipo de campo" (E7). */
+  surfaceLinks: Record<string, Href>;
+};
+
+/** Entrada del sitemap (03 §7.8): solo URL indexables y canónicas. */
+export type SitemapEntry = {
+  href: Href;
+  section: 'catalog' | 'content' | 'product';
+  lastModified: string;
+  noindex: boolean;
 };

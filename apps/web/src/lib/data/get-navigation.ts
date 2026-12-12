@@ -10,7 +10,7 @@ import { unstable_cache } from 'next/cache';
 const HOURS = 3600;
 
 export const getNavigation = (locale: Locale) =>
-  unstable_cache(() => getCatalogSource().getNavigation(locale), ['navigation', 'v2', locale], {
+  unstable_cache(() => getCatalogSource().getNavigation(locale), ['navigation', 'v3', locale], {
     revalidate: HOURS,
     tags: ['listing'],
   })();

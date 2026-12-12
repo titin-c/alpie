@@ -1,4 +1,5 @@
 import { brand } from '@repo/brand/brand';
+import type { FaqItem } from '@repo/db/catalog-types';
 import { env } from '@/env';
 import { htmlLang, type AppLocale } from '@/i18n/routing';
 
@@ -13,7 +14,7 @@ export const ids = {
 
 /** Nodo WebPage (o subtipo) de cada URL: url, name (title), inLanguage, isPartOf, breadcrumb. */
 export function webPageNode(
-  type: 'WebPage' | 'CollectionPage' | 'ItemPage',
+  type: 'WebPage' | 'CollectionPage' | 'ItemPage' | 'AboutPage',
   url: string,
   name: string,
   locale: AppLocale,
@@ -60,4 +61,38 @@ export function serializeGraph(nodes: object[]): string {
     /</g,
     '\\u003c',
   );
+}
+
+/** FAQPage con las preguntas visibles (03 §7.6.2); nada si no hay. */
+export function faqNode(url: string, faq: readonly FaqItem[]): object | null {
+  if (faq.length === 0) return null;
+  return {
+    '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}
+
+/** Article de guías y listas (03 §7.6.2): firma de la organización, sin personas. */
+export function articleNode(
+  url: string,
+  headline: string,
+  dates: { published?: string; modified: string },
+  locale: AppLocale,
+) {
+  return {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline,
+    inLanguage: htmlLang[locale],
+    ...(dates.published ? { datePublished: dates.published } : {}),
+    dateModified: dates.modified,
+    author: { '@id': ids.organization() },
+    publisher: { '@id': ids.organization() },
+    mainEntityOfPage: { '@id': ids.webpage(url) },
+  };
 }

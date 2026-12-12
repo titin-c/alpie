@@ -1,7 +1,7 @@
 import type { PhotoKey } from '@repo/db/catalog-types';
 import type { ReactNode } from 'react';
-import { cx } from '@repo/ui/cx';
 import { Photo } from '../atoms/Photo';
+import { featureBlockClassName, featureBlockInnerClassName } from './feature-block-classes';
 
 type FeatureBlockProps = {
   background: 'dark' | 'photo';
@@ -32,23 +32,12 @@ export function FeatureBlock({
     <Tag
       aria-labelledby={labelledBy}
       data-dark-section
-      className={cx(
-        // Pegado al bloque oscuro anterior, sin aire blanco (after-dark, base.css; §18.4).
-        'relative mt-8 text-text-on-dark dark-context lg:mt-16 after-dark:mt-0 lg:after-dark:mt-0',
-        background === 'dark' ? 'bg-surface-dark' : 'bg-photo-placeholder photo-context',
-      )}
+      className={featureBlockClassName(background)}
     >
       {background === 'photo' && photo && (
         <Photo photo={photo} scrim sizes="100vw" position={photoPosition} />
       )}
-      <div
-        className={cx(
-          'relative z-10 mx-auto max-w-page px-4 lg:px-8',
-          tall ? 'pt-24 pb-12 lg:pb-16' : 'py-12 lg:py-16',
-        )}
-      >
-        {children}
-      </div>
+      <div className={featureBlockInnerClassName(tall)}>{children}</div>
     </Tag>
   );
 }

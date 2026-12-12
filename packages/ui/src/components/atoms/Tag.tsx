@@ -8,7 +8,7 @@ export function Tag({ children, icon, className }: TagProps) {
   return (
     <span
       className={cx(
-        'inline-flex min-h-tag items-center gap-1 rounded-tag bg-surface-subtle px-2 text-2xs font-semibold text-text',
+        'inline-flex min-h-tag items-center gap-1 rounded-tag bg-surface-subtle px-2 text-2xs font-semibold text-text-on-tag',
         className,
       )}
     >

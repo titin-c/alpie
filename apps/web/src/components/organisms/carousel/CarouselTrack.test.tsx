@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CarouselTrack } from './CarouselTrack';
 
 const labels = {
+  roleDescription: 'carrusel',
   previous: 'Anterior',
   next: 'Siguiente',
   pause: 'Pausar',

@@ -14,6 +14,30 @@ type IconButtonProps = ComponentProps<'button'> & {
   appearance?: 'plain' | 'outlined' | 'toggle';
 };
 
+/**
+ * Clases del Botón de icono, también para un enlace con su forma (X "Salir del asistente").
+ */
+export function iconButtonClassName(
+  appearance: IconButtonProps['appearance'] = 'plain',
+  className?: string,
+) {
+  return cx(
+    'relative inline-flex shrink-0 items-center justify-center rounded-button text-text transition-colors motion-fast',
+    appearance === 'plain'
+      ? 'size-touch focus-inset hover:bg-surface-subtle'
+      : appearance === 'toggle'
+        ? cx(
+            'size-touch focus-filled hover:bg-surface-subtle',
+            'aria-pressed:bg-action aria-pressed:text-on-action aria-pressed:hover:bg-action-hover',
+          )
+        : cx(
+            'size-button-sm border border-text bg-transparent focus-control before:absolute before:-inset-1',
+            'hover:bg-surface-subtle aria-disabled:cursor-default aria-disabled:border-dashed aria-disabled:border-border-control aria-disabled:text-text-secondary aria-disabled:hover:bg-transparent',
+          ),
+    className,
+  );
+}
+
 /** Botón de icono (06-design-system.md §7.2). Siempre con nombre accesible. */
 export function IconButton({
   label,
@@ -28,21 +52,7 @@ export function IconButton({
       type={type}
       aria-label={label}
       title={label}
-      className={cx(
-        'relative inline-flex shrink-0 items-center justify-center rounded-button text-text transition-colors motion-fast',
-        appearance === 'plain'
-          ? 'size-touch focus-inset hover:bg-surface-subtle'
-          : appearance === 'toggle'
-            ? cx(
-                'size-touch focus-filled hover:bg-surface-subtle',
-                'aria-pressed:bg-action aria-pressed:text-on-action aria-pressed:hover:bg-action-hover',
-              )
-            : cx(
-                'size-button-sm border border-text bg-transparent focus-control before:absolute before:-inset-1',
-                'hover:bg-surface-subtle aria-disabled:cursor-default aria-disabled:border-dashed aria-disabled:border-border-control aria-disabled:text-text-secondary aria-disabled:hover:bg-transparent',
-              ),
-        className,
-      )}
+      className={iconButtonClassName(appearance, className)}
       {...rest}
     >
       {children}

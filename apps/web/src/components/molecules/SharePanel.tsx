@@ -8,7 +8,7 @@ import { Button, ButtonContent, buttonClassName } from '@repo/ui/button';
 import { Icon } from '@repo/ui/icon';
 import { IconButton } from '@repo/ui/icon-button';
 import { useTranslations } from 'next-intl';
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { LazyDrawer, preloadDrawer } from '../organisms/LazyDrawer';
 
 type SharePanelProps = {
@@ -18,6 +18,8 @@ type SharePanelProps = {
   trackZone: string;
   /** Compartir también la búsqueda de la URL (comparador: `?ids=…`, sin `desde`). */
   withQuery?: boolean;
+  /** Ruta que se comparte en lugar de la de la página (idea de la ruleta: su ficha). */
+  path?: string;
 };
 
 /**
@@ -25,19 +27,22 @@ type SharePanelProps = {
  * (navigator.share); si no lo tiene, un drawer con el enlace, WhatsApp, correo y "Copiar enlace".
  * Se comparte la URL canónica de la página sin filtros (con `withQuery`, con su búsqueda).
  */
-export function SharePanel({ title, trackZone, withQuery = false }: SharePanelProps) {
+export function SharePanel({ title, trackZone, withQuery = false, path }: SharePanelProps) {
   const t = useTranslations('SharePanel');
   const tCommon = useTranslations('Common');
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState('');
   const button = useRef<HTMLButtonElement>(null);
   const [url, setUrl] = useState('');
+  const inputId = useId();
 
   const share = async () => {
     const query = new URLSearchParams(window.location.search);
     query.delete('desde');
     const search = withQuery && query.size > 0 ? `?${query.toString()}` : '';
-    const pageUrl = `${window.location.origin}${window.location.pathname}${search}`;
+    const pageUrl = path
+      ? `${window.location.origin}${path}`
+      : `${window.location.origin}${window.location.pathname}${search}`;
     setUrl(pageUrl);
     if (typeof navigator.share === 'function' && window.matchMedia('(pointer: coarse)').matches) {
       try {
@@ -92,11 +97,11 @@ export function SharePanel({ title, trackZone, withQuery = false }: SharePanelPr
         }
       >
         <p className="mt-0 mb-4 text-xs text-text-meta">{t('intro')}</p>
-        <label htmlFor="share-url" className="mb-1 block text-sm font-semibold">
+        <label htmlFor={inputId} className="mb-1 block text-sm font-semibold">
           {t('linkLabel')}
         </label>
         <input
-          id="share-url"
+          id={inputId}
           type="text"
           readOnly
           value={url}

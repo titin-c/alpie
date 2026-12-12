@@ -4,7 +4,7 @@ import { ArrowDown } from '@phosphor-icons/react/dist/ssr/ArrowDown';
 import { ArrowRight } from '@phosphor-icons/react/dist/ssr/ArrowRight';
 import { ArrowClockwise } from '@phosphor-icons/react/dist/ssr/ArrowClockwise';
 import { WarningCircle } from '@phosphor-icons/react/dist/ssr/WarningCircle';
-import type { FilterGroup, ProductSummary } from '@repo/db/catalog-types';
+import type { FilterGroup, ProductNoun, ProductSummary } from '@repo/db/catalog-types';
 import { Button } from '@repo/ui/button';
 import { Checkbox } from '@repo/ui/checkbox';
 import { Chip } from '@repo/ui/chip';
@@ -65,7 +65,7 @@ type ListingProductsProps = {
   hasPagination?: boolean;
   /** Dirección de resultados de esta página (app/api/listing/). */
   resultsUrl: string;
-  noun: { singular: string; plural: string };
+  noun: ProductNoun;
   isExample: boolean;
   shareTitle: string;
   /** Texto del hueco del estado vacío ("Botas"). */
@@ -183,7 +183,7 @@ export function ListingProducts({
           ? { ...d, [group.key]: [...(d[group.key] ?? []), value] }
           : without(d, group.key, value),
     );
-  const nounArgs = { singular: noun.singular, plural: noun.plural };
+  const nounArgs = { singular: noun.singular, plural: noun.plural, gender: noun.gender };
   const draftCount = facets.total;
   const exampleTag = isExample ? <ExampleTag /> : null;
   const toggleCompared = (product: ProductSummary) => {

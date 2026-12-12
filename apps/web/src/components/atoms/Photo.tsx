@@ -1,6 +1,6 @@
 import Image, { type StaticImageData } from 'next/image';
 import type React from 'react';
-import { getTranslations } from 'next-intl/server';
+import { useTranslations } from 'next-intl';
 import type { PhotoKey } from '@repo/db/catalog-types';
 import { cx } from '@repo/ui/cx';
 import photo101 from '@/assets/photos/unsplash-101.jpg';
@@ -76,8 +76,11 @@ export function Photo({
   );
 }
 
-/** Hueco de foto prevista (06 §6: "Foto prevista: …") mientras falta la foto real. */
-export async function PlannedPhoto({
+/**
+ * Hueco de foto prevista (06 §6: "Foto prevista: …") mientras falta la foto real. Sin `async`: sirve
+ * también en islas de cliente (regalos), como Photo.
+ */
+export function PlannedPhoto({
   description,
   fill = false,
   className,
@@ -87,7 +90,7 @@ export async function PlannedPhoto({
   fill?: boolean;
   className?: string;
 }) {
-  const t = await getTranslations('Common');
+  const t = useTranslations('Common');
   return (
     <span
       aria-hidden="true"

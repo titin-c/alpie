@@ -18,14 +18,21 @@ import { IconButton } from '@repo/ui/icon-button';
 import { tokens } from '@repo/ui/tokens';
 import { cx } from '@repo/ui/cx';
 
-type Labels = { previous: string; next: string; pause: string; resume: string; status: string };
+export type CarouselLabels = {
+  roleDescription: string;
+  previous: string;
+  next: string;
+  pause: string;
+  resume: string;
+  status: string;
+};
 
 type CarouselTrackProps = {
   id: string;
   layout: 'products' | 'collections' | 'gallery';
   onDark: boolean;
   autoAdvance: boolean;
-  labels: Labels;
+  labels: CarouselLabels;
   children: ReactNode;
 };
 

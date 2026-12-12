@@ -1,15 +1,17 @@
 import { LISTING_PAGE_SIZE } from '@repo/core/product-query/listing-query';
-import type { CatalogPageData } from '@repo/db/catalog-types';
+import type { CatalogPageData, GuidePageData } from '@repo/db/catalog-types';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
+import { GuideTemplate } from '@/components/templates/GuideTemplate';
 import { ListingTemplate, type ListingPagination } from '@/components/templates/ListingTemplate';
 import { getPathname } from '@/i18n/navigation';
 import { routing, type AppLocale } from '@/i18n/routing';
 import { findRedirect } from '@/lib/data/find-redirect';
 import { redirectAction } from '@/lib/data/redirect-action';
 import { getCatalogPage, listPrebuiltCatalogPaths } from '@/lib/data/get-catalog-page';
+import { getServicePage, listServicePaths } from '@/lib/data/get-content';
 import { getListingResults } from '@/lib/data/get-listing-results';
 import {
   pageCount,
@@ -21,6 +23,7 @@ import {
 } from '@/lib/listing/pagination';
 import { buildBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { catalogJsonLd } from '@/lib/seo/json-ld/catalog';
+import { guideJsonLd } from '@/lib/seo/json-ld/content';
 import { buildMetadata } from '@/lib/seo/metadata';
 
 // Resolutor de catálogo y páginas de servicio (ARCHITECTURE.md §2 y §4.9): hubs y servicio se
@@ -42,12 +45,15 @@ export async function generateStaticParams({ params }: { params: { locale: strin
     const pages = data ? pageCount(data.productCount) : 1;
     for (let page = 2; page <= pages; page++) all.push(pagedPath(path, page, locale));
   }
+  // Páginas de servicio ("Cómo elegimos"; 03 §3.11).
+  all.push(...(await listServicePaths(locale)));
   return all.map((path) => ({ path }));
 }
 
 type Loaded = { locale: AppLocale; data: CatalogPageData; pagination: ListingPagination };
+type Resolved = Loaded | { locale: AppLocale; service: GuidePageData };
 
-async function load(params: Props['params']): Promise<Loaded> {
+async function load(params: Props['params']): Promise<Resolved> {
   const { locale, path } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
@@ -59,6 +65,8 @@ async function load(params: Props['params']): Promise<Loaded> {
 
   const data = await getCatalogPage(locale, segments);
   if (!data) {
+    const service = await getServicePage(locale, segments);
+    if (service) return { locale, service };
     // Redirección antes del 404 (03 §7.9; nunca en proxy.ts).
     const action = redirectAction(await findRedirect(locale, path.join('/')));
     if (action.kind === 'permanent') {
@@ -109,7 +117,12 @@ async function pageTitle(data: CatalogPageData, pagination: ListingPagination, l
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { locale, data, pagination } = await load(params);
+  const resolved = await load(params);
+  if ('service' in resolved) {
+    const { locale, service } = resolved;
+    return buildMetadata({ seo: service.seo, href: service.href, locale });
+  }
+  const { locale, data, pagination } = resolved;
   return buildMetadata({
     seo: { ...data.seo, title: await pageTitle(data, pagination, locale) },
     // Canonical a sí misma, también en la página N (no a la 1; 03 §7.2).
@@ -119,7 +132,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CatalogPage({ params }: Props) {
-  const { locale, data, pagination } = await load(params);
+  const resolved = await load(params);
+  if ('service' in resolved) {
+    const { locale, service } = resolved;
+    const { jsonLd } = buildBreadcrumbs(service.breadcrumbs, locale);
+    return (
+      <>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: guideJsonLd(service, service.seo.title, jsonLd, locale),
+          }}
+        />
+        <GuideTemplate data={service} />
+      </>
+    );
+  }
+  const { locale, data, pagination } = resolved;
   const { jsonLd } = buildBreadcrumbs(data.breadcrumbs, locale);
   const title = await pageTitle(data, pagination, locale);
   return (

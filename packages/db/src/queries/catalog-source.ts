@@ -1,7 +1,12 @@
 import type { ListingQuery } from '@repo/core/product-query/listing-query';
 import type {
+  BootFinderData,
   CatalogListingResult,
   CatalogPageData,
+  ContentIndexData,
+  ContentPageData,
+  GuidePageData,
+  SitemapEntry,
   ComparePageData,
   HomePageData,
   Locale,
@@ -39,6 +44,18 @@ export type CatalogSource = {
    * de un producto que exista.
    */
   getComparePage(locale: Locale, ids: string[]): Promise<ComparePageData | null>;
+  /** Contenido de `/guias/{slug}/` (guía, regalos o lista). */
+  getContentPage(locale: Locale, slug: string): Promise<ContentPageData | null>;
+  /** Slugs de contenido que se compilan por adelantado (todos los publicados). */
+  listContentSlugs(locale: Locale): Promise<string[]>;
+  getContentIndex(locale: Locale): Promise<ContentIndexData>;
+  /** Página de servicio en la raíz ("Cómo elegimos"), resuelta por [...path] si no es catálogo. */
+  getServicePage(locale: Locale, path: string[]): Promise<GuidePageData | null>;
+  listServicePaths(locale: Locale): Promise<string[][]>;
+  /** Asistente "Encuentra tu bota": candidatos y enlaces (02-ux F5). */
+  getBootFinder(locale: Locale): Promise<BootFinderData>;
+  /** Sitemap (03 §7.8): todas las páginas con su indexación; la web deja solo las indexables. */
+  listSitemapEntries(locale: Locale): Promise<SitemapEntry[]>;
   /** Redirección de una ruta que no existe (solo antes de dar 404; ARCHITECTURE.md §4.9). */
   findRedirect(locale: Locale, path: string): Promise<RedirectResult | null>;
 };

@@ -1,7 +1,7 @@
 import type { CatalogPageData, Href } from '@repo/db/catalog-types';
 import type { AppLocale } from '@/i18n/routing';
 import { absoluteUrl } from '../urls';
-import { ids, serializeGraph, webPageNode } from './common';
+import { faqNode, ids, serializeGraph, webPageNode } from './common';
 
 /**
  * Hub y filtro fijo (03 §7.6.2): CollectionPage + ItemList + BreadcrumbList (+ FAQPage si hay
@@ -17,6 +17,17 @@ export function catalogJsonLd(
   locale: AppLocale,
   href: Href = { kind: 'path', path: data.path },
 ) {
+  return serializeGraph(catalogNodes(data, title, breadcrumbList, locale, href));
+}
+
+/** Nodos de catalogJsonLd, para componerlos con otros (lista de contenido: + Article). */
+export function catalogNodes(
+  data: CatalogPageData,
+  title: string,
+  breadcrumbList: object,
+  locale: AppLocale,
+  href: Href,
+): object[] {
   const url = absoluteUrl(href, locale);
   const nodes: object[] = [
     {
@@ -35,16 +46,7 @@ export function catalogJsonLd(
     },
     { ...breadcrumbList, '@id': ids.breadcrumb(url) },
   ];
-  if (data.faq.length > 0) {
-    nodes.push({
-      '@type': 'FAQPage',
-      '@id': `${url}#faq`,
-      mainEntity: data.faq.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: { '@type': 'Answer', text: item.answer },
-      })),
-    });
-  }
-  return serializeGraph(nodes);
+  const faq = faqNode(url, data.faq);
+  if (faq) nodes.push(faq);
+  return nodes;
 }
