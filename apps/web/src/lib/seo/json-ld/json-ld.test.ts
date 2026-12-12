@@ -192,7 +192,7 @@ describe('homeJsonLd', () => {
       graph(json)
         .map((n) => n['@type'])
         .sort(),
-    ).toEqual(['Organization', 'WebPage', 'WebSite']);
+    ).toEqual(['FAQPage', 'Organization', 'WebPage', 'WebSite']);
     expect(node(json, 'WebSite')).toMatchObject({
       '@id': 'http://localhost:3000/#website',
       inLanguage: 'es-ES',
@@ -200,5 +200,31 @@ describe('homeJsonLd', () => {
     });
     // Sin perfiles sociales reservados, sin sameAs (no se inventan).
     expect(node(json, 'Organization')).not.toHaveProperty('sameAs');
+  });
+
+  it('palabra clave de la portada (03 §14.8): WebPage, WebSite y FAQPage con las preguntas visibles', async () => {
+    const data = await source.getHomePage('es');
+    const json = homeJsonLd(data, 'Tiendas de fútbol online: compara precios | Marca', 'es');
+    expect(node(json, 'WebPage')).toMatchObject({
+      name: 'Tiendas de fútbol online: compara precios | Marca',
+      headline: 'Tiendas de fútbol online, comparadas con criterio',
+      description: data.seo.description,
+      about: { '@id': 'http://localhost:3000/#organization' },
+      mainEntity: { '@id': 'http://localhost:3000/#faq' },
+    });
+    expect(node(json, 'WebSite')!.description).toMatch(/tiendas de fútbol online/);
+    expect(node(json, 'WebSite')!.name).not.toMatch(/Tiendas/);
+    // Sin "material de fútbol" en la portada (03 §14.12, P3 A): Organization sin description.
+    expect(json).not.toMatch(/material de fútbol/i);
+    const faq = node(json, 'FAQPage')!;
+    expect(faq['@id']).toBe('http://localhost:3000/#faq');
+    expect(faq.mainEntity).toEqual(
+      data.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    );
+    expect(data.faq).toHaveLength(4);
   });
 });

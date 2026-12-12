@@ -38,6 +38,7 @@ export function siteNodes(locale: AppLocale) {
       '@id': ids.organization(),
       name: brand.name,
       url: `${env.siteUrl}/`,
+      ...(brand.organizationDescription ? { description: brand.organizationDescription } : {}),
       ...(brand.socialProfiles.length > 0 ? { sameAs: brand.socialProfiles } : {}),
     },
     {
@@ -46,6 +47,7 @@ export function siteNodes(locale: AppLocale) {
       name: brand.name,
       alternateName: brand.alternateNames,
       url: `${env.siteUrl}/`,
+      description: brand.websiteDescription,
       inLanguage: htmlLang[locale],
       publisher: { '@id': ids.organization() },
     },

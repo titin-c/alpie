@@ -138,6 +138,10 @@ export type HomePageData = {
     href: Href;
     photo: PhotoKey;
   };
+  /** Preguntas frecuentes de la portada (03 §14.6), después de "Cómo comparamos…". */
+  faqTitle: string;
+  faq: FaqItem[];
+  faqIsExample: boolean;
 };
 
 export type CatalogPageData = {

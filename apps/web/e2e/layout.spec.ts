@@ -12,9 +12,11 @@ const gapBeforeFooter = (page: Page) =>
   });
 
 test.describe('bloques oscuros seguidos (§18.4)', () => {
-  test('portada: "Cómo elegimos" (foto) y el pie (negro) van pegados', async ({ page }) => {
+  test('portada: tras las preguntas frecuentes (blanco, 03 §14.5) el pie mantiene su aire', async ({
+    page,
+  }) => {
     await page.goto('/');
-    expect(await gapBeforeFooter(page)).toBe(0);
+    expect(await gapBeforeFooter(page)).toBeGreaterThan(0);
   });
 
   test('listado, página 2: el bloque negro del asistente y el pie van pegados', async ({

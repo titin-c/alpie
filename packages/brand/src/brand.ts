@@ -13,6 +13,15 @@ export const brand = {
   defaultDomain: 'cortitayalpie.com',
   /** Otros nombres del sitio para `WebSite.alternateName` (03 §7.6.2). */
   alternateNames: ['cortitayalpie.com'] as readonly string[],
+  /** `WebSite.description` del JSON-LD de la portada (03 §14.8, usuario 12-12-2026). */
+  websiteDescription:
+    'Botas, balones, guantes y regalos de fútbol con precio de varias tiendas de fútbol online y consejo para elegir.',
+  /**
+   * `Organization.description` (03 §14.8). Vacío a propósito: el texto propuesto empieza por
+   * "Comparador de material de fútbol", y "material de fútbol" es solo de /material-de-entrenamiento/
+   * (03 §14.12, P3 A). Pregunta al usuario en la ronda 5 de 11-dev.md.
+   */
+  organizationDescription: null as string | null,
   /** Perfiles sociales reales (`sameAs`). Vacío hasta reservarlos (docs/PENDIENTES.md §1). */
   socialProfiles: [] as readonly string[],
   /** Datos del titular para el aviso legal: pendientes (docs/PENDIENTES.md §1). */

@@ -9,7 +9,9 @@ export const getHomePage = (locale: Locale) =>
       reportAmazonDisclosure(await getCatalogSource().getHomePage(locale), (home) =>
         summaryAmazonOffers(home.selection),
       ),
-    ['home', locale],
+    // 'v2': la forma de los datos cambió (preguntas frecuentes, ronda 5); una clave nueva evita
+    // servir de la caché de datos una portada guardada con la forma anterior.
+    ['home', 'v2', locale],
     {
       revalidate: 3600,
       tags: ['listing'],

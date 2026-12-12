@@ -16,14 +16,15 @@ describe('buildMetadata', () => {
     expect(meta.openGraph?.siteName).toBe(brand.name);
   });
 
-  it('la portada ya trae la marca: no se repite', () => {
+  it('portada: principal delante y marca al final, como el resto (03 §14.4)', () => {
     const meta = buildMetadata({
-      seo: { ...seo, title: `${brand.name}: material` },
+      seo: { ...seo, title: 'Tiendas de fútbol online: compara precios' },
       href: { kind: 'home' },
       locale: 'es',
-      titleIsComplete: true,
     });
-    expect(meta.title).toEqual({ absolute: `${brand.name}: material` });
+    expect(meta.title).toEqual({
+      absolute: `Tiendas de fútbol online: compara precios | ${brand.name}`,
+    });
   });
 
   it('canonical absoluto a sí misma, con barra final y sin parámetros de filtro', () => {

@@ -778,16 +778,17 @@ export const exampleCatalogSource: CatalogSource = {
     return {
       pageId: 'example-page-home',
       seo: {
-        // 03 §7.4 (portada), con el nombre de la marca puesto por la web desde @repo/brand.
-        title: 'material de fútbol con criterio',
+        // 03 §14.4 (usuario, 12-12-2026): principal "tiendas de fútbol online" delante; la web añade
+        // " | {marca}" desde @repo/brand, como en el resto de páginas.
+        title: 'Tiendas de fútbol online: compara precios',
         description:
-          'Botas, balones, guantes y regalos de fútbol elegidos con criterio para familias y jugadores. Precios de varias tiendas con fecha.',
+          'Comparamos botas, balones, guantes y regalos en varias tiendas de fútbol online, con la fecha de cada precio. Consejo breve para familias y jugadores.',
         noindex: true,
       },
-      h1: 'Botas, balones y regalos de fútbol, elegidos con criterio',
+      h1: 'Tiendas de fútbol online, comparadas con criterio',
       commercialTitle: 'Fútbol sin rodeos.',
       intro:
-        'Te decimos qué mirar y comparamos precios de varias tiendas, con la fecha en que los comprobamos.',
+        'Te decimos qué mirar y comparamos el precio en varias tiendas de fútbol online, con la fecha en que lo comprobamos.',
       heroPhoto: 'unsplash-101',
       entryLinks: [
         col(
@@ -821,13 +822,38 @@ export const exampleCatalogSource: CatalogSource = {
       selection: ['a', 'bal', 'cono', 'gu', 'esp'].map(summary),
       budget,
       howWeChoose: {
-        title: 'Cómo elegimos',
-        text: 'Recomendamos lo que encaja con cada jugador, no lo que más comisión deja.',
+        title: 'Cómo comparamos las tiendas de fútbol online',
+        text: 'Recomendamos lo que encaja con cada jugador, no lo que más comisión deja. Y te enseñamos su precio en varias tiendas de fútbol online, con la fecha en que lo comprobamos.',
         textIsExample: true,
         linkLabel: 'Cómo elegimos y cómo nos financiamos',
         href: catalog('como-elegimos'),
         photo: 'unsplash-125',
       },
+      // 03 §14.6, validadas por el usuario (12-12-2026, P1 A).
+      faqTitle: 'Preguntas frecuentes sobre las tiendas de fútbol online',
+      faq: [
+        {
+          question: '¿Vendéis vosotros?',
+          answer:
+            'No. Somos un comparador: te contamos qué mirar y te llevamos a la tienda que lo vende. La compra, el envío y las devoluciones son con esa tienda.',
+        },
+        {
+          question: '¿Qué tiendas de fútbol online comparáis?',
+          answer:
+            'Las tiendas online con las que trabajamos. En cada producto ves cuáles lo tienen, con su precio y la fecha en que lo comprobamos.',
+        },
+        {
+          question: '¿El precio es el mismo que en la tienda?',
+          answer:
+            'Lo tomamos de la tienda y te decimos cuándo lo comprobamos. Si hace más de un día, avisamos de que puede haber cambiado. El que vale es el que veas en la tienda al pagar.',
+        },
+        {
+          question: '¿Cómo os financiáis?',
+          answer:
+            'Si compras desde nuestros enlaces, la tienda nos paga una comisión. Recomendamos lo que encaja con cada jugador, no lo que más comisión deja. Lo contamos en "Cómo elegimos y cómo nos financiamos".',
+        },
+      ],
+      faqIsExample: false,
     };
   },
   async getCatalogPage(_locale, path) {

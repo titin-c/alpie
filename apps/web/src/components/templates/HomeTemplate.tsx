@@ -12,13 +12,15 @@ import { CollectionLink } from '../molecules/CollectionLink';
 import { ProductTile } from '../molecules/ProductTile';
 import { Carousel } from '../organisms/carousel/Carousel';
 import { EntryLinks } from '../organisms/EntryLinks';
+import { FaqSection } from '../organisms/FaqSection';
 import { FeatureBlock } from '../organisms/FeatureBlock';
 import { Hero } from '../organisms/Hero';
 
 /**
  * Portada (08-ui, boceto aprobado): héroe con foto y cabecera transparente; accesos; temporada
  * ("Regalos") sobre foto; "Por tipo de producto" sobre blanco; "Ideas por edad" en negro con avance
- * automático; "Nuestra selección"; "Por presupuesto"; "Cómo elegimos" sobre foto.
+ * automático; "Nuestra selección"; "Por presupuesto"; "Cómo comparamos…" sobre foto; preguntas
+ * frecuentes sobre blanco (03 §14.5-14.6).
  */
 export async function HomeTemplate({ data }: { data: HomePageData }) {
   const t = await getTranslations('Home');
@@ -141,6 +143,18 @@ export async function HomeTemplate({ data }: { data: HomePageData }) {
           {data.howWeChoose.linkLabel}
         </Link>
       </FeatureBlock>
+
+      {data.faq.length > 0 && (
+        <div className="mx-auto mt-12 max-w-page px-4 lg:mt-16 lg:px-8">
+          <FaqSection
+            id="home-faq"
+            title={data.faqTitle}
+            items={data.faq}
+            isExample={data.faqIsExample}
+            questionHeadings
+          />
+        </div>
+      )}
     </>
   );
 }
