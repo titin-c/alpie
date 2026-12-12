@@ -62,24 +62,39 @@ test.describe('listado /botas-de-futbol/ninos/', () => {
     await expect(page.locator('article')).toHaveCount(5);
   });
 
-  test('Comparar: modo, elegir 2, bandeja abajo sin tapar el final y salir', async ({ page }) => {
+  test('Comparar: icono en cada fila, elegir 2, bandeja abajo sin tapar el final, Quitar todos y Deshacer', async ({
+    page,
+  }) => {
     await page.goto(URL);
-    await page.getByRole('button', { name: 'Comparar', exact: true }).click();
-    const choose = page.getByRole('button', { name: /^Comparar ?: / });
+    // Sin modo Comparar: el icono está en cada fila desde el principio (§18.2).
+    await expect(page.getByRole('button', { name: 'Comparar', exact: true })).toHaveCount(0);
+    const choose = page.getByRole('button', { name: /^Comparar: / });
     await expect(choose).toHaveCount(5);
+    await expect(page.getByRole('region', { name: /^Comparar \(/ })).toHaveCount(0);
     await choose.nth(0).click();
     await choose.nth(2).click();
-    const tray = page.getByRole('region', { name: 'Comparar (2 de 3)' });
-    await expect(tray).toBeVisible();
+    const tray = page.getByRole('region', { name: /^Comparar \(/ });
+    await expect(tray.getByRole('heading')).toHaveText('Comparar (2 de 3)');
     await expect(tray.getByRole('status')).toHaveText('Listo para comparar.');
     // La página reserva el alto de la bandeja: el pie se puede leer entero.
     const padding = await page.evaluate(() => getComputedStyle(document.body).paddingBottom);
     expect(parseFloat(padding)).toBeGreaterThan(0);
+    // Quitar todos → Deshacer (con el foco) → vuelven los dos.
+    await tray.getByRole('button', { name: 'Quitar todos' }).click();
+    await expect(tray.getByRole('heading')).toHaveText('Comparar (0 de 3)');
+    await expect(tray.getByRole('button', { name: 'Deshacer' })).toBeFocused();
+    await expect(page.getByRole('button', { name: /^Comparar: /, pressed: true })).toHaveCount(0);
+    await tray.getByRole('button', { name: 'Deshacer' }).click();
+    await expect(tray.getByRole('heading')).toHaveText('Comparar (2 de 3)');
+    // Quitar uno a uno: al quedar ninguno, la bandeja se va.
     await page
-      .getByRole('button', { name: 'Comparar', pressed: true, exact: true })
+      .getByRole('button', { name: /^Comparar: /, pressed: true })
       .first()
       .click();
-    await expect(choose).toHaveCount(0);
+    await page
+      .getByRole('button', { name: /^Comparar: /, pressed: true })
+      .first()
+      .click();
     await expect(tray).toBeHidden();
   });
 

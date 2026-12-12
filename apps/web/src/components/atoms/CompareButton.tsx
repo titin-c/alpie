@@ -1,8 +1,8 @@
 'use client';
 
-import { ArrowsLeftRight } from '@phosphor-icons/react/dist/ssr/ArrowsLeftRight';
-import { Button } from '@repo/ui/button';
+import { Scales } from '@phosphor-icons/react/dist/ssr/Scales';
 import { Icon } from '@repo/ui/icon';
+import { IconButton } from '@repo/ui/icon-button';
 import { useTranslations } from 'next-intl';
 import { trackId } from '@/lib/analytics/track-id';
 
@@ -14,23 +14,23 @@ type CompareButtonProps = {
 };
 
 /**
- * "Comparar" de cada fila en el modo comparar (boceto .fila-btn; 08-ui §2.2): botón compacto de
- * contorno con aria-pressed (relleno de negro si está elegido) y el nombre del producto solo para
- * lectores de pantalla. Solo se pinta mientras el modo está activo.
+ * "Comparar" de cada fila (usuario, 08-12-2026, PENDIENTES §18.2): botón de icono de 44 px bajo el
+ * corazón de Guardar, siempre visible (ya no hace falta activar un modo Comparar). Icono Phosphor
+ * Light "scales" (balanza: comparar pesando dos cosas). Nombre accesible "Comparar: {producto}" (como
+ * "Guardar en mi lista: {producto}") y aria-pressed; elegido, relleno de negro con el icono en blanco
+ * y foco de anillo separado (como el Botón pulsado). Marcar el primero hace aparecer la bandeja.
  */
 export function CompareButton({ productId, productName, pressed, onToggle }: CompareButtonProps) {
   const t = useTranslations('Compare');
   return (
-    <Button
-      variant="secondary"
-      size="md"
+    <IconButton
+      label={t('compareProduct', { product: productName })}
       aria-pressed={pressed}
-      icon={<Icon icon={ArrowsLeftRight} />}
       onClick={onToggle}
       data-track-id={trackId(pressed ? 'compare-remove' : 'compare-add', productId)}
+      appearance="toggle"
     >
-      {t('compare')}
-      <span className="sr-only">{t('productSr', { product: productName })}</span>
-    </Button>
+      <Icon icon={Scales} size="lg" />
+    </IconButton>
   );
 }

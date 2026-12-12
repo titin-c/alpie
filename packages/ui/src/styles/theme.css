@@ -138,8 +138,10 @@
   --spacing-tag: 24px;
   --spacing-info-hit: 6px; /* zona de 36 px del botón de información de 24 px (§4.3) */ /* alto de Etiqueta y objetivo de las migas */
   --spacing-thumb: 56px; /* foto de Acceso y de Opción del asistente */
-  --spacing-row-image: 72px; /* imagen de FilaProducto en móvil */
-  --spacing-row-image-lg: 96px; /* imagen de FilaProducto en escritorio */
+  /* Imagen de FilaProducto: 96 px en móvil y 128 px en escritorio (usuario, 08-12-2026: "imágenes
+     más grandes"; antes 72 y 96). Ver 11-dev.md, ronda 4. */
+  --spacing-row-image: 96px;
+  --spacing-row-image-lg: 128px;
   --spacing-button-min: 240px; /* ancho mínimo del botón que es la acción del bloque (escritorio) */
   --spacing-hero: 560px; /* Héroe de portada con cabecera transparente, móvil (boceto, ronda 8) */
   --spacing-hero-lg: 680px; /* ídem en escritorio */

@@ -19,6 +19,7 @@ export function Hero({ h1, commercialTitle, intro, photo }: HeroProps) {
   return (
     <div
       data-header-over-photo
+      data-dark-section
       className="relative flex min-h-hero items-end header-scrim lg:min-h-hero-lg dark-context photo-context"
     >
       <Photo photo={photo} scrim priority sizes="100vw" position="hero" />

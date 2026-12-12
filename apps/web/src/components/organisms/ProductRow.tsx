@@ -12,23 +12,29 @@ type ProductRowProps = {
   product: ProductSummary;
   /** Primeras filas: imagen sin lazy (LCP del listado; 10-wpo §3). */
   priority?: boolean;
-  /** Botón compacto junto al precio (boceto, .fila-pie): "Comparar" en el modo comparar del listado. */
-  action?: ReactNode;
+  /**
+   * Botón de icono bajo el corazón de Guardar: "Comparar" del listado, siempre visible (usuario,
+   * 08-12-2026, PENDIENTES §18.2).
+   */
+  compare?: ReactNode;
 };
 
 /**
- * Fila de producto (06 §7.4 FilaProducto, [datos]): imagen sobre #F2F2F2 (72/96 px), nombre 15 px 600
- * (único enlace, área extendida), motivo en metadato, etiquetas, precio + comprobación, Guardar en
- * su columna de 44 px. Líneas de 1 px #D6D6D6. Sin directiva: la pinta el servidor (primera página) y
+ * Fila de producto (06 §7.4 FilaProducto, [datos]): imagen sobre #F2F2F2, nombre 15 px 600 (único
+ * enlace, área extendida), motivo en metadato, etiquetas, precio + comprobación, Guardar y Comparar
+ * en su columna de 44 px.
+ * Ronda 4 (usuario, 08-12-2026, §18.2: "imágenes más grandes y filas más separadas"): imagen de 96 px
+ * en móvil y 128 px en escritorio (tokens row-image / row-image-lg, antes 72 y 96) y 16 px de aire
+ * arriba y abajo en móvil, 24 px en escritorio (antes 12), con 16 px entre columnas (antes 12). Líneas de 1 px #D6D6D6. Sin directiva: la pinta el servidor (primera página) y
  * el navegador (filas pedidas a la dirección de resultados), con el mismo HTML.
  */
-export function ProductRow({ product, priority = false, action }: ProductRowProps) {
+export function ProductRow({ product, priority = false, compare }: ProductRowProps) {
   return (
-    <article className="relative flex items-start gap-3 border-b border-divider py-3 lg:gap-3">
+    <article className="relative flex items-start gap-4 border-b border-divider py-4 lg:py-6">
       <ProductImage
         image={product.image}
         typeLabel={product.typeLabel}
-        sizes="(min-width: 64rem) 96px, 72px"
+        sizes="(min-width: 64rem) 128px, 96px"
         priority={priority}
         className="size-row-image shrink-0 lg:size-row-image-lg"
       />
@@ -48,10 +54,10 @@ export function ProductRow({ product, priority = false, action }: ProductRowProp
         <div className="relative z-10">
           <Price price={product.price} isExample={product.isExample} />
         </div>
-        {action && <div className="relative z-10 mt-2">{action}</div>}
       </div>
-      <div className="relative z-10 shrink-0">
+      <div className="relative z-10 flex shrink-0 flex-col items-end">
         <SaveButton productId={product.id} productName={product.name} />
+        {compare}
       </div>
     </article>
   );

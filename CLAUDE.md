@@ -192,8 +192,8 @@ accesibilidad (WCAG 2.2 AA, foco visible). Cambia la estética:
   el nombre configurado, en texto. Sin ilustraciones.
 - Fotos de banco (Unsplash, Pexels) de acción en el campo, con jugadoras y niñas, sin marcas, con
   crédito y con velo oscuro bajo el texto.
-- Composición: fondo blanco; bloques destacados a sangre, negros o con foto, nunca dos oscuros
-  pegados. Portada: Regalos sobre foto, "Por tipo de producto" sobre blanco, "Ideas por edad" en
+- Composición: fondo blanco; bloques destacados a sangre, negros o con foto; dos oscuros seguidos
+  van pegados, sin margen blanco entre ellos (usuario, 08-12-2026, PENDIENTES §18.4). Portada: Regalos sobre foto, "Por tipo de producto" sobre blanco, "Ideas por edad" en
   negro. Colecciones en bloques oscuros sin imagen. Listado en filas. Productos en bloques del panel:
   carrusel, rejilla o filas (09b, pregunta 4). Pie negro.
 - Drawers por la derecha; filtros y "Cambiar respuestas" por la izquierda. Avisos en modal negro.

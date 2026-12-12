@@ -8,8 +8,10 @@ type IconButtonProps = ComponentProps<'button'> & {
   /**
    * plain: sin borde, 44 × 44 px (cerrar, compartir, corazón, lupa, menú).
    * outlined: borde de 1 px, 32 px visibles con zona de 40 px (flechas y pausa del carrusel).
+   * toggle: como plain, con aria-pressed: pulsado, relleno de negro e icono blanco; foco de anillo
+   *   separado 2 px (se ve en los dos estados). "Comparar" de las filas del listado.
    */
-  appearance?: 'plain' | 'outlined';
+  appearance?: 'plain' | 'outlined' | 'toggle';
 };
 
 /** Botón de icono (06-design-system.md §7.2). Siempre con nombre accesible. */
@@ -30,10 +32,15 @@ export function IconButton({
         'relative inline-flex shrink-0 items-center justify-center rounded-button text-text transition-colors motion-fast',
         appearance === 'plain'
           ? 'size-touch focus-inset hover:bg-surface-subtle'
-          : cx(
-              'size-button-sm border border-text bg-transparent focus-control before:absolute before:-inset-1',
-              'hover:bg-surface-subtle aria-disabled:cursor-default aria-disabled:border-dashed aria-disabled:border-border-control aria-disabled:text-text-secondary aria-disabled:hover:bg-transparent',
-            ),
+          : appearance === 'toggle'
+            ? cx(
+                'size-touch focus-filled hover:bg-surface-subtle',
+                'aria-pressed:bg-action aria-pressed:text-on-action aria-pressed:hover:bg-action-hover',
+              )
+            : cx(
+                'size-button-sm border border-text bg-transparent focus-control before:absolute before:-inset-1',
+                'hover:bg-surface-subtle aria-disabled:cursor-default aria-disabled:border-dashed aria-disabled:border-border-control aria-disabled:text-text-secondary aria-disabled:hover:bg-transparent',
+              ),
         className,
       )}
       {...rest}

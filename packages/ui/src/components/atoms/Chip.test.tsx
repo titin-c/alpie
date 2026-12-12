@@ -26,3 +26,14 @@ describe('Chip (filtro activo)', () => {
     expect(onClick).toHaveBeenCalledOnce();
   });
 });
+
+describe('Chip: escala de importancia (PENDIENTES §18.8)', () => {
+  it('es S (32 px, 13 px) con zona táctil ampliada: más pequeño que los botones M de la barra', () => {
+    render(<Chip>Velcro</Chip>);
+    const chip = screen.getByRole('button', { name: 'Velcro' });
+    expect(chip.className).toMatch(/\bmin-h-button-sm\b/);
+    expect(chip.className).toMatch(/\btext-xs\b/);
+    expect(chip.className).not.toMatch(/\bmin-h-touch\b|\btext-sm\b/);
+    expect(chip.className).toMatch(/before:-inset-1/);
+  });
+});

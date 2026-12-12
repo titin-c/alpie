@@ -116,3 +116,46 @@ describe('CarouselTrack', () => {
     expect(advances()).toBe(0);
   });
 });
+
+describe('carrusel corto (PENDIENTES §18.3): si caben todos, se reparten el ancho y sin controles', () => {
+  const items = (n: number) => Array.from({ length: n }, (_, i) => <a href={`#${i}`}>{i}</a>);
+
+  it('caben en escritorio (3 de 5 colecciones): reparten el ancho y los controles se ocultan en lg', () => {
+    const { container } = render(
+      <CarouselTrack id="c" layout="collections" onDark={false} autoAdvance={false} labels={labels}>
+        {items(3)}
+      </CarouselTrack>,
+    );
+    const li = container.querySelector('li')!;
+    expect(li.className).toMatch(/\blg:basis-0\b/);
+    expect(li.className).toMatch(/\blg:grow\b/);
+    expect(li.className).not.toMatch(/lg:basis-1\/5/);
+    const controls = screen.getByRole('button', { name: 'Siguiente' }).closest('div.mt-4')!;
+    expect(controls.className).toMatch(/\blg:hidden\b/);
+  });
+
+  it('un solo elemento: ocupa todo el ancho y sin controles en ningún tamaño', () => {
+    const { container } = render(
+      <CarouselTrack id="c" layout="products" onDark={false} autoAdvance={false} labels={labels}>
+        {items(1)}
+      </CarouselTrack>,
+    );
+    expect(container.querySelector('li')!.className).toMatch(/\bgrow\b/);
+    const controls = screen
+      .getByRole('button', { name: 'Siguiente', hidden: true })
+      .closest('div.mt-4')!;
+    expect(controls.className).toMatch(/(^|\s)hidden(\s|$)/);
+  });
+
+  it('desbordan (5 de 4 productos): todo como antes', () => {
+    const { container } = render(
+      <CarouselTrack id="c" layout="products" onDark={false} autoAdvance={false} labels={labels}>
+        {items(5)}
+      </CarouselTrack>,
+    );
+    expect(container.querySelector('li')!.className).toMatch(/lg:basis-1\/4/);
+    expect(container.querySelector('li')!.className).not.toMatch(/\bgrow\b/);
+    const controls = screen.getByRole('button', { name: 'Siguiente' }).closest('div.mt-4')!;
+    expect(controls.className).not.toMatch(/hidden/);
+  });
+});

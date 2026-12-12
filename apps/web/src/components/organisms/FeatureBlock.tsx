@@ -16,7 +16,8 @@ type FeatureBlockProps = {
 /**
  * Bloque destacado (06 §7.4): a sangre, contenido en la rejilla (16/32 px); negro o con foto
  * (velo-foto, crédito arriba a la derecha). Dentro, botón primario blanco y foco blanco (contexto
- * oscuro). Nunca listas de productos sobre foto; nunca dos bloques oscuros pegados.
+ * oscuro). Nunca listas de productos sobre foto. Dos bloques oscuros seguidos van pegados, sin aire
+ * blanco entre ellos (usuario, 08-12-2026): la regla está en el bloque, no en cada página.
  */
 export function FeatureBlock({
   background,
@@ -30,8 +31,10 @@ export function FeatureBlock({
   return (
     <Tag
       aria-labelledby={labelledBy}
+      data-dark-section
       className={cx(
-        'relative mt-8 text-text-on-dark dark-context lg:mt-16',
+        // Pegado al bloque oscuro anterior, sin aire blanco (after-dark, base.css; §18.4).
+        'relative mt-8 text-text-on-dark dark-context lg:mt-16 after-dark:mt-0 lg:after-dark:mt-0',
         background === 'dark' ? 'bg-surface-dark' : 'bg-photo-placeholder photo-context',
       )}
     >

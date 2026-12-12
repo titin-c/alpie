@@ -349,32 +349,38 @@ describe('ListingProducts: comparar', () => {
   const trayStatus = () =>
     within(screen.getByRole('region', { name: /^Comparar \(/ })).getByRole('status').textContent;
 
-  it('"Comparar" activa el modo: un botón por fila y la bandeja con la pista; al salir se vacía', async () => {
+  it('"Comparar" siempre visible en cada fila (sin modo); la bandeja aparece al marcar el primero', async () => {
     await renderListing();
-    expect(compareButtons()).toHaveLength(0);
-    const mode = screen.getByRole('button', { name: 'Comparar', pressed: false });
-    await userEvent.click(mode);
-    expect(mode.getAttribute('aria-pressed')).toBe('true');
+    // Sin botón "Comparar" en la barra (ronda 4, §18.2).
+    expect(
+      within(screen.getByRole('group', { name: /./ })).queryByRole('button', { name: 'Comparar' }),
+    ).toBeNull();
     expect(compareButtons()).toHaveLength(5);
-    expect(screen.getByRole('heading', { name: 'Comparar (0 de 3)' })).toBeTruthy();
-    expect(trayStatus()).toBe('Elige 2 o 3 botas con «Comparar».');
+    expect(compareButtons()[0]!.getAttribute('aria-pressed')).toBe('false');
+    expect(screen.queryByRole('region', { name: /^Comparar \(/ })).toBeNull();
     await userEvent.click(compareButtons()[0]!);
     expect(screen.getByRole('heading', { name: 'Comparar (1 de 3)' })).toBeTruthy();
-    await userEvent.click(mode);
-    expect(compareButtons()).toHaveLength(0);
+    expect(trayStatus()).toBe('Elige al menos otro producto para comparar.');
+    // Quitar el único: la bandeja se va.
+    await userEvent.click(compareButtons()[0]!);
     expect(screen.queryByRole('region', { name: /^Comparar \(/ })).toBeNull();
-    await userEvent.click(mode);
-    expect(screen.getByRole('heading', { name: 'Comparar (0 de 3)' })).toBeTruthy();
+  });
+
+  it('nombre accesible "Comparar: {producto}" y aria-pressed', async () => {
+    await renderListing();
+    const name = page.products[0]!.name;
+    const button = screen.getByRole('button', { name: `Comparar: ${name}` });
+    await userEvent.click(button);
+    expect(button.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('elegir, quitar y el botón de la bandeja desactivado con menos de 2', async () => {
     await renderListing();
-    await userEvent.click(screen.getByRole('button', { name: 'Comparar' }));
+    const [first, second] = compareButtons();
+    await userEvent.click(first!);
     const tray = screen.getByRole('region', { name: /^Comparar \(/ });
     const go = within(tray).getByRole('button', { name: 'Comparar' });
     expect(go.getAttribute('aria-disabled')).toBe('true');
-    const [first, second] = compareButtons();
-    await userEvent.click(first!);
     expect(first!.getAttribute('aria-pressed')).toBe('true');
     expect(trayStatus()).toBe('Elige al menos otro producto para comparar.');
     await userEvent.click(second!);
@@ -387,9 +393,36 @@ describe('ListingProducts: comparar', () => {
     expect(screen.getByRole('heading', { name: 'Comparar (1 de 3)' })).toBeTruthy();
   });
 
+  it('"Quitar todos" vacía la bandeja con "Deshacer" (foco en Deshacer y de vuelta)', async () => {
+    await renderListing();
+    const [first, second] = compareButtons();
+    await userEvent.click(first!);
+    await userEvent.click(second!);
+    const tray = () => screen.getByRole('region', { name: /^Comparar \(/ });
+    await userEvent.click(within(tray()).getByRole('button', { name: 'Quitar todos' }));
+    expect(screen.getByRole('heading', { name: 'Comparar (0 de 3)' })).toBeTruthy();
+    expect(first!.getAttribute('aria-pressed')).toBe('false');
+    expect(second!.getAttribute('aria-pressed')).toBe('false');
+    expect(trayStatus()).toBe('Quitados de la comparación. Deshacer');
+    expect(within(tray()).queryByRole('button', { name: 'Quitar todos' })).toBeNull();
+    const undo = within(tray()).getByRole('button', { name: 'Deshacer' });
+    expect(document.activeElement).toBe(undo);
+    await userEvent.click(undo);
+    expect(screen.getByRole('heading', { name: 'Comparar (2 de 3)' })).toBeTruthy();
+    expect(first!.getAttribute('aria-pressed')).toBe('true');
+    expect(trayStatus()).toBe('Listo para comparar.');
+    expect(document.activeElement).toBe(
+      within(tray()).getByRole('button', { name: 'Quitar todos' }),
+    );
+    // Tras vaciar, marcar otro quita el "Deshacer".
+    await userEvent.click(within(tray()).getByRole('button', { name: 'Quitar todos' }));
+    await userEvent.click(first!);
+    expect(within(tray()).queryByRole('button', { name: 'Deshacer' })).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Comparar (1 de 3)' })).toBeTruthy();
+  });
+
   it('hasta 3: el cuarto no entra y se dice por qué', async () => {
     await renderListing();
-    await userEvent.click(screen.getByRole('button', { name: 'Comparar' }));
     const buttons = compareButtons();
     for (const b of buttons.slice(0, 4)) await userEvent.click(b);
     expect(buttons[3]!.getAttribute('aria-pressed')).toBe('false');
@@ -400,7 +433,6 @@ describe('ListingProducts: comparar', () => {
   it('solo del mismo tipo: uno de otro tipo no entra y se dice por qué', async () => {
     const other = { ...page.products[1]!, id: 'otro', name: 'Balón', typeId: 'otro-tipo' };
     await renderListing([page.products[0]!, other]);
-    await userEvent.click(screen.getByRole('button', { name: 'Comparar' }));
     const [boot, ball] = compareButtons();
     await userEvent.click(boot!);
     await userEvent.click(ball!);

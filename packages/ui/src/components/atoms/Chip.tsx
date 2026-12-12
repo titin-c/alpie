@@ -11,7 +11,10 @@ type ChipProps = ComponentProps<'button'> & {
 };
 
 /**
- * Filtro activo (06 §7.2 Chip): botón negro, 14 px 500, alto táctil de 44 px, X de 16 px. Recto.
+ * Filtro activo (06 §7.2 Chip): botón negro de 32 px (zona táctil de 40 px), 13 px 500, X de 16 px.
+ * Recto. Escala de importancia (usuario, 08-12-2026, PENDIENTES §18.8): un escalón por debajo de los
+ * botones de la barra (Filtrar y Ordenar son M, 40 px; el chip es S, como el Botón `sm`); antes medía
+ * 44 px y quedaba más grande que ellos.
  * Pulsarlo quita el filtro; el nombre accesible lo pone quien lo usa ("Quitar filtro: Velcro").
  */
 export function Chip({
@@ -26,7 +29,9 @@ export function Chip({
     <button
       type={type}
       className={cx(
-        'inline-flex min-h-touch items-center gap-2 rounded-tag border px-4 py-1 text-sm font-medium transition-colors motion-fast',
+        'relative inline-flex min-h-button-sm items-center gap-2 rounded-tag border px-3 py-1 text-xs font-medium transition-colors motion-fast',
+        // Zona táctil ampliada 4 px por lado (como el Botón S, §7.2): 40 px.
+        'before:absolute before:-inset-1',
         variant === 'primary'
           ? 'border-action bg-action text-on-action hover:bg-action-hover focus-filled'
           : 'border-text bg-transparent text-text hover:bg-surface-subtle focus-control',

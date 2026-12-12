@@ -34,6 +34,29 @@ const itemWidth = {
   collections: 'basis-carousel-item lg:basis-1/5',
   gallery: 'basis-full',
 } as const;
+/** Ancho en móvil (sin la parte de escritorio), para el carrusel que cabe entero en escritorio. */
+const itemWidthMobile = {
+  products: 'basis-carousel-item',
+  collections: 'basis-carousel-item',
+  gallery: 'basis-full',
+} as const;
+
+/** Elementos que caben a la vez en escritorio (lg), según `itemWidth`. */
+const perViewLg = { products: 4, collections: 5, gallery: 1 } as const;
+
+/**
+ * Carrusel corto (usuario, 08-12-2026, PENDIENTES §18.3): si caben todos, los elementos se reparten el
+ * ancho (sin hueco a la derecha) y desaparecen flechas, barra, posición y pausa. Se decide en el
+ * servidor con el número de elementos y lo que cabe por vista (móvil: 72 % = 1; escritorio: 4 o 5),
+ * así no hay salto al cargar. Si desbordan, todo sigue igual.
+ */
+export function carouselFit(layout: CarouselTrackProps['layout'], total: number) {
+  if (total <= 1) return { item: 'basis-0 grow', controls: 'hidden' };
+  if (total <= perViewLg[layout]) {
+    return { item: cx(itemWidthMobile[layout], 'lg:basis-0 lg:grow'), controls: 'lg:hidden' };
+  }
+  return { item: itemWidth[layout], controls: undefined };
+}
 
 const behavior = (): ScrollBehavior =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -51,6 +74,7 @@ export function CarouselTrack({
 }: CarouselTrackProps) {
   const items = Children.toArray(children);
   const total = items.length;
+  const fit = carouselFit(layout, total);
   const trackRef = useRef<HTMLUListElement>(null);
   const [range, setRange] = useState({ from: 1, to: Math.min(total, 1) });
   const [announced, setAnnounced] = useState('');
@@ -101,11 +125,11 @@ export function CarouselTrack({
   // Avance automático cada 5 s (solo "Ideas por edad"); se detiene con Pausar, al pasar el ratón
   // o con el foco dentro, y no arranca si se pide reducir movimiento.
   useEffect(() => {
-    if (!autoAdvance || paused || hovering) return;
+    if (!autoAdvance || paused || hovering || total <= 1) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const interval = setInterval(() => scrollByPage(1, true), tokens.motion.carouselInterval);
     return () => clearInterval(interval);
-  }, [autoAdvance, paused, hovering, scrollByPage]);
+  }, [autoAdvance, paused, hovering, scrollByPage, total]);
 
   const atStart = range.from <= 1;
   const atEnd = range.to >= total;
@@ -133,8 +157,8 @@ export function CarouselTrack({
           <li
             key={index}
             className={cx(
-              'shrink-0 grow-0 snap-start',
-              itemWidth[layout],
+              'shrink-0 snap-start',
+              fit.item,
               layout !== 'gallery' && 'border-l border-divider-strong px-3',
             )}
           >
@@ -142,7 +166,7 @@ export function CarouselTrack({
           </li>
         ))}
       </ul>
-      <div className="mt-4 flex items-center gap-4">
+      <div className={cx('mt-4 flex items-center gap-4', fit.controls)}>
         <p
           aria-hidden="true"
           className="m-0 min-w-12 text-2xs font-semibold tracking-meta text-text-meta"

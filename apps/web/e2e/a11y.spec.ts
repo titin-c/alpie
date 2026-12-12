@@ -52,10 +52,9 @@ test('axe sin fallos con el drawer de filtros abierto', async ({ page }) => {
   expect(summary(await axe(page))).toEqual([]);
 });
 
-test('axe sin fallos en modo comparar, con la bandeja abajo y dos elegidos', async ({ page }) => {
+test('axe sin fallos al comparar, con la bandeja abajo y dos elegidos', async ({ page }) => {
   await page.goto('/botas-de-futbol/ninos/');
-  await page.getByRole('button', { name: 'Comparar' }).click();
-  const choose = page.getByRole('button', { name: /^Comparar ?: / });
+  const choose = page.getByRole('button', { name: /^Comparar: / });
   await choose.nth(0).click();
   await choose.nth(1).click();
   await expect(page.getByRole('heading', { name: 'Comparar (2 de 3)' })).toBeVisible();

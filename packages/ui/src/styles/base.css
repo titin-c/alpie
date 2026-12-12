@@ -6,6 +6,18 @@
    La página que lleva una foto bajo la cabecera marca su contenedor con data-header-over-photo. */
 @custom-variant over-photo (&:where(body:has([data-header-over-photo]) *));
 
+/* Bloques oscuros seguidos (usuario, 08-12-2026, PENDIENTES §18.4; 06 §8.1, regla 2): un bloque negro
+   o con foto (data-dark-section: BloqueDestacado, héroe, pie) que va justo después de otro se pega a él,
+   sin aire blanco. También el pie cuando el último bloque de la página es oscuro. */
+@custom-variant after-dark {
+  &:where([data-dark-section] + *) {
+    @slot;
+  }
+  &:where(main:has(> [data-dark-section]:last-child) + *) {
+    @slot;
+  }
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;

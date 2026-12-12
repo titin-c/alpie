@@ -112,9 +112,12 @@ export function ListingProducts({
   const focusEmpty = useRef(false);
   // Tras "Ver más", el foco va a la primera fila nueva (boceto).
   const focusRow = useRef<number | null>(null);
-  // Modo comparar (08-ui §2.2): botón "Comparar" en cada fila y bandeja abajo; al salir se vacía.
-  const [comparing, setComparing] = useState(false);
-  const [compared, setCompared] = useState<Pick<ProductSummary, 'id' | 'typeId'>[]>([]);
+  // Comparar (usuario, 08-12-2026, §18.2): botón de icono en cada fila, siempre visible (sin modo
+  // Comparar); la bandeja aparece al marcar el primero. `cleared`: lo quitado con "Quitar todos",
+  // para "Deshacer" (la bandeja sigue a la vista hasta que se marque otro).
+  type Compared = Pick<ProductSummary, 'id' | 'typeId'>;
+  const [compared, setCompared] = useState<Compared[]>([]);
+  const [cleared, setCleared] = useState<Compared[] | null>(null);
   const [compareMessage, setCompareMessage] = useState('');
 
   const results = useListingResults({
@@ -171,12 +174,8 @@ export function ListingProducts({
   const nounArgs = { singular: noun.singular, plural: noun.plural };
   const draftCount = facets.total;
   const exampleTag = isExample ? <ExampleTag /> : null;
-  const toggleCompareMode = () => {
-    setComparing(!comparing);
-    setCompared([]);
-    setCompareMessage(comparing ? '' : tCompare('hintStart', nounArgs));
-  };
   const toggleCompared = (product: ProductSummary) => {
+    setCleared(null);
     if (compared.some((p) => p.id === product.id)) {
       const next = compared.filter((p) => p.id !== product.id);
       setCompared(next);
@@ -204,6 +203,7 @@ export function ListingProducts({
 
   return (
     <>
+      {/* Sin el botón "Comparar" de la barra (ronda 4): cada fila lleva el suyo. */}
       <div role="group" aria-label={t('toolsLabel')} className="flex w-full py-2 lg:w-auto">
         <Button
           ref={filterButton}
@@ -238,17 +238,6 @@ export function ListingProducts({
           className="-ml-px flex-1 px-5 lg:flex-none"
         >
           {t('sort')}
-        </Button>
-        <Button
-          variant="secondary"
-          filter
-          size="md"
-          aria-pressed={comparing}
-          onClick={toggleCompareMode}
-          data-track-id={comparing ? 'listing-compare-off' : 'listing-compare-on'}
-          className="-ml-px flex-1 px-5 lg:flex-none"
-        >
-          {tCompare('compare')}
         </Button>
       </div>
 
@@ -362,15 +351,13 @@ export function ListingProducts({
               <ProductRow
                 product={product}
                 priority={index < PRIORITY_ROWS}
-                action={
-                  comparing && (
-                    <CompareButton
-                      productId={product.id}
-                      productName={product.name}
-                      pressed={compared.some((p) => p.id === product.id)}
-                      onToggle={() => toggleCompared(product)}
-                    />
-                  )
+                compare={
+                  <CompareButton
+                    productId={product.id}
+                    productName={product.name}
+                    pressed={compared.some((p) => p.id === product.id)}
+                    onToggle={() => toggleCompared(product)}
+                  />
                 }
               />
             </li>
@@ -571,10 +558,24 @@ export function ListingProducts({
           <p className={cx('mt-2 mb-0 text-xs text-text-meta')}>{t('sortNote', nounArgs)}</p>
         </fieldset>
       </LazyDrawer>
-      {comparing && (
+      {(compared.length > 0 || cleared) && (
         <CompareTray
           count={compared.length}
           message={compareMessage}
+          onClear={() => {
+            setCleared(compared);
+            setCompared([]);
+            setCompareMessage(tCompare('cleared'));
+          }}
+          onUndo={
+            cleared
+              ? () => {
+                  setCompared(cleared);
+                  setCleared(null);
+                  setCompareMessage(compareHint(cleared.length));
+                }
+              : undefined
+          }
           onCompare={() =>
             // El comparador aún no tiene pantalla (PENDIENTES §13): se dice en la línea de estado.
             setCompareMessage(compared.length < 2 ? tCompare('hintOneMore') : tCompare('soon'))

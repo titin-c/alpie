@@ -456,8 +456,8 @@ primera oferta comprobada, secundario en el resto; L, ancho completo en móvil. 
 
 **Segmentado** (`Segmentado`, C-06): `role="group"` con nombre; botones M pegados (cada uno solapa
 1 px al anterior); el enfocado sube con `z-index`; elegido en negro. Barra del listado: "Filtrar"
-negro relleno con icono de ajustes, "Ordenar" y "Comparar" con borde gris #767676 (negro al pasar el
-ratón). Variante ancha: reparte el ancho en móvil.
+negro relleno con icono de ajustes y "Ordenar" con borde gris #767676 (negro al pasar el ratón).
+Desde la v3.1 la barra ya no lleva "Comparar": cada fila tiene su botón de icono (ver `FilaProducto`). Variante ancha: reparte el ancho en móvil.
 
 **Item de carrusel** (`ItemCarrusel`): línea vertical de 1 px a la izquierda y 12 px de aire (salvo
 galería); entra con C-05.
@@ -503,7 +503,10 @@ Guías; "Más" si hay más de 9); navegación tipo "disclosure", no `role="menu"
 
 **Pie** (`Pie`): negro a sangre; logo de texto blanco (600); columnas con rótulo verde #22B35B,
 enlaces blancos de 13 px con objetivos de 44 px; aviso de afiliación, frase de Amazon, firma y
-"Configurar cookies" en metadato (blanco).
+"Configurar cookies" en metadato (blanco). v3.1 (usuario, 08-12-2026: "letras muy bastas"): párrafos
+y enlaces a 300, rótulos a 500; línea final separada por una línea de 1 px con "© {año} {marca}"
+(nombre de la configuración, año del sistema) y enlaces a Aviso legal, Privacidad y Cookies
+(`nav` "Textos legales", 13 px, objetivos de 24 px).
 
 **Héroe** (`Heroe`): portada, foto a sangre con `velo-foto` (420 px de alto en móvil, 560 px en
 escritorio); antetítulo H1 blanco; título comercial `display`; texto 16 px. Variante compacta
@@ -540,10 +543,12 @@ cierran y el foco vuelve al disparador; el resto queda `inert`; una sola capa a 
 `alertdialog` si borra datos (foco inicial en la opción menos destructiva).
 
 **Fila de producto** (`FilaProducto`) [datos]: forma principal de listar. Rejilla
-`72px minmax(0,1fr) 44px` (móvil) y `96px minmax(0,1fr) 44px` (escritorio): imagen sobre #F2F2F2,
-nombre 15 px 600 (único enlace, área extendida), motivo en metadato, etiquetas, precio + comprobación,
-Guardar en su propia columna de 44 px; "Comparar" (M) solo en tipos comparables, nunca en regalos, y
-solo en modo comparar. Líneas de 1 px #D6D6D6. Variante numerada solo con orden editorial real.
+`96px minmax(0,1fr) 44px` (móvil) y `128px minmax(0,1fr) 44px` (escritorio; v3.1, antes 72/96),
+16 px de aire arriba y abajo en móvil y 24 px en escritorio, 16 px entre columnas: imagen sobre
+#F2F2F2, nombre 15 px 600 (único enlace, área extendida), motivo en metadato, etiquetas, precio +
+comprobación, Guardar en su propia columna de 44 px y, debajo, "Comparar" como botón de icono de 44 px
+(Phosphor Light `scales`, `aria-pressed`, nombre "Comparar: {producto}"; pulsado, negro con icono
+blanco), siempre visible (v3.1; ya no hay modo comparar), solo en tipos comparables y nunca en regalos. Líneas de 1 px #D6D6D6. Variante numerada solo con orden editorial real.
 Al menos 3 filas visibles en la primera pantalla del móvil.
 
 **Tabla de ofertas** (`TablaOfertas`): antes, complementos y "¿Te ha ayudado?"; resumen "Desde X € en
@@ -565,7 +570,9 @@ región de estado, sin desaparecer solo.
 
 **Bandeja de comparar** (`BandejaComparar`): capa inferior blanca con línea superior de 1 px;
 "Comparar (2 de 3)", miniaturas con "Quitar", botón primario "Comparar" (desde 2); mensajes en su
-región de estado.
+región de estado. Aparece al marcar el primero. v3.1: enlace de acción "Quitar todos" junto al botón;
+vacía la bandeja con "Quitados de la comparación. Deshacer" en su región de estado (sin desaparecer
+sola; la bandeja sigue a la vista hasta que se marca otro producto).
 
 **Ruleta** (`Ruleta`): bloque negro, solo si hay **más de 6** ideas para la edad y el tramo; rótulo,
 título, línea de criterio, botón blanco "Ruleta de regalos" con icono de barajar. Sin rueda: el
@@ -625,7 +632,9 @@ sale en las pantallas aprobadas, pero es uno de los tres formatos del bloque de 
 1. Fondo blanco por defecto; negro o foto solo en `BloqueDestacado`, héroe, modal, nota y pie.
    Ningún otro fondo (excepción: el rojo muy claro del campo con error).
 2. Bloques de fondo siempre a sangre, con el contenido en la rejilla de 16/32 px; nunca dentro de una
-   columna. Nunca dos bloques oscuros pegados: aire blanco entre medias (el pie cuenta como oscuro).
+   columna. Dos bloques oscuros seguidos (negros o con foto; el pie cuenta como oscuro) van pegados,
+   sin aire blanco entre ellos (v3.1, usuario 08-12-2026; antes "aire blanco entre medias"). La regla
+   está en el bloque (`data-dark-section` + variante `after-dark`), no en cada página.
 3. Listas de productos siempre sobre blanco, en filas (listado) o teselas (carruseles).
 4. Una acción principal (botón negro) por bloque visible; un título grande por pantalla; un H1 por
    página antes de cualquier H2.
@@ -641,6 +650,9 @@ sale en las pantallas aprobadas, pero es uno de los tres formatos del bloque de 
 10. Botones en una línea, que no crecen ni empujan; en escritorio con el ancho de su texto.
 11. "Comparar" solo en tipos comparables y fuera de regalos; "Compartir" siempre con ese texto.
 12. La marca nunca está escrita en componentes ni textos (sale de la configuración).
+13. Escala de importancia (v3.1, usuario 08-12-2026): un control que depende de otro nunca es más
+    grande que él. Los chips de filtros aplicados son S (32 px, 13 px) bajo Filtrar y Ordenar (M,
+    40 px); con controles S, los que dependen de ellos pasan a la Etiqueta (24 px).
 
 ### 8.2 Anti-patrones (bloqueantes en UI y código)
 

@@ -22,7 +22,14 @@
   },
   "SiteFooter": {
     "affiliate": "Si compras desde nuestros enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.",
-    "cookieSettings": "Configurar cookies"
+    "cookieSettings": "Configurar cookies",
+    "copyright": "© {year} {brand}",
+    "legalLabel": "Textos legales",
+    "legal": {
+      "legalNotice": "Aviso legal",
+      "privacy": "Privacidad",
+      "cookies": "Cookies"
+    }
   },
   "Breadcrumbs": {
     "label": "Migas de pan"
@@ -170,14 +177,17 @@
   },
   "Compare": {
     "compare": "Comparar",
-    "productSr": ": {product}",
+    "compareProduct": "Comparar: {product}",
     "trayTitle": "Comparar ({count} de {max})",
     "hintStart": "Elige 2 o 3 {plural} con «Comparar».",
     "hintOneMore": "Elige al menos otro producto para comparar.",
     "ready": "Listo para comparar.",
     "max": "Puedes comparar hasta 3. Quita uno para añadir este.",
     "sameType": "Solo se comparan productos del mismo tipo. Quita los que tienes para añadir este.",
-    "soon": "El comparador estará disponible muy pronto."
+    "soon": "El comparador estará disponible muy pronto.",
+    "clearAll": "Quitar todos",
+    "cleared": "Quitados de la comparación.",
+    "undo": "Deshacer"
   },
   "SizePicker": {
     "open": "Elegir talla",

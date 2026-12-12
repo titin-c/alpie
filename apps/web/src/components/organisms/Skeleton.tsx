@@ -14,7 +14,7 @@ export function Skeleton({ kind, rows }: { kind: 'row'; rows: number }) {
         <div
           key={i}
           aria-hidden="true"
-          className="flex items-start gap-3 border-b border-divider py-3"
+          className="flex items-start gap-4 border-b border-divider py-4 lg:py-6"
         >
           <div className="size-row-image shrink-0 bg-surface-subtle lg:size-row-image-lg" />
           <div className="flex-1">
