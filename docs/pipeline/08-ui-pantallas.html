@@ -1250,17 +1250,24 @@ body{font-weight:300}
 :root{--peso-antetitulo:600}
 .h1-seo.antetitulo{font-weight:600}
 /* Ronda del 06-12-2026 (usuario, tras el paso 10) */
-/* 6. Avisos destacados: "en un fondo negro con icono y letras naranjas". Naranja vivo #FF6A13 sobre #111111 = 6,6:1 (AA). */
+/* 6. Avisos, opción C del usuario (08-12-2026; sustituye al fondo negro de esta ronda, que le pareció
+      "muy invasivo"): sin fondo sobre claro.
+      - Mensajes largos (aviso en línea, error al cargar, agotado, ya no se vende): línea #C84A00 de 3 px
+        a la izquierda, 12 px de aire, icono #C84A00 (4,73:1, solo icono) y texto negro.
+      - Avisos cortos ("Hace 3 días", "Agotado" en una celda): icono #C84A00 y texto #A63A00 (6,51:1), sin línea.
+      - Sobre negro (pie, bloque negro, modal) los dos naranjas pasan al vivo #FF6A13 (6,6:1) y el texto a
+        blanco. Los modales negros no cambian. */
 :root{--color-aviso-sobre-negro:#FF6A13}
-.aviso-linea,.estado-error,.vacio[data-estados="agotado"],.vacio[data-estados="descatalogado"]{background:var(--color-superficie-oscura);color:var(--color-aviso-sobre-negro);padding:var(--esp-3) var(--esp-4);border:0}
-.aviso-linea .icono,.estado-error .icono{color:var(--color-aviso-sobre-negro)}
-.aviso-linea a,.estado-error a,.vacio[data-estados="agotado"] a,.vacio[data-estados="descatalogado"] a{color:#fff}
-.vacio[data-estados="agotado"] :is(.vacio-t,p),.vacio[data-estados="descatalogado"] :is(.vacio-t,p){color:var(--color-aviso-sobre-negro)}
+.aviso-linea,.estado-error,.vacio[data-estados="agotado"],.vacio[data-estados="descatalogado"]{background:none;color:var(--color-texto);border:0;border-left:var(--regla-acento) solid var(--color-aviso-icono);padding:var(--esp-1) 0 var(--esp-1) var(--esp-3)}
+.aviso-linea .icono,.estado-error .icono,.vacio[data-estados] .vacio-t .icono{color:var(--color-aviso-icono)}
+.aviso-linea a,.estado-error a,.vacio[data-estados="agotado"] a:not(.btn),.vacio[data-estados="descatalogado"] a:not(.btn){color:inherit}
+.vacio[data-estados="agotado"] :is(.vacio-t,p),.vacio[data-estados="descatalogado"] :is(.vacio-t,p){color:var(--color-texto)}
+.vacio[data-estados="agotado"] .vacio-t,.vacio[data-estados="descatalogado"] .vacio-t{display:flex;gap:var(--esp-2);align-items:center}
 .vacio[data-estados="agotado"] .vacio-hueco,.vacio[data-estados="descatalogado"] .vacio-hueco{display:none}
-.estado-error .btn{background:#fff;color:#111;border-color:#fff}
-.estado-error .btn:hover{background:#e6e6e6}
-.comprob--aviso{display:inline-flex;align-items:center;gap:var(--esp-1);background:var(--color-superficie-oscura);color:var(--color-aviso-sobre-negro);padding:2px var(--esp-2)}
-.comprob--aviso .icono{color:var(--color-aviso-sobre-negro)}
+.aviso-linea--corto,.comprob--aviso{display:inline-flex;align-items:center;gap:var(--esp-1);background:none;border:0;padding:0;color:var(--color-aviso-texto)}
+.aviso-linea--corto .icono,.comprob--aviso .icono{color:var(--color-aviso-icono)}
+:is(.bloque-negro,.bloque-foto,.pie,.aviso) :is(.aviso-linea,.estado-error){color:var(--color-texto-sobre-oscuro);border-left-color:var(--color-aviso-sobre-negro)}
+:is(.bloque-negro,.bloque-foto,.pie,.aviso) :is(.aviso-linea,.estado-error) .icono,:is(.bloque-negro,.bloque-foto,.pie,.aviso) :is(.aviso-linea--corto,.comprob--aviso),:is(.bloque-negro,.bloque-foto,.pie,.aviso) :is(.aviso-linea--corto,.comprob--aviso) .icono{color:var(--color-aviso-sobre-negro)}
 /* 7. Antetítulos SEO "más finos y sutiles" */
 .h1-seo.antetitulo{font-weight:300;letter-spacing:.08em}
 /* 8. Portada: cabecera transparente sobre la foto, en claro. Al hacer scroll (web real) vuelve a blanca. */
@@ -1297,7 +1304,8 @@ body{font-weight:300}
 .cmp-sin-dato{color:var(--color-texto-secundario)}
 .cmp-val .precio{font-size:var(--texto-md)}
 .cmp-val .precio--sin-cifra{font-size:var(--texto-sm)}
-.cmp-val .aviso-linea{margin:0;padding:var(--esp-1) var(--esp-2);font-size:var(--texto-xs)}
+.cmp-val .aviso-linea{margin:0;padding:var(--esp-1) 0 var(--esp-1) var(--esp-2);font-size:var(--texto-xs)}
+.cmp-val .aviso-linea--corto{padding:0}
 .cmp-tienda{font-size:var(--texto-xs);color:var(--color-texto-meta);margin:var(--esp-2) 0 var(--esp-1)}
 .cmp-salida{width:100%;padding-inline:var(--esp-2)}
 .cmp-val .enlace-suelto{display:flex;width:fit-content;font-size:var(--texto-xs)}
@@ -1847,15 +1855,15 @@ body{font-weight:300}
               <button class="btn btn--secundario" type="button" data-reintentar><span class="btn-t">Reintentar</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-otra"/></svg></button>
             </div>
 
-            <div class="vacio u-pt4" data-estados="agotado">
+            <div class="vacio u-mt4" data-estados="agotado">
               <span class="hueco-producto vacio-hueco" aria-hidden="true">Botas</span>
-              <p class="vacio-t">Ahora no está disponible</p>
+              <p class="vacio-t"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg>Ahora no está disponible</p>
               <p>No lo encontramos disponible en las tiendas que seguimos (comprobado <time datetime="2026-12-06T09:40">hoy a las 9:40</time>).</p>
               <p class="nota">Abajo tienes alternativas parecidas.</p>
             </div>
-            <div class="vacio u-pt4" data-estados="descatalogado">
+            <div class="vacio u-mt4" data-estados="descatalogado">
               <span class="hueco-producto vacio-hueco" aria-hidden="true">Botas</span>
-              <p class="vacio-t">Ya no se vende</p>
+              <p class="vacio-t"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-aviso"/></svg>Ya no se vende</p>
               <p>Este modelo ya no se vende en las tiendas que seguimos.</p>
               <a class="btn btn--primario" href="#p3"><span class="btn-t">Ver el modelo nuevo</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></a>
             </div>
@@ -2366,7 +2374,7 @@ const CMP_TIENDA={ok:'Tienda Ejemplo A',antiguo:'Tienda Ejemplo B'};
 function celdaPrecio(k,pr){
   const p=P[k],sr=t=>`<span class="sr">: ${t}${p.n} (se abre en otra pestaña)</span>`;
   const todas=`<a class="enlace-suelto" href="#p3">Todas las tiendas<span class="sr">: ${p.n}</span></a>`;
-  if(pr==='agotado') return `<p class="aviso-linea">${i24('aviso')}<span>Agotado</span></p><a class="enlace-suelto" href="#p3">Ver alternativas<span class="sr">: ${p.n}</span></a>`;
+  if(pr==='agotado') return `<p class="aviso-linea aviso-linea--corto">${i24('aviso')}<span>Agotado</span></p><a class="enlace-suelto" href="#p3">Ver alternativas<span class="sr">: ${p.n}</span></a>`;
   if(pr==='amazon') return `${precio('amazon')}<a class="btn btn--primario btn--compacto btn-salida cmp-salida u-mt2" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en Amazon${sr('')}</span>${ico('salida','btn-ico')}</a>`;
   const t=CMP_TIENDA[pr];
   return `${precio(pr).replace('Desde 00,00 €','Desde 00,00&nbsp;€')}<p class="cmp-tienda">${t}</p><a class="btn btn--primario btn--compacto btn-salida cmp-salida" href="#p3" rel="sponsored nofollow"><span class="btn-t">Ver en la tienda${sr(t+', ')}</span>${ico('salida','btn-ico')}</a>${todas}`;
