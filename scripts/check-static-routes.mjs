@@ -12,6 +12,14 @@ const expected = [
   '/es/botas-de-futbol/ninos',
   // Paginación rastreable (03 §7.2): la página 2 del hub también es estática.
   '/es/botas-de-futbol/pagina/2',
+  // Ronda 6: hubs nuevos, servicio, guías, regalos y asistente (compilados por adelantado).
+  '/es/balones-de-futbol',
+  '/es/como-elegimos',
+  '/es/guides',
+  '/es/guides/regalos-de-futbol-ninos-11-y-12-anos',
+  '/es/guides/tallas-de-balon-de-futbol',
+  '/es/guides/botas-de-futbol-baratas',
+  '/es/boot-finder',
 ];
 const expectedDynamic = ['/[locale]/product/[slug]'];
 

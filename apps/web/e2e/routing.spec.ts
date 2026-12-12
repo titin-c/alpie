@@ -56,6 +56,18 @@ for (const url of [
   '/botas-de-futbol/pagina/2/',
   '/producto/ejemplo-bota-multitacos-nino-modelo-a/',
   '/comparar/?ids=example-a,example-b,example-c',
+  '/guias/regalos-de-futbol-ninos-11-y-12-anos/',
+  '/guias/regalos-de-futbol-baratos/',
+  '/guias/tallas-de-balon-de-futbol/',
+  '/guias/tacos-fg-ag-mg-tf/',
+  '/guias/',
+  '/guias/botas-de-futbol-baratas/',
+  '/como-elegimos/',
+  '/balones-de-futbol/',
+  '/para-mi/',
+  '/encuentra-tu-bota/',
+  '/encuentra-tu-bota/resultado/?quien=nino&campo=ag&gasto=30&cordones=no',
+  '/encuentra-tu-bota/resultado/?quien=hombre&campo=nose&gasto=sin&cordones=igual',
 ]) {
   test(`sin errores en la consola ni desbordamiento horizontal: ${url}`, async ({ page }) => {
     const errors: string[] = [];

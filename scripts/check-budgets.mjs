@@ -19,6 +19,16 @@ const defaults = [
   ['/botas-de-futbol/pagina/2/', TOOL_JS],
   ['/producto/ejemplo-bota-multitacos-nino-modelo-a/', TOOL_JS],
   ['/comparar/?ids=example-a,example-b,example-c', TOOL_JS],
+  // Ronda 6: regalos (con tramos y ruleta) y guías son páginas públicas; hubs, listas y asistente,
+  // herramientas.
+  ['/guias/regalos-de-futbol-ninos-11-y-12-anos/', PUBLIC_JS],
+  ['/guias/tallas-de-balon-de-futbol/', PUBLIC_JS],
+  ['/guias/', PUBLIC_JS],
+  ['/como-elegimos/', PUBLIC_JS],
+  ['/balones-de-futbol/', TOOL_JS],
+  ['/guias/botas-de-futbol-baratas/', TOOL_JS],
+  ['/encuentra-tu-bota/', TOOL_JS],
+  ['/encuentra-tu-bota/resultado/?quien=nino&campo=ag&gasto=30&cordones=no', TOOL_JS],
 ];
 const paths = argPaths.length
   ? argPaths.map((arg) => {
@@ -40,10 +50,17 @@ for (const [path, jsLimitKb] of paths) {
   const html = await res.text();
   const css = [...html.matchAll(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/g)].map((m) => m[1]);
   // Los polyfills van con noModule: los navegadores actuales no los descargan, no cuentan.
-  const js = [...html.matchAll(/<script([^>]*)>/g)]
-    .filter((m) => !/nomodule/i.test(m[1]))
-    .map((m) => m[1].match(/src="([^"]+)"/)?.[1])
-    .filter(Boolean);
+  const scripts = [...html.matchAll(/<script([^>]*)>/g)];
+  const noModule = new Set(
+    scripts.filter((m) => /nomodule/i.test(m[1])).map((m) => m[1].match(/src="([^"]+)"/)?.[1]),
+  );
+  // Ronda 6: además de los <script src>, los trozos que el navegador carga al hidratar (islas con
+  // next/dynamic, como el listado y los regalos): vienen nombrados en los datos de la página y en
+  // los <link rel="preload" as="script">. Sin ellos la cifra se quedaba corta.
+  const js = [
+    ...scripts.map((m) => m[1].match(/src="([^"]+)"/)?.[1]),
+    ...[...html.matchAll(/\/_next\/static\/chunks\/[\w.~-]+\.js/g)].map((m) => m[0]),
+  ].filter((u) => u && !noModule.has(u));
   const size = async (urls) => {
     let total = 0;
     for (const u of new Set(urls)) {
@@ -60,7 +77,7 @@ for (const [path, jsLimitKb] of paths) {
   failed ||= !cssOk || !jsOk;
   console.log(
     `${path}: CSS ${kb(cssSize)} (${css.length} archivo/s) ${cssOk ? 'OK' : 'SUPERA 12 KB'} · ` +
-      `JS ${kb(jsSize)} de ${jsLimitKb} KB (${js.length} archivo/s) ${jsOk ? 'OK' : 'SUPERA EL LÍMITE'} · HTML ${kb(htmlSize)}`,
+      `JS ${kb(jsSize)} de ${jsLimitKb} KB (${new Set(js).size} archivo/s) ${jsOk ? 'OK' : 'SUPERA EL LÍMITE'} · HTML ${kb(htmlSize)}`,
   );
 }
 process.exit(failed ? 1 : 0);

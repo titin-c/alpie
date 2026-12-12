@@ -41,6 +41,24 @@ for (const [name, url] of [
   ['comparador con avisos', '/comparar/?ids=example-a,example-bal,example-zzz'],
   ['comparador sin ids', '/comparar/'],
   ['404', '/no-existe/'],
+  ['regalos', '/guias/regalos-de-futbol-ninos-11-y-12-anos/'],
+  ['regalos baratos', '/guias/regalos-de-futbol-baratos/'],
+  ['guía', '/guias/tallas-de-balon-de-futbol/'],
+  ['guía con tabla', '/guias/tacos-fg-ag-mg-tf/'],
+  ['índice de guías', '/guias/'],
+  ['lista de contenido', '/guias/botas-de-futbol-baratas/'],
+  ['cómo elegimos', '/como-elegimos/'],
+  ['hub de balones', '/balones-de-futbol/'],
+  ['entrada para mí', '/para-mi/'],
+  ['asistente', '/encuentra-tu-bota/'],
+  [
+    'resultado del asistente',
+    '/encuentra-tu-bota/resultado/?quien=nino&campo=ag&gasto=30&cordones=no',
+  ],
+  [
+    'resultado por campos',
+    '/encuentra-tu-bota/resultado/?quien=hombre&campo=nose&gasto=sin&cordones=igual',
+  ],
 ] as const) {
   test(`axe sin fallos WCAG 2.2 AA: ${name}`, async ({ page }) => {
     await page.goto(url);
