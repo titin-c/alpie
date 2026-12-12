@@ -1329,6 +1329,154 @@ body{font-weight:300}
   .cmp-esq .esq-img{width:var(--esp-24);height:var(--esp-24)}
   .cmp-uno{max-width:calc(2 * var(--ancho-col-comparar))}
 }
+/* =========================================================================
+   8. Navegación y listado: propuestas para elegir (12-12-2026, ui-agent; PENDIENTES §18.2, §18.3, §18.6).
+   Solo tokens existentes, salvo los dos tamaños de foto de fila marcados PROPUESTO.
+   Componentes nuevos propuestos (detalle en 08-ui.md, "Navegación y listado (12-12-2026)"):
+   GrupoEnlaces (molécula), Megamenu (organismo), MenuNiveles y MenuAcordeon (drawer de Menú),
+   Subcategorias (molécula, en columna o en fila).
+   ========================================================================= */
+:root{
+  --fila-img-grande-movil:96px;      /* PROPUESTO: foto de fila más grande en móvil (antes 72 px) */
+  --fila-img-grande:140px;           /* PROPUESTO: foto de fila más grande en escritorio (antes 96 px) */
+  --ancho-aside:240px;               /* PROPUESTO: columna de subcategorías del listado en escritorio */
+}
+/* Documento: variantes */
+.doc-h3{font-family:var(--fuente-display);font-weight:600;font-size:var(--titulo-md);line-height:1.15;margin:var(--esp-16) 0 var(--esp-2)}
+.prop-var{margin-top:var(--esp-10)}
+.prop-var-t{font-family:var(--fuente-display);font-weight:600;font-size:var(--titulo-sm);line-height:1.2;margin:0 0 var(--esp-2)}
+.prop-rec{display:inline-block;margin-left:var(--esp-2);padding:0 var(--esp-2);background:var(--color-accion);color:var(--color-sobre-accion);font-size:var(--texto-xs);font-weight:600;line-height:1.6;vertical-align:.15em}
+
+/* GrupoEnlaces: rótulo + lista de enlaces (megamenú, drawer de Menú y aside de subcategorías) */
+.grupo-t{font-size:var(--texto-2xs);font-weight:600;text-transform:uppercase;letter-spacing:var(--tracking-rotulo);line-height:1.35;margin:0 0 var(--esp-1)}
+.lista-enlaces{list-style:none;margin:0;padding:0}
+.lista-enlaces a{display:flex;align-items:center;min-height:32px;font-size:var(--texto-sm);font-weight:300;line-height:1.3;text-decoration:none}
+.lista-enlaces a:hover{text-decoration:underline}
+.lista-enlaces a[aria-current="page"]{font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.lista-enlaces--grande a{min-height:var(--tactil-min);font-size:var(--texto-md)}
+.grupo{break-inside:avoid;margin:0 0 var(--esp-6)}
+.enlace-todo{display:inline-flex;align-items:center;gap:var(--esp-2);min-height:var(--tactil-min);font-size:var(--texto-sm);font-weight:600}
+.enlace-todo .icono{width:16px;height:16px}
+
+/* Foto de categoría (megamenú y nivel del menú): foto de banco con velo, nombre y "Ver todas" en blanco */
+.cat-foto{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:144px;padding:var(--esp-4);color:var(--color-texto-sobre-oscuro);background:var(--color-hueco-foto)}
+.cat-foto > .foto{position:absolute;inset:0}
+.cat-foto-t{position:relative;z-index:1;margin:0;font-weight:600;font-size:var(--titulo-sm);line-height:1.1;text-transform:uppercase}
+.cat-foto .enlace-todo{position:relative;z-index:1;color:inherit}
+.cat-foto .foto-pie--sobre{top:var(--esp-2);right:var(--esp-2)}
+.cat-foto :focus-visible{outline-color:var(--color-foco-sobre-oscuro)}
+.cat-foto--hueco{color:var(--color-texto);background:var(--color-fondo-sutil)}
+.cat-foto--hueco .foto-desc{top:var(--esp-3);bottom:auto}
+.cat-foto--hueco :focus-visible{outline-color:var(--color-foco)}
+
+/* Megamenú (escritorio): botones de disclosure en la barra; panel a todo el ancho bajo la cabecera */
+.mega-nav{display:none}
+@container (min-width: 900px){
+  .cab--mega{position:relative}
+  .cab--mega > .nav{display:none}
+  .mega-nav{display:block}
+  .mega-nav > ul{list-style:none;margin:0;padding:0 var(--esp-8);display:flex;flex-wrap:wrap;gap:0 var(--esp-5)}
+  .mega-disp,.mega-enlace{display:inline-flex;align-items:center;gap:var(--esp-1);min-height:var(--tactil-min);padding:0;border:0;background:none;color:inherit;font-family:var(--fuente);font-size:var(--texto-sm);font-weight:500;text-transform:uppercase;letter-spacing:var(--tracking-menu);text-decoration:none;cursor:pointer}
+  .mega-disp .icono{width:12px;height:12px;transition:transform var(--dur-rapida) var(--curva-salida)}
+  .mega-disp[aria-expanded="true"] .icono{transform:rotate(180deg)}
+  .mega-disp:hover .mega-disp-t,.mega-disp[aria-expanded="true"] .mega-disp-t,.mega-disp.es-actual .mega-disp-t,.mega-enlace:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+  .mega-panel{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--color-fondo);color:var(--color-texto);border-top:var(--borde-linea) solid var(--color-separador);border-bottom:var(--borde-linea) solid var(--color-separador-fuerte);padding:var(--esp-8)}
+  .mega-panel[hidden]{display:none}
+  .mega-rejilla{display:grid;grid-template-columns:280px minmax(0,1fr);gap:var(--esp-8);align-items:start}
+  .mega-rejilla .cat-foto{min-height:280px}
+  .mega-grupos{columns:4;column-gap:var(--esp-8)}
+  .mega--sin-foto .mega-rejilla{grid-template-columns:minmax(0,1fr)}
+  .mega--sin-foto .mega-grupos{columns:5}
+  .mega-todo{margin:calc(-1 * var(--esp-3)) 0 var(--esp-3)}
+}
+
+/* Drawer de Menú (móvil): variante por niveles y variante en acordeón */
+.menu-lista :is(.menu-sig,.menu-acc){display:flex;align-items:center;justify-content:space-between;width:100%;min-height:56px;padding:var(--esp-2) var(--esp-1);border:0;border-bottom:var(--borde-linea) solid var(--color-separador-fuerte);background:none;color:inherit;font-family:var(--fuente);font-size:var(--titulo-sm);font-weight:500;text-transform:uppercase;letter-spacing:-.01em;line-height:1.1;text-align:left;cursor:pointer}
+.menu-lista :is(.menu-sig,.menu-acc) .icono{width:20px;height:20px;flex:none;transition:transform var(--dur-rapida) var(--curva-salida)}
+.menu-acc[aria-expanded="true"] .icono{transform:rotate(180deg)}
+.menu-lista .lista-enlaces a,.menu-lista .enlace-todo{min-height:var(--tactil-min);padding:0 var(--esp-1);border-bottom:0;font-size:var(--texto-md);font-weight:300;text-transform:none;letter-spacing:0;justify-content:flex-start}
+.menu-lista .enlace-todo{font-weight:600}
+.menu-lista .lista-enlaces a[aria-current="page"]{font-weight:600}
+.menu-acc-panel{padding:var(--esp-2) 0 var(--esp-4);border-bottom:var(--borde-linea) solid var(--color-separador-fuerte)}
+.menu-acc-panel[hidden]{display:none}
+.menu-acc-panel .enlace-todo{margin-bottom:var(--esp-2)}
+.menu-acc-panel .grupo,.menu-nivel .grupo{margin-bottom:var(--esp-4)}
+.menu-acc-panel .grupo-t,.menu-nivel .grupo-t{padding:0 var(--esp-1)}
+.menu-nivel[hidden],.menu-nivel1[hidden]{display:none}
+.menu-volver{display:inline-flex;align-items:center;gap:var(--esp-2);min-height:var(--tactil-min);padding:0 var(--esp-1);border:0;background:none;color:inherit;font-family:var(--fuente);font-size:var(--texto-sm);font-weight:500;text-transform:uppercase;letter-spacing:var(--tracking-menu);cursor:pointer}
+.menu-volver .icono{width:16px;height:16px}
+.menu-nivel-t{margin:var(--esp-2) 0 var(--esp-3);padding:0 var(--esp-1);font-size:var(--titulo-md);font-weight:600;line-height:1.1;text-transform:uppercase}
+.menu-nivel-t:focus{outline:none}
+.menu-nivel-t:focus-visible{outline:2px solid var(--color-foco);outline-offset:var(--foco-separacion)}
+.menu-nivel .cat-foto{margin-bottom:var(--esp-4)}
+.menu-nivel .lista-enlaces a{min-height:var(--tactil-min);padding:0 var(--esp-1);font-size:var(--texto-md)}
+.menu-nivel .cat-foto-t{display:none} /* el título del nivel ya nombra la categoría (menos ruido) */
+.mega-enlace{line-height:1}
+
+/* Subcategorías del listado: en columna (aside, escritorio) o en fila desplazable (bajo el H1) */
+a.chip{text-decoration:none}
+.subcat--fila .chip{font-size:var(--texto-xs);font-weight:400} /* escala de importancia (§18.8): por debajo de Filtrar y Ordenar */
+.subcat--fila .chip[aria-current="page"]{font-weight:600}
+.subcat--fila{padding:0 var(--esp-4)}
+.subcat--fila .chips{padding-top:0}
+.subcat--col{display:none}
+.listado-cols{display:block}
+.listado-cols > .bloque{padding-top:0}
+.filtros-aside{display:none}
+.drawer .subcat-drawer{margin:0 0 var(--esp-6);padding-bottom:var(--esp-4);border-bottom:var(--borde-linea) solid var(--color-separador)}
+.drawer .subcat-drawer .lista-enlaces a{min-height:var(--tactil-min);font-size:var(--texto-md)}
+.subcat-drawer .enlace-todo{margin-bottom:var(--esp-2)}
+@container (min-width: 900px){
+  .subcat--fila{padding:0 var(--esp-8)}
+  .listado-cols{display:grid;grid-template-columns:var(--ancho-aside) minmax(0,1fr);gap:var(--esp-12);padding:var(--esp-4) var(--esp-8) 0}
+  .listado-cols > .bloque{padding:0}
+  .subcat--col{display:block;border-top:var(--borde-linea) solid var(--color-separador-fuerte);padding-top:var(--esp-3)}
+  .subcat-h{margin:0 0 var(--esp-1);font-size:var(--texto-sm);font-weight:600;text-transform:uppercase;letter-spacing:var(--tracking-menu)}
+  .subcat--col .enlace-todo{margin-bottom:var(--esp-3)}
+  /* Variante B: subcategorías arriba y filtros siempre a la vista debajo (sin drawer en escritorio) */
+  .vista-aside-b .filtros-aside{display:block;border-top:var(--borde-linea) solid var(--color-separador-fuerte);padding-top:var(--esp-3)}
+  .vista-aside-b .filtros-aside .filtro{margin:0 0 var(--esp-4)}
+  .vista-aside-b [data-abre="filtros"]{display:none}
+  .vista-aside-b .subcat--fila{display:none}
+  /* Variantes A y B: el aside sustituye a la fila en escritorio; variante C: sin aside, solo la fila */
+  .vista-aside-a .subcat--fila{display:none}
+  .vista-aside-c .listado-cols{grid-template-columns:minmax(0,1fr)}
+  .vista-aside-c .listado-lado{display:none}
+  .vista-aside-b .subcat--col .grupo:nth-of-type(n+4){display:none}
+}
+/* En móvil, la variante B lleva las subcategorías dentro de Filtrar, no bajo el H1 */
+.vista-aside-b .subcat--fila{display:none}
+.drawer .subcat-drawer{display:none}
+.vista-aside-b ~ .capas .subcat-drawer{display:block}
+
+/* Filas más grandes y separadas; dos columnas en escritorio */
+.vista-filas-grandes .fila{grid-template-columns:var(--fila-img-grande-movil) minmax(0,1fr) var(--tactil-min);gap:var(--esp-4);padding:var(--esp-5) 0}
+.vista-filas-grandes .fila-img{width:var(--fila-img-grande-movil);height:var(--fila-img-grande-movil)}
+@container (min-width: 900px){
+  .vista-filas-grandes .fila{grid-template-columns:var(--fila-img-grande) minmax(0,1fr) var(--tactil-min);gap:var(--esp-5);padding:var(--esp-6) 0}
+  .vista-filas-grandes .fila-img{width:var(--fila-img-grande);height:var(--fila-img-grande)}
+  .vista-filas-2 .filas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--esp-8)}
+  .vista-filas-2 .fila-pie{display:block}
+}
+
+/* Buscador de la portada a la derecha */
+@container (min-width: 900px){
+  .vista-bus-cab .cab-fila .buscador-escritorio{margin-left:auto}
+  .vista-bus-cab .cab-acciones{margin-left:0}
+}
+.buscador--heroe{display:none}
+.vista-bus-heroe .cab .buscador{display:none}
+.vista-bus-heroe .buscador--heroe{display:flex;position:relative;z-index:1;margin:0 var(--esp-4) var(--esp-8);border-color:var(--color-texto-sobre-oscuro);background:transparent;color:var(--color-texto-sobre-oscuro)}
+.vista-bus-heroe .buscador--heroe input{color:var(--color-texto-sobre-oscuro)}
+.vista-bus-heroe .buscador--heroe input::placeholder{color:var(--color-texto-sobre-oscuro);opacity:.85}
+.vista-bus-heroe .buscador--heroe:focus-within{border-color:var(--color-foco-sobre-oscuro);box-shadow:0 0 0 calc(var(--foco-ancho) - var(--borde-control)) var(--color-foco-sobre-oscuro);background:transparent}
+.vista-bus-heroe .heroe--foto{flex-direction:column;align-items:stretch;justify-content:flex-end}
+.vista-bus-heroe .heroe--foto .heroe-texto{padding-bottom:var(--esp-4)}
+@container (min-width: 900px){
+  .vista-bus-heroe .heroe--foto{flex-direction:row;align-items:flex-end}
+  .vista-bus-heroe .heroe--foto .heroe-texto{flex:1;padding-bottom:var(--esp-12)}
+  .vista-bus-heroe .buscador--heroe{flex:none;width:400px;min-height:56px;margin:0 var(--esp-8) var(--esp-12) auto}
+}
 </style>
 </head>
 <body>
@@ -1385,7 +1533,7 @@ body{font-weight:300}
       <span class="doc-nota" id="marca-actual" aria-live="polite"></span>
     </div>
     <nav class="doc-indice" aria-label="Pantallas del boceto"><ol>
-      <li><a href="#p1">1. Portada</a></li><li><a href="#p2">2. Listado con filtros</a></li><li><a href="#p3">3. Ficha de producto</a></li><li><a href="#p4">4. Regalos con ruleta</a></li><li><a href="#p5">5. Asistente</a></li><li><a href="#p6">6. Guía</a></li><li><a href="#p7">7. Comparador</a></li><li><a href="#pendiente">Pendiente</a></li>
+      <li><a href="#p1">1. Portada</a></li><li><a href="#p2">2. Listado con filtros</a></li><li><a href="#p3">3. Ficha de producto</a></li><li><a href="#p4">4. Regalos con ruleta</a></li><li><a href="#p5">5. Asistente</a></li><li><a href="#p6">6. Guía</a></li><li><a href="#p7">7. Comparador</a></li><li><a href="#p8">8. Navegación (propuestas)</a></li><li><a href="#pendiente">Pendiente</a></li>
     </ol></nav>
   </header>
 
@@ -1457,6 +1605,83 @@ body{font-weight:300}
     </div>
     <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Comparador/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="comparador" role="region" aria-label="Comparador en móvil"></div></div></div>
     <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Comparador/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="comparador" role="region" aria-label="Comparador en escritorio"></div></div>
+  </section>
+
+  <section class="p-sec" id="p8" aria-labelledby="p8-t">
+    <h2 class="doc-h2" id="p8-t">8. Navegación y listado: propuestas para elegir (12-12-2026)</h2>
+    <p class="doc-sub">Respuesta a tu revisión de la web en local (PENDIENTES §18). Cada propuesta tiene 2 o 3 variantes, en móvil (375 px) y en escritorio (1280 px); la recomendada lleva la marca «Recomendada». Las subcategorías son las páginas del plan SEO (03): las de prioridad 2 (Hombre, marcas, Ofertas) solo salen cuando su página esté publicada. Los productos son los de ejemplo del boceto. Todo es interactivo: abre y cierra los paneles con el ratón o con el teclado (Tab, Intro, Escape).</p>
+
+    <h3 class="doc-h3" id="p8a">a) Megamenú de la cabecera</h3>
+    <p class="doc-sub">"Veo complicada la navegación tal cual está". En escritorio, cada categoría de la barra abre un panel con sus subcategorías agrupadas por tipo (para quién, por campo, por cierre, por marca, por precio y guías). En móvil, lo mismo dentro del drawer de Menú. Para el teclado y el lector de pantalla es un menú de navegación con botones que despliegan (patrón "disclosure"): el lector anuncia "Botas, botón, contraído"; Intro o Espacio lo abre; Tab recorre los enlaces; Escape lo cierra y devuelve el foco al botón; al salir del panel con Tab se cierra solo. No es un menú de aplicación (sin flechas obligatorias ni role="menu"). En la web, los enlaces de los paneles van en el HTML del servidor para que Google los rastree. Aquí está abierto el de Botas.</p>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante A: con foto de la categoría<span class="prop-rec">Recomendada</span></p>
+      <p class="doc-sub">Escritorio: foto de la categoría a la izquierda con "Ver todas las botas" y, a la derecha, los grupos en 4 columnas. Móvil: por niveles; "Botas" abre una segunda pantalla del menú con la misma foto y los grupos, y "Menú" vuelve atrás. Por qué: la foto ayuda a reconocer la categoría de un vistazo (como Nike o Decathlon) y en móvil cada nivel cabe sin desplazar mucho.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Navegacion/Megamenu-A/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="nav-mega" data-mega="A" data-demo="menu" role="region" aria-label="Megamenú A en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Navegacion/Megamenu-A/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="nav-mega" data-mega="A" data-demo="mega" role="region" aria-label="Megamenú A en escritorio"></div></div>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante B: solo enlaces, sin foto</p>
+      <p class="doc-sub">Escritorio: "Todas las botas de fútbol" arriba y los grupos en 5 columnas, sin imagen (más compacto, menos ruido). Móvil: en acordeón; "Botas" se despliega en el sitio, debajo, y el resto de categorías sigue a la vista.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Navegacion/Megamenu-B/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="nav-mega" data-mega="B" data-demo="menu" role="region" aria-label="Megamenú B en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Navegacion/Megamenu-B/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="nav-mega" data-mega="B" data-demo="mega" role="region" aria-label="Megamenú B en escritorio"></div></div>
+    </div>
+
+    <h3 class="doc-h3" id="p8b">b) Subcategorías en los listados</h3>
+    <p class="doc-sub">"¿Cómo vas a botas de mujer o de niño desde ahí si no hay navegación?". Ejemplo en "Botas de fútbol para niños y niñas": las subcategorías son enlaces a otras páginas (con su propia dirección); los filtros siguen siendo de la página y se abren por la izquierda.</p>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante A: columna a la izquierda en escritorio, fila de enlaces bajo el título en móvil<span class="prop-rec">Recomendada</span></p>
+      <p class="doc-sub">Escritorio: columna de 240 px con "Todas las botas de fútbol" y los grupos; "Filtrar" sigue encima de la lista y su panel entra por la izquierda, por encima de la columna. Móvil: una fila de enlaces que se desliza, justo bajo el título, sin tapar los productos. Por qué: separa "ir a otra página" de "filtrar esta", se ve sin abrir nada y da a Google enlaces entre hermanas.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Listado/Subcategorias-A/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="nav-listado" data-vista="vista-aside-a" role="region" aria-label="Subcategorías A en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Listado/Subcategorias-A/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="nav-listado" data-vista="vista-aside-a" role="region" aria-label="Subcategorías A en escritorio"></div></div>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante B: columna con subcategorías y filtros siempre a la vista; en móvil, dentro de Filtrar</p>
+      <p class="doc-sub">Escritorio: la columna lleva las subcategorías arriba y los filtros abiertos debajo (sin panel de Filtrar). Móvil: las subcategorías van arriba del panel de Filtrar (aquí abierto). Inconveniente: en móvil hay que abrir Filtrar para descubrirlas.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Listado/Subcategorias-B/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="nav-listado" data-vista="vista-aside-b" data-demo="filtros" role="region" aria-label="Subcategorías B en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Listado/Subcategorias-B/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="nav-listado" data-vista="vista-aside-b" role="region" aria-label="Subcategorías B en escritorio"></div></div>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante C: fila de enlaces bajo el título también en escritorio</p>
+      <p class="doc-sub">Sin columna: la misma fila de enlaces que en móvil, a todo el ancho. Lo más sencillo, pero en escritorio solo caben las subcategorías principales (sin marcas ni guías).</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Listado/Subcategorias-C/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="nav-listado" data-vista="vista-aside-c" role="region" aria-label="Subcategorías C en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Listado/Subcategorias-C/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="nav-listado" data-vista="vista-aside-c" role="region" aria-label="Subcategorías C en escritorio"></div></div>
+    </div>
+
+    <h3 class="doc-h3" id="p8c">c) Dos columnas de productos en escritorio</h3>
+    <p class="doc-sub">"Veo mucho espacio a la derecha, ¿cabrían dos columnas en desktop?". Las tres con la columna de subcategorías de (b) A. En móvil siempre es una columna; B y C llevan la foto más grande (96 px en vez de 72) y más aire entre filas.</p>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante A: una columna, como ahora</p>
+      <p class="doc-sub">Foto de 96 px y filas como hoy. A la derecha de cada fila sigue quedando hueco.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Listado/Columnas-A/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="nav-listado" data-vista="vista-aside-a" role="region" aria-label="Una columna, como ahora, en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Listado/Columnas-A/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="nav-listado" data-vista="vista-aside-a" role="region" aria-label="Una columna, como ahora, en escritorio"></div></div>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante B: una columna, fotos más grandes y filas más separadas</p>
+      <p class="doc-sub">Foto de 140 px y 24 px de aire arriba y abajo de cada fila. Se lee mejor, pero caben menos productos por pantalla y el hueco a la derecha sigue.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Listado/Columnas-B/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="nav-listado" data-vista="vista-aside-a vista-filas-grandes" role="region" aria-label="Una columna con fotos grandes en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Listado/Columnas-B/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="nav-listado" data-vista="vista-aside-a vista-filas-grandes" role="region" aria-label="Una columna con fotos grandes en escritorio"></div></div>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante C: dos columnas de filas, fotos más grandes y filas más separadas<span class="prop-rec">Recomendada</span></p>
+      <p class="doc-sub">Dos filas por línea (foto de 140 px), con la columna de subcategorías a la izquierda. Por qué: aprovecha el ancho, se ven el doble de productos sin desplazar y cada fila sigue siendo una fila (foto, nombre, motivo, precio y Guardar), así que no cambia nada en móvil.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Listado/Columnas-C/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="nav-listado" data-vista="vista-aside-a vista-filas-grandes vista-filas-2" role="region" aria-label="Dos columnas: vista en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Listado/Columnas-C/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="nav-listado" data-vista="vista-aside-a vista-filas-grandes vista-filas-2" role="region" aria-label="Dos columnas en escritorio"></div></div>
+    </div>
+
+    <h3 class="doc-h3" id="p8d">d) Buscador de la portada a la derecha</h3>
+    <p class="doc-sub">"La home: el buscador a la derecha". Hoy va pegado al logo, a la izquierda.</p>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante A: en la cabecera, a la derecha<span class="prop-rec">Recomendada</span></p>
+      <p class="doc-sub">Escritorio: logo a la izquierda y buscador al otro extremo de la misma fila, en blanco sobre la foto; igual en las páginas interiores, así está siempre en el mismo sitio. Móvil: sin cambios (el campo a todo el ancho bajo el logo).</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Portada/Buscador-A/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="nav-portada" data-vista="vista-bus-cab" role="region" aria-label="Buscador A en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Portada/Buscador-A/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="nav-portada" data-vista="vista-bus-cab" role="region" aria-label="Buscador A en escritorio"></div></div>
+    </div>
+    <div class="prop-var">
+      <p class="prop-var-t">Variante B: en la foto de portada, a la derecha del título</p>
+      <p class="doc-sub">Escritorio: campo grande (56 px de alto) en la columna derecha de la foto, a la altura del texto; la cabecera queda solo con logo y menú. Móvil: el campo pasa a la foto, bajo el texto. Inconveniente: en las páginas interiores el buscador estaría en otro sitio.</p>
+      <div class="lienzos"><div class="lienzo-movil"><p class="marco-etq">Móvil · 375 × 667 px · Portada/Buscador-B/Movil</p><div class="dispositivo dispositivo--movil" data-pantalla="nav-portada" data-vista="vista-bus-heroe" role="region" aria-label="Buscador B en móvil"></div></div></div>
+      <div class="scroll-x"><p class="marco-etq">Escritorio · 1280 px · Portada/Buscador-B/Escritorio</p><div class="dispositivo dispositivo--escritorio" data-pantalla="nav-portada" data-vista="vista-bus-heroe" role="region" aria-label="Buscador B en escritorio"></div></div>
+    </div>
   </section>
 
   <section class="p-sec" id="pendiente" aria-labelledby="pend-t">
@@ -2241,6 +2466,99 @@ body{font-weight:300}
   <div class="capas"></div>
 </template>
 
+<!-- =====================================================================
+     8. NAVEGACIÓN Y LISTADO: PROPUESTAS (12-12-2026). Los paneles, el menú y las subcategorías
+     se generan desde MEGA y BOTAS_G (script, sección 8) con las páginas del plan SEO (03).
+     ===================================================================== -->
+<template id="tpl-nav-mega">
+  <div class="pantalla marco">
+    <div data-incluir="cabecera" data-actual="Botas"></div>
+    <main>
+      <div class="cabeza cabeza--compacta">
+        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li class="anterior"><a href="#pendiente">Botas de fútbol</a></li><li><a href="#p2" aria-current="page">Para niños y niñas</a></li></ol></nav>
+        <h1 class="titulo-pag">Botas de fútbol para niños y niñas</h1>
+      </div>
+      <section class="bloque u-pt0" aria-labelledby="nm-t">
+        <h2 class="sr" id="nm-t">Todas las botas para niños y niñas</h2>
+        <ul class="filas" data-gen="filas:ninos"></ul>
+      </section>
+    </main>
+    <div data-incluir="pie"></div>
+  </div>
+  <div class="capas"></div>
+</template>
+
+<template id="tpl-nav-listado">
+  <div class="pantalla marco">
+    <div data-incluir="cabecera" data-actual="Botas"></div>
+    <main>
+      <div class="cabeza cabeza--compacta">
+        <nav class="migas" aria-label="Migas de pan"><ol><li><a href="#p1">Inicio</a></li><li class="anterior"><a href="#pendiente">Botas de fútbol</a></li><li><a href="#p2" aria-current="page">Para niños y niñas</a></li></ol></nav>
+        <h1 class="titulo-pag">Botas de fútbol para niños y niñas</h1>
+      </div>
+      <div data-gen="nav:subcat-fila"></div>
+      <div class="listado-cols">
+        <div class="listado-lado"><div data-gen="nav:subcat-col"></div><div data-gen="nav:filtros-aside"></div></div>
+        <section class="bloque" aria-labelledby="nl-t">
+          <h2 class="sr" id="nl-t">Todas las botas para niños y niñas</h2>
+          <div class="herramientas">
+            <div class="segmentado segmentado--ancho" role="group" aria-label="Filtrar, ordenar y comparar">
+              <button class="btn btn--primario btn--compacto" type="button" data-abre="filtros" aria-haspopup="dialog"><span class="btn-t">Filtrar</span></button>
+              <button class="btn btn--secundario btn--filtro btn--compacto" type="button"><span class="btn-t">Ordenar</span></button>
+              <button class="btn btn--secundario btn--filtro btn--compacto" type="button" aria-pressed="false"><span class="btn-t">Comparar</span></button>
+            </div>
+          </div>
+          <p class="contador nota u-m0"><span class="ejemplo">Ejemplo</span> 24 botas · nuestro orden</p>
+          <ul class="filas" data-gen="filas:nav6"></ul>
+        </section>
+      </div>
+    </main>
+    <div data-incluir="pie"></div>
+  </div>
+  <div class="capas">
+    <div class="drawer drawer--izq" role="dialog" aria-modal="true" aria-labelledby="nf-t" data-capa="filtros" hidden>
+      <div class="drawer-cab"><h2 class="drawer-t" id="nf-t" tabindex="-1" data-foco-inicial>Filtrar</h2><button class="boton-icono boton-cerrar" type="button" aria-label="Cerrar" data-cierra><svg class="icono" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></div>
+      <div class="drawer-cuerpo">
+        <div data-gen="nav:subcat-drawer"></div>
+        <form onsubmit="return false">
+          <fieldset class="filtro"><legend>Cierre</legend><ul class="casillas">
+            <li><label class="casilla"><input type="checkbox"> Con cordones <span class="casilla-n">(14)</span></label></li>
+            <li><label class="casilla"><input type="checkbox"> Velcro <span class="casilla-n">(6)</span></label></li>
+          </ul></fieldset>
+          <fieldset class="filtro"><legend>Precio máximo</legend><ul class="casillas">
+            <li><label class="casilla"><input type="radio" name="precio" checked> Sin límite</label></li>
+            <li><label class="casilla"><input type="radio" name="precio"> Hasta 30 € <span class="casilla-n">(5)</span></label></li>
+            <li><label class="casilla"><input type="radio" name="precio"> Hasta 50 € <span class="casilla-n">(9)</span></label></li>
+          </ul></fieldset>
+        </form>
+      </div>
+      <div class="drawer-pie"><button class="enlace-accion" type="button">Quitar todos</button><button class="btn btn--primario" type="button" data-cierra><span class="btn-t">Ver 24 botas</span><svg class="btn-ico" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><use href="#i-flecha"/></svg></button></div>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-nav-portada">
+  <div class="pantalla marco pantalla--cab-foto">
+    <div data-incluir="cabecera" data-buscador="si"></div>
+    <main>
+      <div class="heroe heroe--foto">
+        <div class="foto foto--velo" aria-hidden="true"><img class="foto-101" src="fotos/unsplash-101.jpg" alt="" loading="lazy" decoding="async"></div>
+        <div class="heroe-texto">
+          <hgroup>
+            <h1 class="h1-seo antetitulo">Botas, balones y regalos de fútbol, elegidos con criterio</h1>
+            <p class="display u-mt3">Fútbol sin rodeos.</p>
+          </hgroup>
+          <p class="u-mt3">Te decimos qué mirar y comparamos precios de varias tiendas, con la fecha en que los comprobamos.</p>
+        </div>
+        <form class="buscador buscador--heroe" role="search" onsubmit="return false"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><use href="#i24-buscar"/></svg><label class="sr" for="bus-h">Buscar en <span data-marca>Cortita y al pie</span></label><input id="bus-h" type="search" placeholder="Busca botas, balones…"></form>
+        <p class="foto-pie foto-pie--sobre">Foto: <a href="https://unsplash.com/@myprofittutor" target="_blank" rel="noopener">My Profit Tutor</a> / <a href="https://unsplash.com/photos/girl-in-blue-and-white-nike-soccer-jersey-shirt-rOYAYXHgEh4" target="_blank" rel="noopener">Unsplash</a></p>
+      </div>
+    </main>
+    <div data-incluir="pie"></div>
+  </div>
+  <div class="capas"></div>
+</template>
+
 <script>
 /* =========================================================================
    Boceto de pantallas (paso 8). Todo es demostración: en la web real los listados
@@ -2433,6 +2751,77 @@ function initComparador(d){
   });
 }
 
+/* ---------- 8. Navegación y listado: propuestas (12-12-2026) ----------
+   Páginas del plan SEO (03, secciones 3.2 a 3.9). Las de prioridad 2 (Hombre, marcas, Ofertas…) solo se
+   enlazan cuando su página esté publicada; aquí se ven todas para juzgar el tamaño de los paneles.
+   [texto, destino (por defecto #pendiente), 1 = página actual] */
+const FOTO_CAT={
+  103:{autor:'Alfonso Scarpa',perfil:'https://unsplash.com/@lucidistortephoto',foto:'https://unsplash.com/photos/a-person-kicking-a-soccer-ball-on-a-field-wcNU1-OY-BA'},
+  120:{autor:'Lars Bo Nielsen',perfil:'https://unsplash.com/@lbnielsen',foto:'https://unsplash.com/photos/group-of-people-playing-soccer-on-green-grass-field-during-daytime-zXn5qinCDKg'}
+};
+const BOTAS_G=[
+  ['Para quién',[['Niños y niñas','#p2',1],['Mujer'],['Hombre']]],
+  ['Por campo',[['Césped natural (FG)'],['Césped artificial'],['Multitacos']]],
+  ['Por cierre',[['Sin cordones']]],
+  ['Por marca',[['Nike'],['adidas'],['Puma'],['New Balance'],['Under Armour'],['Joma']]],
+  ['Por precio',[['Ofertas de botas'],['Botas baratas'],['Por menos de 30 €'],['Por menos de 50 €'],['Por menos de 100 €']]],
+  ['Guías',[['Las mejores botas'],['Botas de jugadores'],['Tipos de tacos'],['Talla de botas']]]
+];
+const MEGA=[
+  {k:'regalos',n:'Regalos',t:'Regalos de fútbol',todo:'Ver todos los regalos',h:'#p4',foto:120,g:[
+    ['Por edad',[['De 5 a 7 años','#p4'],['De 8 a 10 años','#p4'],['De 11 y 12 años','#p4'],['Adolescentes','#p4']]],
+    ['Para quién',[['Niñas futboleras','#p4'],['Entrenadores','#p4'],['Árbitros','#p4']]],
+    ['Por precio',[['Regalos baratos']]],
+    ['De temporada',[['Calendarios de adviento']]]]},
+  {k:'botas',n:'Botas',t:'Botas de fútbol',todo:'Ver todas las botas',foto:103,g:BOTAS_G},
+  {k:'sala',n:'Fútbol sala',t:'Zapatillas de fútbol sala',todo:'Ver todas las zapatillas',f:'pista',g:[
+    ['Para quién',[['Niños y niñas'],['Mujer'],['Hombre']]],['Por precio',[['Zapatillas baratas']]]]},
+  {k:'balones',n:'Balones',t:'Balones de fútbol',todo:'Ver todos los balones',f:'balon',g:[
+    ['Por talla',[['Talla 3'],['Talla 4'],['Talla 5']]],['Por uso',[['Fútbol sala'],['Personalizados']]],
+    ['Balones oficiales',[['Balón del Mundial 2026'],['Balón de la Champions'],['Balón de LaLiga']]],
+    ['Por precio',[['Balones baratos']]],['Guías',[['Talla de balón','#p6']]]]},
+  {k:'guantes',n:'Guantes de portero',t:'Guantes de portero',todo:'Ver todos los guantes',f:'guante',g:[
+    ['Para quién',[['Niños y niñas']]],['Por precio',[['Guantes baratos']]]]},
+  {k:'espinilleras',n:'Espinilleras',t:'Espinilleras',todo:'Ver todas las espinilleras',f:'espinillera',g:[
+    ['Por tipo',[['Pequeñas'],['Personalizadas']]],['Para quién',[['Niños y niñas']]]]},
+  {k:'camisetas',n:'Camisetas',t:'Camisetas de fútbol',todo:'Ver todas las camisetas',f:'camiseta',g:[
+    ['Para quién',[['Mujer']]],['Selecciones',[['Selección española']]],['Ropa de fútbol',[['Calcetines antideslizantes'],['Medias']]]]},
+  {k:'entrenador',n:'Entrenador y árbitro',t:'Entrenador y árbitro',f:'cono',g:[
+    ['Entrenamiento',[['Material de entrenamiento'],['Pizarras tácticas'],['Conos'],['Petos'],['Escaleras de agilidad']]],
+    ['Porterías',[['Mini porterías']]],['Árbitro',[['Material de árbitro']]]]},
+  {k:'guias',n:'Guías',h:'#p6'}
+];
+LISTAS.nav6=['a','b','c','d','e','vb'];
+const enl=([t,h,act])=>`<li><a href="${h||'#pendiente'}"${act?' aria-current="page"':''}>${t}</a></li>`;
+const grupoEnl=(id,[t,items],grande)=>`<div class="grupo"><p class="grupo-t" id="${id}">${t}</p><ul class="lista-enlaces${grande?' lista-enlaces--grande':''}" aria-labelledby="${id}">${items.map(enl).join('')}</ul></div>`;
+const enlaceTodo=m=>m.todo?`<a class="enlace-todo" href="${m.h||'#pendiente'}">${m.todo}${ico('flecha')}</a>`:'';
+function catFoto(m){
+  const c=FOTO_CAT[m.foto];
+  const f=c?`<div class="foto foto--velo" aria-hidden="true"><img class="foto-${m.foto}" src="fotos/unsplash-${m.foto}.jpg" alt="" loading="lazy" decoding="async"></div>`:huecoFoto(m.f,'');
+  const pie=c?`<p class="foto-pie foto-pie--sobre">Foto: <a href="${c.perfil}" target="_blank" rel="noopener">${c.autor}</a> / <a href="${c.foto}" target="_blank" rel="noopener">Unsplash</a></p>`:'';
+  return `<div class="cat-foto${c?'':' cat-foto--hueco'}">${f}<p class="cat-foto-t">${m.t}</p>${enlaceTodo(m)}${pie}</div>`;
+}
+function navMega(v,actual){
+  const panel=m=>{const gr=`<div class="mega-grupos">${m.g.map((g,i)=>grupoEnl(`mg-${m.k}-${i}`,g)).join('')}</div>`;
+    return v==='A'?`<div class="mega-rejilla">${catFoto(m)}${gr}</div>`:`${m.todo?`<p class="mega-todo">${enlaceTodo(m)}</p>`:''}<div class="mega-rejilla">${gr}</div>`;};
+  return `<nav class="mega-nav${v==='B'?' mega--sin-foto':''}" aria-label="Principal"><ul>${MEGA.map(m=>m.g
+    ?`<li><button class="mega-disp${m.n===actual?' es-actual':''}" type="button" aria-expanded="false" aria-controls="mega-${m.k}"><span class="mega-disp-t">${m.n}</span>${ico('abajo')}</button><div class="mega-panel" id="mega-${m.k}" hidden>${panel(m)}</div></li>`
+    :`<li><a class="mega-enlace" href="${m.h}">${m.n}</a></li>`).join('')}</ul></nav>`;
+}
+function menuMega(v){
+  const simple=m=>`<li><a href="${m.h}">${m.n} ${ico('flecha')}</a></li>`;
+  if(v==='A') return `<ul class="menu-lista menu-nivel1">${MEGA.map(m=>m.g?`<li><button class="menu-sig" type="button" aria-controls="mn-${m.k}" data-nivel-abre>${m.n}${ico('der')}</button></li>`:simple(m)).join('')}</ul>`
+    +MEGA.filter(m=>m.g).map(m=>`<div class="menu-nivel" id="mn-${m.k}" hidden><button class="menu-volver" type="button" data-nivel-vuelve>${ico('izq')}Menú</button><h3 class="menu-nivel-t" tabindex="-1">${m.n}</h3>${catFoto(m)}${m.g.map((g,i)=>grupoEnl(`mm-${m.k}-${i}`,g,true)).join('')}</div>`).join('');
+  return `<ul class="menu-lista">${MEGA.map(m=>m.g?`<li><button class="menu-acc" type="button" aria-expanded="false" aria-controls="ma-${m.k}" data-acordeon>${m.n}${ico('abajo')}</button><div class="menu-acc-panel" id="ma-${m.k}" hidden>${enlaceTodo(m)}${m.g.map((g,i)=>grupoEnl(`mm-${m.k}-${i}`,g,true)).join('')}</div></li>`:simple(m)).join('')}</ul>`;
+}
+const NAV_GEN={
+  'subcat-fila':()=>`<nav class="subcat subcat--fila" aria-label="Más botas de fútbol"><ul class="chips chips--fila"><li><a class="chip chip--secundario" href="#pendiente">Todas las botas</a></li>${BOTAS_G.slice(0,3).flatMap(g=>g[1]).map(([t,h,act])=>`<li><a class="chip${act?'':' chip--secundario'}" href="${h||'#pendiente'}"${act?' aria-current="page"':''}>${t}</a></li>`).join('')}</ul></nav>`,
+  'subcat-col':()=>`<nav class="subcat subcat--col" aria-labelledby="sc-t"><h2 class="subcat-h" id="sc-t">Botas de fútbol</h2><a class="enlace-todo" href="#pendiente">Todas las botas de fútbol${ico('flecha')}</a>${BOTAS_G.map((g,i)=>grupoEnl('sc-'+i,g)).join('')}</nav>`,
+  'subcat-drawer':()=>`<nav class="subcat-drawer" aria-labelledby="sd-t"><h3 class="grupo-t" id="sd-t">Más botas de fútbol</h3><a class="enlace-todo" href="#pendiente">Todas las botas de fútbol${ico('flecha')}</a>${BOTAS_G.slice(0,3).map((g,i)=>grupoEnl('sd-'+i,g,true)).join('')}</nav>`,
+  'filtros-aside':()=>`<form class="filtros-aside" onsubmit="return false" aria-labelledby="fa-t"><h2 class="subcat-h" id="fa-t">Filtrar</h2>
+    <fieldset class="filtro"><legend>Cierre</legend><ul class="casillas"><li><label class="casilla"><input type="checkbox"> Con cordones <span class="casilla-n">(14)</span></label></li><li><label class="casilla"><input type="checkbox"> Velcro <span class="casilla-n">(6)</span></label></li></ul></fieldset>
+    <fieldset class="filtro"><legend>Precio máximo</legend><ul class="casillas"><li><label class="casilla"><input type="radio" name="precio-lado" checked> Sin límite</label></li><li><label class="casilla"><input type="radio" name="precio-lado"> Hasta 30 € <span class="casilla-n">(5)</span></label></li><li><label class="casilla"><input type="radio" name="precio-lado"> Hasta 50 € <span class="casilla-n">(9)</span></label></li></ul></fieldset></form>`
+};
 /* ---------- Construcción de los marcos ---------- */
 function unicos(root,suf){
   const ids=new Set();
@@ -2453,8 +2842,15 @@ document.querySelectorAll('.dispositivo[data-pantalla]').forEach((d,n)=>{
     ph.replaceWith(inc);
   });
   frag.querySelector('.capas').appendChild(document.getElementById('inc-capas').content.cloneNode(true));
+  if(d.dataset.vista) frag.querySelector('.pantalla').classList.add(...d.dataset.vista.split(' '));
+  if(d.dataset.mega){ /* 8 a): megamenú en la barra y menú por niveles (A) o en acordeón (B) */
+    const cab=frag.querySelector('.cab'),nav=cab.querySelector('.nav');cab.classList.add('cab--mega');
+    nav.insertAdjacentHTML('afterend',navMega(d.dataset.mega,'Botas'));nav.remove();
+    frag.querySelector('[data-capa="menu"] .drawer-cuerpo').innerHTML=`<nav aria-label="Principal (menú)">${menuMega(d.dataset.mega)}</nav>`;
+  }
   frag.querySelectorAll('[data-gen]').forEach(ph=>{
     const [tipo,clave]=ph.dataset.gen.split(':');
+    if(tipo==='nav'){const t=document.createElement('template');t.innerHTML=NAV_GEN[clave]();ph.replaceWith(t.content);return;}
     if(tipo==='carr'){const t=document.createElement('template');t.innerHTML=carr(clave,CARR[clave]);ph.replaceWith(t.content);}
     else if(tipo==='cmp') ph.innerHTML=tablaComparar(clave,'cmp-'+clave);
     else ph.innerHTML=LISTAS[clave].map((k,i)=>fila(k,i,{comparar:clave==='ninos'||clave==='pocos',precio:clave==='previa'?'previa':null})).join('');
@@ -2899,6 +3295,53 @@ document.addEventListener('click',e=>{
   t.textContent=`Enlace de ejemplo: en la web abriría ${DESTINO[id]||'otra página'}.`;t.hidden=false;
   clearTimeout(t._t);t._t=setTimeout(()=>{t.hidden=true;t.textContent='';},2500);
 },true);
+
+/* Interacción del megamenú (disclosure): Intro/Espacio abre y cierra; Escape cierra y devuelve el foco;
+   salir del panel con Tab o pulsar fuera lo cierra. Menú móvil: niveles (foco al título del nivel; "Menú"
+   vuelve y devuelve el foco) o acordeón (aria-expanded). */
+const controlado=b=>b.closest('.dispositivo').querySelector('#'+CSS.escape(b.getAttribute('aria-controls')));
+function megaCerrar(b,foco){b.setAttribute('aria-expanded','false');controlado(b).hidden=true;if(foco) b.focus({preventScroll:true});}
+function megaAbrir(b){b.closest('.mega-nav').querySelectorAll('.mega-disp[aria-expanded="true"]').forEach(x=>{if(x!==b) megaCerrar(x);});b.setAttribute('aria-expanded','true');controlado(b).hidden=false;}
+function nivelAbrir(s,foco){const c=s.closest('.drawer-cuerpo'),n=controlado(s);c.querySelector('.menu-nivel1').hidden=true;n.hidden=false;n._de=s;c.scrollTop=0;if(foco) n.querySelector('.menu-nivel-t').focus({preventScroll:true});}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.mega-disp');
+  if(b){b.getAttribute('aria-expanded')==='true'?megaCerrar(b):megaAbrir(b);return;}
+  const d=e.target.closest&&e.target.closest('.dispositivo');
+  if(d&&!e.target.closest('.mega-panel')) d.querySelectorAll('.mega-disp[aria-expanded="true"]').forEach(x=>megaCerrar(x));
+  const s=e.target.closest('[data-nivel-abre]');
+  if(s){nivelAbrir(s,true);return;}
+  const vb=e.target.closest('[data-nivel-vuelve]');
+  if(vb){const n=vb.closest('.menu-nivel'),c=n.closest('.drawer-cuerpo');n.hidden=true;c.querySelector('.menu-nivel1').hidden=false;if(n._de) n._de.focus({preventScroll:true});return;}
+  const ac=e.target.closest('[data-acordeon]');
+  if(ac){const ab=ac.getAttribute('aria-expanded')!=='true';ac.setAttribute('aria-expanded',String(ab));controlado(ac).hidden=!ab;}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape') return;
+  const li=e.target.closest&&e.target.closest('.mega-nav > ul > li');if(!li) return;
+  const b=li.querySelector('.mega-disp[aria-expanded="true"]');if(b){e.preventDefault();megaCerrar(b,true);}
+});
+document.addEventListener('focusout',e=>{
+  const li=e.target.closest&&e.target.closest('.mega-nav > ul > li');if(!li) return;
+  const b=li.querySelector('.mega-disp[aria-expanded="true"]');
+  if(b&&e.relatedTarget&&!li.contains(e.relatedTarget)) megaCerrar(b);
+});
+/* Estado inicial de las demostraciones: panel de Botas abierto, o drawer abierto sin mover el foco */
+function mostrarCapa(capa){
+  const d=capa.closest('.dispositivo'),velo=d.querySelector('[data-velo]');
+  velo.hidden=false;velo.classList.add('abierto');capa.hidden=false;capa.inert=false;capa.classList.add('abierto');
+  d.querySelectorAll('.pantalla,.capa-inferior').forEach(x=>x.inert=true);
+  capa._disp=d.querySelector(`[data-abre="${capa.dataset.capa}"]`);
+}
+document.querySelectorAll('.dispositivo[data-demo]').forEach(d=>{
+  const demo=d.dataset.demo;
+  if(demo==='mega') megaAbrir(d.querySelector('.mega-disp[aria-controls^="mega-botas"]'));
+  if(demo==='filtros') mostrarCapa(d.querySelector('[data-capa="filtros"]'));
+  if(demo==='menu'){
+    mostrarCapa(d.querySelector('[data-capa="menu"]'));
+    const s=d.querySelector('[data-nivel-abre][aria-controls^="mn-botas"]');if(s) nivelAbrir(s,false);
+    const a=d.querySelector('[data-acordeon][aria-controls^="ma-botas"]');if(a){a.setAttribute('aria-expanded','true');controlado(a).hidden=false;}
+  }
+});
 
 /* ---------- Controles del documento ---------- */
 const nombres=['Cortita y al pie','CyP','Nombre de marca bastante más largo de prueba'];let iMarca=0;
