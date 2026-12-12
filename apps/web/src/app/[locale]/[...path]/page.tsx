@@ -17,6 +17,7 @@ import {
   pagedPath,
   pageOffset,
   parsePagedPath,
+  withFirstPageContent,
 } from '@/lib/listing/pagination';
 import { buildBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { catalogJsonLd } from '@/lib/seo/json-ld/catalog';
@@ -94,7 +95,8 @@ async function loadPage(locale: AppLocale, basePath: string[], page: number): Pr
   if (!result || result.items.length === 0) notFound();
   return {
     locale,
-    data: { ...base, products: result.items },
+    // Respuesta corta, "También te puede servir" y preguntas frecuentes, solo en la página 1.
+    data: withFirstPageContent({ ...base, products: result.items }, page),
     pagination: { page, pageCount: pages },
   };
 }

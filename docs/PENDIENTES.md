@@ -621,11 +621,11 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [x] ~~Paginación rastreable del listado~~ (ronda 3, 07-12-2026): `/{categoria}/pagina/{n}/` estática,
       canonical a sí misma, title " – página N", enlaces "Página 1 · Página 2", 308 de la página 1 y 404
       fuera de rango; `pagina` reservado en `reserved_slugs`. Origen: ronda 2, pregunta 1 de 11-dev.md.
-- [ ] Paginación: con muchas páginas, el pie enlaza todas ("Página 1 · … · Página 30"); falta decidir si
-      se recorta (pregunta 1 de la ronda 3 de 11-dev.md). Origen: ronda 3.
-- [ ] Paginación: en la página 2 y siguientes se repiten Respuesta corta, "También te puede servir",
-      preguntas frecuentes y su `FAQPage`; decidir si van solo en la 1 (pregunta 2 de la ronda 3).
-      Origen: ronda 3.
+- [x] ~~Paginación: con muchas páginas, el pie enlaza todas~~ (usuario, pregunta 1 de la ronda 3: B;
+      programado en la ronda 4, 12-12-2026): primera, última y vecinas de la actual con "…". Origen: ronda 3.
+- [x] ~~Paginación: en la página 2 y siguientes se repiten Respuesta corta, "También te puede servir",
+      preguntas frecuentes y su `FAQPage`~~ (usuario, pregunta 2 de la ronda 3: A; ronda 4): solo en
+      la página 1. Origen: ronda 3.
 - [ ] Paginación con Supabase: `queryCatalogListing` en SQL (ya pendiente) y que `listPrebuiltCatalogPaths`
       y la revalidación (`listing`) cubran las páginas numeradas; una categoría que encoge deja sus
       páginas sobrantes en 404 (correcto) tras revalidar. Origen: ronda 3.

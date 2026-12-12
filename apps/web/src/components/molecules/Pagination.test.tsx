@@ -43,3 +43,30 @@ describe('Pagination ("Página 1 · Página 2")', () => {
     expect(container.innerHTML).toBe('');
   });
 });
+
+describe('Pagination con muchas páginas (ronda 3, pregunta 1: B)', () => {
+  const visible = (nav: HTMLElement) =>
+    [...nav.querySelectorAll('li')].map((li) =>
+      li.getAttribute('aria-hidden') === 'true' ? '…' : li.querySelector('a')!.textContent,
+    );
+
+  it('13 páginas, actual en medio: "1 · … · 4 · 5 · 6 · … · 13"; los "…" no son enlaces ni se anuncian', async () => {
+    await renderWithIntl(
+      <Pagination basePath={['botas-de-futbol']} page={5} pageCount={13} locale="es" />,
+    );
+    const nav = screen.getByRole('navigation', { name: 'Páginas' });
+    expect(visible(nav)).toEqual([
+      'Página 1',
+      '…',
+      'Página 4',
+      'Página 5',
+      'Página 6',
+      '…',
+      'Página 13',
+    ]);
+    // Solo se anuncian los enlaces: los huecos van ocultos para el lector de pantalla.
+    expect(within(nav).getAllByRole('listitem')).toHaveLength(5);
+    expect(within(nav).getAllByRole('link')).toHaveLength(5);
+    expect(within(nav).getByRole('link', { current: 'page' }).textContent).toBe('Página 5');
+  });
+});

@@ -343,3 +343,11 @@ una categoría de 300 productos serían 13 enlaces seguidos; con 1.000, 42.
 - A) Dejarlos solo en la página 1: la 2 y siguientes muestran solo los productos y el pie. Evita
   contenido repetido para Google. **(Recomendada)**
 - B) Repetirlos en todas (como ahora).
+
+### Respuestas del usuario a la ronda 3 (08-12-2026; aplicadas en la ronda 4, 12-12-2026)
+
+- **1: B.** Pie recortado: la primera, la última y las vecinas de la actual, con "…" donde se saltan
+  páginas ("Página 1 · … · Página 4 · Página 5 · Página 6 · … · Página 13"). Los "…" no son enlaces y
+  no se anuncian. Con 7 páginas o menos, todas y sin "…" (ver ronda 4).
+- **2: A.** Respuesta corta, "También te puede servir", preguntas frecuentes y su `FAQPage`, solo en
+  la página 1.

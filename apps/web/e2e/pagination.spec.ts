@@ -77,6 +77,29 @@ test.describe('paginación /{categoria}/pagina/{n}/', () => {
     expect(collection.mainEntity?.numberOfItems).toBe(4);
   });
 
+  test('Respuesta corta, "También te puede servir" y preguntas frecuentes solo en la página 1', async ({
+    page,
+  }) => {
+    // Usuario, 12-12-2026, ronda 3, pregunta 2: A.
+    const sections = ['Respuesta corta', 'También te puede servir', 'Preguntas frecuentes'];
+    await page.goto(HUB);
+    for (const name of sections) {
+      await expect(page.getByRole('heading', { name, exact: true }), name).toHaveCount(1);
+    }
+    const ldTypes = async () =>
+      (
+        JSON.parse(
+          (await page.locator('script[type="application/ld+json"]').first().textContent())!,
+        ) as { '@graph': { '@type': string }[] }
+      )['@graph'].map((n) => n['@type']);
+    expect(await ldTypes()).toContain('FAQPage');
+    await page.goto(PAGE2);
+    for (const name of sections) {
+      await expect(page.getByRole('heading', { name, exact: true }), name).toHaveCount(0);
+    }
+    expect(await ldTypes()).not.toContain('FAQPage');
+  });
+
   test('/pagina/1/ redirige (308) a la URL sin número', async ({ request }) => {
     for (const [from, to] of [
       ['/botas-de-futbol/pagina/1/', /\/botas-de-futbol\/$/],

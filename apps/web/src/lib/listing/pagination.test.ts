@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { getCatalogSource } from '@repo/db/catalog';
-import { pageCount, pagedHref, pagedPath, pageOffset, parsePagedPath } from './pagination';
+import {
+  pageCount,
+  pagedHref,
+  pagedPath,
+  pageOffset,
+  pageWindow,
+  parsePagedPath,
+  withFirstPageContent,
+} from './pagination';
 
 describe('paginación rastreable: /{categoria}/pagina/{n}/ (03 §7.2)', () => {
   it('reconoce la página numerada en hubs, subcategorías y secciones', () => {
@@ -61,5 +69,61 @@ describe('paginación rastreable: /{categoria}/pagina/{n}/ (03 §7.2)', () => {
     const paths = await getCatalogSource().listPrebuiltCatalogPaths('es');
     expect(paths.length).toBeGreaterThan(0);
     for (const path of paths) expect(path).not.toContain('pagina');
+  });
+});
+
+describe('pageWindow: pie de páginas recortado (ronda 3, pregunta 1: B)', () => {
+  const show = (page: number, count: number) =>
+    pageWindow(page, count)
+      .map((n) => (typeof n === 'number' ? String(n) : '…'))
+      .join(' · ');
+
+  it('1 y 2 páginas', () => {
+    expect(show(1, 1)).toBe('1');
+    expect(show(1, 2)).toBe('1 · 2');
+    expect(show(2, 2)).toBe('1 · 2');
+  });
+
+  it('7 páginas: todas, sin "…", esté donde esté la actual', () => {
+    for (const page of [1, 4, 7]) expect(show(page, 7)).toBe('1 · 2 · 3 · 4 · 5 · 6 · 7');
+  });
+
+  it('13 páginas: primera, última y vecinas de la actual con "…"', () => {
+    expect(show(1, 13)).toBe('1 · 2 · … · 13');
+    expect(show(13, 13)).toBe('1 · … · 12 · 13');
+    expect(show(5, 13)).toBe('1 · … · 4 · 5 · 6 · … · 13');
+    expect(show(7, 13)).toBe('1 · … · 6 · 7 · 8 · … · 13');
+    expect(show(12, 13)).toBe('1 · … · 11 · 12 · 13');
+  });
+
+  it('un "…" nunca sustituye a una sola página', () => {
+    expect(show(3, 13)).toBe('1 · 2 · 3 · 4 · … · 13');
+    expect(show(4, 13)).toBe('1 · 2 · 3 · 4 · 5 · … · 13');
+    expect(show(10, 13)).toBe('1 · … · 9 · 10 · 11 · 12 · 13');
+  });
+
+  it('8 páginas, primer caso que recorta', () => {
+    expect(show(1, 8)).toBe('1 · 2 · … · 8');
+    expect(show(4, 8)).toBe('1 · 2 · 3 · 4 · 5 · … · 8');
+  });
+});
+
+describe('withFirstPageContent: textos de la categoría solo en la página 1 (pregunta 2: A)', () => {
+  const data = {
+    shortAnswer: { text: 'x', whatToLookAt: [] },
+    related: [{ title: 'a' }],
+    faq: [{ question: 'q', answer: 'a' }],
+    h1: 'Botas',
+  };
+  it('página 1: sin cambios', () => {
+    expect(withFirstPageContent(data, 1)).toBe(data);
+  });
+  it('página 2 y siguientes: sin Respuesta corta, relacionadas ni preguntas (ni su FAQPage)', () => {
+    expect(withFirstPageContent(data, 2)).toEqual({
+      shortAnswer: null,
+      related: [],
+      faq: [],
+      h1: 'Botas',
+    });
   });
 });

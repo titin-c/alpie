@@ -49,3 +49,48 @@ export function pagedPath(basePath: string[], page: number, locale: AppLocale): 
 export function pagedHref(basePath: string[], page: number, locale: AppLocale): Href {
   return { kind: 'path', path: pagedPath(basePath, page, locale) };
 }
+
+/** Un hueco del pie de páginas ("…"): no es un enlace y no se anuncia. */
+export type PageGap = { gap: true; key: string };
+export type PageWindowItem = number | PageGap;
+
+/**
+ * Con hasta 7 páginas se enlazan todas: caben en el mismo sitio que el pie más largo recortado
+ * ("1 · … · 4 · 5 · 6 · … · 13" = 7 huecos), así que recortar no ahorra espacio.
+ */
+export const PAGINATION_SHOW_ALL = 7;
+/** Páginas a cada lado de la actual (ejemplo del usuario: "1 · … · 4 · 5 · 6 · … · 13"). */
+const SIBLINGS = 1;
+
+/**
+ * Pie de páginas recortado (usuario, 12-12-2026, pregunta 1 de la ronda 3: B): la primera, la última
+ * y las vecinas de la actual, con "…" donde se saltan páginas. Un "…" nunca sustituye a una sola
+ * página (se enlaza esa página: ocupa lo mismo). Con pocas páginas, todas y sin "…". Google llega a
+ * todas saltando de una a otra.
+ */
+export function pageWindow(page: number, count: number): PageWindowItem[] {
+  if (count <= PAGINATION_SHOW_ALL) return Array.from({ length: count }, (_, i) => i + 1);
+  const shown = new Set([1, count]);
+  for (let n = page - SIBLINGS; n <= page + SIBLINGS; n++) if (n >= 1 && n <= count) shown.add(n);
+  const sorted = [...shown].sort((a, b) => a - b);
+  const items: PageWindowItem[] = [];
+  sorted.forEach((n, i) => {
+    const prev = sorted[i - 1];
+    if (prev !== undefined && n - prev === 2) items.push(prev + 1);
+    else if (prev !== undefined && n - prev > 2) items.push({ gap: true, key: `gap-${prev}` });
+    items.push(n);
+  });
+  return items;
+}
+
+/**
+ * Textos de la categoría solo en la página 1 (usuario, 12-12-2026, pregunta 2 de la ronda 3: A): en la
+ * página 2 y siguientes no se pintan la Respuesta corta, "También te puede servir" ni las preguntas
+ * frecuentes, ni su FAQPage (el JSON-LD sale de los mismos datos). Evita contenido repetido.
+ */
+export function withFirstPageContent<
+  T extends { shortAnswer: unknown; related: unknown[]; faq: unknown[] },
+>(data: T, page: number): T {
+  if (page <= 1) return data;
+  return { ...data, shortAnswer: null, related: [], faq: [] };
+}
