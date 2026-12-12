@@ -10,6 +10,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { trackId } from '@/lib/analytics/track-id';
 import { formatPriceCents } from '@/lib/format/price';
+import { AffiliateNote } from '../../atoms/AffiliateNote';
 import { ExampleTag } from '../../atoms/ExampleTag';
 import { OutboundLink } from '../../atoms/OutboundLink';
 import { Overline } from '../../atoms/Overline';
@@ -187,7 +188,7 @@ export function OfferTable({
         </details>
       )}
 
-      <p className="mt-4 mb-0 text-xs text-text-meta">{t('affiliate')}</p>
+      <AffiliateNote placement="offers" className="mt-4" />
       <details className={cx('group/delivery mt-2')}>
         <summary
           data-track-id="offers-delivery"

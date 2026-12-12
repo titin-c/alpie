@@ -1,6 +1,7 @@
 import { amazonDisclosureText, brand, brandSignature } from '@repo/brand/brand';
 import type { Href, NavigationData } from '@repo/db/catalog-types';
 import { getTranslations } from 'next-intl/server';
+import { AffiliateNote } from '../atoms/AffiliateNote';
 import { Link } from '@/i18n/navigation';
 import { toLinkHref } from '@/i18n/href';
 import { hrefTrackKey, trackId } from '@/lib/analytics/track-id';
@@ -58,7 +59,7 @@ export async function SiteFooter({ columns }: { columns: NavigationData['footerC
             </div>
           ))}
         </div>
-        <p className="mt-8 mb-0 text-xs text-text-meta">{t('affiliate')}</p>
+        <AffiliateNote placement="footer" className="mt-8" />
         {/* Solo con el alta en Amazon Afiliados (bandera de @repo/brand; LSSI art. 20 la frase general). */}
         {amazonDisclosure && <p className="mt-4 mb-0 text-xs text-text-meta">{amazonDisclosure}</p>}
         <p className="mt-6 mb-0 text-xs text-text-meta">

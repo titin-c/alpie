@@ -647,6 +647,9 @@ Tokens nuevos o cambiados:
 - `--sticky-head-height` (variable sin espacio de nombres, la fija la tabla al medirse): alto de la fila
   fija de nombres; `html:has([data-sticky-head])` la usa como `scroll-padding-top` (2.4.11, foco no tapado).
 - `OutboundLink` acepta `size="md"` (botón compacto del comparador).
+- Átomo `FraseAfiliacion` (`AffiliateNote`, `placement` `footer` u `offers`): la frase de afiliación del
+  pie y la de junto a los botones de tienda; una vez por pantalla (si hay `offers`, la del pie se oculta
+  por base.css; usuario, 12-12-2026, ronda 5, 6 B).
 - Precio de ejemplo "00,00 €" con espacio de no separación (no parte la línea antes de "€").
 
 Iconos nuevos del juego Phosphor Light: `caret-down`, `caret-right`, `caret-left` (el comparador usa

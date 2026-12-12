@@ -484,8 +484,9 @@ principales y el comparador (375 y 1280).
 - **Migas del comparador**: "Comparar" como texto con `aria-current` (prop nueva `currentLabel`), no como
   enlace: su URL cambia al quitar productos.
 - **Bandeja en `sessionStorage`**: 08-ui habla de "la bandeja guardada"; se guarda solo en la pestaña (se
-  olvida al cerrarla), sin decisión expresa del usuario sobre cuánto debe durar.
-- **"Cómo comparamos…"**: el texto nuevo sigue marcado como ejemplo hasta que lo apruebe el equipo, y
+  olvida al cerrarla), sin decisión expresa del usuario sobre cuánto debe durar. (Resuelto después: en
+  el dispositivo, respuesta 5 B, abajo.)
+- **"Cómo comparamos…"** (resuelto después, respuestas B y B, abajo): el texto nuevo sigue marcado como ejemplo hasta que lo apruebe el equipo, y
   `Organization.description` queda vacía (la propuesta de 03 dice "material de fútbol").
 - **Precio de ejemplo** "00,00 €" con espacio de no separación: no se parte antes de "€" en columnas
   estrechas.
@@ -498,3 +499,30 @@ principales y el comparador (375 y 1280).
   `react-hooks/set-state-in-effect`).
 - Islas de cliente con textos de un espacio de nombres que no está en `CLIENT_NAMESPACES`: envolverlas en
   `ClientMessages extra` (el comparador usaba `Product` y fallaba solo en el navegador).
+
+### Respuestas del usuario a las preguntas de la ronda 5 (12-12-2026)
+
+"1 B, 2 B, 3 B, 4 A, 5 B, 6 B, 7 A", según el orden en que el coordinador las presentó al usuario (no es
+el orden del informe de dev-agent; donde no coincide se indica abajo):
+- **Fotos de las 6 categorías: B**, reintentar en otra sesión con acceso a Unsplash y Pexels. Sin código;
+  en PENDIENTES §18.
+- **"Cómo comparamos las tiendas de fútbol online": B**, aprobado tal cual: sin la marca "Ejemplo".
+- **`Organization.description`: B**, la misma frase que `WebSite.description` (`@repo/brand`).
+- **Orden de las filas del comparador: A**, el del seed (Para quién, Tipo de campo, Cierre). Sin cambios.
+- **Bandeja de comparar: B**, guardada en el dispositivo como "Mi lista" (`localStorage`, con el evento
+  `storage` y `useSyncExternalStore`). Se leen con tolerancia: fuera lo que no tiene forma, los
+  repetidos y los de otro tipo que el primero; el comparador la reescribe solo con lo que de verdad
+  compara (sin ids que ya no existen). Al hidratar, la bandeja no está en el HTML del servidor y
+  aparece después, como capa fija abajo: no mueve el contenido (prueba e2e: recarga sin errores).
+- **Frase de afiliación: B**, una vez por pantalla: en la ficha y en el comparador, solo junto a los
+  botones de tienda; en el resto, en el pie. Átomo nuevo `AffiliateNote` (`placement` `footer` u
+  `offers`, atributo `data-affiliate`) y una regla en base.css que oculta la del pie si la página pinta
+  la de `offers`. No es una prop del pie porque el pie va en el layout, que no sabe qué página tiene
+  debajo: lo decide la propia página al pintar su frase. El comparador con 1 producto (sin tabla ni
+  botones de tienda) deja la del pie. Pruebas: unitarias del pie y de la tabla de ofertas, y e2e en
+  portada, listado, ficha, comparador y comparador con 1 producto.
+- **Etiquetas cortas del menú: A**, las confirma seo-agent antes del lanzamiento (PENDIENTES §18).
+
+Cifras tras aplicarlas: Vitest 336; e2e 150 pasan y 8 se saltan; presupuestos: portada JS 162,8 de 175 KB,
+listados 181,6 de 200, ficha 175,4 de 200, comparador 174,0 de 200, CSS 8,4 de 12 KB; `next dev` sin
+errores en consola.

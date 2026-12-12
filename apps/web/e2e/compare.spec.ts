@@ -56,6 +56,13 @@ test.describe('comparador', () => {
     await page.getByRole('link', { name: 'Añadir más' }).click();
     await expect(page).toHaveURL(/\/botas-de-futbol\/ninos\/$/);
     await expect(page.getByRole('heading', { name: 'Comparar (2 de 3)' })).toBeVisible();
+    // Guardada en el dispositivo (ronda 5, 5 B): sigue al volver a abrir, sin errores al hidratar.
+    const errors: string[] = [];
+    page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+    page.on('pageerror', (e) => errors.push(e.message));
+    await page.reload();
+    await expect(page.getByRole('heading', { name: 'Comparar (2 de 3)' })).toBeVisible();
+    expect(errors).toEqual([]);
   });
 
   test('quitar con Deshacer y foco; al quedar 1, "Añade al menos otro…"', async ({ page }) => {

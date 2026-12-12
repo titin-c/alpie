@@ -622,10 +622,8 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       `closure`~~: hecho en `supabase/seed.sql` (ronda 5). Origen: 08-ui "Comparador".
 - [x] ~~design-system-agent: dar de alta en 06 la tabla del comparador, el ancho de columna de 280 px y el
       icono "plus"~~: alta en 06 §7.6 (ronda 5). Origen: 08-ui "Comparador".
-- [ ] Comparador: filas de atributos en el `sort_order` del seed (Para quién, Tipo de campo, Cierre); el
-      boceto las pone como Tipo de campo, Cierre, Para quién. Confirmar con el usuario (pregunta de la
-      ronda 5) y, si se cambia, tocar el `sort_order` (afecta también al orden de los filtros). Origen:
-      ronda 5 de 11-dev.md.
+- [x] ~~Comparador: orden de las filas de atributos~~: el del `sort_order` del seed (usuario,
+      12-12-2026, ronda 5, A). Origen: ronda 5 de 11-dev.md.
 - [ ] Comparador con la fuente Supabase: `getComparePage` sin programar (como el resto de la fuente
       real). Origen: ronda 5 de 11-dev.md.
 - [x] ~~Usuario: preguntas 1 a 3 del comparador~~: respondidas (08-12-2026): 1 A, 2 A, 3 A (08-ui). Origen: ui-agent.
@@ -776,19 +774,25 @@ Origen: usuario, 08-12-2026, tras ver la web en local.
       ejemplos de title de 03 §3 y §7.4. Origen: 03 §14.11, 12-12-2026.
 - [ ] Ronda 5, de 08-ui "Navegación y listado" (Para PENDIENTES): (a) seo-agent: confirmar las etiquetas
       cortas del menú y de la columna (p. ej. "Mujer" por "Botas de fútbol de mujer") y qué páginas de
-      prioridad 2 se enlazan al lanzar (hoy solo se enlazan las P1); (b) fotos de categoría: solo hay foto
-      de banco para Botas y Regalos; faltan Fútbol sala, Balones, Guantes, Espinilleras, Camisetas y
-      Entrenador y árbitro (Unsplash/Pexels, de acción, sin marcas, con su página de origen comprobada y
-      su línea en `credits.json`). En la ronda 5 no se pudieron buscar: la consulta a unsplash.com y
-      pexels.com quedó bloqueada en el entorno de trabajo, así que salen con el hueco "Foto prevista";
+      prioridad 2 se enlazan al lanzar (hoy solo se enlazan las P1); decidido (usuario, 12-12-2026, ronda 5,
+      A): las confirma seo-agent antes del lanzamiento; hasta entonces, las cortas del boceto;
+      (b) fotos de categoría (usuario, 12-12-2026, ronda 5, B: reintentar en otra sesión con acceso a
+      Unsplash y Pexels): faltan **Fútbol sala, Balones, Guantes de portero, Espinilleras, Camisetas y
+      Entrenador y árbitro**. Criterios: fotos de acción en el campo, sin marcas visibles, con mujeres y
+      niñas siempre que se pueda, de Unsplash o Pexels con su página de origen comprobada, en WebP en
+      `apps/web/src/assets/photos/` y con su línea en `credits.json` (foto, autor y web). En la ronda 5
+      no se pudieron buscar (la consulta a esas webs quedó bloqueada en el entorno), así que salen con el
+      hueco "Foto prevista";
       (c) boceto: llevar las variantes elegidas (1 A, 2 A, 3 C, 4 A) a las pantallas 1, 2 y 7 de
       `08-ui-pantallas.html` y quitar las descartadas de la sección 8 (ui-agent; no hecho en la ronda 5).
       El alta en 06 ya está hecha (§7.6) y el comentario antiguo del CSS del boceto ("13. Avisos… el resto
       de avisos, en negro") ya está corregido. Origen: 08-ui, 12-12-2026.
-- [ ] Ronda 5: la portada mantiene el texto de "Cómo comparamos las tiendas de fútbol online" marcado como
-      ejemplo (`textIsExample`) hasta que el equipo lo apruebe; `Organization.description` queda vacía
-      hasta que el usuario elija texto (la propuesta de 03 dice "material de fútbol", que la regla de una
-      principal por URL deja fuera de la portada). Preguntas de la ronda 5. Origen: 11-dev.md, ronda 5.
+- [x] ~~Ronda 5: texto de "Cómo comparamos las tiendas de fútbol online" y `Organization.description`~~:
+      el texto, aprobado tal cual (sin "Ejemplo"); la descripción, la misma frase que la del sitio web
+      (usuario, 12-12-2026, ronda 5, B y B). Origen: 11-dev.md, ronda 5.
+- [x] ~~Bandeja de comparar: cuánto dura~~: en el dispositivo, como "Mi lista" (usuario, 12-12-2026, B).
+- [x] ~~Frase de afiliación en la ficha y el comparador: ¿también en el pie?~~ No: una vez por pantalla,
+      junto a los botones de tienda (usuario, 12-12-2026, B). Origen: 11-dev.md, ronda 5.
 - [ ] Ronda 5: dejar de usar o borrar la rama `wip/ronda5-comparador` del repositorio (copia de
       seguridad del trabajo a medias; ya está todo en main y el entorno no dejó borrarla). Origen: ronda 5.
 - [ ] Ronda 4 (12-12-2026), aplazado: (a) las páginas `/aviso-legal/`, `/privacidad/` y `/cookies/`

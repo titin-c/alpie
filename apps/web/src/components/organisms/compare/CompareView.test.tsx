@@ -13,7 +13,7 @@ beforeAll(async () => {
 });
 
 beforeEach(() => {
-  window.sessionStorage.clear();
+  window.localStorage.clear();
   window.history.replaceState(null, '', '/comparar/?ids=example-a,example-b,example-c');
 });
 

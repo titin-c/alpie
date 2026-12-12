@@ -47,7 +47,9 @@ describe('SiteFooter (pie; PENDIENTES §18.5)', () => {
 
   it('frase general de afiliación siempre; la de Amazon, no sin el alta en el programa', async () => {
     await renderWithIntl(<SiteFooter columns={columns} />);
-    expect(screen.getByText(/la tienda nos paga una pequeña comisión/)).toBeTruthy();
+    const affiliate = screen.getByText(/la tienda nos paga una pequeña comisión/);
+    // Variante del pie: base.css la oculta si la página pinta la suya junto a los botones (6 B).
+    expect(affiliate.getAttribute('data-affiliate')).toBe('footer');
     expect(screen.queryByText(brand.amazonDisclosure)).toBeNull();
   });
 

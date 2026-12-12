@@ -214,8 +214,10 @@ describe('homeJsonLd', () => {
     });
     expect(node(json, 'WebSite')!.description).toMatch(/tiendas de fútbol online/);
     expect(node(json, 'WebSite')!.name).not.toMatch(/Tiendas/);
-    // Sin "material de fútbol" en la portada (03 §14.12, P3 A): Organization sin description.
+    // Sin "material de fútbol" en la portada (03 §14.12, P3 A); Organization con la frase elegida
+    // por el usuario (ronda 5).
     expect(json).not.toMatch(/material de fútbol/i);
+    expect(node(json, 'Organization')!.description).toMatch(/tiendas de fútbol online/);
     const faq = node(json, 'FAQPage')!;
     expect(faq['@id']).toBe('http://localhost:3000/#faq');
     expect(faq.mainEntity).toEqual(

@@ -41,7 +41,8 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
 - Textos de las islas de cliente: solo viajan los espacios de `CLIENT_NAMESPACES`
   (`apps/web/src/i18n/client-messages.tsx`); el resto, con `<ClientMessages extra={[…]}>` en la página
   (ficha y comparador usan `Product`). Vitest no lo detecta: mirar la consola en `next dev`.
-- Comparador: bandeja en `sessionStorage` (`compare-tray`, `apps/web/src/lib/compare/compare-tray.ts`).
+- Comparador: bandeja en `localStorage` (`compare-tray`, `apps/web/src/lib/compare/compare-tray.ts`), como "Mi lista".
+- Frase de afiliación: átomo `AffiliateNote`; la del pie se oculta sola si la página pinta la de `offers`.
 - `pnpm build` silencioso (`-s`) puede devolver un código raro sin salida: repetir sin `-s` para ver el error.
 - Pendiente borrar en GitHub la rama `wip/ronda5-comparador` (el borrado desde la sesión da 403).
 

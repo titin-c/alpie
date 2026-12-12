@@ -11,7 +11,7 @@ export const getHomePage = (locale: Locale) =>
       ),
     // 'v2': la forma de los datos cambió (preguntas frecuentes, ronda 5); una clave nueva evita
     // servir de la caché de datos una portada guardada con la forma anterior.
-    ['home', 'v2', locale],
+    ['home', 'v3', locale],
     {
       revalidate: 3600,
       tags: ['listing'],

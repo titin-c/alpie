@@ -154,6 +154,8 @@ describe('OfferTable (tabla de ofertas de la ficha)', () => {
 
   it('frase de afiliación visible', async () => {
     await renderTable();
-    expect(screen.getByText(/la tienda nos paga una pequeña comisión/)).toBeTruthy();
+    expect(
+      screen.getByText(/la tienda nos paga una pequeña comisión/).getAttribute('data-affiliate'),
+    ).toBe('offers');
   });
 });

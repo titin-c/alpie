@@ -1142,7 +1142,8 @@ export const exampleCatalogSource: CatalogSource = {
       howWeChoose: {
         title: 'Cómo comparamos las tiendas de fútbol online',
         text: 'Recomendamos lo que encaja con cada jugador, no lo que más comisión deja. Y te enseñamos su precio en varias tiendas de fútbol online, con la fecha en que lo comprobamos.',
-        textIsExample: true,
+        // Aprobado tal cual por el usuario (12-12-2026, ronda 5): ya no lleva la marca "Ejemplo".
+        textIsExample: false,
         linkLabel: 'Cómo elegimos y cómo nos financiamos',
         href: catalog('como-elegimos'),
         photo: 'unsplash-125',

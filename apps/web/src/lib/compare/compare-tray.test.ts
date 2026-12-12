@@ -22,8 +22,8 @@ describe('lista de la que se venía', () => {
   });
 });
 
-describe('bandeja guardada en la pestaña', () => {
-  beforeEach(() => window.sessionStorage.clear());
+describe('bandeja guardada en el dispositivo', () => {
+  beforeEach(() => window.localStorage.clear());
 
   it('guarda y recupera, como mucho 3', () => {
     writeCompareTray([
@@ -37,9 +37,27 @@ describe('bandeja guardada en la pestaña', () => {
   });
 
   it('ignora lo que no tiene la forma esperada', () => {
-    window.sessionStorage.setItem('compare-tray', '{"x":1}');
+    window.localStorage.setItem('compare-tray', '{"x":1}');
     expect(readCompareTray()).toEqual([]);
-    window.sessionStorage.setItem('compare-tray', '[{"id":1},{"id":"a","typeId":"t"}]');
+    window.localStorage.setItem('compare-tray', '[{"id":1},{"id":"a","typeId":"t"}]');
     expect(readCompareTray()).toEqual([{ id: 'a', typeId: 't' }]);
+    window.localStorage.setItem('compare-tray', 'no es json');
+    expect(readCompareTray()).toEqual([]);
+  });
+
+  it('descarta repetidos y los de otro tipo que el primero', () => {
+    window.localStorage.setItem(
+      'compare-tray',
+      JSON.stringify([
+        { id: 'a', typeId: 't' },
+        { id: 'x', typeId: 'otro' },
+        { id: 'a', typeId: 't' },
+        { id: 'b', typeId: 't' },
+      ]),
+    );
+    expect(readCompareTray()).toEqual([
+      { id: 'a', typeId: 't' },
+      { id: 'b', typeId: 't' },
+    ]);
   });
 });

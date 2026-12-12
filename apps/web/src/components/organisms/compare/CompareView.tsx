@@ -13,6 +13,7 @@ import { toLinkHref } from '@/i18n/href';
 import { Link } from '@/i18n/navigation';
 import { hrefTrackKey, trackId } from '@/lib/analytics/track-id';
 import { writeCompareTray } from '@/lib/compare/compare-tray';
+import { AffiliateNote } from '../../atoms/AffiliateNote';
 import { ExampleTag } from '../../atoms/ExampleTag';
 import { PageTitle } from '../../molecules/PageTitle';
 import { SharePanel } from '../../molecules/SharePanel';
@@ -52,7 +53,7 @@ export function CompareView({ data, addMoreHref }: CompareViewProps) {
   // A dónde va el foco tras pintar (el botón pulsado deja de existir).
   const focusNext = useRef<string | null>(null);
 
-  // Lo que se compara queda en la bandeja de la pestaña (también al abrir un enlace compartido),
+  // Lo que se compara queda en la bandeja guardada en el dispositivo (también al abrir un enlace compartido),
   // para que "Añadir más" vuelva al listado con los ya elegidos.
   useEffect(() => {
     writeCompareTray(items.map(({ product }) => ({ id: product.id, typeId: product.typeId })));
@@ -236,8 +237,8 @@ export function CompareView({ data, addMoreHref }: CompareViewProps) {
             removeRef={removeRef}
             headRowRef={headRow}
           />
-          {/* Frase de afiliación de la ficha, una vez, bajo la tabla (11-dev ronda 5, §18.5). */}
-          <p className="mt-4 mb-0 max-w-measure text-xs text-text-meta">{tProduct('affiliate')}</p>
+          {/* Frase de afiliación junto a los botones de tienda; la del pie se oculta (ronda 5, 6 B). */}
+          <AffiliateNote placement="offers" className="mt-4 max-w-measure" />
         </>
       ) : (
         single && (

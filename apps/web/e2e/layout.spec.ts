@@ -82,3 +82,22 @@ test('pie: copyright con la marca y enlaces a los textos legales', async ({ page
   expect(await weight(footer.locator('p').nth(1))).toBe('300');
   expect(await weight(footer.locator('h2').first())).toBe('500');
 });
+
+// Frase de afiliación una vez por pantalla (usuario, 12-12-2026, ronda 5, pregunta 6 B): en la ficha y
+// en el comparador va junto a los botones de tienda y no en el pie; en el resto, en el pie.
+for (const [url, inline] of [
+  ['/', false],
+  ['/botas-de-futbol/ninos/', false],
+  ['/producto/ejemplo-bota-multitacos-nino-modelo-a/', true],
+  ['/comparar/?ids=example-a,example-b', true],
+  ['/comparar/?ids=example-a', false],
+] as const) {
+  test(`frase de afiliación una sola vez: ${url}`, async ({ page }) => {
+    await page.goto(url);
+    const visible = page
+      .getByText(/la tienda nos paga una pequeña comisión/)
+      .filter({ visible: true });
+    await expect(visible).toHaveCount(1);
+    await expect(visible).toHaveAttribute('data-affiliate', inline ? 'offers' : 'footer');
+  });
+}

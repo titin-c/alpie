@@ -20,7 +20,7 @@ vi.mock('@/i18n/navigation', async (importOriginal) => ({
 }));
 
 beforeEach(() => {
-  window.sessionStorage.clear();
+  window.localStorage.clear();
   push.mockClear();
 });
 
@@ -379,7 +379,7 @@ describe('ListingProducts: comparar', () => {
     expect(screen.queryByRole('region', { name: /^Comparar \(/ })).toBeNull();
   });
 
-  it('la bandeja se guarda en la pestaña y vuelve al volver al listado (Añadir más)', async () => {
+  it('la bandeja se guarda en el dispositivo y vuelve al volver al listado (Añadir más)', async () => {
     const first = await renderListing();
     await userEvent.click(compareButtons()[0]!);
     first.unmount();

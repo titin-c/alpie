@@ -122,9 +122,9 @@ export function ListingProducts({
   const focusRow = useRef<number | null>(null);
   // Comparar (usuario, 08-12-2026, §18.2): botón de icono en cada fila, siempre visible (sin modo
   // Comparar); la bandeja aparece al marcar el primero. `cleared`: lo quitado con "Quitar todos",
-  // para "Deshacer" (la bandeja sigue a la vista hasta que se marque otro). La bandeja se guarda en
-  // la pestaña: al volver del comparador con "Añadir más" sigue con los ya elegidos (08-ui 1 A).
-  // Estado en sessionStorage (useSyncExternalStore: en el servidor y al hidratar, vacía).
+  // para "Deshacer" (la bandeja sigue a la vista hasta que se marque otro). La bandeja se guarda en el
+  // dispositivo: al volver del comparador con "Añadir más" sigue con los ya elegidos (08-ui 1 A).
+  // Estado en localStorage, como "Mi lista" (useSyncExternalStore: en el servidor y al hidratar, vacía).
   const comparedRaw = useSyncExternalStore(subscribeCompareTray, readCompareTrayRaw, () => null);
   const compared = useMemo(() => parseCompareTray(comparedRaw), [comparedRaw]);
   const setCompared = writeCompareTray;
