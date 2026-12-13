@@ -120,8 +120,9 @@ el campo queda vacío).
   filtros, asistente, "desde" ni datos estructurados.
 - Los programas exigen web publicada con contenido antes de aprobar el alta.
 - Frase de Amazon (usuario, 12-12-2026): oculta hasta el alta en Amazon Afiliados. Al darnos de alta,
-  poner `amazonAssociatesEnrolled: true` en packages/brand/src/brand.ts y comprobar la frase exacta con
-  el acuerdo vigente. Si hay ofertas reales de Amazon con la frase apagada, la CI falla
+  poner `amazonAssociatesEnrolled: true` en packages/brand/src/brand.ts y, a la vez, el ajuste
+  `amazon.associates_enrolled` de la base de datos (que bloquea publicar ofertas de Amazon), y comprobar
+  la frase exacta con el acuerdo vigente. Si hay ofertas reales de Amazon con la frase apagada, la CI falla
   (scripts/check-amazon-disclosure.mjs): es el recordatorio que pidió el usuario.
 
 ## SEO (decisiones del paso 3, 05-12-2026)
