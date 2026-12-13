@@ -31,6 +31,8 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
   comprobación con `scripts/check-db.mjs` como usuario postgres.
 - Al acabar, parar `next-server` además de `next start`: uno viejo sirve chunks antiguos y las
   capturas salen sin CSS.
+- Con varios agentes a la vez, parar solo los servidores propios, por su PID (`kill <PID>`), nunca
+  `pkill -f next-server`: tumba también los de otros agentes que están midiendo (13-12-2026).
 - La CI usa Postgres con `POSTGRES_HOST_AUTH_METHOD: trust`: nunca contraseñas en el repo, ni de
   ejemplo (saltó la alarma de secretos de GitHub en e30ebd5).
 - Borrar ramas remotas desde la sesión falla (403 de la API, conexión cortada): pedir al usuario que

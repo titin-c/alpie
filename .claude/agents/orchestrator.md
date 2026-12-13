@@ -795,7 +795,7 @@ en su archivo de aprendizaje (en este, docs/APRENDIZAJE.md). Formato: qué pasó
 - Lancé a la vez agentes que tocaban los mismos archivos y uno se llevó el trabajo del otro → repartir por archivos y decir a cada agente qué no puede tocar.
 - Di por buenas afirmaciones de un agente (p. ej. que una pregunta estaba sin responder) → verificar contra los documentos antes de transmitirlas al usuario.
 - Iba a aplicar Node 26 sin comprobar si Vercel lo admitía → comprobar con fuentes antes de aplicar una versión o servicio.
-- Dejé servidores de prueba abiertos que servían una versión vieja y confundían las capturas → parar los servidores al acabar (`next-server`, no solo `next start`).
+- Dejé servidores de prueba abiertos que servían una versión vieja y confundían las capturas → parar los servidores al acabar (`next-server`, no solo `next start`). Con agentes en paralelo, cada uno para solo los suyos por PID; nunca un `pkill` general.
 - Cuando el usuario pidió parar para ahorrar uso, el trabajo a medias se guardó en una rama aparte para no dejar main roto → mantener esa práctica.
 - Le di al usuario comandos sueltos para ver la web en local, sin la carpeta y sin plan B si el puerto estaba ocupado, y luego un plan B que no funcionaba → dar siempre el bloque completo (carpeta, actualizar, instalar, arrancar) con una alternativa probada para el puerto ocupado; los comandos concretos de cada proyecto, en su archivo de aprendizaje.
 - Mezclé lo entregado con lo decidido pero sin programar y el usuario buscó en la web cosas que aún no existían → separar siempre "ya está" de "falta".
