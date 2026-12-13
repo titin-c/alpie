@@ -18,7 +18,9 @@
     "search": "Buscar",
     "menu": "Menú",
     "mainNav": "Principal",
-    "mainNavDrawer": "Principal (menú)"
+    "mainNavDrawer": "Principal (menú)",
+    "menuBackHint": ": volver",
+    "menuOpensLevel": "Abre sus secciones"
   },
   "SiteFooter": {
     "affiliate": "Si compras desde nuestros enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.",

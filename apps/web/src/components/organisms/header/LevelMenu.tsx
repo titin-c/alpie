@@ -28,10 +28,16 @@ const rowClassName =
 export function LevelMenu({
   label,
   backLabel,
+  backHint,
+  opensLevel,
   items,
 }: {
   label: string;
   backLabel: string;
+  /** Final oculto del botón de volver ("Menú: volver"; empieza por el texto visible, 2.5.3). */
+  backHint: string;
+  /** Texto oculto de las filas que abren otro nivel ("Abre sus secciones"). */
+  opensLevel: string;
   items: LevelMenuItem[];
 }) {
   const [level, setLevel] = useState<string | null>(null);
@@ -62,6 +68,8 @@ export function LevelMenu({
           >
             <Icon icon={CaretLeft} />
             {backLabel}
+            {/* El lector oye "Menú: volver", no lo mismo que el título del drawer (14-a11y M3). */}
+            <span className="sr-only">{backHint}</span>
           </button>
           <h3
             ref={title}
@@ -88,6 +96,7 @@ export function LevelMenu({
                     setLevel(item.key);
                   }}
                   data-track-id={trackId('menu-level-open', item.key)}
+                  aria-describedby="menu-opens-level"
                   className={rowClassName}
                 >
                   {item.label}
@@ -107,6 +116,9 @@ export function LevelMenu({
           ))}
         </ul>
       )}
+      <span id="menu-opens-level" hidden>
+        {opensLevel}
+      </span>
     </nav>
   );
 }

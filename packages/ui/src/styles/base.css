@@ -207,6 +207,15 @@
   html.consent-pending [data-bottom-layer] {
     display: none;
   }
+  /* 2.4.11 Foco no tapado (14-accessibility B1): al tabular, el navegador deja libre abajo el alto
+     de la capa fija (banner de cookies o bandeja de comparar) y un margen. Convive con el
+     scroll-padding-top del comparador (propiedades distintas). */
+  html.consent-pending {
+    scroll-padding-bottom: calc(var(--consent-layer-height, 0px) + var(--spacing-2));
+  }
+  html:not(.consent-pending):has([data-bottom-layer]) {
+    scroll-padding-bottom: calc(var(--bottom-layer-height, 0px) + var(--spacing-2));
+  }
   /* Comparador (08-ui, 2.4.11 Foco no tapado): la fila de nombres queda fija arriba al desplazar;
      al llevar el foco a una celda, el navegador deja ese alto libre arriba. */
   html:has([data-sticky-head]) {

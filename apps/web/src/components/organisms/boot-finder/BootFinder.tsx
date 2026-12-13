@@ -200,12 +200,14 @@ export function BootFinder() {
           />
         ))}
       </div>
-      <p className="mt-2 mb-0 text-xs text-text-meta">
+      {/* "Pregunta 2 de 4" se oye al llegar a la pregunta (14-accessibility M2). */}
+      <p id="finder-progress" className="mt-2 mb-0 text-xs text-text-meta">
         {t('progress', { current: current + 1, total: QUESTION_ORDER.length })}
       </p>
       <h2
         ref={questionRef}
         tabIndex={-1}
+        aria-describedby="finder-progress"
         className="mt-4 mb-0 text-page-title font-semibold uppercase tracking-display focus:outline-none focus-visible:focus-control lg:text-title-lg"
       >
         {question}

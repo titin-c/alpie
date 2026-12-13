@@ -20,7 +20,8 @@ type BreadcrumbsProps = {
 /**
  * Migas (06 §7.3): nav + ol; 12 px, mayúsculas, +0,04 em, 400; "/" decorativo; la actual con
  * aria-current. Una línea siempre: en móvil se ve solo "‹ nivel anterior", pero el lector de pantalla
- * oye el camino completo (usuario, 07-12-2026, pregunta 4 de 12-testing). Único elemento para volver.
+ * oye el camino completo (usuario, 07-12-2026, pregunta 4 de 12-testing); con el teclado, cada miga
+ * oculta aparece mientras tiene el foco (14-accessibility B2). Único elemento para volver.
  * Los datos salen de lib/seo/breadcrumbs.ts, la misma función que el BreadcrumbList.
  */
 export async function Breadcrumbs({ items, lastIsCurrent, currentLabel }: BreadcrumbsProps) {
@@ -31,7 +32,7 @@ export async function Breadcrumbs({ items, lastIsCurrent, currentLabel }: Breadc
       aria-label={t('label')}
       className="text-2xs font-normal uppercase tracking-meta text-text-meta"
     >
-      <ol className="m-0 flex list-none flex-nowrap items-center gap-x-1 overflow-hidden p-0">
+      <ol className="m-0 flex list-none flex-nowrap items-center gap-x-1 overflow-hidden p-0 focus-within:flex-wrap">
         {items.map((item, index) => {
           const isCurrent = lastIsCurrent && index === items.length - 1;
           const isPrevious = index === previousIndex;
@@ -41,7 +42,9 @@ export async function Breadcrumbs({ items, lastIsCurrent, currentLabel }: Breadc
               className={
                 isPrevious
                   ? 'flex items-center gap-x-1'
-                  : 'sr-only items-center gap-x-1 lg:not-sr-only lg:flex'
+                  : // 2.4.7 (14-accessibility B2, usuario 13-12-2026, 1 A): la miga oculta del móvil
+                    // se ve mientras tiene el foco del teclado, como "Saltar al contenido".
+                    'sr-only items-center gap-x-1 focus-within:not-sr-only focus-within:flex lg:not-sr-only lg:flex'
               }
             >
               {index > 0 && (

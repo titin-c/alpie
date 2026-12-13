@@ -17,6 +17,7 @@ import { TierButton } from '../../atoms/TierButton';
 import { CarouselFrame } from '../carousel/CarouselFrame';
 import { useCarouselLabels } from '../carousel/useCarouselLabels';
 import { Roulette, type RouletteView } from './Roulette';
+import { ScrollRow } from '../../atoms/ScrollRow';
 
 type GiftIdeasProps = Pick<
   GiftPageData,
@@ -90,7 +91,7 @@ export function GiftIdeas({
   return (
     <>
       <div className="mx-auto max-w-page px-4 lg:px-8">
-        <ul
+        <ScrollRow
           aria-label={t('tiersLabel')}
           className="-mx-4 m-0 flex list-none gap-2 overflow-x-auto px-4 py-1 scrollbar-hidden lg:mx-0 lg:flex-wrap lg:px-0"
         >
@@ -109,7 +110,7 @@ export function GiftIdeas({
               </TierButton>
             </li>
           ))}
-        </ul>
+        </ScrollRow>
         <p role="status" className="sr-only">
           {tierLabel ? t('tierStatus', { tier: tierLabel.toLowerCase() }) : t('tierStatusAll')}
         </p>

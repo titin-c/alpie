@@ -35,7 +35,7 @@ export function DataTable({
       role="region"
       aria-labelledby={captionId}
       tabIndex={0}
-      className={cx('overflow-x-auto focus-visible:focus-control', className)}
+      className={cx('relative overflow-x-auto focus-visible:focus-control', className)}
     >
       <table className="w-full border-collapse text-sm">
         <caption

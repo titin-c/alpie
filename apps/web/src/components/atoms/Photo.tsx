@@ -23,6 +23,11 @@ type PhotoProps = {
   scrim?: boolean;
   /** Imagen del LCP: la única con preload de la página (ARCHITECTURE.md §4.9). */
   priority?: boolean;
+  /**
+   * Sin preload pero sin carga diferida: foto pequeña arriba solo en escritorio (cabecera de regalos),
+   * que es el LCP ahí y en el móvil no se ve (un preload la bajaría también en el móvil).
+   */
+  eager?: boolean;
   sizes: string;
   /** Encuadre de la foto (punto que se conserva al recortar, como en el boceto). */
   position?: 'center' | 'hero' | 'season' | 'feature';
@@ -47,6 +52,7 @@ export function Photo({
   photo,
   scrim = false,
   priority = false,
+  eager = false,
   sizes,
   position = 'center',
   className,
@@ -67,7 +73,7 @@ export function Photo({
         sizes={sizes}
         quality={60}
         preload={priority}
-        loading={priority ? 'eager' : 'lazy'}
+        loading={priority || eager ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : undefined}
         className="object-cover object-(--photo-position)"
         style={{ '--photo-position': positions[position] } as React.CSSProperties}

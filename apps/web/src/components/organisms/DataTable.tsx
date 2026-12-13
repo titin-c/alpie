@@ -34,7 +34,11 @@ export function DataTable({
       role="region"
       aria-labelledby={captionId}
       tabIndex={0}
-      className={cx('max-w-measure overflow-x-auto focus-visible:focus-control', className)}
+      className={cx(
+        // relative: los textos sr-only de dentro no escapan del recorte (14-accessibility B4, 1.4.10).
+        'relative max-w-measure overflow-x-auto focus-visible:focus-control',
+        className,
+      )}
     >
       <table className="w-full border-collapse text-sm">
         <caption

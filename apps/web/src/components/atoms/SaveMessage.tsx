@@ -22,7 +22,8 @@ type SaveMessageProps = {
 /**
  * "Guardado en tu lista. Deshacer" / "Quitado de tu lista" en región de estado, sin desaparecer solo
  * (06 §7.4). En la ficha va visible bajo las etiquetas, sin empujar el título (usuario, 07-12-2026,
- * pregunta 2 de 12-testing); en filas, solo para lectores de pantalla.
+ * pregunta 2 de 12-testing); en filas, solo para lectores de pantalla y sin "Deshacer" (el corazón
+ * deshace).
  */
 export function SaveMessage({ productId, source, visible = false, className }: SaveMessageProps) {
   const t = useTranslations('SaveButton');
@@ -45,7 +46,9 @@ export function SaveMessage({ productId, source, visible = false, className }: S
       {message && (
         <>
           {t(message)}{' '}
-          {message === 'saved' && (
+          {/* Sin botón invisible en las filas (14-accessibility B3, usuario 13-12-2026, 2 A): el
+              corazón, con aria-pressed, ya deshace al pulsarlo otra vez. En la ficha, visible. */}
+          {message === 'saved' && visible && (
             <button
               type="button"
               className="link-underline"

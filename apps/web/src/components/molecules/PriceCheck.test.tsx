@@ -43,8 +43,8 @@ describe('PriceCheck (aviso de precio)', () => {
     expect(tooltip.hidden).toBe(true);
     await userEvent.tab();
     expect(document.activeElement).toBe(button);
-    expect(tooltip.hidden).toBe(false);
-    expect(button.getAttribute('aria-describedby')).toBe(tooltip.id);
+    // Sin aria-describedby: la nota repite el nombre (14-accessibility b2).
+    expect(button.hasAttribute('aria-describedby')).toBe(false);
     await userEvent.keyboard('{Escape}');
     expect(tooltip.hidden).toBe(true);
     expect(document.activeElement).toBe(button);

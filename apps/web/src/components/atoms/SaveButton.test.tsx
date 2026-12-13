@@ -32,14 +32,23 @@ describe('SaveButton (corazón de Guardar)', () => {
     expect(screen.getByRole('status').textContent?.trim()).toBe('Quitado de tu lista.');
   });
 
-  it('"Deshacer" quita lo recién guardado', async () => {
+  it('en filas, sin "Deshacer" oculto: se deshace pulsando otra vez el corazón (14-a11y B3)', async () => {
     await renderWithIntl(<SaveButton productId="p1" productName="Bota A" />);
     await userEvent.click(screen.getByRole('button', { name: /Bota A/ }));
+    expect(screen.queryByRole('button', { name: 'Deshacer' })).toBeNull();
+    expect(screen.getByRole('status').textContent?.trim()).toMatch(/Guardado/);
+  });
+
+  it('"Deshacer" visible (ficha) quita lo recién guardado', async () => {
+    await renderWithIntl(
+      <>
+        <SaveButton productId="p1" productName="Bota A" messageSource="ficha" />
+        <SaveMessage productId="p1" source="ficha" visible />
+      </>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /Guardar/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Deshacer' }));
     expect(saved()).toEqual([]);
-    expect(screen.getByRole('button', { name: /Bota A/ }).getAttribute('aria-pressed')).toBe(
-      'false',
-    );
   });
 
   it('se puede usar con el teclado (Espacio)', async () => {

@@ -22,7 +22,9 @@ export function PageTitle({ children, size = 'page', id, tabIndex, className }: 
       tabIndex={tabIndex}
       className={cx(
         tabIndex !== undefined && 'focus:outline-none focus-visible:focus-control',
-        'm-0 font-semibold uppercase tracking-display',
+        // min-w-0 y corte de palabras largas: con el texto al 200 % (o en otros idiomas) el título no
+        // empuja Guardar y Compartir fuera de la pantalla (14-accessibility A2, 1.4.4; 07 m6).
+        'm-0 min-w-0 font-semibold uppercase tracking-display wrap-anywhere hyphens-auto',
         size === 'page'
           ? 'text-page-title lg:text-page-title-lg'
           : 'text-page-title lg:text-title-lg',

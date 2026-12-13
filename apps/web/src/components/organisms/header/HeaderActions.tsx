@@ -18,6 +18,8 @@ type HeaderActionsProps = {
     menu: string;
     close: string;
     navDrawer: string;
+    backHint: string;
+    opensLevel: string;
   };
 };
 
@@ -78,7 +80,13 @@ export function HeaderActions({ menu, search, icons, labels }: HeaderActionsProp
         side="full"
         returnFocusRef={menuButton}
       >
-        <LevelMenu label={labels.navDrawer} backLabel={labels.menu} items={menu} />
+        <LevelMenu
+          label={labels.navDrawer}
+          backLabel={labels.menu}
+          backHint={labels.backHint}
+          opensLevel={labels.opensLevel}
+          items={menu}
+        />
       </LazyDrawer>
     </div>
   );

@@ -8,6 +8,7 @@ import type { AppLocale } from '@/i18n/routing';
 import { trackId } from '@/lib/analytics/track-id';
 import { CurrentLink } from '../atoms/CurrentLink';
 import { LinkGroup } from './LinkGroup';
+import { ScrollRow } from '../atoms/ScrollRow';
 
 type SubcategoriesProps = {
   data: SubcategoryNav;
@@ -36,7 +37,7 @@ export function Subcategories({ data, locale, variant }: SubcategoriesProps) {
     ];
     return (
       <nav aria-label={data.rowLabel} className="lg:hidden">
-        <ul className="-mx-4 m-0 flex list-none gap-2 overflow-x-auto scrollbar-hidden px-4 py-2">
+        <ScrollRow className="-mx-4 m-0 flex list-none gap-2 overflow-x-auto scrollbar-hidden px-4 py-2">
           {links.map((link) => (
             <li key={link.href + link.label} className="shrink-0">
               <CurrentLink
@@ -49,7 +50,7 @@ export function Subcategories({ data, locale, variant }: SubcategoriesProps) {
               </CurrentLink>
             </li>
           ))}
-        </ul>
+        </ScrollRow>
       </nav>
     );
   }

@@ -18,6 +18,8 @@ type InfoButtonProps = {
 export function InfoButton({ label, icon, className }: InfoButtonProps) {
   const [open, setOpen] = useState(false);
   const id = useId();
+  // La nota es solo visual: repite el nombre del botón y, enlazada con aria-describedby, el lector la
+  // decía dos veces (14-accessibility b2).
 
   useEffect(() => {
     if (!open) return;
@@ -40,7 +42,6 @@ export function InfoButton({ label, icon, className }: InfoButtonProps) {
       <button
         type="button"
         aria-label={label}
-        aria-describedby={open ? id : undefined}
         onClick={() => setOpen((v) => !v)}
         onFocus={() => setOpen(true)}
         data-track-id="info-note"

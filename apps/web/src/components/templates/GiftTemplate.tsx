@@ -52,7 +52,7 @@ export async function GiftTemplate({ data }: { data: GiftPageData }) {
           </div>
           {data.photo && (
             <div className="relative hidden aspect-photo w-hero-photo shrink-0 overflow-hidden lg:block">
-              <Photo photo={data.photo} sizes="320px" />
+              <Photo photo={data.photo} sizes="320px" eager />
             </div>
           )}
         </div>

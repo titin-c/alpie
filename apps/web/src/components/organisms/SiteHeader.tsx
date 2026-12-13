@@ -83,6 +83,8 @@ export async function SiteHeader({ locale, menu }: SiteHeaderProps) {
               menu: t('menu'),
               close: (await getTranslations('Common'))('close'),
               navDrawer: t('mainNavDrawer'),
+              backHint: t('menuBackHint'),
+              opensLevel: t('menuOpensLevel'),
             }}
           />
         </div>
