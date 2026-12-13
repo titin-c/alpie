@@ -17,6 +17,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "pnpm --filter @repo/web test:e2e",
+    "test:e2e:panel": "pnpm --filter @repo/panel test:e2e",
     "check:brand": "node scripts/check-brand.mjs",
     "check:budgets": "node scripts/check-budgets.mjs",
     "check:static": "node scripts/check-static-routes.mjs",

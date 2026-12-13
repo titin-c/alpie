@@ -1,0 +1,87 @@
+import { pageIndexability } from '@repo/core/indexing/indexability';
+import { cx } from '@repo/ui/cx';
+import { DataTable } from '@repo/ui/data-table';
+import type { Metadata } from 'next';
+import { getTranslations } from 'next-intl/server';
+import Link from 'next/link';
+import { Example } from '@/components/atoms/Example';
+import { IndexabilityLabel } from '@/components/atoms/IndexabilityLabel';
+import { PageTitle } from '@/components/atoms/PageTitle';
+import { getPanelSource } from '@/lib/data/panel-source';
+
+export const metadata: Metadata = { title: 'Páginas' };
+
+/**
+ * Páginas (09b §4): inventario con publicada sí/no e indexable con motivo. Filtro "No indexable".
+ * El editor de páginas por bloques no está en esta ronda (PENDIENTES §15).
+ */
+export default async function PagesPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ filtro?: string }>;
+}) {
+  const t = await getTranslations('Pages');
+  const tc = await getTranslations('Common');
+  const { filtro } = await searchParams;
+  const pages = (await getPanelSource().listPages()).map((p) => ({
+    page: p,
+    index: pageIndexability(p),
+  }));
+  const shown = filtro === 'no-indexables' ? pages.filter((p) => !p.index.indexable) : pages;
+  const c = (key: string) => t(`columns.${key}`);
+  const tab = (href: string, label: string, current: boolean) => (
+    <li>
+      <Link
+        href={href}
+        aria-current={current ? 'true' : undefined}
+        className={cx(
+          'inline-flex min-h-button-md items-center border px-3 text-sm no-underline focus-control',
+          current
+            ? 'border-action bg-action text-on-action'
+            : 'border-text text-text hover:bg-surface-subtle',
+        )}
+      >
+        {label}
+      </Link>
+    </li>
+  );
+  return (
+    <>
+      <PageTitle>{t('title')}</PageTitle>
+      <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+        {tab('/pages', t('showAll'), filtro !== 'no-indexables')}
+        {tab('/pages?filtro=no-indexables', t('filterNotIndexable'), filtro === 'no-indexables')}
+      </ul>
+      {shown.length === 0 ? (
+        <p className="m-0 text-md">{t('empty')}</p>
+      ) : (
+        <DataTable
+          id="paginas"
+          caption={t('caption')}
+          columns={['page', 'kind', 'path', 'published', 'indexable', 'keyword', 'products'].map(c)}
+          rows={shown.map(({ page, index }) => ({
+            key: page.id,
+            header: (
+              <>
+                <Example show={page.isExample} />
+                {page.title}
+              </>
+            ),
+            cells: [
+              t(`kinds.${page.kind}`),
+              <span key="path" className="break-all">
+                {page.path}
+              </span>,
+              tc(page.published ? 'yes' : 'no'),
+              <IndexabilityLabel key="index" value={index} />,
+              page.primaryKeyword,
+              <span key="n" className="tabular">
+                {page.kind === 'guide' ? tc('none') : page.productCount}
+              </span>,
+            ],
+          }))}
+        />
+      )}
+    </>
+  );
+}

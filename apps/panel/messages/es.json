@@ -1,9 +1,314 @@
 {
-  "Panel": {
-    "title": "Panel",
-    "loginTitle": "Entrar al panel",
-    "loginPending": "El acceso todavía no está conectado: falta el proyecto de Supabase (paso 11, PENDIENTES §16).",
-    "homeTitle": "Cola de revisión",
-    "homePending": "Esqueleto del panel. Las pantallas se programan en un paso posterior."
+  "Common": {
+    "example": "Ejemplo",
+    "skipToContent": "Saltar al contenido",
+    "panel": "Panel",
+    "yes": "Sí",
+    "no": "No",
+    "none": "—",
+    "roles": {
+      "admin": "Administración",
+      "editor": "Edición"
+    },
+    "actorKinds": {
+      "person": "Persona",
+      "agent": "Agente",
+      "importer": "Importador"
+    },
+    "exampleNotice": "Datos de ejemplo: nada de esto es real ni llega a la web. Se vuelven a crear al reiniciar el panel."
+  },
+  "Nav": {
+    "label": "Panel",
+    "today": "Hoy",
+    "review": "Revisar",
+    "pages": "Páginas",
+    "products": "Productos",
+    "changes": "Registro",
+    "settings": "Ajustes",
+    "signedInAs": "{name} · {role}",
+    "signOut": "Salir"
+  },
+  "Login": {
+    "metaTitle": "Entrar",
+    "title": "Entrar al panel",
+    "exampleIntro": "Solo en desarrollo, sin Supabase: elige un perfil de ejemplo. No hay contraseña porque no es un acceso real; en cualquier despliegue esta entrada no existe.",
+    "enterAs": "Entrar como {name} ({role})",
+    "closed": "El acceso no está configurado: nadie puede entrar. Falta conectar Supabase (PENDIENTES §16).",
+    "supabasePending": "El acceso con Supabase aún no está programado: nadie puede entrar todavía (PENDIENTES §16).",
+    "signedOut": "Has salido del panel."
+  },
+  "Today": {
+    "metaTitle": "Hoy",
+    "title": "Hoy",
+    "alerts": "Alertas",
+    "noAlerts": "No hay alertas.",
+    "amazonDisclosure": "Hay ofertas de Amazon publicadas y la frase de afiliado de Amazon está desactivada.",
+    "amazonDisclosureHelp": "Si ya estamos dados de alta en Amazon Afiliados, poned amazonAssociatesEnrolled: true en packages/brand/src/brand.ts y comprobad la frase con el acuerdo vigente.",
+    "feedFailed": "El feed de {feed} falló en la última importación ({when}).",
+    "pausedByAlerts": "Publicación automática en pausa: hay {count} alertas abiertas y el umbral es {threshold}.",
+    "pausedByPerson": "Publicación automática en pausa (la pausó una persona).",
+    "agentPaused": "El agente está en pausa.",
+    "queue": "Por revisar",
+    "queueEmpty": "No queda nada por revisar.",
+    "queueAll": "Ver toda la cola ({count})",
+    "autoPublication": "Publicación automática de fichas",
+    "publishedToday": "Publicadas solas hoy: {published} de {limit} (límite diario).",
+    "willPublish": "{count, plural, =0 {Hoy no se publica ninguna más.} one {Se publicará # más hoy.} other {Se publicarán # más hoy.}}",
+    "held": "{count, plural, =0 {Ninguna espera.} one {# espera a mañana por el límite o la pausa.} other {# esperan a mañana por el límite o la pausa.}}",
+    "heldList": "En espera",
+    "summary": "Resumen del día",
+    "summaryNote": "El envío por correo irá con Brevo cuando haya cuenta.",
+    "summaryImport": "Importación: {newProducts} productos nuevos, {updatedOffers} ofertas actualizadas, {unavailableOffers} ofertas ya no disponibles.",
+    "summaryAgent": "Agente: {proposals} propuestas y {drafts} borradores.",
+    "summaryIndexing": "Cambios de indexación",
+    "nowIndexable": "{subject}: ahora indexable",
+    "nowNotIndexable": "{subject}: deja de ser indexable"
+  },
+  "Queue": {
+    "metaTitle": "Revisar",
+    "title": "Revisar",
+    "filters": "Filtrar la cola",
+    "all": "Todo",
+    "mine": "Lo mío",
+    "empty": "No queda nada por revisar.",
+    "emptyFiltered": "Nada con este filtro.",
+    "showAll": "Ver toda la cola",
+    "count": "{count, plural, one {# elemento} other {# elementos}}",
+    "kinds": {
+      "import_alert": "Aviso del importador",
+      "page_revision": "Texto"
+    },
+    "reasons": {
+      "anomalous_price": "Precio anómalo",
+      "conflicting_data": "Datos contradictorios",
+      "out_of_scope": "Fuera del alcance",
+      "evaluative_text": "Texto valorativo",
+      "recommendation": "Recomendación",
+      "new_guide": "Guía nueva",
+      "brand_text": "Texto en nombre de la marca",
+      "product_text": "Texto de ficha (pasa a indexable)"
+    },
+    "origin": "Origen: {name}",
+    "age": "Hace {age}",
+    "due": "Fecha límite: {date}",
+    "assignedTo": "Asignado a {name}",
+    "unassigned": "Sin asignar"
+  },
+  "Review": {
+    "metaTitle": "Revisión",
+    "breadcrumb": "Revisar",
+    "notFound": "Este elemento no existe.",
+    "closed": "Este elemento ya está resuelto ({status}).",
+    "statuses": {
+      "open": "abierto",
+      "changes_requested": "cambios pedidos",
+      "approved": "aprobado",
+      "discarded": "descartado"
+    },
+    "why": "Por qué está aquí",
+    "explain": {
+      "anomalous_price": "El importador ha marcado el precio de esta oferta como anómalo. El precio lo da la tienda: no se corrige a mano. Aprobar publica la ficha como básica (sin indexar) con el precio de la tienda; descartar la deja sin publicar.",
+      "conflicting_data": "Dos fuentes dan datos distintos para el mismo producto. Elige el valor correcto con «Editar» y después aprueba.",
+      "out_of_scope": "El producto no parece de fútbol. Aprobar lo publica como ficha básica; descartar lo deja fuera.",
+      "evaluative_text": "El texto del feed valora el producto («el mejor…»). Quita la valoración con «Editar» antes de aprobar: nunca publicamos valoraciones de la tienda como nuestras.",
+      "recommendation": "Recomendación: nunca se publica sin aprobación humana.",
+      "new_guide": "Guía nueva: nunca se publica sin aprobación humana.",
+      "brand_text": "Texto en nombre de la marca: nunca se publica sin aprobación humana.",
+      "product_text": "Texto propio de una ficha. Al aprobarlo, la ficha pasa a publicada e indexable si tiene alguna oferta activa o el botón de Amazon."
+    },
+    "feed": "Feed: {feed}",
+    "proposed": "Lo que se publicará",
+    "fields": {
+      "name": "Nombre",
+      "brand": "Marca",
+      "model": "Modelo",
+      "typeLabel": "Tipo de producto",
+      "description": "Descripción",
+      "title": "Title (SEO)",
+      "h1": "Título de la página (H1)",
+      "body": "Texto",
+      "seoDescription": "Description (SEO)"
+    },
+    "price": "Precio de la tienda",
+    "priceNote": "El precio lo da la tienda y no se edita a mano (CLAUDE.md).",
+    "examplePrice": "00,00 €",
+    "conflicts": "Datos que no coinciden",
+    "conflictValue": "{source}: {value}",
+    "flagged": "Frases valorativas encontradas",
+    "keyword": "Palabra clave",
+    "keywordLine": "«{phrase}» · {volume} · {source}, {date}",
+    "revision": "Revisión {number}",
+    "firstRevision": "Primera revisión: no hay nada publicado todavía.",
+    "diff": "Cambios respecto a lo publicado",
+    "added": "Añadido:",
+    "removed": "Quitado:",
+    "checks": "Comprobaciones",
+    "checksOk": "Sin avisos.",
+    "checkMinors": "Comprueba a mano que ningún texto invita a menores a comprar ni a pedir que les compren.",
+    "checkCodes": {
+      "price_in_meta": "Bloquea: hay un precio escrito en el title o en la description.",
+      "bestsellers_without_source": "Bloquea: dice «más vendidos» sin fuente válida.",
+      "title_too_long": "Aviso: el title tiene {value} caracteres (máximo 60).",
+      "description_length": "Aviso: la description tiene {value} caracteres (entre 120 y 155)."
+    },
+    "blocked": "No se puede aprobar mientras haya comprobaciones que bloquean. Usa «Editar» o «Pedir cambios».",
+    "author": "Lo hizo: {name}",
+    "comments": "Comentarios",
+    "actions": "Decidir",
+    "approve": "Aprobar y publicar",
+    "edit": "Editar",
+    "saveEdit": "Guardar cambios",
+    "editHint": "Los cambios quedan en la revisión y en el registro; después, apruébala.",
+    "requestChanges": "Pedir cambios",
+    "discard": "Descartar",
+    "commentRequired": "Escribe un comentario.",
+    "done": {
+      "approve": "Aprobado y publicado: {subject}.",
+      "request_changes": "Cambios pedidos: {subject}.",
+      "discard": "Descartado: {subject}.",
+      "edit": "Cambios guardados en {subject}."
+    },
+    "undo": "Deshacer",
+    "next": "Siguiente de la cola",
+    "errors": {
+      "not_found": "Este elemento ya no existe.",
+      "not_open": "Otra persona ya lo ha resuelto.",
+      "blocked_by_checks": "Hay comprobaciones que bloquean la publicación.",
+      "empty_comment": "Escribe un comentario.",
+      "invalid_value": "No había nada que cambiar.",
+      "last_admin": "Tiene que quedar al menos una persona con Administración.",
+      "undo_conflict": "No se puede deshacer solo este cambio: después se cambió «{detail}».",
+      "already_undone": "Este cambio ya estaba deshecho."
+    },
+    "changesLabel": "Qué hay que cambiar",
+    "discardLabel": "Por qué se descarta",
+    "commentHint": "Obligatorio. Queda en el registro."
+  },
+  "Pages": {
+    "metaTitle": "Páginas",
+    "title": "Páginas",
+    "caption": "Páginas de la web",
+    "filterNotIndexable": "Solo las no indexables",
+    "showAll": "Todas",
+    "columns": {
+      "page": "Página",
+      "kind": "Tipo",
+      "path": "URL",
+      "published": "Publicada",
+      "indexable": "Indexable",
+      "keyword": "Principal",
+      "products": "Productos"
+    },
+    "kinds": {
+      "hub": "Hub",
+      "subcategory": "Subcategoría",
+      "collection": "Lista",
+      "gift": "Regalos",
+      "guide": "Guía"
+    },
+    "empty": "Aún no hay páginas."
+  },
+  "Products": {
+    "metaTitle": "Productos",
+    "title": "Productos",
+    "caption": "Fichas de producto",
+    "columns": {
+      "product": "Producto",
+      "type": "Tipo",
+      "status": "Estado",
+      "indexable": "Indexable",
+      "offers": "Ofertas activas",
+      "amazon": "Amazon"
+    },
+    "statuses": {
+      "draft": "Borrador",
+      "basic": "Básica",
+      "published": "Publicada",
+      "retired": "Retirada"
+    },
+    "pendingText": "Texto en revisión",
+    "empty": "Aún no hay productos."
+  },
+  "Indexing": {
+    "indexable": "Indexable",
+    "byText": "Indexable por su texto",
+    "reasons": {
+      "not_published": "No: sin publicar",
+      "retired": "No: retirada",
+      "no_approved_text": "No: sin texto propio aprobado",
+      "no_active_offer": "No: sin ofertas activas ni Amazon",
+      "below_threshold": "No: {count} de {threshold} productos",
+      "below_publish_minimum": "No: {count} productos (mínimo {threshold} para publicar)",
+      "forced_noindex": "No: quitada a mano"
+    }
+  },
+  "Changes": {
+    "metaTitle": "Registro",
+    "title": "Registro",
+    "intro": "Cada cambio, con quién lo hizo y lo que había antes. Deshacer crea un cambio nuevo, que también se puede deshacer.",
+    "empty": "Aún no hay cambios.",
+    "actions": {
+      "approve": "Aprobó",
+      "request_changes": "Pidió cambios en",
+      "discard": "Descartó",
+      "edit": "Editó",
+      "undo": "Deshizo un cambio en",
+      "settings": "Cambió",
+      "role": "Cambió el rol de",
+      "auto_publish": "Publicó sola la ficha"
+    },
+    "batch": "Lote {id}",
+    "undoBatch": "Deshacer todo el lote",
+    "undo": "Deshacer",
+    "undone": "Deshecho",
+    "before": "Antes",
+    "after": "Después",
+    "details": "Antes y después",
+    "done": "Deshecho: {subject}."
+  },
+  "Settings": {
+    "metaTitle": "Ajustes",
+    "title": "Ajustes",
+    "publication": "Publicación automática",
+    "dailyLimit": "Límite diario de fichas publicadas solas",
+    "dailyLimitHint": "Al llegar al límite, el resto espera al día siguiente. Lo que aprueba una persona no cuenta.",
+    "alertPauseThreshold": "Pausa automática con este número de alertas abiertas",
+    "alertPauseThresholdHint": "Cuentan los avisos del importador abiertos en la cola y los fallos de feed.",
+    "exampleValue": "Valor de ejemplo: el equipo aún no lo ha decidido.",
+    "invalidNumber": "Escribe un número entero de 1 en adelante.",
+    "save": "Guardar",
+    "saved": "Ajustes guardados.",
+    "pauses": "Pausas",
+    "autoPaused": "La publicación automática está en pausa.",
+    "autoRunning": "La publicación automática está activa.",
+    "pauseAuto": "Pausar la publicación automática",
+    "resumeAuto": "Reanudar la publicación automática",
+    "agentPaused": "El agente está en pausa.",
+    "agentRunning": "El agente está activo.",
+    "pauseAgent": "Pausar el agente",
+    "resumeAgent": "Reanudar el agente",
+    "agentWeeklyLimit": "Páginas nuevas del agente por semana: {count} (decidido el 06-12-2026).",
+    "editorOnlyPause": "Con Edición solo puedes pausar y reanudar; los límites los cambia Administración.",
+    "team": "Equipo",
+    "teamCaption": "Personas del equipo",
+    "teamColumns": {
+      "person": "Persona",
+      "role": "Rol",
+      "change": "Cambiar rol"
+    },
+    "changeRole": "Rol de {name}",
+    "saveRole": "Cambiar",
+    "lastAdmin": "Tiene que quedar al menos una persona con Administración.",
+    "roleSaved": "Rol cambiado.",
+    "resetExample": "Volver a los datos de ejemplo iniciales",
+    "resetExampleHint": "Solo en desarrollo: deshace todo lo que hayas probado y vuelve a crear la cola, las fichas y el registro de ejemplo.",
+    "resetDone": "Datos de ejemplo reiniciados."
+  },
+  "Errors": {
+    "title": "Algo ha fallado",
+    "body": "No hemos podido cargar esta pantalla. Tus cambios guardados siguen en el registro.",
+    "retry": "Reintentar",
+    "notFoundTitle": "Esta pantalla no existe",
+    "home": "Ir a Hoy"
   }
 }
