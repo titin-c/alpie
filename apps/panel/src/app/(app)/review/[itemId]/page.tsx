@@ -14,7 +14,7 @@ import { FieldList } from '@/components/molecules/FieldList';
 import { AlertLine } from '@/components/molecules/StatusMessage';
 import { ActionResult, type ResultParams } from '@/components/organisms/ActionResult';
 import { getPanelSource } from '@/lib/data/panel-source';
-import { queueSubject } from '@/lib/data/subject';
+import { queueSubject, subjectRecords } from '@/lib/data/subject';
 import { PRODUCT_FIELD_KEYS, type QueueItem, type RevisionTexts } from '@/lib/data/types';
 import { formatDate, formatRelative } from '@/lib/format/time';
 import { approveItem, discardItem, editItem, requestChanges } from './actions';
@@ -47,11 +47,11 @@ export default async function ReviewItemPage({ params, searchParams }: Props) {
   const t = await getTranslations('Review');
   const tq = await getTranslations('Queue');
   const source = getPanelSource();
-  const [item, products, pages] = await Promise.all([
-    source.getQueueItem(itemId),
-    source.listProducts(),
-    source.listPages(),
-  ]);
+  // Solo lo que se revisa: el elemento y su ficha o página (16-wpo A4).
+  const item = await source.getQueueItem(itemId);
+  const { products, pages } = item
+    ? await subjectRecords(source, [item])
+    : { products: [], pages: [] };
   const returnTo = `/review/${itemId}`;
 
   if (!item) {

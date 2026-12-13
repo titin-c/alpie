@@ -119,6 +119,11 @@ Propuesta (la alternativa es la **pregunta 6**):
 Reglas:
 - Cada persona entra con su propia cuenta (multiusuario, SEO Q11). Nada de cuentas compartidas: el
   registro de cambios tiene que decir quién hizo qué.
+- Inicio de sesión (usuario, 13-12-2026, opción A): correo y contraseña **más un código de un solo uso de una app de
+  autenticación** (MFA TOTP de Supabase Auth), obligatorio para todo el equipo. Una sesión sin el
+  segundo factor verificado (nivel `aal2`) no entra. Si alguien pierde el móvil, una persona con
+  Administración le borra el factor y vuelve a darlo de alta al entrar (procedimiento en
+  docs/PENDIENTES.md §15). La entrada de ejemplo sin contraseña sigue existiendo solo en `next dev`.
 - Mínimo una persona con Administración; el panel no deja quitar el último administrador.
 - El agente y el importador no tienen contraseña ni sesión de navegador: actúan con permisos de
   servidor limitados a lo que dice esta tabla (lo detalla security-agent en el paso 13).

@@ -21,18 +21,20 @@ export default async function TodayPage() {
   const t = await getTranslations('Today');
   const tq = await getTranslations('Queue');
   const source = getPanelSource();
-  const [queue, products, settings, systemAlerts, autoPublication, summary] = await Promise.all([
-    source.listQueue(),
-    source.listProducts(),
-    source.getSettings(),
-    source.listSystemAlerts(),
-    source.getAutoPublication(),
-    source.getDailySummary(),
-  ]);
+  // Recuentos agrupados, nunca la cola ni los productos enteros (16-wpo A4).
+  const [queueCounts, amazonOffers, settings, systemAlerts, autoPublication, summary] =
+    await Promise.all([
+      source.countOpenQueue(),
+      source.countAmazonOffers(),
+      source.getSettings(),
+      source.listSystemAlerts(),
+      source.getAutoPublication(),
+      source.getDailySummary(),
+    ]);
   const exampleData = getPanelSourceName() === 'example';
   const today = buildToday({
-    queue,
-    products,
+    queueCounts,
+    amazonOffers,
     settings,
     systemAlerts,
     autoPublication,

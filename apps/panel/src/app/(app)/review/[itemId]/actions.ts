@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import { actorOf, requirePermission } from '@/lib/auth/session';
 import { getPanelSource } from '@/lib/data/panel-source';
 import { withResult } from '@/lib/data/result-url';
-import { queueSubject } from '@/lib/data/subject';
+import { subjectOf } from '@/lib/data/subject';
 import { PRODUCT_FIELD_KEYS } from '@/lib/data/types';
 
 const REVISION_KEYS = ['title', 'description', 'h1', 'body'] as const;
@@ -14,19 +14,15 @@ async function context(formData: FormData) {
   const user = await requirePermission('review');
   const id = String(formData.get('itemId') ?? '');
   const source = getPanelSource();
-  const [item, products, pages] = await Promise.all([
-    source.getQueueItem(id),
-    source.listProducts(),
-    source.listPages(),
-  ]);
-  const subject = item ? queueSubject(item, products, pages) : '';
+  const item = await source.getQueueItem(id);
+  const subject = item ? await subjectOf(source, item) : '';
   return { user, id, source, subject };
 }
 
 /** Tras decidir, al siguiente elemento de la cola (09b FP1, paso 4); si no queda, a la cola. */
 async function goNext(id: string, params: Record<string, string>) {
   revalidatePath('/', 'layout');
-  const next = (await getPanelSource().listQueue()).find((q) => q.id !== id);
+  const next = (await getPanelSource().listQueue({ limit: 2 })).items.find((q) => q.id !== id);
   redirect(withResult(next ? `/review/${next.id}` : '/review', params));
 }
 

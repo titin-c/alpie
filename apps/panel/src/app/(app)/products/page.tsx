@@ -5,6 +5,7 @@ import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Example } from '@/components/atoms/Example';
 import { IndexabilityLabel } from '@/components/atoms/IndexabilityLabel';
+import { NextPageLink } from '@/components/atoms/NextPageLink';
 import { PageTitle } from '@/components/atoms/PageTitle';
 import { getPanelSource } from '@/lib/data/panel-source';
 import { requireUser } from '@/lib/auth/session';
@@ -15,12 +16,23 @@ export const metadata: Metadata = { title: 'Productos' };
  * Productos (09b §4): estado de cada ficha (borrador, básica, publicada, retirada) e indexable con
  * motivo. "Pasar a indexable" = aprobar su texto propio en la cola (enlace "Texto en revisión").
  */
-export default async function ProductsPage() {
+export default async function ProductsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ desde?: string }>;
+}) {
   // Sesión comprobada también en cada página, no solo en el proxy y el layout (13-security M-4).
   await requireUser();
   const t = await getTranslations('Products');
   const source = getPanelSource();
-  const [products, queue] = await Promise.all([source.listProducts(), source.listQueue()]);
+  const { desde } = await searchParams;
+  // 50 fichas por página y solo las revisiones de esas fichas (16-wpo A4).
+  const page = await source.listProducts({ after: desde });
+  const products = page.items;
+  const queue = (await source.listQueue({ productIds: products.map((p) => p.id) })).items;
+  const nextHref = page.nextCursor
+    ? `/products?desde=${encodeURIComponent(page.nextCursor)}`
+    : null;
   const pendingText = new Map(
     queue.flatMap((q) =>
       q.kind === 'page_revision' && q.target.kind === 'product'
@@ -76,6 +88,7 @@ export default async function ProductsPage() {
           })}
         />
       )}
+      {nextHref && <NextPageLink href={nextHref} />}
     </>
   );
 }

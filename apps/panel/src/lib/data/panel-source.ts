@@ -1,13 +1,19 @@
 import type {
   Actor,
+  AmazonOfferCount,
   AutoPublicationData,
   ChangeEntry,
   DailySummary,
+  PageQuery,
   PageRecord,
+  PagesQuery,
+  Paged,
   PanelSettings,
   ProductFields,
   ProductRecord,
+  QueueCount,
   QueueItem,
+  QueueQuery,
   RevisionTexts,
   Role,
   SystemAlert,
@@ -38,12 +44,16 @@ export type WriteError =
  * - examplePanelSource: datos de ejemplo marcados como tales, en memoria del servidor (se pierden al
  *   reiniciar), para ver y probar el panel sin cuentas.
  * Los permisos (quién puede qué) se comprueban antes, en lib/auth; aquí solo las reglas de los datos.
+ * Ninguna pantalla lee una tabla entera (16-wpo A4): listas por páginas de 50 (`Paged`), recuentos
+ * agrupados para "Hoy" y la cabecera, y lecturas por id para lo que se revisa.
  */
 export type PanelSource = {
   listTeam(): Promise<TeamMember[]>;
   getMember(id: string): Promise<TeamMember | null>;
 
-  listQueue(): Promise<QueueItem[]>;
+  /** Cola abierta: primero lo que tiene fecha límite, después lo más antiguo. */
+  listQueue(query?: QueueQuery): Promise<Paged<QueueItem>>;
+  countOpenQueue(): Promise<QueueCount[]>;
   getQueueItem(id: string): Promise<QueueItem | null>;
   approve(id: string, actor: Actor): Promise<WriteResult>;
   requestChanges(id: string, actor: Actor, comment: string): Promise<WriteResult>;
@@ -55,10 +65,14 @@ export type PanelSource = {
     values: Partial<ProductFields> | Partial<RevisionTexts>,
   ): Promise<WriteResult>;
 
-  listProducts(): Promise<ProductRecord[]>;
-  listPages(): Promise<PageRecord[]>;
+  listProducts(query?: PageQuery): Promise<Paged<ProductRecord>>;
+  getProductsByIds(ids: readonly string[]): Promise<ProductRecord[]>;
+  countAmazonOffers(): Promise<AmazonOfferCount[]>;
+  listPages(query?: PagesQuery): Promise<Paged<PageRecord>>;
+  getPagesByIds(ids: readonly string[]): Promise<PageRecord[]>;
 
-  listChanges(): Promise<ChangeEntry[]>;
+  /** Del más reciente al más antiguo. */
+  listChanges(query?: PageQuery): Promise<Paged<ChangeEntry>>;
   undo(changeId: string, actor: Actor): Promise<WriteResult>;
   undoBatch(batchId: string, actor: Actor): Promise<WriteResult>;
 

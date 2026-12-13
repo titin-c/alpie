@@ -5,12 +5,12 @@ import {
   type AutoPublicationState,
 } from '@repo/core/publication/safeguards';
 import type {
+  AmazonOfferCount,
   AutoPublicationData,
   AutoPublishCandidate,
   ImportReason,
   PanelSettings,
-  ProductRecord,
-  QueueItem,
+  QueueCount,
   SystemAlert,
   TextReason,
 } from './types';
@@ -40,8 +40,10 @@ export type TodayData = {
  * Alertas que cuentan para la pausa: avisos del importador abiertos en la cola + fallos de feed.
  */
 export function buildToday(input: {
-  queue: QueueItem[];
-  products: ProductRecord[];
+  /** Cola abierta por motivo (una consulta agrupada; 16-wpo A4). */
+  queueCounts: QueueCount[];
+  /** Ofertas de Amazon por estado de la ficha (una consulta agrupada). */
+  amazonOffers: AmazonOfferCount[];
   settings: PanelSettings;
   systemAlerts: SystemAlert[];
   autoPublication: AutoPublicationData;
@@ -49,9 +51,9 @@ export function buildToday(input: {
   /** Con datos de ejemplo, las ofertas de ejemplo también disparan el aviso de Amazon. */
   includeExamples: boolean;
 }): TodayData {
-  const open = input.queue.filter((q) => q.status === 'open');
   const openAlerts =
-    open.filter((q) => q.kind === 'import_alert').length + input.systemAlerts.length;
+    input.queueCounts.filter((q) => q.kind === 'import_alert').reduce((n, q) => n + q.count, 0) +
+    input.systemAlerts.length;
   const state = autoPublicationState({
     publishedToday: input.autoPublication.publishedToday,
     dailyLimit: input.settings.dailyLimit,
@@ -62,13 +64,10 @@ export function buildToday(input: {
   const { publish, held } = splitByDailyLimit(input.autoPublication.candidates, state);
 
   const alerts: TodayAlert[] = [];
-  const amazonOffers = input.products.flatMap((p) =>
-    Array.from({ length: p.amazonOffers }, () => ({
-      network: 'amazon',
-      productStatus: p.status,
-      isExample: p.isExample,
-    })),
-  );
+  // Una entrada por grupo con ofertas basta: el aviso solo mira si existe alguna que cuente.
+  const amazonOffers = input.amazonOffers
+    .filter((g) => g.count > 0)
+    .map((g) => ({ network: 'amazon', productStatus: g.productStatus, isExample: g.isExample }));
   if (
     needsAmazonDisclosureAlert(amazonOffers, input.amazonAssociatesEnrolled, {
       includeExamples: input.includeExamples,
@@ -85,13 +84,10 @@ export function buildToday(input: {
     alerts.push({ kind: 'feed_failed', feed: a.feed, at: a.at, isExample: a.isExample });
   }
 
-  const counts = new Map<ImportReason | TextReason, number>();
-  for (const q of open) counts.set(q.reason, (counts.get(q.reason) ?? 0) + 1);
-
   return {
     alerts,
-    queueByReason: [...counts].map(([reason, count]) => ({ reason, count })),
-    queueTotal: open.length,
+    queueByReason: input.queueCounts.map(({ reason, count }) => ({ reason, count })),
+    queueTotal: input.queueCounts.reduce((n, q) => n + q.count, 0),
     auto: {
       state,
       publishedToday: input.autoPublication.publishedToday,

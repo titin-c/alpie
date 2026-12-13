@@ -192,3 +192,23 @@ export type AutoPublicationData = {
   publishedToday: number;
   candidates: AutoPublishCandidate[];
 };
+
+/**
+ * Lecturas por páginas (16-wpo A4; paso 10: 50 filas por clave). Cursor = id de la última fila
+ * devuelta; `total` = filas que cumplen el filtro (un recuento, no la lista entera).
+ */
+export type Paged<T> = { items: T[]; nextCursor: string | null; total: number };
+export const PANEL_PAGE_SIZE = 50;
+export type PageQuery = { after?: string; limit?: number };
+/** Páginas: con `notIndexable`, solo las que no se indexan (en Supabase, de la vista page_indexability). */
+export type PagesQuery = PageQuery & { notIndexable?: boolean };
+export type QueueQuery = PageQuery & {
+  reason?: QueueItem['reason'];
+  assignedTo?: string;
+  /** Solo las revisiones de texto propio de estas fichas (pantalla Productos). */
+  productIds?: readonly string[];
+};
+/** Recuento de la cola abierta por motivo, en una consulta agrupada ("Hoy", cabecera, filtros). */
+export type QueueCount = { reason: QueueItem['reason']; kind: QueueItem['kind']; count: number };
+/** Ofertas de Amazon por estado de la ficha (aviso de la frase de Amazon en "Hoy"). */
+export type AmazonOfferCount = { productStatus: ProductStatus; isExample: boolean; count: number };

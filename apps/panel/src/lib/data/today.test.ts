@@ -1,12 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { createExampleState } from './example-data';
+import { createExamplePanelSource } from './example-panel-source';
 import { buildToday } from './today';
 
+const s = createExampleState(Date.parse('2026-12-13T10:00:00Z'));
+const source = createExamplePanelSource(() => s);
+const [queueCounts, amazonOffers] = await Promise.all([
+  source.countOpenQueue(),
+  source.countAmazonOffers(),
+]);
 const base = () => {
-  const s = createExampleState(Date.parse('2026-12-13T10:00:00Z'));
   return {
-    queue: s.queue,
-    products: s.products,
+    queueCounts,
+    amazonOffers,
     settings: s.settings,
     systemAlerts: s.systemAlerts,
     autoPublication: s.autoPublication,

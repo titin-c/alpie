@@ -7,28 +7,38 @@ import { PageTitle } from '@/components/atoms/PageTitle';
 import { QueueRow } from '@/components/molecules/QueueRow';
 import { requireUser } from '@/lib/auth/session';
 import { getPanelSource } from '@/lib/data/panel-source';
-import { queueSubject } from '@/lib/data/subject';
+import { queueSubject, subjectRecords } from '@/lib/data/subject';
+import { NextPageLink } from '@/components/atoms/NextPageLink';
 
 export const metadata: Metadata = { title: 'Revisar' };
 
-type Search = { motivo?: string; mio?: string };
+type Search = { motivo?: string; mio?: string; desde?: string };
 
 /** Revisar (09b §4): una sola cola para todo lo que espera a una persona, con filtros. */
 export default async function ReviewQueuePage({ searchParams }: { searchParams: Promise<Search> }) {
   const t = await getTranslations('Queue');
   const user = await requireUser();
-  const { motivo, mio } = await searchParams;
+  const { motivo, mio, desde } = await searchParams;
   const source = getPanelSource();
-  const [queue, team, products, pages] = await Promise.all([
-    source.listQueue(),
-    source.listTeam(),
-    source.listProducts(),
-    source.listPages(),
-  ]);
-  const reasons = [...new Set(queue.map((q) => q.reason))];
-  const shown = queue.filter(
-    (q) => (!motivo || q.reason === motivo) && (!mio || q.assignedTo === user.id),
-  );
+  // Filtro y página en la fuente (50 filas), recuentos agrupados para los filtros (16-wpo A4).
+  const [counts, team] = await Promise.all([source.countOpenQueue(), source.listTeam()]);
+  const reasons = counts.map((c) => c.reason);
+  const reason = reasons.find((r) => r === motivo);
+  const page = await source.listQueue({
+    reason,
+    assignedTo: mio ? user.id : undefined,
+    after: desde,
+  });
+  const shown = page.items;
+  const { products, pages } = await subjectRecords(source, shown);
+  const queueTotal = counts.reduce((n, c) => n + c.count, 0);
+  const nextHref = page.nextCursor
+    ? `/review?${new URLSearchParams({
+        ...(reason ? { motivo: reason } : {}),
+        ...(mio ? { mio: '1' } : {}),
+        desde: page.nextCursor,
+      })}`
+    : null;
   const filterLink = (href: string, label: string, current: boolean) => (
     <li key={href}>
       <Link
@@ -51,7 +61,7 @@ export default async function ReviewQueuePage({ searchParams }: { searchParams: 
       <div className="flex flex-col gap-2">
         <PageTitle>{t('title')}</PageTitle>
         <p className="m-0 text-sm" aria-live="polite">
-          {t('count', { count: shown.length })}
+          {t('count', { count: page.total })}
         </p>
       </div>
       <nav aria-label={t('filters')}>
@@ -63,8 +73,8 @@ export default async function ReviewQueuePage({ searchParams }: { searchParams: 
       </nav>
       {shown.length === 0 ? (
         <div className="flex flex-col gap-2">
-          <p className="m-0 text-md">{queue.length === 0 ? t('empty') : t('emptyFiltered')}</p>
-          {queue.length > 0 && (
+          <p className="m-0 text-md">{queueTotal === 0 ? t('empty') : t('emptyFiltered')}</p>
+          {queueTotal > 0 && (
             <Link
               href="/review"
               className={textLinkClassName({ standalone: true, className: 'self-start' })}
@@ -85,6 +95,7 @@ export default async function ReviewQueuePage({ searchParams }: { searchParams: 
           ))}
         </ul>
       )}
+      {nextHref && <NextPageLink href={nextHref} />}
     </>
   );
 }

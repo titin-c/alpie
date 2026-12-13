@@ -6,6 +6,7 @@ import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import { Example } from '@/components/atoms/Example';
 import { IndexabilityLabel } from '@/components/atoms/IndexabilityLabel';
+import { NextPageLink } from '@/components/atoms/NextPageLink';
 import { PageTitle } from '@/components/atoms/PageTitle';
 import { getPanelSource } from '@/lib/data/panel-source';
 import { requireUser } from '@/lib/auth/session';
@@ -19,18 +20,20 @@ export const metadata: Metadata = { title: 'Páginas' };
 export default async function PagesPage({
   searchParams,
 }: {
-  searchParams: Promise<{ filtro?: string }>;
+  searchParams: Promise<{ filtro?: string; desde?: string }>;
 }) {
   // Sesión comprobada también en cada página, no solo en el proxy y el layout (13-security M-4).
   await requireUser();
   const t = await getTranslations('Pages');
   const tc = await getTranslations('Common');
-  const { filtro } = await searchParams;
-  const pages = (await getPanelSource().listPages()).map((p) => ({
-    page: p,
-    index: pageIndexability(p),
-  }));
-  const shown = filtro === 'no-indexables' ? pages.filter((p) => !p.index.indexable) : pages;
+  const { filtro, desde } = await searchParams;
+  const notIndexable = filtro === 'no-indexables';
+  // 50 por página, con el filtro en la fuente (16-wpo A4).
+  const page = await getPanelSource().listPages({ notIndexable, after: desde });
+  const shown = page.items.map((p) => ({ page: p, index: pageIndexability(p) }));
+  const nextHref = page.nextCursor
+    ? `/pages?${new URLSearchParams({ ...(notIndexable ? { filtro: 'no-indexables' } : {}), desde: page.nextCursor })}`
+    : null;
   const c = (key: string) => t(`columns.${key}`);
   const tab = (href: string, label: string, current: boolean) => (
     <li>
@@ -85,6 +88,7 @@ export default async function PagesPage({
           }))}
         />
       )}
+      {nextHref && <NextPageLink href={nextHref} />}
     </>
   );
 }

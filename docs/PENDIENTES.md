@@ -596,6 +596,16 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
   - [ ] Comprobaciones del registro de palabras clave (principal duplicada, slug reservado) y la
         histéresis de 30 días de indexación.
   - [ ] Correo del resumen diario por Brevo (decidido el 13-12-2026; hoy solo pantalla "Hoy").
+  - [ ] Segundo factor obligatorio en el panel (usuario, 13-12-2026, opción A): correo y contraseña más código TOTP
+        de una app de autenticación. Hecho en el código (ronda 8): la interfaz de acceso exige `aal2`
+        (`apps/panel/src/lib/auth/supabase-auth.ts`, prueba en `supabase-auth.test.ts`). Falta:
+    - [ ] Al crear el proyecto de Supabase: activar MFA (TOTP) en Supabase Auth, programar la lectura
+          real de la sesión (claim `aal`) y las pantallas de alta del factor (código QR) y de
+          verificación del código tras la contraseña. Origen: decisión del usuario, 13-12-2026.
+    - [ ] Definir y programar la recuperación si alguien pierde el dispositivo: una persona con
+          Administración borra su factor (Equipo) y la persona lo vuelve a dar de alta al entrar;
+          queda en el registro de cambios. Nunca códigos por correo ni desactivar el MFA a una
+          persona de forma permanente. Origen: decisión del usuario, 13-12-2026.
   - [ ] Conectar Supabase: `supabase-panel-source.ts` y `supabase-auth.ts` (cookie en el subdominio),
         tablas de equipo con rol, cola, comentarios, registro de cambios, revisiones y claves de
         `settings`; `SUPABASE_SERVICE_ROLE_KEY` solo en el servidor; alta del equipo en Supabase Auth.

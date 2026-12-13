@@ -6,6 +6,7 @@
     "yes": "Sí",
     "no": "No",
     "none": "—",
+    "nextPage": "Ver las 50 siguientes",
     "roles": {
       "admin": "Administración",
       "editor": "Edición"

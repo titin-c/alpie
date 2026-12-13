@@ -6,13 +6,17 @@ import { isValidSafeguardValue } from '@repo/core/publication/safeguards';
 import type { PanelSource, WriteResult } from './panel-source';
 import { createExampleState, type ExampleState } from './example-data';
 import { queueSubject } from './subject';
+import { pageIndexability } from '@repo/core/indexing/indexability';
+import { paginate } from './paginate';
 import type {
   Actor,
+  AmazonOfferCount,
   ChangeAction,
   ChangeEntry,
   Effect,
   EntityRef,
   PanelSettings,
+  QueueCount,
   QueueItem,
   Snapshot,
 } from './types';
@@ -164,6 +168,16 @@ export function createExamplePanelSource(
     return result;
   }
 
+  // Primero lo que tiene fecha límite (la más cercana), después lo más antiguo.
+  const openQueue = () =>
+    holder.state.queue
+      .filter((q) => q.status === 'open')
+      .sort((a, b) => {
+        if (a.dueAt && b.dueAt) return a.dueAt.localeCompare(b.dueAt);
+        if (a.dueAt || b.dueAt) return a.dueAt ? -1 : 1;
+        return a.createdAt.localeCompare(b.createdAt);
+      });
+
   const source: PanelSource & { reset(): void } = {
     reset() {
       setState(initial());
@@ -172,15 +186,28 @@ export function createExamplePanelSource(
     listTeam: async () => holder.state.team,
     getMember: async (id) => holder.state.team.find((m) => m.id === id) ?? null,
 
-    listQueue: async () =>
-      holder.state.queue
-        .filter((q) => q.status === 'open')
-        .sort((a, b) => {
-          // Primero lo que tiene fecha límite (la más cercana), después lo más antiguo.
-          if (a.dueAt && b.dueAt) return a.dueAt.localeCompare(b.dueAt);
-          if (a.dueAt || b.dueAt) return a.dueAt ? -1 : 1;
-          return a.createdAt.localeCompare(b.createdAt);
-        }),
+    listQueue: async (query = {}) =>
+      paginate(
+        openQueue().filter(
+          (q) =>
+            (!query.reason || q.reason === query.reason) &&
+            (!query.assignedTo || q.assignedTo === query.assignedTo) &&
+            (!query.productIds ||
+              (q.kind === 'page_revision' &&
+                q.target.kind === 'product' &&
+                query.productIds.includes(q.target.productId))),
+        ),
+        query,
+      ),
+    async countOpenQueue() {
+      const counts = new Map<string, QueueCount>();
+      for (const q of openQueue()) {
+        const c = counts.get(q.reason) ?? { reason: q.reason, kind: q.kind, count: 0 };
+        c.count += 1;
+        counts.set(q.reason, c);
+      }
+      return [...counts.values()];
+    },
     getQueueItem: async (id) => holder.state.queue.find((q) => q.id === id) ?? null,
 
     async approve(id, actor) {
@@ -255,10 +282,29 @@ export function createExamplePanelSource(
       return commit(actor, 'edit', subjectOf(item), [{ entity: queueRef(id), after }]);
     },
 
-    listProducts: async () => holder.state.products,
-    listPages: async () => holder.state.pages,
+    listProducts: async (query) => paginate(holder.state.products, query),
+    getProductsByIds: async (ids) => holder.state.products.filter((p) => ids.includes(p.id)),
+    async countAmazonOffers() {
+      const counts = new Map<string, AmazonOfferCount>();
+      for (const p of holder.state.products) {
+        if (p.amazonOffers === 0) continue;
+        const key = `${p.status}:${p.isExample}`;
+        const c = counts.get(key) ?? { productStatus: p.status, isExample: p.isExample, count: 0 };
+        c.count += p.amazonOffers;
+        counts.set(key, c);
+      }
+      return [...counts.values()];
+    },
+    listPages: async (query = {}) =>
+      paginate(
+        query.notIndexable
+          ? holder.state.pages.filter((p) => !pageIndexability(p).indexable)
+          : holder.state.pages,
+        query,
+      ),
+    getPagesByIds: async (ids) => holder.state.pages.filter((p) => ids.includes(p.id)),
 
-    listChanges: async () => holder.state.changes,
+    listChanges: async (query) => paginate(holder.state.changes, query),
 
     async undo(changeId, actor) {
       const entry = holder.state.changes.find((c) => c.id === changeId);

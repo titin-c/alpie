@@ -322,6 +322,11 @@ Especificación: `docs/pipeline/09b-panel-ux.md` (validada por el usuario el 06-
   Siempre con inicio de sesión, cabecera `X-Robots-Tag: noindex` en todas las respuestas
   (`proxy.ts`) y `robots.ts` con `Disallow: /`. La cookie de sesión es del subdominio del panel
   (nunca del dominio entero), para que la web pública no la reciba.
+- **Inicio de sesión** (usuario, 13-12-2026, opción A): Supabase Auth con correo y contraseña y segundo factor obligatorio
+  (código TOTP de una app de autenticación). La interfaz `PanelAuth` de `apps/panel/src/lib/auth/`
+  solo devuelve usuario con una sesión de nivel `aal2` y una fila activa en `team_members`
+  (`supabaseAuthWith`, con prueba en `supabase-auth.test.ts`). La lectura real de la sesión sigue sin
+  programar hasta crear el proyecto de Supabase; la entrada de ejemplo existe solo en `next dev`.
 - **Pantallas**: una carpeta por pantalla en `apps/panel/src/app/(app)/` (árbol en §2). Hoy es la raíz
   del panel (`/`), no una carpeta `today/`: es el inicio y así no hace falta redirigir. Las
   colecciones no tienen pantalla propia: son páginas (Páginas) cuyo listado principal es una

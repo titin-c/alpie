@@ -2,6 +2,7 @@ import { Tag } from '@repo/ui/tag';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { Example } from '@/components/atoms/Example';
+import { NextPageLink } from '@/components/atoms/NextPageLink';
 import { PageTitle } from '@/components/atoms/PageTitle';
 import { SubmitButton } from '@/components/atoms/SubmitButton';
 import { ActionResult, type ResultParams } from '@/components/organisms/ActionResult';
@@ -23,13 +24,16 @@ const show = (s: Snapshot) =>
 export default async function ChangesPage({
   searchParams,
 }: {
-  searchParams: Promise<ResultParams>;
+  searchParams: Promise<ResultParams & { desde?: string }>;
 }) {
   const t = await getTranslations('Changes');
   const tc = await getTranslations('Common');
   const user = await requireUser();
   const result = await searchParams;
-  const changes = await getPanelSource().listChanges();
+  // 50 cambios por página, del más reciente al más antiguo (16-wpo A4).
+  const page = await getPanelSource().listChanges({ after: result.desde });
+  const changes = page.items;
+  const nextHref = page.nextCursor ? `/changes?desde=${encodeURIComponent(page.nextCursor)}` : null;
   const mayUndo = can(user.role, 'undo');
   const batchOpen = (batchId: string) =>
     changes.filter((c) => c.batchId === batchId && !c.undoneAt).length;
@@ -106,6 +110,7 @@ export default async function ChangesPage({
           })}
         </ol>
       )}
+      {nextHref && <NextPageLink href={nextHref} />}
     </>
   );
 }

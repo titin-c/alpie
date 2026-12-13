@@ -10,7 +10,7 @@ const fresh = () => createExamplePanelSource(undefined, () => (t += 1000));
 
 describe('cola de revisión', () => {
   it('trae solo lo abierto: primero lo que tiene fecha límite, después lo más antiguo', async () => {
-    const queue = await fresh().listQueue();
+    const queue = (await fresh().listQueue()).items;
     expect(queue.every((q) => q.status === 'open')).toBe(true);
     expect(queue[0]!.dueAt).toBeDefined();
     const rest = queue.slice(1).map((q) => q.createdAt);
@@ -21,16 +21,16 @@ describe('cola de revisión', () => {
     const s = fresh();
     const r = await s.approve('cola-precio-anomalo', actor);
     expect(r.ok).toBe(true);
-    const product = (await s.listProducts()).find((p) => p.id === 'ejemplo-guantes-g')!;
+    const product = (await s.listProducts()).items.find((p) => p.id === 'ejemplo-guantes-g')!;
     expect(product.status).toBe('basic');
-    expect((await s.listQueue()).some((q) => q.id === 'cola-precio-anomalo')).toBe(false);
-    expect((await s.listChanges())[0]).toMatchObject({ action: 'approve', actor });
+    expect((await s.listQueue()).items.some((q) => q.id === 'cola-precio-anomalo')).toBe(false);
+    expect((await s.listChanges()).items[0]).toMatchObject({ action: 'approve', actor });
   });
 
   it('aprobar el texto de una ficha la pasa a publicada con texto aprobado (indexable)', async () => {
     const s = fresh();
     await s.approve('cola-texto-ficha', actor);
-    const product = (await s.listProducts()).find((p) => p.id === 'ejemplo-bota-b')!;
+    const product = (await s.listProducts()).items.find((p) => p.id === 'ejemplo-bota-b')!;
     expect(product).toMatchObject({ status: 'published', hasApprovedText: true });
   });
 
@@ -81,7 +81,7 @@ describe('registro con deshacer', () => {
     const r = await s.approve('cola-texto-ficha', actor);
     if (!r.ok) throw new Error('debía aprobarse');
     expect((await s.undo(r.changeId, actor)).ok).toBe(true);
-    const product = (await s.listProducts()).find((p) => p.id === 'ejemplo-bota-b')!;
+    const product = (await s.listProducts()).items.find((p) => p.id === 'ejemplo-bota-b')!;
     expect(product).toMatchObject({ status: 'basic', hasApprovedText: false });
     expect((await s.getQueueItem('cola-texto-ficha'))?.status).toBe('open');
     expect(await s.undo(r.changeId, actor)).toEqual({ ok: false, error: 'already_undone' });
@@ -105,7 +105,7 @@ describe('registro con deshacer', () => {
     const u = await s.undo(r.changeId, actor);
     if (!u.ok) throw new Error();
     expect((await s.undo(u.changeId, actor)).ok).toBe(true);
-    expect((await s.listProducts()).find((p) => p.id === 'ejemplo-guantes-g')?.status).toBe(
+    expect((await s.listProducts()).items.find((p) => p.id === 'ejemplo-guantes-g')?.status).toBe(
       'basic',
     );
   });
@@ -113,7 +113,7 @@ describe('registro con deshacer', () => {
   it('deshacer un lote entero (una importación) de una vez', async () => {
     const s = fresh();
     expect((await s.undoBatch('lote-importacion-ejemplo', actor)).ok).toBe(true);
-    const products = await s.listProducts();
+    const products = (await s.listProducts()).items;
     expect(products.find((p) => p.id === 'ejemplo-bota-c')?.status).toBe('draft');
     expect(products.find((p) => p.id === 'ejemplo-bota-b')?.status).toBe('draft');
   });
@@ -122,7 +122,9 @@ describe('registro con deshacer', () => {
     const s = fresh();
     await s.approve('cola-texto-ficha', actor); // toca ejemplo-bota-b después de la importación
     expect((await s.undoBatch('lote-importacion-ejemplo', actor)).ok).toBe(false);
-    expect((await s.listProducts()).find((p) => p.id === 'ejemplo-bota-c')?.status).toBe('basic');
+    expect((await s.listProducts()).items.find((p) => p.id === 'ejemplo-bota-c')?.status).toBe(
+      'basic',
+    );
   });
 });
 
@@ -166,5 +168,32 @@ describe('fuente de datos del panel', () => {
   it('la fuente Supabase falla de forma explícita (sin programar)', async () => {
     await expect(supabasePanelSource.listQueue()).rejects.toThrow(/Supabase/);
     await expect(supabasePanelSource.approve('x', actor)).rejects.toThrow(/Supabase/);
+  });
+});
+
+describe('lecturas sin cargar tablas enteras (16-wpo A4)', () => {
+  it('cola filtrada por motivo y recuento agrupado que cuadra con ella', async () => {
+    const s = fresh();
+    const counts = await s.countOpenQueue();
+    const all = await s.listQueue();
+    expect(counts.reduce((n, c) => n + c.count, 0)).toBe(all.total);
+    const first = counts[0]!;
+    const filtered = await s.listQueue({ reason: first.reason });
+    expect(filtered.total).toBe(first.count);
+    expect(filtered.items.every((q) => q.reason === first.reason)).toBe(true);
+  });
+  it('fichas y páginas por id; páginas no indexables filtradas en la fuente', async () => {
+    const s = fresh();
+    const [product] = (await s.listProducts({ limit: 1 })).items;
+    expect(await s.getProductsByIds([product!.id])).toEqual([product]);
+    expect(await s.getPagesByIds([])).toEqual([]);
+    const notIndexable = await s.listPages({ notIndexable: true });
+    expect(notIndexable.total).toBeGreaterThan(0);
+    expect(notIndexable.total).toBeLessThan((await s.listPages()).total);
+  });
+  it('ofertas de Amazon contadas por estado de la ficha', async () => {
+    const counts = await fresh().countAmazonOffers();
+    expect(counts.length).toBeGreaterThan(0);
+    expect(counts.every((c) => c.count > 0)).toBe(true);
   });
 });
