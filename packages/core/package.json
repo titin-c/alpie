@@ -8,7 +8,11 @@
     "./types/product": "./src/types/product.ts",
     "./types/page": "./src/types/page.ts",
     "./product-query/listing-query": "./src/product-query/listing-query.ts",
-    "./search/search": "./src/search/search.ts"
+    "./search/search": "./src/search/search.ts",
+    "./publication/safeguards": "./src/publication/safeguards.ts",
+    "./publication/amazon-disclosure": "./src/publication/amazon-disclosure.ts",
+    "./indexing/indexability": "./src/indexing/indexability.ts",
+    "./content/checks": "./src/content/checks.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

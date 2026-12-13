@@ -22,7 +22,10 @@
     "./drawer": "./src/components/organisms/Drawer.tsx",
     "./chip": "./src/components/atoms/Chip.tsx",
     "./size-option": "./src/components/atoms/SizeOption.tsx",
-    "./alert-dialog": "./src/components/organisms/AlertDialog.tsx"
+    "./alert-dialog": "./src/components/organisms/AlertDialog.tsx",
+    "./text-field": "./src/components/atoms/TextField.tsx",
+    "./example-tag": "./src/components/atoms/ExampleTag.tsx",
+    "./data-table": "./src/components/organisms/DataTable.tsx"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

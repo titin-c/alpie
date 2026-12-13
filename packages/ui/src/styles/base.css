@@ -258,3 +258,14 @@
   transition-duration: var(--duration-slow);
   transition-timing-function: var(--ease-out);
 }
+
+/* Campo con error (§7.2 Campo, §5): borde rojo; con foco, línea roja de 4 px y fondo rojo muy claro. */
+@utility field-error {
+  border-color: var(--color-error);
+  &:focus-visible {
+    outline: 2px solid transparent;
+    border-color: var(--color-error);
+    background-color: var(--color-error-subtle);
+    box-shadow: 0 0 0 calc(var(--focus-width) - var(--border-control)) var(--color-error);
+  }
+}
