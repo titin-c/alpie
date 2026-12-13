@@ -1,0 +1,13 @@
+# Avisos de dependencias y acciones de la CI (13-security B-4). Las acciones se fijarán por commit
+# (SHA) cuando Dependabot las mantenga al día (PENDIENTES, paso 13).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

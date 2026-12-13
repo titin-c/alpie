@@ -22,5 +22,7 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next|favicon.ico|robots.txt|.*\\..*).*)'],
+  // Solo quedan fuera los archivos internos de Next, el favicon y robots.txt (13-security M-4): una
+  // ruta con un punto (/productos/adidas-x-18.3, /api/export.csv) también pasa por aquí.
+  matcher: ['/((?!_next/static|_next/image|favicon\\.ico$|robots\\.txt$).*)'],
 };

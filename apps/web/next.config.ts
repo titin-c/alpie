@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { securityHeaders } from '@repo/core/security/headers';
 
 const withNextIntl = createNextIntlPlugin({
   requestConfig: './src/i18n/request.ts',
@@ -26,6 +27,23 @@ const config: NextConfig = {
     qualities: [60, 75],
     // Un dominio por red de afiliación, uno a uno, cuando se den de alta (ARCHITECTURE.md §4.9).
     remotePatterns: [],
+  },
+  // Cabeceras de seguridad (13-security A-1; usuario, 13-12-2026, pregunta 3 A): CSP primero solo
+  // informando; se activa con `enforce: true` tras 1-2 semanas en la vista previa (PENDIENTES).
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: securityHeaders({
+          analytics: true,
+          dev: process.env.NODE_ENV === 'development',
+          enforce: false,
+          // Los mismos dominios que images.remotePatterns, cuando se den de alta.
+          imageHosts: [],
+          reportUri: '/api/csp-report/',
+        }),
+      },
+    ];
   },
   // Salida a tienda (ARCHITECTURE.md §4.9): la URL pública es /ir/{oferta}/; la ruta vive en app/go/.
   async rewrites() {

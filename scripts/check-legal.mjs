@@ -39,14 +39,21 @@ const missing = REQUIRED.filter((r) => !found.has(r));
 const problems = [];
 for (const file of files) {
   const html = readFileSync(file, 'utf8');
+  // Se cuenta el atributo (13-security A-3): si el marcado cambia y la etiqueta ya no va justo detrás,
+  // el hueco se sigue detectando; la etiqueta solo sirve para el mensaje.
+  const pendingCount = (html.match(/data-legal-pending=/g) ?? []).length;
   const pending = [...html.matchAll(/data-legal-pending="[^"]*"[^>]*>\[([^\]]+)\]/g)].map(
     (m) => m[1],
   );
   const placeholders = (html.match(/data-legal-placeholder=/g) ?? []).length;
-  if (pending.length || placeholders) {
+  if (pendingCount || placeholders) {
     const parts = [];
-    if (pending.length)
-      parts.push(`huecos ${[...new Set(pending)].map((p) => `[${p}]`).join(', ')}`);
+    if (pendingCount)
+      parts.push(
+        pending.length
+          ? `huecos ${[...new Set(pending)].map((p) => `[${p}]`).join(', ')}`
+          : `${pendingCount} hueco(s) de dato pendiente`,
+      );
     if (placeholders) parts.push(`${placeholders} texto(s) "Relleno"`);
     problems.push(`  /${relative(appDir, file).replace(/\.html$/, '')}: ${parts.join(' y ')}`);
   }

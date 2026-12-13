@@ -11,6 +11,7 @@ import { getContentPage, listContentSlugs } from '@/lib/data/get-content';
 import { buildBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { collectionJsonLd, giftJsonLd, guideJsonLd } from '@/lib/seo/json-ld/content';
 import { buildMetadata } from '@/lib/seo/metadata';
+import { safeDecode } from '@/lib/routing/safe-decode';
 
 // Contenido de `/guias/{slug}/` (ARCHITECTURE.md §2): guías, regalos y listas. Se compilan por
 // adelantado (son pocas y muy enlazadas); las nuevas, la primera vez que se piden (ISR).
@@ -28,9 +29,11 @@ async function load(params: Props['params']) {
   const { locale, slug } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const data = await getContentPage(locale, decodeURIComponent(slug));
+  const decoded = safeDecode(slug);
+  if (decoded === null) notFound();
+  const data = await getContentPage(locale, decoded);
   if (!data) notFound();
-  return { locale, slug: decodeURIComponent(slug), data };
+  return { locale, slug: decoded, data };
 }
 
 const hrefOf = (slug: string): Href => ({ kind: 'content', slug });

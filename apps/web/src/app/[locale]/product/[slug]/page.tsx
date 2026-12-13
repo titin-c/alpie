@@ -9,6 +9,7 @@ import { buildBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { productJsonLd } from '@/lib/seo/json-ld/product';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { absoluteUrl } from '@/lib/seo/urls';
+import { safeDecode } from '@/lib/routing/safe-decode';
 
 // Fichas: ninguna se compila por adelantado (hay miles); cada una se genera la primera vez que se
 // pide y queda en caché una hora (ARCHITECTURE.md §4.9).
@@ -25,7 +26,9 @@ async function load(params: Props['params']) {
   const { locale, slug } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const data = await getProductPage(locale, decodeURIComponent(slug));
+  const decoded = safeDecode(slug);
+  if (decoded === null) notFound();
+  const data = await getProductPage(locale, decoded);
   // Fichas retiradas: redirección al sucesor desde la tabla redirects (pendiente con Supabase).
   if (!data) notFound();
   return { locale, data };

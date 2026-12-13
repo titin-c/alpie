@@ -24,7 +24,7 @@ describe('ComparePrice (celda de precio del comparador)', () => {
     expect(screen.getByText('Desde 19,99 €')).toBeTruthy();
     const exit = screen.getByRole('link', { name: /^Ver en la tienda: Tienda A, Bota X/ });
     expect(exit.getAttribute('href')).toBe('/ir/o1/');
-    expect(exit.getAttribute('rel')).toBe('sponsored nofollow');
+    expect(exit.getAttribute('rel')).toBe('sponsored nofollow noopener');
     expect(screen.getByRole('link', { name: 'Todas las tiendas: Bota X' })).toBeTruthy();
   });
 

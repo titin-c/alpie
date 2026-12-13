@@ -27,13 +27,15 @@ export async function getOutboundUrl(offerId: string): Promise<string | null> {
 
 /**
  * Guarda el clic de salida (outbound_clicks: oferta, ruta de nuestra web y hora; sin datos
- * personales). Se llama después de responder (after()), así que un fallo solo se registra.
+ * personales) con la función limitada `record_outbound_click` (13-security M-2: la clave pública ya
+ * no inserta en la tabla). Se llama después de responder (after()), así que un fallo solo se registra.
  */
 export async function recordOutboundClick(offerId: string, pagePath: string | null) {
   const client = createPublicServerClient();
   if (!client || getCatalogSourceName() !== 'supabase') return;
-  const { error } = await client
-    .from('outbound_clicks')
-    .insert({ offer_id: offerId, page_path: pagePath });
+  const { error } = await client.rpc('record_outbound_click', {
+    p_offer_id: offerId,
+    p_page_path: pagePath,
+  });
   if (error) throw new Error(`recordOutboundClick: ${error.message}`);
 }

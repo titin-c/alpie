@@ -14,11 +14,19 @@ import { readFileSync } from 'node:fs';
 const BRAND_FILE = 'packages/brand/src/brand.ts';
 // Relativo a este script: funciona desde la raíz (CI) y desde apps/web (compilación de Vercel).
 const brandPath = new URL(`../${BRAND_FILE}`, import.meta.url);
-const flag = /amazonAssociatesEnrolled:\s*(true|false)/.exec(readFileSync(brandPath, 'utf8'))?.[1];
-if (!flag) {
-  console.error(`check-amazon: no encuentro amazonAssociatesEnrolled en ${BRAND_FILE}.`);
+// La propiedad, al principio de su línea (13-security B-8): un comentario que la mencione no cuenta, y
+// si aparece más de una vez el aviso falla en vez de adivinar cuál vale.
+const matches = [
+  ...readFileSync(brandPath, 'utf8').matchAll(/^\s*amazonAssociatesEnrolled:\s*(true|false)\b/gm),
+];
+if (matches.length !== 1) {
+  console.error(
+    `check-amazon: espero exactamente una línea "amazonAssociatesEnrolled: true|false" en ${BRAND_FILE} ` +
+      `(encontradas: ${matches.length}).`,
+  );
   process.exit(1);
 }
+const flag = matches[0][1];
 if (flag === 'true') {
   console.log('check-amazon: alta en Amazon Afiliados activada; la frase se muestra. OK.');
   process.exit(0);

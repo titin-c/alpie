@@ -25,7 +25,8 @@ type OutboundLinkProps = {
 /**
  * Salida a tienda (06 §7.4 FilaOferta; 03 §7.8): enlace con forma de botón a /ir/{oferta}/, en
  * pestaña nueva avisada ("(se abre en otra pestaña)" oculto + icono de salida) y
- * rel="sponsored nofollow". Al pulsar, 2 s desactivado con "Abriendo la tienda…", anunciado.
+ * rel="sponsored nofollow noopener" (noopener explícito, 13-security B-7; sin noreferrer, que
+ * cortaría la afiliación). Al pulsar, 2 s desactivado con "Abriendo la tienda…", anunciado.
  */
 export function OutboundLink({
   offerId,
@@ -50,7 +51,7 @@ export function OutboundLink({
       <a
         href={`/ir/${offerId}/`}
         target="_blank"
-        rel="sponsored nofollow"
+        rel="sponsored nofollow noopener"
         aria-disabled={opening || undefined}
         onClick={() => setOpening(true)}
         data-track-id={trackId('offer-outbound', offerId)}

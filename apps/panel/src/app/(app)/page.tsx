@@ -10,11 +10,14 @@ import { AlertList } from '@/components/molecules/AlertList';
 import { getPanelSource, getPanelSourceName } from '@/lib/data/panel-source';
 import { buildToday } from '@/lib/data/today';
 import { formatDate } from '@/lib/format/time';
+import { requireUser } from '@/lib/auth/session';
 
 export const metadata: Metadata = { title: 'Hoy' };
 
 /** Hoy (09b §4): lo que le toca a esta persona ahora. Inicio del panel. */
 export default async function TodayPage() {
+  // Sesión comprobada también en cada página, no solo en el proxy y el layout (13-security M-4).
+  await requireUser();
   const t = await getTranslations('Today');
   const tq = await getTranslations('Queue');
   const source = getPanelSource();

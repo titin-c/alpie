@@ -7,6 +7,7 @@ import { Example } from '@/components/atoms/Example';
 import { IndexabilityLabel } from '@/components/atoms/IndexabilityLabel';
 import { PageTitle } from '@/components/atoms/PageTitle';
 import { getPanelSource } from '@/lib/data/panel-source';
+import { requireUser } from '@/lib/auth/session';
 
 export const metadata: Metadata = { title: 'Productos' };
 
@@ -15,6 +16,8 @@ export const metadata: Metadata = { title: 'Productos' };
  * motivo. "Pasar a indexable" = aprobar su texto propio en la cola (enlace "Texto en revisión").
  */
 export default async function ProductsPage() {
+  // Sesión comprobada también en cada página, no solo en el proxy y el layout (13-security M-4).
+  await requireUser();
   const t = await getTranslations('Products');
   const source = getPanelSource();
   const [products, queue] = await Promise.all([source.listProducts(), source.listQueue()]);

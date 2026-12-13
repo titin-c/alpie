@@ -1,47 +1,35 @@
--- outbound_clicks: con la clave pública solo se inserta (oferta de un producto publicado), no se lee.
+-- outbound_clicks (13-security M-2): con la clave pública no se inserta ni se lee la tabla; el clic se
+-- guarda solo con record_outbound_click (oferta visible, ruta de la web, sin repetir en 10 s).
 set role anon;
 do $$
 declare
   visible uuid := (select id from public.offers where store_ref = 'ej-a' order by price_cents limit 1);
+  other uuid := (select id from public.offers where store_ref = 'ej-a' order by price_cents desc limit 1);
   denied boolean;
 begin
-  insert into public.outbound_clicks (offer_id, page_path)
-  values (visible, '/producto/ejemplo-bota-multitacos-nino-modelo-a/');
-  insert into public.outbound_clicks (offer_id, page_path) values (visible, null);
+  assert public.record_outbound_click(visible, '/producto/ejemplo-bota-multitacos-nino-modelo-a/'),
+    'clic válido guardado';
+  assert not public.record_outbound_click(visible, '/'), 'la misma oferta en 10 s no se repite';
   assert (select count(*) from public.outbound_clicks) = 0, 'anon no lee los clics';
 
-  -- Oferta inexistente o sin oferta: no.
+  -- Insertar directamente en la tabla: ya no.
   begin
-    insert into public.outbound_clicks (offer_id, page_path) values (gen_random_uuid(), '/');
-    denied := false;
-  exception when insufficient_privilege or foreign_key_violation then denied := true;
-  end;
-  assert denied, 'anon no registra clics de ofertas que no existen';
-  begin
-    insert into public.outbound_clicks (offer_id, page_path) values (null, '/');
+    insert into public.outbound_clicks (offer_id, page_path) values (visible, '/');
     denied := false;
   exception when insufficient_privilege then denied := true;
   end;
-  assert denied, 'anon no registra clics sin oferta';
+  assert denied, 'anon no inserta en la tabla';
 
-  -- Fecha inventada: no.
-  begin
-    insert into public.outbound_clicks (offer_id, page_path, created_at)
-    values (visible, '/', now() - interval '30 days');
-    denied := false;
-  exception when insufficient_privilege then denied := true;
-  end;
-  assert denied, 'anon no puede poner otra fecha';
+  -- Oferta inexistente o sin oferta: no guarda nada.
+  assert not public.record_outbound_click(gen_random_uuid(), '/'), 'oferta inexistente';
+  assert not public.record_outbound_click(null, '/'), 'sin oferta';
 
-  -- Ruta que no es de la web: no.
-  begin
-    insert into public.outbound_clicks (offer_id, page_path) values (visible, 'https://otra.example/');
-    denied := false;
-  exception when check_violation then denied := true;
-  end;
-  assert denied, 'page_path es solo una ruta de la web';
+  -- Ruta que no es de la web: se guarda el clic sin ruta.
+  if other is not null and other <> visible then
+    assert public.record_outbound_click(other, 'https://otra.example/'), 'clic con ruta ajena';
+  end if;
 
-  -- Ni cambiar ni borrar (sin política: no afecta a ninguna fila).
+  -- Ni cambiar ni borrar.
   update public.outbound_clicks set page_path = '/x';
   delete from public.outbound_clicks;
 end;
@@ -50,8 +38,11 @@ reset role;
 
 do $$
 begin
-  assert (select count(*) from public.outbound_clicks) = 2, 'los dos clics válidos quedan guardados';
+  assert (select count(*) from public.outbound_clicks where page_path = '/producto/ejemplo-bota-multitacos-nino-modelo-a/') = 1,
+    'el clic válido queda guardado una vez';
   assert not exists (select 1 from public.outbound_clicks where page_path = '/x'), 'anon no los cambia';
+  assert not exists (select 1 from public.outbound_clicks where page_path like 'http%'),
+    'una ruta ajena no se guarda';
   raise notice 'outbound_clicks: OK';
 end;
 $$;
@@ -64,17 +55,11 @@ set role anon;
 do $$
 declare
   draft_offer uuid;
-  denied boolean;
 begin
   reset role;
   draft_offer := (select id from public.offers where store_ref = 'ej-z');
   set role anon;
-  begin
-    insert into public.outbound_clicks (offer_id, page_path) values (draft_offer, '/');
-    denied := false;
-  exception when insufficient_privilege then denied := true;
-  end;
-  assert denied, 'anon no registra clics de ofertas de borradores';
+  assert not public.record_outbound_click(draft_offer, '/'), 'anon no registra clics de borradores';
 end;
 $$;
 reset role;

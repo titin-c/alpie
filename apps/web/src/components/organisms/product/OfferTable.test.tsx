@@ -107,7 +107,7 @@ describe('OfferTable (tabla de ofertas de la ficha)', () => {
       name: 'Ver en la tienda: Tienda a (se abre en otra pestaña)',
     });
     expect(link.getAttribute('href')).toBe('/ir/a/');
-    expect(link.getAttribute('rel')).toBe('sponsored nofollow');
+    expect(link.getAttribute('rel')).toBe('sponsored nofollow noopener');
     expect(link.getAttribute('target')).toBe('_blank');
     expect(link.getAttribute('data-track-id')).toBe('offer-outbound:a');
   });

@@ -59,7 +59,10 @@ function checkAmazonGuard() {
   }
   psql(checkUrl.href, [
     '-c',
-    `insert into public.stores (id, name, network, is_example)
+    // La base ya no deja publicar ofertas reales de Amazon sin el alta (13-security A-2): se simula el
+    // olvido de cambiar solo uno de los dos interruptores (el de la base sí, el de brand.ts no).
+    `update public.settings set value = 'true' where key = 'amazon.associates_enrolled';
+     insert into public.stores (id, name, network, is_example)
        values ('00000000-0000-4000-c000-0000000000ff', 'Amazon', 'amazon', false);
      insert into public.offers (product_id, store_id, store_ref, affiliate_url, is_example)
        values ('00000000-0000-4000-b000-00000000000a', '00000000-0000-4000-c000-0000000000ff',

@@ -28,3 +28,17 @@ test('todas las respuestas llevan noindex', async ({ request }) => {
   const response = await request.get('/login');
   expect(response.headers()['x-robots-tag']).toBe('noindex, nofollow');
 });
+
+test('cabeceras de seguridad y rutas con punto protegidas (13-security A-1 y M-4)', async ({
+  request,
+  page,
+}) => {
+  const h = (await request.get('/login')).headers();
+  expect(h['x-frame-options']).toBe('DENY');
+  expect(h['x-content-type-options']).toBe('nosniff');
+  expect(h['content-security-policy-report-only']).not.toContain('google');
+  for (const path of ['/productos/adidas-x-18.3', '/api/export.csv']) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/login$/);
+  }
+});

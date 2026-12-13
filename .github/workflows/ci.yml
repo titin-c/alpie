@@ -6,6 +6,10 @@ on:
     branches: [main]
   pull_request:
 
+# Permisos mínimos del token de la CI (13-security B-4): solo leer el repositorio.
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -26,6 +30,8 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      # Dependencias de producción con vulnerabilidades altas o críticas: la CI falla (13-security B-4).
+      - run: pnpm audit --prod --audit-level high
       - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm check:brand

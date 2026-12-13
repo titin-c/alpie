@@ -5,6 +5,7 @@ import { routing } from '@/i18n/routing';
 import { getCatalogPage } from '@/lib/data/get-catalog-page';
 import { getListingResults } from '@/lib/data/get-listing-results';
 import { parseBatch, parseState } from '@/lib/listing/filter-state';
+import { safeDecodeAll } from '@/lib/routing/safe-decode';
 
 /** La CDN la guarda una hora y la sirve vieja mientras la renueva (como la página del listado). */
 const CACHE_CONTROL = 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400';
@@ -25,7 +26,8 @@ export async function GET(request: NextRequest, { params }: Context) {
   if (!hasLocale(routing.locales, locale)) {
     return NextResponse.json({ error: 'not_found' }, { status: 404, headers });
   }
-  const segments = path.map(decodeURIComponent);
+  const segments = safeDecodeAll(path);
+  if (!segments) return NextResponse.json({ error: 'not_found' }, { status: 404, headers });
   const page = await getCatalogPage(locale, segments);
   if (!page) return NextResponse.json({ error: 'not_found' }, { status: 404, headers });
 

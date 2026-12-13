@@ -18,6 +18,7 @@ import { queueSubject } from '@/lib/data/subject';
 import { PRODUCT_FIELD_KEYS, type QueueItem, type RevisionTexts } from '@/lib/data/types';
 import { formatDate, formatRelative } from '@/lib/format/time';
 import { approveItem, discardItem, editItem, requestChanges } from './actions';
+import { requireUser } from '@/lib/auth/session';
 
 export const metadata: Metadata = { title: 'Revisión' };
 
@@ -39,6 +40,8 @@ type Props = {
 
 /** Revisión de un elemento (09b §4): decidir con todo a la vista; aprobar, editar, pedir cambios o descartar. */
 export default async function ReviewItemPage({ params, searchParams }: Props) {
+  // Sesión comprobada también en cada página, no solo en el proxy y el layout (13-security M-4).
+  await requireUser();
   const { itemId } = await params;
   const result = await searchParams;
   const t = await getTranslations('Review');

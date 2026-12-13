@@ -25,6 +25,7 @@ import { buildBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { catalogJsonLd } from '@/lib/seo/json-ld/catalog';
 import { guideJsonLd } from '@/lib/seo/json-ld/content';
 import { buildMetadata } from '@/lib/seo/metadata';
+import { safeDecodeAll } from '@/lib/routing/safe-decode';
 
 // Resolutor de catálogo y páginas de servicio (ARCHITECTURE.md §2 y §4.9): hubs y servicio se
 // compilan (con sus páginas numeradas); el resto, la primera vez que se piden (ISR) y quedan en
@@ -57,7 +58,8 @@ async function load(params: Props['params']): Promise<Resolved> {
   const { locale, path } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const segments = path.map(decodeURIComponent);
+  const segments = safeDecodeAll(path);
+  if (!segments) notFound();
 
   const paged = parsePagedPath(segments, locale);
   if (paged.kind === 'invalid') notFound();

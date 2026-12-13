@@ -113,7 +113,7 @@ begin
 
   -- Sin las filas de settings se usan 24 h y 168 h (valores de CLAUDE.md), no un umbral vacío.
   delete from public.settings where key in ('price.may_have_changed_after_hours', 'price.not_counted_after_hours');
-  assert (select stale_hours from public.price_thresholds()) = 24 and (select drop_hours from public.price_thresholds()) = 168,
+  assert (select stale_hours from private.price_thresholds()) = 24 and (select drop_hours from private.price_thresholds()) = 168,
     'sin settings: 24 h y 168 h';
   insert into public.settings (key, value) values
     ('price.may_have_changed_after_hours', '24'), ('price.not_counted_after_hours', '168');

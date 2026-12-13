@@ -12,7 +12,8 @@
     "./publication/safeguards": "./src/publication/safeguards.ts",
     "./publication/amazon-disclosure": "./src/publication/amazon-disclosure.ts",
     "./indexing/indexability": "./src/indexing/indexability.ts",
-    "./content/checks": "./src/content/checks.ts"
+    "./content/checks": "./src/content/checks.ts",
+    "./security/headers": "./src/security/headers.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

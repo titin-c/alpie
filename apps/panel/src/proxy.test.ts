@@ -37,6 +37,15 @@ describe('proxy del panel (falla cerrado)', () => {
     expect(matcher.test('/review')).toBe(true);
   });
 
+  it.each(['/productos/adidas-x-18.3', '/api/export.csv', '/review/a.b'])(
+    'una ruta con punto (%s) también pasa por el proxy y sin sesión va a /login',
+    (path) => {
+      const matcher = new RegExp(`^${config.matcher[0]}$`);
+      expect(matcher.test(path)).toBe(true);
+      expect(run(path).status).toBe(307);
+    },
+  );
+
   it('en desarrollo sin Supabase, un perfil de ejemplo entra', () => {
     vi.stubEnv('NODE_ENV', 'development');
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', '');

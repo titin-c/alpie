@@ -8,6 +8,7 @@ import { Example } from '@/components/atoms/Example';
 import { IndexabilityLabel } from '@/components/atoms/IndexabilityLabel';
 import { PageTitle } from '@/components/atoms/PageTitle';
 import { getPanelSource } from '@/lib/data/panel-source';
+import { requireUser } from '@/lib/auth/session';
 
 export const metadata: Metadata = { title: 'Páginas' };
 
@@ -20,6 +21,8 @@ export default async function PagesPage({
 }: {
   searchParams: Promise<{ filtro?: string }>;
 }) {
+  // Sesión comprobada también en cada página, no solo en el proxy y el layout (13-security M-4).
+  await requireUser();
   const t = await getTranslations('Pages');
   const tc = await getTranslations('Common');
   const { filtro } = await searchParams;

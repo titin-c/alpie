@@ -92,7 +92,7 @@ begin
 
   -- Sin las filas de settings: 10 % y 30 días.
   delete from public.settings where key in ('deals.min_discount_pct', 'deals.reference_window_days');
-  assert public.deal_min_discount_pct() = 10, 'sin settings: mínimo 10 %';
+  assert private.deal_min_discount_pct() = 10, 'sin settings: mínimo 10 %';
   assert not (select d.is_deal from public.offer_deal_status d join public.offers o on o.id = d.offer_id where o.store_ref = 'edge-window-start'),
     'sin settings: ventana de 30 días';
   assert not (select d.is_deal from public.offer_deal_status d join public.offers o on o.id = d.offer_id where o.store_ref = 'edge-9-9pct'),
