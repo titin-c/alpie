@@ -14,12 +14,15 @@ export async function BootFinderTemplate({
   breadcrumbs,
   currentIsLast = true,
   children,
+  fallback,
 }: {
   data: BootFinderData;
   breadcrumbs: Crumb[];
   /** En el resultado, la última miga (el asistente) ya no es la página actual. */
   currentIsLast?: boolean;
   children: ReactNode;
+  /** Lo que va en el HTML mientras la isla lee la URL (la primera pregunta; 16-wpo A2). */
+  fallback?: ReactNode;
 }) {
   const t = await getTranslations('BootFinder');
   return (
@@ -27,7 +30,7 @@ export async function BootFinderTemplate({
       <div className="lg:col-span-7">
         <Breadcrumbs items={breadcrumbs} lastIsCurrent={currentIsLast} />
         <h1 className="mt-4 mb-0 text-xs font-semibold uppercase tracking-overline">{data.h1}</h1>
-        <Suspense>{children}</Suspense>
+        <Suspense fallback={fallback}>{children}</Suspense>
       </div>
       <aside aria-label={t('asideTitle')} className="hidden lg:col-span-5 lg:block">
         {data.photo && (

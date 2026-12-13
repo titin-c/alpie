@@ -2,7 +2,7 @@ import { hasLocale } from 'next-intl';
 import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { BootFinder } from '@/components/organisms/boot-finder/BootFinder';
+import { BootFinder, BootFinderFirstQuestion } from '@/components/organisms/boot-finder/BootFinder';
 import { BootFinderTemplate } from '@/components/templates/BootFinderTemplate';
 import { ClientMessages } from '@/i18n/client-messages';
 import { routing } from '@/i18n/routing';
@@ -46,7 +46,15 @@ export default async function BootFinderPage({ params }: Props) {
           ),
         }}
       />
-      <BootFinderTemplate data={data} breadcrumbs={breadcrumbs}>
+      <BootFinderTemplate
+        data={data}
+        breadcrumbs={breadcrumbs}
+        fallback={
+          <ClientMessages extra={['BootFinder']}>
+            <BootFinderFirstQuestion />
+          </ClientMessages>
+        }
+      >
         <ClientMessages extra={['BootFinder']}>
           <BootFinder />
         </ClientMessages>

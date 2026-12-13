@@ -50,9 +50,23 @@ const PREFIX: Record<QuestionKey, string> = {
  * servidor). `?pregunta=N` (desde "Cambiar" del resultado, con sus respuestas) abre esa pregunta.
  */
 export function BootFinder() {
+  return <BootFinderView params={useSearchParams()} />;
+}
+
+const NO_PARAMS = { get: () => null };
+
+/**
+ * Primera pregunta pintada en el servidor (16-wpo A2): `fallback` del Suspense de la página, con el
+ * mismo HTML que el asistente sin parámetros. Sin ella, el HTML llegaba sin pregunta y el pie subía y
+ * bajaba al hidratar (CLS 0,444).
+ */
+export function BootFinderFirstQuestion() {
+  return <BootFinderView params={NO_PARAMS} />;
+}
+
+function BootFinderView({ params }: { params: { get(name: string): string | null } }) {
   const t = useTranslations('BootFinder');
   const router = useRouter();
-  const params = useSearchParams();
   const { answers: stored, ready, save } = useFinderAnswers();
   const urlAnswers = readAnswers((param) => params.get(param));
   const requested = Number(params.get('pregunta'));
