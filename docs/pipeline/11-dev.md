@@ -715,3 +715,91 @@ la ronda 6 (1 A migas por tema, 2 A aviso "¿Empezar de nuevo?", 3 A regalos sig
    A) Brevo (gratuito hasta 300 correos al día, servidores en la UE). **(Recomendada)** B) Mailchimp
    (conocido, gratuito con límites, servidores en EE. UU.). C) Dejar la newsletter para después del
    lanzamiento.
+
+## Panel con datos de ejemplo (13-12-2026)
+
+Encargo: decisión del usuario del 13-12-2026 (opción B): hacer ya el panel interno con datos de
+ejemplo, para verlo, y conectarlo a Supabase cuando exista la cuenta. Alcance: lo aprobado en
+`09b-panel-ux.md`, en el orden 1 acceso, 2 cola de revisión, 3 aprobación de textos e indexación, 6
+alertas y resumen, 5 registro con deshacer, límite diario y pausa, 4 páginas por bloques.
+
+### Cómo verlo en local
+
+1. `cd ~/alpie`
+2. `git pull`
+3. `pnpm install`
+4. `pnpm dev:panel`
+5. Abrir http://localhost:3001 y elegir un perfil de ejemplo ("Persona de ejemplo 1" es
+   Administración; 2 y 3, Edición). No hay contraseña: esta entrada solo existe con `next dev`.
+
+Si el puerto 3001 está ocupado: en otra ventana de Terminal (Cmd+T), `lsof -ti :3001 | xargs kill`,
+y volver a `pnpm dev:panel`. Si sigue ocupado, cerrar la ventana donde corría el panel antes.
+Los cambios que se hagan (aprobar, deshacer…) se pierden al parar el panel; en Ajustes, "Volver a los
+datos de ejemplo iniciales" los reinicia sin pararlo.
+
+Pruebas: `pnpm --filter @repo/panel build` y después `pnpm test:e2e:panel`.
+
+### Qué hay ya en el panel (con datos de ejemplo)
+
+- **Entrada y roles** (09b §3): Administración (todo) y Edición (revisar, deshacer, pausar). Fuera de
+  desarrollo, sin la configuración real de Supabase el panel no deja entrar a nadie, ni con la cookie
+  de ejemplo puesta a mano (probado en la e2e de producción). Todas las respuestas, `noindex`.
+- **Hoy**: alertas abiertas, estado de la publicación automática (publicadas hoy / límite, pausas),
+  resumen del día (como pantalla; el correo por Brevo no está programado) y lo que vence antes.
+- **Revisar** (cola única): motivos de CLAUDE.md (precio anómalo, datos contradictorios, fuera de
+  alcance, texto valorativo) y textos que nunca salen sin aprobación (texto de ficha, guía del agente,
+  cambio de texto de un hub). Filtros por motivo y "Asignado a mí". Cada elemento: datos de la fuente,
+  diferencias palabra a palabra con lo publicado, comprobaciones de 09b §8.2 (precio en el título o la
+  descripción y "más vendidos" sin fuente bloquean; título largo y descripción fuera de 120-155
+  avisan; menores, revisión manual), y Aprobar / Pedir cambios (solo textos) / Descartar / Editar.
+  Tras cada acción, el mensaje con "Deshacer" y paso al siguiente de la cola.
+- **Páginas** y **Productos**: estado de indexación calculado con su motivo (03 §7.3), con filtro "No
+  indexables".
+- **Registro**: cada cambio con quién, cuándo, antes y después; "Deshacer" por cambio (avisa si un
+  cambio posterior lo pisa) y "Deshacer todo el lote" para las importaciones.
+- **Ajustes**: límite diario de fichas publicadas solas y número de alertas que pausa la publicación
+  (solo Administración), pausar o reanudar la publicación automática y el agente, y roles del equipo.
+- **Alertas**: fallos de feed, avisos del importador y "Hay ofertas de Amazon publicadas y la frase de
+  afiliado de Amazon está desactivada" (misma regla que `scripts/check-amazon-disclosure.mjs`, en
+  `packages/core/src/publication/amazon-disclosure.ts`).
+- Reglas compartidas en `packages/core` (salvaguardas, indexación con motivo, comprobaciones de
+  texto, aviso de Amazon), con pruebas unitarias; la web no cambia.
+
+### Decidido pero sin programar (PENDIENTES §15)
+
+Editor de páginas por bloques, Selecciones, Palabras clave, Regalos, Importaciones, el resto de tipos
+de la cola (cruces dudosos, avisos de precio, ideas de regalo, propuestas del agente), bloqueos de
+edición simultánea, publicación programada, vista previa en la web y el correo del resumen diario.
+
+### Qué falta para conectar Supabase
+
+Lo que cambia es solo la implementación de dos interfaces; las pantallas no se tocan:
+`apps/panel/src/lib/data/supabase-panel-source.ts` (hoy lanza "sin programar") y
+`apps/panel/src/lib/auth/supabase-auth.ts` (hoy no deja entrar). Hacen falta las tablas del panel
+(miembros del equipo con rol, cola, comentarios, registro de cambios, revisiones de contenido y las
+claves de `settings`), las variables `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` y
+`SUPABASE_SERVICE_ROLE_KEY` (solo en el servidor) y dar de alta a las personas del equipo en
+Supabase Auth.
+
+### Desviaciones
+
+- El boceto no tiene pantallas del panel: se ha montado con los componentes del design system v3
+  (@repo/ui) y lo descrito en 09b. Nuevos en @repo/ui: `TextField`/`TextArea`/`SelectField`,
+  `ExampleTag` y `DataTable` (copia de la de la web con densidad de panel; unificar en §16).
+- "Rechazar" se llama "Descartar", como en 09b; "Pedir cambios" solo en textos.
+- El menú solo muestra las pantallas programadas.
+- Interpretación por confirmar: el límite diario y la pausa por alertas solo frenan la publicación
+  automática del importador, no lo que aprueba una persona.
+- Límite diario 20 y pausa con 10 alertas: valores de ejemplo, marcados así en Ajustes.
+- En el móvil, la tabla del equipo recorta el texto del desplegable de rol ("Edició").
+
+### Preguntas para el usuario
+
+1. **Límite diario de fichas publicadas solas** (al principio, por seguridad; lo que pase del límite
+   espera al día siguiente). A) 20 al día. **(Recomendada; es el valor de ejemplo)** B) 50. C) 10.
+2. **Cuántas alertas abiertas pausan la publicación automática**, contando avisos del importador en la
+   cola y fallos de feed. A) 10. **(Recomendada; valor de ejemplo)** B) 5. C) 20.
+3. **¿Lo que aprueba una persona cuenta para el límite y se frena con la pausa?** A) No: solo frenan
+   lo que el sistema publica solo. **(Recomendada; es lo programado)** B) Sí, todo.
+4. **Diseño del panel.** A) Dejarlo así, con los componentes de la web. **(Recomendada)** B) Pedir a
+   design-system-agent y ui-agent pantallas del panel en el boceto antes de seguir.

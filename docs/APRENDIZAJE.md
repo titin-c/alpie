@@ -14,6 +14,10 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
   Si el puerto 3000 está ocupado: `lsof -ti :3000 | xargs kill` en una ventana nueva de Terminal
   (Cmd+T) y volver a `pnpm dev:web`. Otro puerto NO sirve: Next 16 no abre un segundo `next dev` en
   la misma carpeta, y el script fija `--port 3000`. `kill 3000` no funciona (es un puerto, no un PID).
+- Panel interno (13-12-2026): `cd ~/alpie`, `git pull`, `pnpm install`, `pnpm dev:panel`, abrir
+  http://localhost:3001 y elegir un perfil de ejemplo (sin contraseña; solo existe en `next dev`). Si el
+  puerto 3001 está ocupado: `lsof -ti :3001 | xargs kill` y volver a `pnpm dev:panel`; si sigue
+  ocupado, cerrar la ventana de Terminal donde corría el panel (ver nota de `next dev` abajo).
 - Si no ve los cambios: Cmd+Shift+R; si sigue igual, parar, `rm -rf apps/web/.next` y arrancar.
 - Corepack no viene con Node 25+: pnpm se instala con `npm install -g pnpm`.
 - Al explicar lo hecho, separar "ya en la web" de "decidido pero sin programar": el usuario buscó
@@ -84,3 +88,12 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
   `SearchBoxEnhancer` va al cliente; los iconos de la cabecera móvil se pasan ya pintados.
 - `VERCEL_ENV=production pnpm --filter @repo/web build` falla mientras queden huecos legales o
   "Relleno" (`scripts/check-legal.mjs`); en local, CI y vistas previas solo avisa.
+- Panel (13-12-2026): `lsof -ti :3001 | xargs kill` mata solo el `next-server` hijo; el `next dev` padre
+  lo vuelve a levantar con el código viejo y Playwright lo reutiliza. Parar los tres PID propios
+  (`pnpm exec`, `next dev`, `next-server`; `ps -eo pid,ppid,args | grep "next dev --port 3001"`).
+- Panel: los datos de ejemplo viven en memoria en `globalThis.__panelExampleState` (solo los datos;
+  el código se lee de nuevo en cada recarga). Se pierden al reiniciar. Botón "Volver a los datos de
+  ejemplo iniciales" en Ajustes (solo en modo ejemplo); las e2e lo pulsan antes de cada prueba.
+- Panel e2e: `pnpm --filter @repo/panel build` y luego `pnpm test:e2e:panel` (puertos 3001 `next dev`
+  y 3202 `next start`). Las acciones de servidor se esperan con `waitForResponse` del POST antes de
+  mirar el mensaje: puede haber uno de la acción anterior a la vista.

@@ -581,12 +581,30 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       usuario. Decidir dónde va el aviso de plazos de entrega ("¿Es para Reyes?", quitado de regalos):
       quizá en la tabla de ofertas en temporada. Origen: usuario, 06-12-2026.
 
-- [ ] Panel, resumen diario y alertas (aún no existen): añadir la alerta "Hay ofertas de Amazon
+- [x] (13-12-2026: hecha en el panel con datos de ejemplo, `packages/core/src/publication/amazon-disclosure.ts`; falta leer las ofertas reales al conectar Supabase) Panel, resumen diario y alertas: añadir la alerta "Hay ofertas de Amazon
       publicadas y la frase de afiliado de Amazon está desactivada" cuando haya ofertas reales de
       Amazon publicadas y `amazonAssociatesEnrolled` siga en `false` en `packages/brand/src/brand.ts`
       (misma consulta que `scripts/check-amazon-disclosure.mjs`). Mientras, avisan el registro del
       servidor de la web y la comprobación de la compilación. Origen: usuario, 12-12-2026 ("yo no me
       acordaré"), ronda 5 de 11-dev.md.
+- [ ] Panel (origen de todas: 11-dev, "Panel con datos de ejemplo", 13-12-2026):
+  - [ ] Editor de páginas por bloques (punto 4 del encargo), Selecciones, Palabras clave, Regalos e
+        Importaciones: aprobados en 09b, sin programar.
+  - [ ] Resto de tipos de la cola: cruces dudosos del importador, avisos de precio, ideas de regalo y
+        propuestas del agente.
+  - [ ] Bloqueos de edición simultánea, publicación programada y vista previa en la web.
+  - [ ] Comprobaciones del registro de palabras clave (principal duplicada, slug reservado) y la
+        histéresis de 30 días de indexación.
+  - [ ] Correo del resumen diario por Brevo (decidido el 13-12-2026; hoy solo pantalla "Hoy").
+  - [ ] Conectar Supabase: `supabase-panel-source.ts` y `supabase-auth.ts` (cookie en el subdominio),
+        tablas de equipo con rol, cola, comentarios, registro de cambios, revisiones y claves de
+        `settings`; `SUPABASE_SERVICE_ROLE_KEY` solo en el servidor; alta del equipo en Supabase Auth.
+  - [ ] Usuario: confirmar el límite diario (ejemplo 20), las alertas que pausan (ejemplo 10) y que
+        límite y pausa solo frenan la publicación automática (preguntas 1-3 de la sección).
+  - [ ] Usuario: ¿pantallas del panel en el boceto (design-system-agent y ui-agent) o seguir con los
+        componentes de la web? (pregunta 4). El boceto no tiene pantallas del panel.
+  - [ ] Unificar `DataTable` y `ExampleTag` de la web con los nuevos de @repo/ui (ver §16).
+  - [ ] Móvil: el desplegable de rol de la tabla del equipo recorta el texto ("Edició").
 
 ## 16. Desarrollo: esqueleto y primeras pantallas (paso 11, docs/pipeline/11-dev.md)
 

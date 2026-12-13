@@ -364,3 +364,7 @@ en su archivo de aprendizaje (en este, docs/APRENDIZAJE.md). Formato: qué pasó
 - Pinté un hueco de texto como `[{label}]` en JSX y React metió comentarios `<!-- -->` entre las partes, lo que rompió una comprobación por expresión regular sobre el HTML → una sola cadena con plantilla (`{`[${label}]`}`) cuando el HTML generado se va a leer con una herramienta.
 - Un icono importado dentro de un componente de cliente mete en el JS todas sus variantes de grosor; al añadir un campo de cliente a la cabecera la página más justa pasó del límite → pintar en el servidor los iconos y el marcado y pasarlos como `ReactNode` a la isla, que solo lleva el comportamiento.
 - Un `role="status"` nuevo, global y primero en el documento rompió pruebas que buscaban "el primer status" de la página → los avisos globales van al final del documento.
+- Guardé en `globalThis` el objeto completo de una fuente de datos en memoria para que sobreviviera a las recargas de desarrollo, y siguió corriendo su código viejo tras cambiarlo → en `globalThis` solo datos; las funciones se crean de nuevo y leen esos datos.
+- Maté un servidor de desarrollo por su puerto y solo cayó el proceso hijo: el padre lo relanzó con el código viejo y las pruebas lo reutilizaron → parar por PID el padre y los hijos que arranqué, y comprobar que el puerto queda libre.
+- Una prueba e2e miraba el mensaje de resultado justo tras pulsar y leía el de la acción anterior → esperar la respuesta de la petición antes de comprobar el resultado.
+
