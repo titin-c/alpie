@@ -318,3 +318,10 @@ elegido puede quedar medio fuera de la pantalla, y con ratón no hay forma visib
   el botón se vea entero. No cambia el aspecto.
 - B: que los botones bajen a una segunda línea cuando no caben (sin deslizar; ocupa más alto).
 - C: dejarlo como está (cumple el mínimo AA).
+
+
+### Respuestas del usuario (13-12-2026)
+
+Opción recomendada en las tres: **1 A** (la miga oculta aparece con el foco), **2 A** (sin "Deshacer"
+oculto en las filas; en la ficha sigue visible) y **3 A** (la fila se desplaza sola al llegar con el
+teclado). Aplicado en la ronda 8 (docs/pipeline/11-dev.md).

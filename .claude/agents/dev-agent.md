@@ -368,3 +368,8 @@ en su archivo de aprendizaje (en este, docs/APRENDIZAJE.md). Formato: qué pasó
 - Maté un servidor de desarrollo por su puerto y solo cayó el proceso hijo: el padre lo relanzó con el código viejo y las pruebas lo reutilizaron → parar por PID el padre y los hijos que arranqué, y comprobar que el puerto queda libre.
 - Una prueba e2e miraba el mensaje de resultado justo tras pulsar y leía el de la acción anterior → esperar la respuesta de la petición antes de comprobar el resultado.
 
+- Mi script para parar servidores por puerto buscaba el puerto en la línea de órdenes de todos los procesos y coincidía con mi propia shell (que llevaba el mismo texto) → buscar solo procesos `node … next start|dev --port N` o `next-server`, nunca un `grep` sobre todo, y comprobar después el puerto.
+- Los datos guardados con `unstable_cache` de Next sobreviven a las compilaciones (`.next/cache` en local, la Data Cache en Vercel entre despliegues): cambié textos de los datos y la web siguió enseñando los viejos → versionar las claves de caché con una constante y subirla al cambiar datos o su forma.
+- Mover a otro esquema una función que usan vistas y políticas no las rompe (Postgres guarda la función por su identificador, no por su nombre); un `revoke` sí las rompería → para sacar una función `security definer` de la API, cambiarla de esquema.
+- Un `or` en plpgsql con `new.campo` de tablas distintas falla aunque esa rama no se cumpla (el registro se evalúa entero) → una rama `if` por tabla.
+- Di por buena una hipótesis de un informe (la 404 vacía por los metadatos) sin probarla aislada y gasté compilaciones → probar primero en `next dev` quitando una pieza cada vez, y si no se confirma, deshacer y apuntarlo como pendiente con lo probado.

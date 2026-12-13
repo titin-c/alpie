@@ -432,3 +432,12 @@ se revela.
   el panel).
 - B: no guardar quién hace qué en esas tablas (se pierde el historial de autoría del panel).
 - C: aceptarlo (son identificadores internos, no nombres, pero permiten contar personas).
+
+
+### Respuestas del usuario (13-12-2026)
+
+Opción recomendada en las cuatro: **1 A, 2 A, 3 A, 4 A**. Aplicado en la ronda 8 (docs/pipeline/11-dev.md,
+"Ronda 8: correcciones de las revisiones"): filtro `Sec-Fetch-*` y `record_outbound_click` (1), ofertas
+reales de Amazon ocultas en la web y bloqueadas en la base hasta el alta (2), CSP compatible con la caché
+en modo informe (3) y permisos por columna (4). El límite del cortafuegos de Vercel y los clics únicos en
+los informes siguen en docs/PENDIENTES.md.

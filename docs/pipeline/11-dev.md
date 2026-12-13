@@ -803,3 +803,57 @@ Supabase Auth.
    lo que el sistema publica solo. **(Recomendada; es lo programado)** B) Sí, todo.
 4. **Diseño del panel.** A) Dejarlo así, con los componentes de la web. **(Recomendada)** B) Pedir a
    design-system-agent y ui-agent pantallas del panel en el boceto antes de seguir.
+
+## Ronda 8: correcciones de las revisiones (13-12-2026)
+
+Encargo: corregir los informes 13 (seguridad), 14 (accesibilidad), 15 (SEO), 16 (velocidad) y la sección
+"Panel con datos de ejemplo". Decisión del usuario (13-12-2026): la opción recomendada en todas las
+preguntas. Panel: 1 A (límite diario 20), 2 A (10 alertas pausan), 3 A (lo aprobado por una persona no
+cuenta para el límite ni se frena con la pausa), 4 A (componentes de la web). SEO: 1 A (H1 con la
+principal; "Encuentra tu bota" sin palabra clave), 2 A (sin "Quiénes somos" propia), 3 A (etiquetas
+largas), 4 A (tramo más bajo y solapamiento). Seguridad 1-4 A, accesibilidad 1-3 A, velocidad 1-4 A.
+Decisión posterior (usuario, 13-12-2026, opción A): el panel exige correo, contraseña y código TOTP
+(MFA de Supabase Auth, nivel aal2).
+
+Commits en main: ce28512 (seguridad), 1d959ac (accesibilidad), 566fcf7 (SEO), 2f85b18 (panel), 44df6da
+(velocidad) y el de documentación.
+
+### Hecho
+- Seguridad: cabeceras y CSP en modo informe (web y panel) con `/api/csp-report/`; `buildCommand` y
+  `check-site-url.mjs`; ofertas reales de Amazon ocultas y bloqueadas en la base hasta el alta;
+  funciones definer en `private`; `/ir/` con `Sec-Fetch-*` y `record_outbound_click`; permisos por
+  columna; RLS más estricta; `safeDecode`; matcher del panel y `requireUser()` por página; CI con
+  `contents: read`, `pnpm audit` y Dependabot; `noopener`.
+- Accesibilidad: foco no tapado por banner ni bandeja (`scroll-padding-bottom`), migas que aparecen con
+  el foco, sin "Deshacer" oculto en filas, filas deslizables que siguen al foco (`ScrollRow`), aviso
+  legal a 320 px y ficha al 200 % sin desbordar, carrusel que solo anuncia lo que mueve la persona y
+  controles arriba si avanza solo, menú con pistas para lector.
+- SEO: `page_indexability` por fila de 03 §7.3 (migración 20261213000200 y 11_indexability.sql); H1, H2 y
+  preguntas con la principal; recorte del title; `og.png`; noindex por host; regla C1 y solapamiento
+  (`packages/core/src/indexing/listing-overlap.ts`, motivo en el panel); etiquetas largas; guías y
+  enlace a sala en el menú; 308 en `/es/`; sitemaps de 10.000; generador de hreflang;
+  `DATA_CACHE_VERSION` para que la caché de datos no sirva textos viejos.
+- Panel: segundo factor obligatorio en la interfaz de acceso (`supabaseAuthWith`, prueba de contrato);
+  `PanelSource` por páginas de 50 con cursor, recuentos agrupados y lecturas por id.
+- Velocidad: carrusel sin desplazarse al cargar; primera pregunta del asistente en el HTML (CLS 0,000);
+  resumen de precios en una pasada (4.000 productos: 26,1 s → 0,33 s); esqueleto de `/buscar/`;
+  búsqueda con marca, modelo y tipo sin tildes (migraciones 20261213000300 y 000400, tests 12 y 13).
+
+### Abierto (en docs/PENDIENTES.md §19)
+- 404 vacía (`__next_error__`, 16-wpo M1): probado sin éxito; detalle en PENDIENTES.
+- Margen de regalos (16-wpo M3): 174,7 de 175 KB.
+- 20 titles sin dos puntos de más de 60 caracteres y `www`: preguntas abajo.
+- Etiquetas de caché por producto (M5), imagen para compartir por tipo (M3 SEO), CSP activa, cortafuegos.
+
+### Preguntas para el usuario (ronda 8)
+1. **¿La web con o sin "www"?** Hoy no está decidido; la otra forma debe redirigir a la elegida.
+   - **A (recomendada)**: sin www (`cortitayalpie.com`); `www.cortitayalpie.com` redirige con 308.
+   - B: con www; la forma sin www redirige.
+2. **Títulos de pestaña de más de 60 caracteres.** La regla es: palabra principal + " | Cortita y al
+   pie", y si pasa de 60 se quita lo que va tras los dos puntos. 20 títulos no llevan dos puntos y la
+   principal sola con la marca ya pasa de 60 (p. ej. "Regalos de fútbol para niños de 8, 9 y 10 años |
+   Cortita y al pie", 65).
+   - **A (recomendada)**: aceptar que esos pasen de 60 (Google corta por ancho, no por letras; la
+     principal va al principio) y que el panel avise al guardar para acortarlos a mano cuando se pueda.
+   - B: quitar la marca solo en los que no caben.
+   - C: reescribir los 20 ahora (seo-agent propone textos y los validas).

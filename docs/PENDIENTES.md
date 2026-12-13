@@ -609,9 +609,10 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
   - [ ] Conectar Supabase: `supabase-panel-source.ts` y `supabase-auth.ts` (cookie en el subdominio),
         tablas de equipo con rol, cola, comentarios, registro de cambios, revisiones y claves de
         `settings`; `SUPABASE_SERVICE_ROLE_KEY` solo en el servidor; alta del equipo en Supabase Auth.
-  - [ ] Usuario: confirmar el límite diario (ejemplo 20), las alertas que pausan (ejemplo 10) y que
-        límite y pausa solo frenan la publicación automática (preguntas 1-3 de la sección).
-  - [ ] Usuario: ¿pantallas del panel en el boceto (design-system-agent y ui-agent) o seguir con los
+  - [x] (13-12-2026, usuario: 1 A, 2 A y 3 A) Usuario: confirmar el límite diario (ejemplo 20), las alertas que pausan (ejemplo 10) y que
+        límite y pausa solo frenan la publicación automática (preguntas 1-3 de la sección). Quedan
+        20 y 10; lo aprobado por una persona no cuenta para el límite ni se frena con la pausa.
+  - [x] (13-12-2026, usuario: 4 A, seguir con los componentes de la web) Usuario: ¿pantallas del panel en el boceto (design-system-agent y ui-agent) o seguir con los
         componentes de la web? (pregunta 4). El boceto no tiene pantallas del panel.
   - [ ] Unificar `DataTable` y `ExampleTag` de la web con los nuevos de @repo/ui (ver §16).
   - [ ] Móvil: el desplegable de rol de la tabla del equipo recorta el texto ("Edició").
@@ -700,10 +701,10 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       en todos los elementos clicables con la forma `{zona}:{destino}`; se mantiene, usuario 07-12-2026). Origen: paso 11.
       Hecho en la ronda 7 (12-12-2026): GA4 solo tras aceptar y solo con `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
 - [ ] Panel: acceso real con Supabase Auth, cookie limitada a su subdominio y `team_members`; hoy el
-      proxy deja a todo el mundo en /login (falla cerrado). Origen: paso 11.
+      proxy deja a todo el mundo en /login (falla cerrado). Con segundo factor TOTP obligatorio (aal2; usuario, 13-12-2026, ver §15). Origen: paso 11.
 - [ ] 410 de `redirects` desde un resolutor (Next no lo permite desde una página; hoy sale 404) y 301
       que sale como 308. Origen: ARCHITECTURE.md §6.1, punto 14.
-- [ ] `/es/` redirige a `/` con 307 (next-intl): valorar 308. Origen: paso 11.
+- [x] (ronda 8, 13-12-2026: 308 en proxy.ts, 15-seo L3) `/es/` redirige a `/` con 307 (next-intl): valorar 308. Origen: paso 11.
 - [ ] og:type "product" en las fichas: los metadatos de Next no lo admiten; hoy "website". Origen: paso 11.
 - [ ] Región `fra1` de Vercel provisional hasta elegir la de Supabase. Origen: paso 11.
 - [ ] Fotos de portada desde `apps/web/src/assets/photos` (no desde la API de Unsplash); revisar
@@ -885,3 +886,89 @@ Origen: usuario, 08-12-2026, tras ver la web en local.
       "cabecera (móvil) › Buscar abre un campo con etiqueta…": el clic en Buscar no responde en 30 s
       (también al reintentar). Averiguar si lo causa el cambio del carrusel o es inestable, y arreglarlo
       antes de nada. Origen: usuario, 08-12-2026 (captura de GitHub Actions).
+
+## 19. Revisiones de la ronda 8 (13-12-2026): seguridad, accesibilidad, SEO y velocidad
+
+Copiado de las secciones "Para PENDIENTES" de docs/pipeline/13-security.md, 14-accessibility-interface.md,
+15-seo-audit.md y 16-wpo-audit.md (usuario, 13-12-2026: opción recomendada en todas). Lo arreglado en la
+ronda 8 va marcado; el detalle, en docs/pipeline/11-dev.md, "Ronda 8: correcciones de las revisiones".
+
+### Seguridad (13-security)
+- [x] A-1 cabeceras y CSP en web y panel (CSP en modo informe, `/api/csp-report/`), con e2e.
+- [ ] Pasar la CSP de modo informe a activa tras 1-2 semanas en la vista previa, revisando los avisos de
+      `/api/csp-report/` (sobre todo los dominios de Google de GA4) y añadiendo `frame-ancestors` y
+      `upgrade-insecure-requests`. Origen: 13-security A-1, pregunta 3 A.
+- [x] A-3 `buildCommand` en `apps/web/vercel.json`, `data-legal-pending=` en `check-legal.mjs` y segunda
+      red en `PendingValue`; también `check-site-url.mjs` (15-seo A1).
+- [x] A-2 ofertas reales de Amazon fuera de la web y bloqueadas en la base mientras no haya alta
+      (`amazon.associates_enrolled`). El día del alta se cambian a la vez `amazonAssociatesEnrolled` de
+      packages/brand/src/brand.ts y ese ajuste de la base.
+- [x] M-1 funciones security definer en el esquema `private`, con prueba SQL.
+- [x] M-2 `/ir/` con `Sec-Fetch-*` y `record_outbound_click` (sin `insert` directo, sin repetir la misma
+      oferta en 10 s).
+- [ ] M-2: límite de peticiones a `/ir/` en el cortafuegos de Vercel y clics únicos en los informes.
+      Origen: 13-security M-2, pregunta 1 A.
+- [x] M-3 permisos por columna; M-4 `matcher` del panel y `requireUser()` en cada página; B-2 RLS más
+      estricta; B-4 CI con `contents: read`, `pnpm audit` y Dependabot; B-7 `noopener`; B-8 bandera de
+      Amazon leída por línea.
+- [x] B-1 `safeDecode` en las rutas. Queda: Next 16 responde 500 en texto plano antes de nuestro código
+      a `/producto/%E0%A4%A/` (codificación rota); comprobar en Vercel si pasa lo mismo.
+- [ ] B-3 dominios permitidos por tienda (`stores.allowed_hosts`) en el importador y en `/ir/`; B-5
+      validar `^https?://` en las URL leídas de la base; B-6 límites de caché. Origen: 13-security.
+- [ ] Fijar las acciones de GitHub por SHA (Dependabot las mantiene). Origen: 13-security B-4.
+- [ ] Equipo, en el primer despliegue de producción: comando de compilación del proyecto de Vercel,
+      si "Promote to Production" recompila, HSTS en las cabeceras reales y límites del cortafuegos del
+      plan. Origen: 13-security.
+- [ ] security-agent, cuando existan: `api/cron/*`, `api/revalidate`, `preview_tokens`, cookie de sesión
+      del panel (con MFA, §15) y roles. Origen: 13-security §5.
+
+### Accesibilidad (14-accessibility-interface)
+- [x] B1-B4, A1, A2 y M1-M4 (foco no tapado por el banner ni la bandeja, migas con foco visible, sin
+      "Deshacer" oculto en las filas, filas deslizables que siguen al foco, aviso legal a 320 px, ficha
+      al 200 %, carrusel que solo anuncia lo que mueve la persona…) y sus e2e.
+- [ ] b1 y b3: H1 propio para el resultado del asistente (con seo-agent). Origen: 14, b3.
+- [ ] Equipo o QA con dispositivos: VoiceOver (iPhone y Mac, Safari) y NVDA (Windows) en el buscador,
+      los drawers, el comparador y la ruleta; Safari y Firefox en general. Origen: 14.
+- [ ] Auditar "Mi lista" cuando exista `/mi-lista/`. Origen: 14.
+
+### SEO (15-seo-audit)
+- [x] B1 `page_indexability` con una regla por fila de 03 §7.3 y tests SQL (11_indexability.sql).
+- [x] B2 H1 con la principal (datos y 03 §3); B3 principal en H2 y preguntas como H3; A1 dirección de
+      producción comprobada al compilar; A2 noindex por host; A3 regla C1 y solapamiento (core y panel);
+      M1, M2, M4, M5, M7, M8, L1, L3, L5, L6.
+- [ ] A1: decidir con o sin `www` y redirigir la otra forma con 308 (pregunta de la ronda 8).
+- [ ] M2: 20 titles sin dos puntos pasan de 60 caracteres con la marca (p. ej. "Regalos de fútbol para
+      niños de 8, 9 y 10 años | Cortita y al pie", 65). Pendiente de la pregunta de la ronda 8; el panel
+      debe avisar al guardar. Origen: 15-seo M2.
+- [ ] A3 con datos reales: aplicar `orderByLowestTier` y `listingsToDemote` en la fuente Supabase y en la
+      comprobación del panel (hoy solo con los datos de ejemplo). Origen: 15-seo A3.
+- [ ] B2/B3 en el panel: avisar si la principal no está en el H1, en un H2 o en alguna pregunta (03 §7.4).
+- [ ] M3: imagen para compartir por tipo de página, con su título (hoy una sola con la marca, `og.png`);
+      `Article.image` en el JSON-LD. Origen: 15-seo M3.
+- [ ] M9: activar `hreflangAlternates` (lib/seo/hreflang.ts) al abrir `/ca/`. Origen: 15-seo M9.
+- [ ] L2 excepción de filtros en 03 §7.2 y enlace "Ver la selección"; L3 mayúsculas que dan 404; L4
+      JSON-LD (guías de balón como CollectionPage, `datePublished` en listas, `logo`/`sameAs`, `gtin13`).
+- [ ] `private.mark_pages_with_items()` en el trabajo diario tras el importador (fecha de la última vez
+      que una página de ofertas o un hub tuvo algo que listar). Origen: ronda 8, B1.
+- [ ] seo-agent: robots.txt y acceso de los rastreadores al publicar; repetir la auditoría con datos
+      reales antes de quitar el noindex de ejemplo y a los 3 meses con Search Console. Origen: 15-seo.
+
+### Velocidad (16-wpo-audit)
+- [x] A1 carrusel sin desplazarse al cargar; A2 primera pregunta del asistente en el HTML; A3 resumen de
+      precios en una pasada (4.000 productos: 26,1 s → 0,33 s); A4 panel por páginas y recuentos; M2
+      esqueleto de `/buscar/` con la altura de la pantalla; M4 búsqueda con marca, modelo y tipo, sin
+      tildes, con índice GIN.
+- [ ] M1: la 404 sigue llegando vacía (`__next_error__`) y se pinta con JavaScript, sin banner de cookies
+      en el HTML. Probado en la ronda 8 sin éxito: 404 global con su propio `<html>`, metadatos que no
+      lanzan `notFound()` y una 404 mínima; el error sube por encima del límite de `[locale]/not-found`
+      en Next 16.5. Siguiente intento: mover `<html>` al layout raíz (con `lang` de la URL) o
+      `global-not-found`. Origen: 16-wpo M1.
+- [ ] M3 (usuario, pregunta 3 A): iconos de un solo grosor dentro de las islas y `getImageProps` en las
+      fotos de servidor para recuperar ~10 KB en regalos (hoy 174,7 de 175 KB). Origen: 16-wpo M3.
+- [ ] M5: etiquetas `product:{id}`, `query:{id}` y de página al conectar Supabase (hoy todo `listing`).
+- [ ] B1-B9 de 16-wpo (HTML del megamenú, preload de miniaturas, imágenes de Amazon, caché de `/icon`,
+      favicon y precompilación de mensajes del panel…). Origen: 16-wpo.
+- [ ] Medir con datos reales: LCP de las páginas con carrusel, gtag.js e INP con GA4, TTFB en Vercel con
+      Supabase, EXPLAIN de filtros EAV, presupuestos con imágenes reales y el panel con su fuente.
+      Origen: 16-wpo "Para PENDIENTES".
+

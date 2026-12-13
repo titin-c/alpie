@@ -97,3 +97,17 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
 - Panel e2e: `pnpm --filter @repo/panel build` y luego `pnpm test:e2e:panel` (puertos 3001 `next dev`
   y 3202 `next start`). Las acciones de servidor se esperan con `waitForResponse` del POST antes de
   mirar el mensaje: puede haber uno de la acción anterior a la vista.
+- Ronda 8 (13-12-2026): claves de `unstable_cache` versionadas con `DATA_CACHE_VERSION`
+  (apps/web/src/lib/data/cache-version.ts). Al cambiar los datos de ejemplo o la forma de lo que devuelve
+  una fuente, subir ese valor; si no, `.next/cache` (y la Data Cache de Vercel) sirve lo anterior.
+- El día del alta en Amazon Afiliados hay que cambiar A LA VEZ `amazonAssociatesEnrolled: true` en
+  packages/brand/src/brand.ts y el ajuste `amazon.associates_enrolled` de la tabla `settings` (la base
+  bloquea las ofertas reales de Amazon mientras sea `false`). Propuesto al coordinador para CLAUDE.md.
+- Next 16.5 responde 500 en texto plano, antes del proxy y de nuestras páginas, a rutas con codificación
+  rota (`/producto/%E0%A4%A/`): no se puede probar en e2e; comprobar en Vercel.
+- La 404 de las rutas bajo demanda llega vacía (`__next_error__`) aunque exista `[locale]/not-found.tsx`
+  (16-wpo M1, sin resolver; lo probado está en PENDIENTES §19).
+- Funciones `security definer` nuevas: en el esquema `private` (o con `revoke`); la prueba de
+  supabase/tests/03_rls.sql falla si queda alguna en `public` ejecutable por `anon` fuera de la lista blanca.
+- Base local para `db:check`: `pg_ctlcluster 16 main start` y
+  `su postgres -c "cd /home/user/alpie && DATABASE_URL='postgresql:///postgres?host=/var/run/postgresql' node scripts/check-db.mjs"`.

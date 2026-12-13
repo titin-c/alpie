@@ -403,3 +403,11 @@ cinco páginas de regalos).
   (recomendada).**
 - B) Unir desde el principio "por menos de 30 €" con "baratas" (una página menos).
 - C) Publicar las cuatro tal cual y decidir con los datos de Search Console a los 3 meses.
+
+
+### Respuestas del usuario (13-12-2026)
+
+Opción recomendada en las cuatro: **1 A** (todos los H1 propuestos; "Encuentra tu bota" sin palabra
+clave propia), **2 A** (sin página "Quiénes somos"; 03 corregido), **3 A** (etiquetas largas en el menú y
+en la columna lateral) y **4 A** (regla del tramo más bajo y, si dos listas comparten más de la mitad de
+productos, la más genérica no se indexa). Aplicado en la ronda 8 (docs/pipeline/11-dev.md).

@@ -363,3 +363,11 @@ resultado: 0,8 segundos con 8.000.
   importador.
 - B) Cambiarla cuando se programe el importador.
 - C) Dejarla y vigilar el tiempo cuando haya catálogo real.
+
+
+### Respuestas del usuario (13-12-2026)
+
+Opción recomendada en las cuatro: **1 A, 2 A, 3 A, 4 A**. En la ronda 8 (docs/pipeline/11-dev.md): A1
+carrusel (1), primera pregunta del asistente en el HTML (2) y función del resumen de precios en una pasada
+(4) hechos; el margen de regalos (3: iconos de un solo grosor e imágenes sin código en el navegador) queda
+abierto en docs/PENDIENTES.md.
