@@ -145,19 +145,19 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
               ),
               cells: [
                 tc(`roles.${m.role}`),
-                <form key="rol" action={changeRole} className="flex flex-wrap items-end gap-2">
+                <form key="rol" action={changeRole} className="flex flex-wrap items-start gap-2">
                   <input type="hidden" name="memberId" value={m.id} />
                   <SelectField
                     id={`rol-${m.id}`}
                     name="role"
                     label={t('changeRole', { name: m.name })}
                     defaultValue={m.role}
-                    wrapperClassName="min-w-button-min"
+                    labelHidden
                   >
                     <option value="admin">{tc('roles.admin')}</option>
                     <option value="editor">{tc('roles.editor')}</option>
                   </SelectField>
-                  <SubmitButton variant="secondary" className="mb-6">
+                  <SubmitButton variant="secondary" className="mt-1">
                     {t('saveRole')}
                   </SubmitButton>
                 </form>,

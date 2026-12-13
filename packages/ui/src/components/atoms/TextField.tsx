@@ -18,19 +18,21 @@ const control =
 type FieldFrameProps = {
   id: string;
   label: ReactNode;
+  /** Etiqueta solo para lectores de pantalla (cuando una cabecera visible ya lo dice, p. ej. en una tabla). */
+  labelHidden?: boolean;
   hint?: ReactNode;
   error?: ReactNode;
   className?: string;
   children: (describedBy: string | undefined) => ReactNode;
 };
 
-function FieldFrame({ id, label, hint, error, className, children }: FieldFrameProps) {
+function FieldFrame({ id, label, labelHidden, hint, error, className, children }: FieldFrameProps) {
   const hintId = hint ? `${id}-hint` : undefined;
   const errorId = `${id}-error`;
   const describedBy = [hintId, error ? errorId : undefined].filter(Boolean).join(' ') || undefined;
   return (
     <div className={cx('flex flex-col gap-1', className)}>
-      <label htmlFor={id} className="text-sm font-semibold">
+      <label htmlFor={id} className={cx('text-sm font-semibold', labelHidden && 'sr-only')}>
         {label}
       </label>
       {hint && (
@@ -51,6 +53,7 @@ type CommonProps = {
   label: ReactNode;
   hint?: ReactNode;
   error?: ReactNode;
+  labelHidden?: boolean;
   wrapperClassName?: string;
 };
 
@@ -59,12 +62,20 @@ export function TextField({
   label,
   hint,
   error,
+  labelHidden,
   wrapperClassName,
   className,
   ...rest
 }: CommonProps & InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <FieldFrame id={id} label={label} hint={hint} error={error} className={wrapperClassName}>
+    <FieldFrame
+      id={id}
+      label={label}
+      labelHidden={labelHidden}
+      hint={hint}
+      error={error}
+      className={wrapperClassName}
+    >
       {(describedBy) => (
         <input
           id={id}
@@ -83,13 +94,21 @@ export function TextArea({
   label,
   hint,
   error,
+  labelHidden,
   wrapperClassName,
   className,
   rows = 6,
   ...rest
 }: CommonProps & TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
-    <FieldFrame id={id} label={label} hint={hint} error={error} className={wrapperClassName}>
+    <FieldFrame
+      id={id}
+      label={label}
+      labelHidden={labelHidden}
+      hint={hint}
+      error={error}
+      className={wrapperClassName}
+    >
       {(describedBy) => (
         <textarea
           id={id}
@@ -109,13 +128,21 @@ export function SelectField({
   label,
   hint,
   error,
+  labelHidden,
   wrapperClassName,
   className,
   children,
   ...rest
 }: CommonProps & SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <FieldFrame id={id} label={label} hint={hint} error={error} className={wrapperClassName}>
+    <FieldFrame
+      id={id}
+      label={label}
+      labelHidden={labelHidden}
+      hint={hint}
+      error={error}
+      className={wrapperClassName}
+    >
       {(describedBy) => (
         <select
           id={id}
