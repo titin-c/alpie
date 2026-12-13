@@ -12,6 +12,7 @@
     "./publication/safeguards": "./src/publication/safeguards.ts",
     "./publication/amazon-disclosure": "./src/publication/amazon-disclosure.ts",
     "./indexing/indexability": "./src/indexing/indexability.ts",
+    "./indexing/listing-overlap": "./src/indexing/listing-overlap.ts",
     "./content/checks": "./src/content/checks.ts",
     "./security/headers": "./src/security/headers.ts"
   },

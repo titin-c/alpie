@@ -1,6 +1,7 @@
 import { getCatalogSource } from '@repo/db/catalog';
 import type { Locale } from '@repo/db/catalog-types';
 import { unstable_cache } from 'next/cache';
+import { DATA_CACHE_VERSION } from './cache-version';
 
 /**
  * Lecturas de la web pública, una por necesidad de página (ARCHITECTURE.md §4.3). Se guardan en la
@@ -10,7 +11,11 @@ import { unstable_cache } from 'next/cache';
 const HOURS = 3600;
 
 export const getNavigation = (locale: Locale) =>
-  unstable_cache(() => getCatalogSource().getNavigation(locale), ['navigation', 'v3', locale], {
-    revalidate: HOURS,
-    tags: ['listing'],
-  })();
+  unstable_cache(
+    () => getCatalogSource().getNavigation(locale),
+    ['navigation', DATA_CACHE_VERSION, locale],
+    {
+      revalidate: HOURS,
+      tags: ['listing'],
+    },
+  )();

@@ -1,6 +1,7 @@
 import { getCatalogSource } from '@repo/db/catalog';
 import type { Locale } from '@repo/db/catalog-types';
 import { unstable_cache } from 'next/cache';
+import { DATA_CACHE_VERSION } from './cache-version';
 import { productAmazonOffers, reportAmazonDisclosure } from './amazon-disclosure-guard';
 
 /**
@@ -14,7 +15,7 @@ export const getProductPage = (locale: Locale, slug: string) =>
         await getCatalogSource().getProductPage(locale, slug),
         productAmazonOffers,
       ),
-    ['product', locale, slug],
+    ['product', DATA_CACHE_VERSION, locale, slug],
     {
       revalidate: 3600,
       tags: ['listing'],

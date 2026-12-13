@@ -186,6 +186,20 @@ export function createExampleState(now = Date.now()): ExampleState {
       isExample: true,
     },
     {
+      id: 'pagina-botas-50',
+      kind: 'collection',
+      title: 'Las mejores botas de fútbol por menos de 50 €',
+      path: '/guias/botas-de-futbol-por-menos-de-50-euros/',
+      primaryKeyword: 'botas de fútbol por menos de 50 euros',
+      published: true,
+      hasApprovedText: true,
+      productCount: 8,
+      indexOverride: 'none',
+      // 15-seo A3: comparte más de la mitad de su listado con la de 30 € (más concreta).
+      overlapsWith: 'Las mejores botas de fútbol por menos de 30 €',
+      isExample: true,
+    },
+    {
       id: 'pagina-talla-balon',
       kind: 'guide',
       title: 'Qué talla de balón de fútbol necesitas',

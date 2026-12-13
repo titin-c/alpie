@@ -110,6 +110,8 @@ export type PageRecord = {
   hasApprovedText: boolean;
   productCount: number;
   indexOverride: 'none' | 'force_noindex' | 'indexable_by_text';
+  /** Lista más concreta con la que comparte más de la mitad de productos (listing-overlap.ts). */
+  overlapsWith?: string | null;
   isExample: boolean;
 };
 

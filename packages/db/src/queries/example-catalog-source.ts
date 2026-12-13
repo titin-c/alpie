@@ -33,6 +33,7 @@ import type {
   SubcategoryNav,
   SummaryPrice,
 } from './catalog-types';
+import { orderByLowestTier } from '@repo/core/indexing/listing-overlap';
 import { LISTING_PAGE_SIZE, runListingQuery } from '@repo/core/product-query/listing-query';
 import type { SizeKind } from '@repo/core/types/product';
 import { buildIndex, related, search, type SearchDoc } from '@repo/core/search/search';
@@ -496,43 +497,46 @@ const link = (label: string, href: Href): NavLink => ({ label, href });
 
 // Megamenú (08-ui 1 A, boceto §8 MEGA). Solo páginas de prioridad 1 de 03 §3.2-3.10: las de
 // prioridad 2 (Hombre, marcas, ofertas, "baratos" que no son botas, conos, petos, ropa…) entran
-// cuando se publiquen (docs/PENDIENTES.md §13). Etiquetas cortas del boceto, pendientes de seo-agent.
+// cuando se publiquen (docs/PENDIENTES.md §13). Etiquetas largas de 15-seo §6 (usuario, 13-12-2026,
+// A): cada enlace se entiende solo, en el menú y en la columna lateral.
 const bootGroups: NavGroup[] = [
   {
     label: 'Para quién',
     links: [
-      link('Niños y niñas', catalog('botas-de-futbol', 'ninos')),
-      link('Mujer', catalog('botas-de-futbol', 'mujer')),
+      link('Botas para niños y niñas', catalog('botas-de-futbol', 'ninos')),
+      link('Botas de mujer', catalog('botas-de-futbol', 'mujer')),
     ],
   },
   {
     label: 'Por campo',
     links: [
-      link('Césped natural (FG)', catalog('botas-de-futbol', 'cesped-natural')),
-      link('Césped artificial', catalog('botas-de-futbol', 'cesped-artificial')),
-      link('Multitacos', catalog('botas-de-futbol', 'multitacos')),
+      link('Botas FG (césped natural)', catalog('botas-de-futbol', 'cesped-natural')),
+      link('Botas de césped artificial', catalog('botas-de-futbol', 'cesped-artificial')),
+      link('Botas multitacos', catalog('botas-de-futbol', 'multitacos')),
     ],
   },
   {
     label: 'Por cierre',
-    links: [link('Sin cordones', catalog('botas-de-futbol', 'sin-cordones'))],
+    links: [link('Botas sin cordones', catalog('botas-de-futbol', 'sin-cordones'))],
   },
   {
     label: 'Por precio',
     links: [
       link('Botas baratas', content('botas-de-futbol-baratas')),
-      link('Por menos de 30 €', content('botas-de-futbol-por-menos-de-30-euros')),
-      link('Por menos de 50 €', content('botas-de-futbol-por-menos-de-50-euros')),
-      link('Por menos de 100 €', content('botas-de-futbol-por-menos-de-100-euros')),
+      link('Botas por menos de 30 €', content('botas-de-futbol-por-menos-de-30-euros')),
+      link('Botas por menos de 50 €', content('botas-de-futbol-por-menos-de-50-euros')),
+      link('Botas por menos de 100 €', content('botas-de-futbol-por-menos-de-100-euros')),
     ],
   },
   {
     label: 'Guías',
     links: [
-      link('Las mejores botas', content('mejores-botas-de-futbol')),
+      link('Mejores botas de fútbol', content('mejores-botas-de-futbol')),
       link('Botas de jugadores', content('botas-de-jugadores')),
-      link('Tipos de tacos', content('tacos-fg-ag-mg-tf')),
-      link('Talla de botas', content('talla-de-botas-de-futbol')),
+      link('Tacos FG, AG, MG y TF', content('tacos-fg-ag-mg-tf')),
+      link('Qué talla de botas elegir', content('talla-de-botas-de-futbol')),
+      // 15-seo M4: la guía de cuidado (prioridad 2, ya publicada) entra en el grupo Guías.
+      link('Cómo cuidar las botas', content('cuidar-botas-de-futbol')),
     ],
   },
 ];
@@ -543,34 +547,36 @@ const menu: NavMenuItem[] = [
     href: content('regalos-de-futbol'),
     panel: {
       title: 'Regalos de fútbol',
-      all: link('Ver todos los regalos', content('regalos-de-futbol')),
+      all: link('Todos los regalos de fútbol', content('regalos-de-futbol')),
       photo: 'unsplash-120',
       photoDescription: 'niñas y niños jugando un partido',
       groups: [
         {
           label: 'Por edad',
           links: [
-            link('De 5 a 7 años', content('regalos-de-futbol-ninos-5-a-7-anos')),
-            link('De 8 a 10 años', content('regalos-de-futbol-ninos-8-a-10-anos')),
-            link('De 11 y 12 años', content('regalos-de-futbol-ninos-11-y-12-anos')),
-            link('Adolescentes', content('regalos-para-adolescentes-futboleros')),
+            link('Niños de 5, 6 y 7 años', content('regalos-de-futbol-ninos-5-a-7-anos')),
+            link('Niños de 8, 9 y 10 años', content('regalos-de-futbol-ninos-8-a-10-anos')),
+            link('Niños de 11 y 12 años', content('regalos-de-futbol-ninos-11-y-12-anos')),
+            link('Adolescentes futboleros', content('regalos-para-adolescentes-futboleros')),
           ],
         },
         {
           label: 'Para quién',
           links: [
             link('Niñas futboleras', content('regalos-para-ninas-futboleras')),
-            link('Entrenadores', content('regalos-para-entrenadores-de-futbol')),
-            link('Árbitros', content('regalos-para-arbitros-de-futbol')),
+            link('Entrenadores de fútbol', content('regalos-para-entrenadores-de-futbol')),
+            link('Árbitros de fútbol', content('regalos-para-arbitros-de-futbol')),
           ],
         },
         {
           label: 'Por precio',
-          links: [link('Regalos baratos', content('regalos-de-futbol-baratos'))],
+          links: [link('Regalos de fútbol baratos', content('regalos-de-futbol-baratos'))],
         },
         {
           label: 'De temporada',
-          links: [link('Calendarios de adviento', content('calendarios-de-adviento-de-futbol'))],
+          links: [
+            link('Calendarios de adviento de fútbol', content('calendarios-de-adviento-de-futbol')),
+          ],
         },
       ],
     },
@@ -580,7 +586,7 @@ const menu: NavMenuItem[] = [
     href: catalog('botas-de-futbol'),
     panel: {
       title: 'Botas de fútbol',
-      all: link('Ver todas las botas', catalog('botas-de-futbol')),
+      all: link('Todas las botas de fútbol', catalog('botas-de-futbol')),
       photo: 'unsplash-103',
       photoDescription: 'botas golpeando el balón en césped, plano bajo',
       groups: bootGroups,
@@ -591,15 +597,15 @@ const menu: NavMenuItem[] = [
     href: catalog('zapatillas-futbol-sala'),
     panel: {
       title: 'Zapatillas de fútbol sala',
-      all: link('Ver todas las zapatillas', catalog('zapatillas-futbol-sala')),
+      all: link('Todas las zapatillas de fútbol sala', catalog('zapatillas-futbol-sala')),
       photo: null,
       photoDescription: 'partido de fútbol sala en un pabellón',
       groups: [
         {
           label: 'Para quién',
           links: [
-            link('Niños y niñas', catalog('zapatillas-futbol-sala', 'ninos')),
-            link('Mujer', catalog('zapatillas-futbol-sala', 'mujer')),
+            link('Zapatillas para niños y niñas', catalog('zapatillas-futbol-sala', 'ninos')),
+            link('Zapatillas de mujer', catalog('zapatillas-futbol-sala', 'mujer')),
           ],
         },
       ],
@@ -610,31 +616,34 @@ const menu: NavMenuItem[] = [
     href: catalog('balones-de-futbol'),
     panel: {
       title: 'Balones de fútbol',
-      all: link('Ver todos los balones', catalog('balones-de-futbol')),
+      all: link('Todos los balones de fútbol', catalog('balones-de-futbol')),
       photo: null,
       photoDescription: 'balón en movimiento sobre césped',
       groups: [
         {
           label: 'Por talla',
           links: [
-            link('Talla 3', catalog('balones-de-futbol', 'talla-3')),
-            link('Talla 4', catalog('balones-de-futbol', 'talla-4')),
-            link('Talla 5', catalog('balones-de-futbol', 'talla-5')),
+            link('Balones talla 3', catalog('balones-de-futbol', 'talla-3')),
+            link('Balones talla 4', catalog('balones-de-futbol', 'talla-4')),
+            link('Balones talla 5', catalog('balones-de-futbol', 'talla-5')),
           ],
         },
         {
           label: 'Por uso',
-          links: [link('Fútbol sala', catalog('balones-de-futbol', 'futbol-sala'))],
+          links: [link('Balones de fútbol sala', catalog('balones-de-futbol', 'futbol-sala'))],
         },
         {
           label: 'Balones oficiales',
           links: [
             link('Balón del Mundial 2026', content('balon-del-mundial')),
             link('Balón de la Champions', content('balon-de-la-champions')),
-            link('Balón de LaLiga', content('balon-de-la-liga')),
+            link('Balón de la Liga', content('balon-de-la-liga')),
           ],
         },
-        { label: 'Guías', links: [link('Talla de balón', content('tallas-de-balon-de-futbol'))] },
+        {
+          label: 'Guías',
+          links: [link('Qué talla de balón usar', content('tallas-de-balon-de-futbol'))],
+        },
       ],
     },
   },
@@ -643,13 +652,18 @@ const menu: NavMenuItem[] = [
     href: catalog('guantes-de-portero'),
     panel: {
       title: 'Guantes de portero',
-      all: link('Ver todos los guantes', catalog('guantes-de-portero')),
+      all: link('Todos los guantes de portero', catalog('guantes-de-portero')),
       photo: null,
       photoDescription: 'portera atrapando el balón',
       groups: [
         {
           label: 'Para quién',
-          links: [link('Niños y niñas', catalog('guantes-de-portero', 'ninos'))],
+          links: [link('Guantes para niños', catalog('guantes-de-portero', 'ninos'))],
+        },
+        // 15-seo M4: la guía de talla entra en el menú de su categoría.
+        {
+          label: 'Guías',
+          links: [link('Talla de guantes de portero', content('talla-de-guantes-de-portero'))],
         },
       ],
     },
@@ -659,18 +673,25 @@ const menu: NavMenuItem[] = [
     href: catalog('espinilleras'),
     panel: {
       title: 'Espinilleras',
-      all: link('Ver todas las espinilleras', catalog('espinilleras')),
+      all: link('Todas las espinilleras', catalog('espinilleras')),
       photo: null,
       photoDescription: 'espinilleras y medias en plena jugada, plano bajo',
       groups: [
         {
           label: 'Por tipo',
           links: [
-            link('Pequeñas', catalog('espinilleras', 'pequenas')),
-            link('Personalizadas', catalog('espinilleras', 'personalizadas')),
+            link('Espinilleras pequeñas', catalog('espinilleras', 'pequenas')),
+            link('Espinilleras personalizadas', catalog('espinilleras', 'personalizadas')),
           ],
         },
-        { label: 'Para quién', links: [link('Niños y niñas', catalog('espinilleras', 'ninos'))] },
+        {
+          label: 'Para quién',
+          links: [link('Espinilleras para niños', catalog('espinilleras', 'ninos'))],
+        },
+        {
+          label: 'Guías',
+          links: [link('Talla de espinilleras', content('talla-de-espinilleras'))],
+        },
       ],
     },
   },
@@ -679,11 +700,14 @@ const menu: NavMenuItem[] = [
     href: catalog('camisetas-de-futbol'),
     panel: {
       title: 'Camisetas de fútbol',
-      all: link('Ver todas las camisetas', catalog('camisetas-de-futbol')),
+      all: link('Todas las camisetas de fútbol', catalog('camisetas-de-futbol')),
       photo: null,
       photoDescription: 'jugadoras con la camiseta de su equipo en un partido',
       groups: [
-        { label: 'Para quién', links: [link('Mujer', catalog('camisetas-de-futbol', 'mujer'))] },
+        {
+          label: 'Para quién',
+          links: [link('Camisetas de mujer', catalog('camisetas-de-futbol', 'mujer'))],
+        },
         {
           label: 'Selecciones',
           links: [link('Selección española', catalog('camisetas-de-futbol', 'seleccion-espanola'))],
@@ -709,7 +733,10 @@ const menu: NavMenuItem[] = [
           ],
         },
         { label: 'Porterías', links: [link('Mini porterías', catalog('porterias-de-futbol'))] },
-        { label: 'Árbitro', links: [link('Material de árbitro', catalog('material-de-arbitro'))] },
+        {
+          label: 'Árbitro',
+          links: [link('Silbatos y material de árbitro', catalog('material-de-arbitro'))],
+        },
       ],
     },
   },
@@ -722,7 +749,8 @@ const bootSubcategories: SubcategoryNav = {
   rowLabel: 'Más botas de fútbol',
   all: {
     ...link('Todas las botas de fútbol', catalog('botas-de-futbol')),
-    shortLabel: 'Todas las botas',
+    // Etiqueta larga también en la fila del móvil (15-seo §6, usuario 13-12-2026, A).
+    shortLabel: 'Todas las botas de fútbol',
   },
   groups: bootGroups,
   rowGroupCount: 3,
@@ -753,7 +781,7 @@ const footerColumns = [
     links: [
       // 03 §3.10: la guía es /guias/tallas-de-balon-de-futbol/ (el pie apuntaba a un slug que no existe).
       { label: 'Talla de balón', href: content('tallas-de-balon-de-futbol') },
-      { label: 'Tipos de tacos', href: content('tacos-fg-ag-mg-tf') },
+      { label: 'Tacos FG, AG, MG y TF', href: content('tacos-fg-ag-mg-tf') },
       { label: 'Talla de botas', href: content('talla-de-botas-de-futbol') },
     ],
   },
@@ -989,6 +1017,13 @@ const bootsFaq = [
 ];
 
 const bootsRelated: CollectionLinkData[] = [
+  // 15-seo M4 (C3): quien juega en pista necesita zapatillas de sala; el enlace con su principal.
+  col(
+    'Zapatillas de fútbol sala',
+    '¿Juegas en pista? Las botas de fútbol sala son zapatillas',
+    catalog('zapatillas-futbol-sala'),
+    'partido de fútbol sala en un pabellón',
+  ),
   col(
     'Botas sin cordones',
     'Por cierre',
@@ -1008,7 +1043,7 @@ const bootsRelated: CollectionLinkData[] = [
     'botas golpeando el balón en césped, plano bajo',
   ),
   col(
-    'Regalos para 8 a 10 años',
+    'Regalos para 8, 9 y 10 años',
     'Regalos de esa edad',
     content('regalos-de-futbol-ninos-8-a-10-anos'),
     'niñas y niños jugando un partido',
@@ -1199,7 +1234,8 @@ const bootSpecs: CatalogSpec[] = [
     title: 'Botas FG para césped natural: cuáles elegir',
     description:
       'Botas FG para césped natural (hierba de verdad), por edad y cierre. Te explicamos qué mirar y comparamos precios en varias tiendas.',
-    h1: 'Botas de fútbol para césped natural (FG)',
+    // 15-seo B2 (usuario, 13-12-2026, 1 A): la principal ("botas FG") en el H1.
+    h1: 'Botas de fútbol FG para césped natural',
     crumbs: bootCrumb('Césped natural (FG)', 'cesped-natural'),
     noun: BOOTS,
     keys: withFilter(allBoots, 'surface', 'fg'),
@@ -1294,15 +1330,35 @@ const crumb = (label: string, ...path: string[]): Crumb => ({ label, href: catal
 const guideLink = (title: string, slug: string, description = 'Guía') =>
   col(title, description, content(slug), null);
 
-const futsalSub = subcategoriesOf('Fútbol sala', 'Todas las zapatillas de fútbol sala', 'Todas');
-const ballSub = subcategoriesOf('Balones', 'Todos los balones de fútbol', 'Todos');
-const gloveSub = subcategoriesOf('Guantes de portero', 'Todos los guantes de portero', 'Todos');
-const shinSub = subcategoriesOf('Espinilleras', 'Todas las espinilleras', 'Todas');
-const shirtSub = subcategoriesOf('Camisetas', 'Todas las camisetas de fútbol', 'Todas');
+const futsalSub = subcategoriesOf(
+  'Fútbol sala',
+  'Todas las zapatillas de fútbol sala',
+  'Todas las zapatillas de fútbol sala',
+);
+const ballSub = subcategoriesOf(
+  'Balones',
+  'Todos los balones de fútbol',
+  'Todos los balones de fútbol',
+);
+const gloveSub = subcategoriesOf(
+  'Guantes de portero',
+  'Todos los guantes de portero',
+  'Todos los guantes de portero',
+);
+const shinSub = subcategoriesOf('Espinilleras', 'Todas las espinilleras', 'Todas las espinilleras');
+const shirtSub = subcategoriesOf(
+  'Camisetas',
+  'Todas las camisetas de fútbol',
+  'Todas las camisetas de fútbol',
+);
 // "Entrenador y árbitro" no tiene una sola página (menú sin "Ver todo"): la columna empieza en
 // material de entrenamiento.
 const coachSub: SubcategoryNav = {
-  ...subcategoriesOf('Entrenador y árbitro', 'Material de entrenamiento', 'Entrenamiento'),
+  ...subcategoriesOf(
+    'Entrenador y árbitro',
+    'Material de entrenamiento',
+    'Material de entrenamiento',
+  ),
   title: 'Entrenador y árbitro',
   rowLabel: 'Más material de entrenador y árbitro',
 };
@@ -1329,7 +1385,7 @@ const otherSpecs: CatalogSpec[] = [
       '¿Qué zapatillas de fútbol sala necesito para jugar en pabellón?',
       '¿Se puede jugar a fútbol sala con botas de tacos?',
     ],
-    related: [guideLink('Tipos de tacos', 'tacos-fg-ag-mg-tf')],
+    related: [guideLink('Tacos FG, AG, MG y TF', 'tacos-fg-ag-mg-tf')],
     subcategories: futsalSub,
   },
   {
@@ -1703,7 +1759,7 @@ const otherSpecs: CatalogSpec[] = [
     title: 'Mini porterías de fútbol y porterías plegables',
     description:
       'Mini porterías de fútbol y porterías plegables para casa y para entrenar. Te explicamos qué mirar y comparamos precios en varias tiendas.',
-    h1: 'Porterías de fútbol para casa y entrenar',
+    h1: 'Mini porterías de fútbol para casa y entrenar',
     crumbs: [crumb('Porterías de fútbol', 'porterias-de-futbol')],
     noun: { singular: 'portería', plural: 'porterías', gender: 'feminine' },
     keys: ['r1', 'r2'],
@@ -1721,7 +1777,7 @@ const otherSpecs: CatalogSpec[] = [
     title: 'Silbato de árbitro, tarjetas y material para arbitrar',
     description:
       'Silbato de árbitro, tarjetas y material para arbitrar partidos de fútbol. Te explicamos qué mirar y comparamos precios en varias tiendas.',
-    h1: 'Material de árbitro de fútbol',
+    h1: 'Silbato de árbitro y material para arbitrar',
     crumbs: [crumb('Material de árbitro', 'material-de-arbitro')],
     noun: ITEMS,
     keys: ['r9'],
@@ -1772,7 +1828,7 @@ const adultGroups: NavGroup[] = [
     label: 'Por precio',
     links: [
       link('Botas baratas', content('botas-de-futbol-baratas')),
-      link('Por menos de 50 €', content('botas-de-futbol-por-menos-de-50-euros')),
+      link('Botas por menos de 50 €', content('botas-de-futbol-por-menos-de-50-euros')),
     ],
   },
 ];
@@ -1820,7 +1876,8 @@ const entrySpecs: CatalogSpec[] = [
   entry(
     'para-regalar',
     'Para regalar',
-    'Regalos de fútbol: ideas por edad y precio',
+    // 15-seo M7: sin palabras de otras páginas en el title de las entradas (noindex).
+    'Para regalar: ideas por edad y por persona',
     'Ideas de regalo de fútbol por edad, por persona y por presupuesto, con aviso de talla. Sin saber de fútbol, aciertas.',
     giftGroups,
     'Todas las ideas',
@@ -1830,7 +1887,7 @@ const entrySpecs: CatalogSpec[] = [
   entry(
     'para-mi',
     'Para mí',
-    'Material de fútbol para jugadores y jugadoras',
+    'Para mí: botas, sala, guantes y camisetas de adulto',
     'Botas, zapatillas de fútbol sala, guantes y camisetas para jugadores y jugadoras adultos, con el precio en varias tiendas.',
     adultGroups,
     'Todo para ti',
@@ -1999,7 +2056,7 @@ function productPage(key: string): ProductPageData | null {
             href: catalog('botas-de-futbol', 'sin-cordones'),
           },
           {
-            label: 'Regalos de fútbol para niños de 8 a 10 años',
+            label: 'Regalos de fútbol para niños de 8, 9 y 10 años',
             href: content('regalos-de-futbol-ninos-8-a-10-anos'),
           },
         ],
@@ -2129,7 +2186,6 @@ type GiftSpec = {
   /** "11 y 12 años": "…ha elegido para {audience}" (ruleta) y "…ideas para {audience}" (vacío). */
   audience: string;
   /** "niños de 11 y 12 años", en la description. */
-  descriptionFor: string;
   featured: string[];
   sections: [id: string, title: string, keys: string[]][];
   tiers?: string[];
@@ -2154,7 +2210,8 @@ function giftPage(spec: GiftSpec): GiftPageData {
     slug: spec.slug,
     seo: {
       title: spec.title,
-      description: `Ideas de regalo de fútbol para ${spec.descriptionFor} por tramos de precio, con aviso de talla. Sin saber de fútbol, aciertas.`,
+      // 15-seo B3 y L5: empieza por la principal (el H1) y no pasa de 155 caracteres.
+      description: `${spec.h1}: ideas por tramos de precio, con aviso de talla. Sin saber de fútbol, aciertas.`,
       noindex: true,
     },
     h1: spec.h1,
@@ -2207,7 +2264,6 @@ const giftSpecs = (): GiftSpec[] => [
     h1: isGiftSeason() ? 'Regalos de fútbol para Navidad y Reyes' : 'Regalos de fútbol',
     crumb: null,
     audience: 'regalar',
-    descriptionFor: 'niños, niñas, adolescentes, entrenadores y árbitros',
     featured: ['r8'],
     sections: giftSections11,
     faq: [
@@ -2219,10 +2275,9 @@ const giftSpecs = (): GiftSpec[] => [
   {
     slug: 'regalos-de-futbol-ninos-5-a-7-anos',
     title: 'Regalos de fútbol para niños de 5, 6 y 7 años',
-    h1: 'Regalos de fútbol para niños de 5 a 7 años',
-    crumb: 'Para niños de 5 a 7 años',
+    h1: 'Regalos de fútbol para niños de 5, 6 y 7 años',
+    crumb: 'Para niños de 5, 6 y 7 años',
     audience: '5 a 7 años',
-    descriptionFor: 'niños y niñas de 5, 6 y 7 años',
     featured: ['r1'],
     sections: [
       ['home', 'Para jugar en casa', ['r1', 'r2']],
@@ -2230,21 +2285,20 @@ const giftSpecs = (): GiftSpec[] => [
       ['training', 'Para entrenar', ['r8', 'cono']],
     ],
     faq: [
-      '¿Qué regalo de fútbol hago a un niño de 5 a 7 años si no sé su talla?',
+      '¿Qué regalo de fútbol hago a un niño de 5, 6 y 7 años si no sé su talla?',
       '¿Llega antes de Reyes?',
     ],
   },
   {
     slug: 'regalos-de-futbol-ninos-8-a-10-anos',
     title: 'Regalos de fútbol para niños de 8, 9 y 10 años',
-    h1: 'Regalos de fútbol para niños de 8 a 10 años',
-    crumb: 'Para niños de 8 a 10 años',
+    h1: 'Regalos de fútbol para niños de 8, 9 y 10 años',
+    crumb: 'Para niños de 8, 9 y 10 años',
     audience: '8 a 10 años',
-    descriptionFor: 'niños y niñas de 8, 9 y 10 años',
     featured: ['r8'],
     sections: giftSections11,
     faq: [
-      '¿Qué regalo de fútbol hago a un niño de 8 a 10 años si no sé su talla?',
+      '¿Qué regalo de fútbol hago a un niño de 8, 9 y 10 años si no sé su talla?',
       '¿Llega antes de Reyes?',
     ],
   },
@@ -2254,7 +2308,6 @@ const giftSpecs = (): GiftSpec[] => [
     h1: 'Regalos de fútbol para niños de 11 y 12 años',
     crumb: 'Para niños de 11 y 12 años',
     audience: '11 y 12 años',
-    descriptionFor: 'niños y niñas de 11 y 12 años',
     featured: ['r8'],
     sections: giftSections11,
     faq: [
@@ -2268,7 +2321,6 @@ const giftSpecs = (): GiftSpec[] => [
     h1: 'Regalos para adolescentes futboleros',
     crumb: 'Para adolescentes',
     audience: 'adolescentes',
-    descriptionFor: 'adolescentes futboleros',
     featured: ['r4'],
     sections: [
       ['team', 'De su equipo o jugador', ['r4', 'r3', 'r5']],
@@ -2286,7 +2338,6 @@ const giftSpecs = (): GiftSpec[] => [
     h1: 'Regalos para niñas futboleras',
     crumb: 'Para niñas futboleras',
     audience: 'niñas futboleras',
-    descriptionFor: 'niñas futboleras y jugadoras',
     featured: ['r8'],
     sections: giftSections11,
     faq: ['¿Qué regalos para niñas futboleras hay sin saber su talla?', '¿Llega antes de Reyes?'],
@@ -2297,7 +2348,6 @@ const giftSpecs = (): GiftSpec[] => [
     h1: 'Regalos para entrenadores de fútbol',
     crumb: 'Para su entrenador',
     audience: 'entrenadores',
-    descriptionFor: 'entrenadores de fútbol',
     featured: ['pz'],
     sections: [['training', 'Para entrenar', ['pz', 'r8', 'cono', 'r10']]],
     faq: [
@@ -2311,7 +2361,6 @@ const giftSpecs = (): GiftSpec[] => [
     h1: 'Regalos para árbitros de fútbol',
     crumb: 'Para un árbitro',
     audience: 'árbitros',
-    descriptionFor: 'un árbitro de fútbol',
     featured: ['r9'],
     sections: [['referee', 'Para arbitrar', ['r9', 'r10']]],
     faq: ['¿Qué regalo para un árbitro de fútbol le sirve en los partidos?', '¿Llega a tiempo?'],
@@ -2322,7 +2371,6 @@ const giftSpecs = (): GiftSpec[] => [
     h1: 'Calendarios de adviento de fútbol',
     crumb: 'Calendarios de adviento',
     audience: 'contar los días hasta Navidad',
-    descriptionFor: 'quien cuenta los días hasta Navidad: calendarios de adviento de fútbol',
     featured: ['ca'],
     sections: [['advent', 'Calendarios de adviento', ['ca']]],
     faq: ['¿Hasta cuándo se puede comprar un calendario de adviento de fútbol?'],
@@ -2333,7 +2381,6 @@ const giftSpecs = (): GiftSpec[] => [
     h1: 'Regalos de fútbol baratos',
     crumb: 'Regalos baratos',
     audience: 'regalar por poco dinero',
-    descriptionFor: 'todas las edades por menos de 40 €, también para el amigo invisible,',
     featured: ['r10'],
     sections: giftSections11,
     tiers: ['hasta-10', '10-20', '20-40'],
@@ -2485,15 +2532,15 @@ const guideSpecs: GuideSpec[] = [
     title: 'Tacos FG, AG, MG y TF: qué significa cada suela',
     description:
       'Qué significan los tacos FG, AG, MG y TF de las botas de fútbol y para qué campo es cada suela, con una tabla para no equivocarte.',
-    h1: 'Tipos de tacos de las botas de fútbol',
+    h1: 'Tacos FG, AG, MG y TF: qué significa cada uno',
     parent: bootsHubCrumb,
-    crumb: 'Tipos de tacos',
+    crumb: 'Tacos FG, AG, MG y TF',
     shortAnswer:
       'Las siglas de la suela dicen para qué campo es la bota: FG, hierba natural; AG, césped artificial; TF, tierra o moqueta; IC, pista.',
     // Siglas y campos de la respuesta A1 del usuario (02-ux, 05-12-2026). MG, sin fuente todavía.
     table: {
       id: 'siglas',
-      title: 'Qué significa cada tipo de tacos',
+      title: 'Qué significan los tacos FG, AG, MG y TF',
       caption: 'Siglas de la suela y campo',
       columns: ['Siglas', 'Campo'],
       rows: [
@@ -2532,7 +2579,7 @@ const guideSpecs: GuideSpec[] = [
     title: 'Qué talla de botas de fútbol elegir (niños y adultos)',
     description:
       'Qué talla de botas de fútbol elegir para niños y adultos: cómo medir el pie y leer la tabla de tallas de la marca antes de comprar.',
-    h1: 'Cómo acertar con la talla de las botas',
+    h1: 'Qué talla de botas de fútbol elegir',
     parent: bootsHubCrumb,
     crumb: 'Talla de botas',
     shortAnswer:
@@ -2685,17 +2732,22 @@ const guideSpecs: GuideSpec[] = [
   ),
   officialBall(
     'balon-de-la-liga',
-    'Balón de LaLiga: versiones y precios',
-    'Balón de LaLiga',
-    'Balón de LaLiga',
+    // 15-seo L1: la búsqueda medida es "balón de la liga" (5.000); LaLiga entre paréntesis.
+    'Balón de la Liga (LaLiga): versiones y precios',
+    'Balón de la Liga (LaLiga)',
+    'Balón de la Liga',
   ),
 ];
 
 // Listas de contenido (`collection`): plantilla del listado (08-ui §7.4).
-const withPriceTier = (keys: string[], tier: string) =>
-  keys.filter((key) => summary(key).filterValues.maxPrice?.includes(tier));
+// 15-seo A3 (regla C1): cada bota se destaca solo en el tramo más bajo que le toca.
+const fromCentsOf = (key: string): number | null => {
+  const price = summary(key).price;
+  return price.kind === 'from' ? price.fromCents : null;
+};
 const collectionSpecs = (): CatalogSpec[] => {
-  const under = (euros: string) => withPriceTier(allBoots, euros).slice(0, 10);
+  const under = (euros: string) =>
+    orderByLowestTier(allBoots, fromCentsOf, Number(euros), PRICE_TIERS.map(Number)).slice(0, 10);
   const listFor = (euros: string): CatalogSpec => {
     const keys = under(euros);
     return {
@@ -2983,7 +3035,7 @@ const contentIndex = (): ContentIndexData => {
         title: 'Botas',
         links: [
           linkTo('talla-de-botas-de-futbol', 'Talla de botas'),
-          linkTo('tacos-fg-ag-mg-tf', 'Tipos de tacos'),
+          linkTo('tacos-fg-ag-mg-tf', 'Tacos FG, AG, MG y TF'),
           linkTo('primeras-botas-de-futbol', 'Primeras botas'),
           linkTo('cuidar-botas-de-futbol', 'Cuidar las botas'),
           linkTo('mejores-botas-de-futbol', 'Las mejores botas'),
@@ -3000,7 +3052,7 @@ const contentIndex = (): ContentIndexData => {
           linkTo('tallas-de-balon-de-futbol', 'Talla de balón'),
           linkTo('balon-del-mundial', 'Balón del Mundial 2026'),
           linkTo('balon-de-la-champions', 'Balón de la Champions'),
-          linkTo('balon-de-la-liga', 'Balón de LaLiga'),
+          linkTo('balon-de-la-liga', 'Balón de la Liga'),
         ],
       },
       {
@@ -3236,7 +3288,8 @@ export const exampleCatalogSource: CatalogSource = {
       season: {
         title: 'Regalos de Navidad y Reyes',
         text: 'Ideas por edad y por presupuesto.',
-        ctaLabel: 'Ver regalos',
+        // 15-seo M4: la principal del hub como texto del enlace.
+        ctaLabel: 'Regalos de fútbol',
         href: content('regalos-de-futbol'),
         photo: 'unsplash-120',
       },

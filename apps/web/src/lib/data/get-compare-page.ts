@@ -1,6 +1,7 @@
 import { getCatalogSource } from '@repo/db/catalog';
 import type { Locale } from '@repo/db/catalog-types';
 import { unstable_cache } from 'next/cache';
+import { DATA_CACHE_VERSION } from './cache-version';
 import { compareAmazonOffers, reportAmazonDisclosure } from './amazon-disclosure-guard';
 
 /**
@@ -14,6 +15,6 @@ export const getComparePage = (locale: Locale, ids: string[]) =>
         await getCatalogSource().getComparePage(locale, ids),
         compareAmazonOffers,
       ),
-    ['compare', 'v1', locale, ids.join(',')],
+    ['compare', DATA_CACHE_VERSION, locale, ids.join(',')],
     { revalidate: 3600, tags: ['listing'] },
   )();

@@ -104,10 +104,10 @@
     "finderText": "Responde 4 preguntas y te decimos cuáles le van bien.",
     "finderCta": "Encuentra su bota",
     "relatedTitle": "También te puede servir",
-    "faqTitle": "Preguntas frecuentes",
+    "faqTitle": "Preguntas frecuentes sobre {topic}",
     "seeMore": "Ver más {plural}",
     "seeMoreStatus": "Se muestran {shown} de {total}.",
-    "allProductsTitle": "{gender, select, masculine {Todos los} other {Todas las}} {plural} de esta página",
+    "allProductsTitle": "{topic}: {gender, select, masculine {todos los} other {todas las}} {plural}",
     "loading": "Cargando {plural}…",
     "loadingMore": "Cargando más {plural}…",
     "loadError": "No hemos podido cargar {gender, select, masculine {los} other {las}} {plural}. Inténtalo de nuevo.",
@@ -121,7 +121,8 @@
   },
   "ShortAnswer": {
     "title": "Respuesta corta",
-    "whatToLookAt": "Qué mirar"
+    "whatToLookAt": "Qué mirar",
+    "whatToLookAtTopic": "Qué mirar en {topic}"
   },
   "Byline": {
     "updated": "Actualizado el <time>{date}</time>"
@@ -231,7 +232,7 @@
   },
   "Guide": {
     "tocTitle": "En esta guía",
-    "faqTitle": "Preguntas frecuentes"
+    "faqTitle": "Preguntas frecuentes sobre {topic}"
   },
   "Gifts": {
     "tiersLabel": "Precio",
@@ -251,7 +252,7 @@
     "sizeTitle": "Si no sabes su talla",
     "sizeText": "Las ideas que piden talla llevan <tag>Hay que saber su talla</tag>. Si te gusta una, pregunta antes a su familia o mira la <link>guía de tallas</link>.",
     "othersTitle": "Otras edades y para quién",
-    "faqTitle": "Preguntas frecuentes"
+    "faqTitle": "Preguntas frecuentes sobre {topic}"
   },
   "BootFinder": {
     "back": "Pregunta anterior",

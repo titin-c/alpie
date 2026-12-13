@@ -21,6 +21,7 @@ import { Carousel } from '../organisms/carousel/Carousel';
 import { FaqSection } from '../organisms/FaqSection';
 import { FeatureBlock } from '../organisms/FeatureBlock';
 import { GuideTable } from '../organisms/GuideTable';
+import { pageTopic } from '@/lib/seo/topic';
 
 const sectionTitle = sectionTitleClassName;
 
@@ -36,7 +37,9 @@ export async function GuideTemplate({ data }: { data: GuidePageData }) {
   const toc = [
     ...(data.table ? [{ id: data.table.id, title: data.table.title }] : []),
     ...data.sections.map(({ id, title }) => ({ id, title })),
-    ...(data.faq.length > 0 ? [{ id: 'guide-faq', title: t('faqTitle') }] : []),
+    ...(data.faq.length > 0
+      ? [{ id: 'guide-faq', title: t('faqTitle', { topic: pageTopic(data.h1) }) }]
+      : []),
   ];
   return (
     <>
@@ -119,7 +122,7 @@ export async function GuideTemplate({ data }: { data: GuidePageData }) {
             <div className="mt-12">
               <FaqSection
                 id="guide-faq"
-                title={t('faqTitle')}
+                title={t('faqTitle', { topic: pageTopic(data.h1) })}
                 items={data.faq}
                 isExample={data.faqIsExample}
               />
@@ -134,7 +137,9 @@ export async function GuideTemplate({ data }: { data: GuidePageData }) {
           >
             <div className="relative aspect-photo w-full">
               {data.aside.photo ? (
-                <Photo photo={data.aside.photo} sizes="(min-width: 64rem) 40vw, 100vw" />
+                // En escritorio la foto lateral queda arriba y es el LCP (aviso de next dev en
+                // /guias/tacos-fg-ag-mg-tf/): sin carga diferida, pero sin precarga (en el móvil va abajo).
+                <Photo photo={data.aside.photo} sizes="(min-width: 64rem) 40vw, 100vw" eager />
               ) : (
                 <PlannedPhoto description={data.aside.photoDescription} fill />
               )}

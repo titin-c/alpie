@@ -1,5 +1,6 @@
 import { NextRequest } from 'next/server';
 import { describe, expect, it, vi } from 'vitest';
+import { DATA_CACHE_VERSION } from '@/lib/data/cache-version';
 
 const cacheCalls: { key: string[]; options: { tags?: string[]; revalidate?: number } }[] = [];
 vi.mock('next/cache', () => ({
@@ -38,6 +39,7 @@ describe('dirección de resultados del listado (/api/listing/{idioma}/{ruta}/)',
     expect(call?.options).toEqual({ revalidate: 3600, tags: ['listing'] });
     expect(call?.key).toEqual([
       'listing-results',
+      DATA_CACHE_VERSION,
       'es',
       'botas-de-futbol',
       'closure=velcro&sort=editorial&offset=24&limit=24',

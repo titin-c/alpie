@@ -9,8 +9,8 @@ export const SITEMAP_FILES = {
   product: 'sitemap-products-1.xml',
 } as const satisfies Record<SitemapEntry['section'], string>;
 
-/** Máximo de URL por archivo (protocolo sitemaps.org); al pasarlo, sitemap-products-2… (PENDIENTES). */
-export const SITEMAP_LIMIT = 50_000;
+/** Máximo de URL por archivo (03 §7.8: 10.000, por debajo de los 50.000 del protocolo); al pasarlo, sitemap-products-2… (PENDIENTES). */
+export const SITEMAP_LIMIT = 10_000;
 
 const escapeXml = (value: string) =>
   value

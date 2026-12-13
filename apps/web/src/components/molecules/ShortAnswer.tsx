@@ -7,6 +7,8 @@ type ShortAnswerProps = {
   id: string;
   text: ReactNode;
   whatToLookAt?: ReactNode[];
+  /** Tema de la página para "Qué mirar en {tema}" (15-seo B3: la principal en un H3). */
+  topic?: string;
   className?: string;
 };
 
@@ -14,7 +16,7 @@ type ShortAnswerProps = {
  * Respuesta corta (06 §7.3): regla izquierda verde de 3 px, rótulo "RESPUESTA CORTA" (H2), 1-3
  * frases de 16 px 300; opcional "Qué mirar". Sin caja.
  */
-export async function ShortAnswer({ id, text, whatToLookAt, className }: ShortAnswerProps) {
+export async function ShortAnswer({ id, text, whatToLookAt, topic, className }: ShortAnswerProps) {
   const t = await getTranslations('ShortAnswer');
   return (
     <section
@@ -28,7 +30,7 @@ export async function ShortAnswer({ id, text, whatToLookAt, className }: ShortAn
       {whatToLookAt && whatToLookAt.length > 0 && (
         <>
           <Overline as="h3" className="mt-4">
-            {t('whatToLookAt')}
+            {topic ? t('whatToLookAtTopic', { topic }) : t('whatToLookAt')}
           </Overline>
           <ul className="mt-2 mb-0 list-disc pl-5 text-md">
             {whatToLookAt.map((item, i) => (

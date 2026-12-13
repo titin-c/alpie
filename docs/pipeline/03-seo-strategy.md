@@ -187,7 +187,7 @@ con fuente y fecha visibles, y el filtro "Botas" de `/mas-vendidos/` enlaza a el
 | P1 | `/botas-de-futbol/sin-cordones/` | botas de fútbol sin cordones | 5.000 (G, FE-N2) | botas futbol sin cordones 500 (G); botas sin cordones 500 (FE-N2); botas de futbol sin cordones niños (AC); adidas/nike/predator sin cordones 500 (G) | Comercial | Botas de fútbol sin cordones para niños y adultos \| ALPIE | Botas de fútbol sin cordones |
 | P1 | `/botas-de-futbol/cesped-artificial/` | botas de fútbol césped artificial | 5.000 (G) | botas futbol cesped artificial 5.000 (G); botas de futbol ag 5.000 (G); botas cesped artificial 500 (G); botas de futbol para cesped artificial 500 (G); botas fútbol césped artificial ag 500 (G); botas de futbol tacos ag 500 (G) | Comercial | Botas de fútbol para césped artificial (AG) \| ALPIE | Botas de fútbol para césped artificial |
 | P1 | `/botas-de-futbol/multitacos/` | botas multitacos | "botas de futbol multitacos" 5.000 (G) | multitacos 5.000 (G); botas multitaco 5.000 (G); zapatillas multitacos 5.000 (G); botas de futbol turf 500 (G); botas turf hombre 500 (G) | Comercial | Botas multitacos (turf): para qué campo sirven \| ALPIE | Botas de fútbol multitacos |
-| P1 | `/botas-de-futbol/cesped-natural/` | botas FG | "botas fg" 500 (G) | botas de futbol fg 500 (G); botas de futbol cesped 500 (G); botas futbol cesped 500 (G); botas de futbol mg 500 (G) | Comercial | Botas FG para césped natural: cuáles elegir \| ALPIE | Botas de fútbol para césped natural |
+| P1 | `/botas-de-futbol/cesped-natural/` | botas FG | "botas fg" 500 (G) | botas de futbol fg 500 (G); botas de futbol cesped 500 (G); botas futbol cesped 500 (G); botas de futbol mg 500 (G) | Comercial | Botas FG para césped natural: cuáles elegir \| ALPIE | Botas de fútbol FG para césped natural (usuario, 13-12-2026, 15-seo B2) |
 | P1 | `/botas-de-futbol/mujer/` | botas de fútbol mujer | 500 (G) | botas futbol mujer 500 (G); botas de futbol mujer cesped artificial / baratas (AC) | Comercial | Botas de fútbol de mujer: modelos y tallas \| ALPIE | Botas de fútbol de mujer |
 | P1 | `/guias/botas-de-futbol-baratas/` (U2 = B: guía de tono desenfadado; usa "baratas" a propósito, sin disfrazarlo de "económicas") | botas de fútbol baratas | 5.000 (G, PRE) | botas futbol baratas 500 (G); botas de futbol economicas 50 (PRE); botas de futbol calidad precio 50 (PRE); botas de futbol baratas niño (AC); botas nike baratas 50 (FE-N1); botas adidas baratas 50 (PRE) | Comercial | Botas de fútbol baratas: las mejores por precio \| ALPIE | Botas de fútbol baratas (y que aguantan) |
 | P1 | `/guias/botas-de-futbol-por-menos-de-30-euros/` | botas de fútbol por menos de 30 euros | 50 (PRE, FE-N2) | botas de futbol 30 euros 50 (FE-N2); "por menos de 20 €" (AC) | Comercial (lista) | Las {N} mejores botas de fútbol por menos de 30 € \| ALPIE | Las {N} mejores botas de fútbol por menos de 30 € |
@@ -268,8 +268,8 @@ adviento (U6 = B, padre "Regalos de fútbol" en la miga).
 | Prio | URL | Principal | Rango (archivo) | Secundarias | Intención | Title de ejemplo | H1 de ejemplo |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P1 | `/guias/regalos-de-futbol/` | regalos de fútbol | 500 (G, REG) | regalos futbol 500; regalos fútbol originales 500; cosas de futbol para regalar 500; regalos para futboleros 500; regalos para futbolistas 500 (G, REG); regalos navidad futbol (AC) | Comercial / regalo | Regalos de fútbol originales por edad y precio \| ALPIE. **Nov-ene:** Regalos de fútbol para Navidad y Reyes {año} \| ALPIE | Regalos de fútbol (en temporada: "…para Navidad y Reyes") |
-| P1 | `/guias/regalos-de-futbol-ninos-5-a-7-anos/` | regalos de fútbol para niños de 5, 6 y 7 años | Sin dato KP (retirado por edad); AC: 5, 6 y 7 años | regalos futboleros para niños (AC) | Regalo | Regalos de fútbol para niños de 5, 6 y 7 años \| ALPIE | Regalos de fútbol para niños de 5 a 7 años |
-| P1 | `/guias/regalos-de-futbol-ninos-8-a-10-anos/` | … de 8, 9 y 10 años | Sin dato KP; AC: 8, 9 y 10 | - | Regalo | Regalos de fútbol para niños de 8, 9 y 10 años \| ALPIE | Regalos de fútbol para niños de 8 a 10 años |
+| P1 | `/guias/regalos-de-futbol-ninos-5-a-7-anos/` | regalos de fútbol para niños de 5, 6 y 7 años | Sin dato KP (retirado por edad); AC: 5, 6 y 7 años | regalos futboleros para niños (AC) | Regalo | Regalos de fútbol para niños de 5, 6 y 7 años \| ALPIE | Regalos de fútbol para niños de 5, 6 y 7 años (usuario, 13-12-2026, 15-seo B2) |
+| P1 | `/guias/regalos-de-futbol-ninos-8-a-10-anos/` | … de 8, 9 y 10 años | Sin dato KP; AC: 8, 9 y 10 | - | Regalo | Regalos de fútbol para niños de 8, 9 y 10 años \| ALPIE | Regalos de fútbol para niños de 8, 9 y 10 años (usuario, 13-12-2026, 15-seo B2) |
 | P1 | `/guias/regalos-de-futbol-ninos-11-y-12-anos/` | … de 11 y 12 años | Sin dato KP; AC: 11 y 12 | regalos para niños de 11 / 10 años futboleros (AC research) | Regalo | Regalos de fútbol para niños de 11 y 12 años \| ALPIE | Regalos de fútbol para niños de 11 y 12 años |
 | P1 | `/guias/regalos-para-adolescentes-futboleros/` | regalos para adolescentes futboleros | AC | - | Regalo | Regalos para adolescentes futboleros \| ALPIE | Regalos para adolescentes futboleros |
 | P1 | `/guias/regalos-para-ninas-futboleras/` | regalos para niñas futboleras | "regalos para niñas futbolistas" 50 (G) | regalo para jugadora de futbol (AC) | Regalo | Regalos para niñas futboleras y jugadoras \| ALPIE | Regalos para niñas futboleras |
@@ -307,8 +307,8 @@ adviento (U6 = B, padre "Regalos de fútbol" en la miga).
 | P2 | `/material-de-entrenamiento/conos/` | conos de fútbol | 500 (ENT) | conos futbol 500; conos de entrenamiento 500 (ENT) | Comercial | Conos de entrenamiento de fútbol \| ALPIE | Conos de entrenamiento de fútbol |
 | P2 | `/material-de-entrenamiento/petos/` | petos de fútbol | 500 (ENT) | petos futbol 500; peto de fútbol 500 (ENT) | Comercial | Petos de fútbol para entrenar \| ALPIE | Petos de fútbol |
 | P2 | `/material-de-entrenamiento/escaleras-de-agilidad/` | escalera de agilidad | 500 (ENT) | escalera de coordinacion 500 (ENT) | Comercial | Escaleras de agilidad para fútbol \| ALPIE | Escaleras de agilidad |
-| P1 | `/porterias-de-futbol/` | mini porterías de fútbol | 500 (ENT) | mini porteria futbol 500; porteria plegable 500; porteria futbol plegable 500; miniporterias 500 (ENT); porterias futbol niños (AC) | Comercial / regalo | Mini porterías de fútbol y porterías plegables \| ALPIE | Porterías de fútbol para casa y entrenar |
-| P1 | `/material-de-arbitro/` | silbato de árbitro | "silbato arbitro" 500 (ENT) | silbato de arbitro 500; silbato arbitro profesional 500; pito de arbitro 500; silbatos fox 40 classic 500; tarjetas arbitro 500; tarjetas de arbitro 500 (ENT) | Comercial | Silbato de árbitro, tarjetas y material para arbitrar \| ALPIE | Material de árbitro de fútbol |
+| P1 | `/porterias-de-futbol/` | mini porterías de fútbol | 500 (ENT) | mini porteria futbol 500; porteria plegable 500; porteria futbol plegable 500; miniporterias 500 (ENT); porterias futbol niños (AC) | Comercial / regalo | Mini porterías de fútbol y porterías plegables \| ALPIE | Mini porterías de fútbol para casa y entrenar (usuario, 13-12-2026, 15-seo B2) |
+| P1 | `/material-de-arbitro/` | silbato de árbitro | "silbato arbitro" 500 (ENT) | silbato de arbitro 500; silbato arbitro profesional 500; pito de arbitro 500; silbatos fox 40 classic 500; tarjetas arbitro 500; tarjetas de arbitro 500 (ENT) | Comercial | Silbato de árbitro, tarjetas y material para arbitrar \| ALPIE | Silbato de árbitro y material para arbitrar (usuario, 13-12-2026, 15-seo B2) |
 
 ### 3.10 Guías (contenido informativo con salida al producto)
 
@@ -319,8 +319,8 @@ v2: siguen en `/guias/`; dos slugs cambian para llevar la búsqueda principal (`
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P1 | `/guias/tallas-de-balon-de-futbol/` | talla de balón de fútbol | "talla balones de futbol" 500 (FE-BAL) | tallas balones futbol 500; talla balon futbol 11 500; talla balon futbol sala 500 (FE-BAL); que talla de balon se usa en futbol 7 / 11 / sala (AC) | `/balones-de-futbol/talla-3/4/5/` | Qué talla de balón de fútbol usar según edad y categoría \| ALPIE | Qué talla de balón de fútbol necesitas |
 | P1 | `/guias/talla-de-guantes-de-portero/` | talla de guantes de portero | 500 (G) | talla guantes portero 500 (G); talla de guantes de portero para niño de 5…14 años (AC) | `/guantes-de-portero/ninos/` | Talla de guantes de portero: cómo medir la mano \| ALPIE | Talla de guantes de portero |
-| P1 | `/guias/talla-de-botas-de-futbol/` | qué talla de botas de fútbol | AC ("botas de futbol que talla escoger"); tallas sueltas 50 (FE-N2) | botas de futbol talla 39 500 (G) | `/botas-de-futbol/ninos/`, fichas | Qué talla de botas de fútbol elegir (niños y adultos) \| ALPIE | Cómo acertar con la talla de las botas |
-| P1 | `/guias/tacos-fg-ag-mg-tf/` | tacos FG, AG, MG y TF | "tacos fg" 500; "suela fg" 500; "tacos mg" 500 (G, FE-N2) | diferencia entre botas ag y fg 50; diferencia tacos y multitacos 50; botas fg significado 50; botas multitaco para que sirven 50 (G, FE-N3, FE-AG) | Páginas de superficie | Tacos FG, AG, MG y TF: qué significa cada suela \| ALPIE | Tipos de tacos de las botas de fútbol |
+| P1 | `/guias/talla-de-botas-de-futbol/` | qué talla de botas de fútbol | AC ("botas de futbol que talla escoger"); tallas sueltas 50 (FE-N2) | botas de futbol talla 39 500 (G) | `/botas-de-futbol/ninos/`, fichas | Qué talla de botas de fútbol elegir (niños y adultos) \| ALPIE | Qué talla de botas de fútbol elegir (usuario, 13-12-2026, 15-seo B2) |
+| P1 | `/guias/tacos-fg-ag-mg-tf/` | tacos FG, AG, MG y TF | "tacos fg" 500; "suela fg" 500; "tacos mg" 500 (G, FE-N2) | diferencia entre botas ag y fg 50; diferencia tacos y multitacos 50; botas fg significado 50; botas multitaco para que sirven 50 (G, FE-N3, FE-AG) | Páginas de superficie | Tacos FG, AG, MG y TF: qué significa cada suela \| ALPIE | Tacos FG, AG, MG y TF: qué significa cada uno (usuario, 13-12-2026, 15-seo B2) |
 | P1 | `/guias/talla-de-espinilleras/` | talla de espinilleras | AC ("como saber que talla de espinilleras usar") | - | `/espinilleras/ninos/` | Talla de espinilleras: cómo elegirla \| ALPIE | Qué talla de espinilleras necesitas |
 | P1 | `/guias/primeras-botas-de-futbol/` | primeras botas de fútbol | Sin dato (guía pedida en CLAUDE.md) | botas de fútbol para niños de 3…6 años (AC) | `/botas-de-futbol/ninos/` | Primeras botas de fútbol: qué comprar y qué no \| ALPIE | Las primeras botas de fútbol |
 | P2 | `/guias/medidas-porteria-de-futbol/` | cuánto mide una portería de fútbol | Sin dato KP; TR: búsqueda relacionada principal de "porteria de futbol" | medidas portería fútbol 7 / sala (research) | `/porterias-de-futbol/` | Medidas de una portería de fútbol (11, 7 y sala) \| ALPIE | Cuánto mide una portería de fútbol |
@@ -342,7 +342,7 @@ Las guías llevan el criterio "talla después": si la equivalencia edad-talla no
 | Búsqueda | `/buscar?q=…` | - | - | - | noindex + Disallow |
 | Más vendidos (sección de catálogo, v2.1) | `/mas-vendidos/` | - | Lo más vendido en fútbol, por categoría \| ALPIE | - | Solo con fuente válida; noindex, follow (las guías que enlaza sí se indexan). Ver 3.1.1 |
 | Cómo elegimos | `/como-elegimos/` | - | Cómo elegimos y cómo nos financiamos \| ALPIE | Cómo elegimos lo que recomendamos | Indexable (confianza) |
-| Quiénes somos | `/quienes-somos/` (nuevo) | marca | Quiénes somos: ALPIE, cortita y al pie | Quiénes somos | Indexable |
+| Quiénes somos | **Sin página propia** (usuario, 13-12-2026, 15-seo pregunta 2 A): es una sección de `/como-elegimos/`; la marca no es principal de ninguna URL y la portada sale por el nombre del sitio | - | - | - | - |
 | Legales | `/aviso-legal/`, `/privacidad/`, `/cookies/`, `/afiliacion/`, `/autenticidad-camisetas/` | - | - | - | `/afiliacion/` indexable; resto noindex, follow |
 | Newsletter / cuenta | `/newsletter/`, `/mi-alpie/` | - | - | - | noindex |
 
@@ -633,6 +633,15 @@ cambia si una página cambia de tipo o de tema.
 | Índice de contenido `/guias/` | Siempre (como antes, sin principal propia); paginado como los listados (7.2) | - |
 | Entrada de portada, más vendidos (índice), legales salvo afiliación, newsletter, cuenta | Nunca (`noindex, follow`) | - |
 | Idiomas distintos del castellano | Solo páginas traducidas y revisadas | Ver 7.5 |
+
+En código (ronda 8, 13-12-2026): la vista `page_indexability`
+(`supabase/migrations/20261213000200_indexability.sql`) aplica una regla por fila de esta tabla, con
+motivo, y `packages/core/src/indexing/indexability.ts` la misma para el panel. El filtro fijo
+(subcategoría) va con el hub (≥ 6), como dice esta tabla; las colecciones con ≥ 5 (CLAUDE.md). Las
+páginas fijas llevan un papel (`static_role`): solo `about` (cómo elegimos, afiliación) e `index`
+(`/guias/`) se indexan. Solapamiento entre listas (C1/C8, 15-seo A3, usuario 13-12-2026): si dos listas
+comparten más de la mitad de su listado principal, la más genérica sale del índice hasta diferenciarla
+(`packages/core/src/indexing/listing-overlap.ts`).
 
 Los umbrales dependen del **tipo de página**, no de la carpeta: mover una lista a `/guias/` no cambia
 su umbral (sigue siendo ≥ 5 para indexar y ≥ 3 para publicar).
@@ -1723,6 +1732,11 @@ Ninguna secundaria coincide con la principal de otra URL. Sí hay un roce: "mate
 hoy era la secundaria de la portada (P3).
 
 **Principal que no aparece en el H1 o en el title de ejemplo** (los títulos de ejemplo de la sección 3)
+
+> Resuelto el 13-12-2026 (usuario, 15-seo pregunta 1 A): se aplican en datos y en la sección 3 los H1
+> de botas FG, mini porterías, silbato de árbitro, talla de botas, tacos y regalos de 5, 6 y 7 / 8, 9
+> y 10 años. "Encuentra tu bota" queda sin palabra clave propia (página de servicio). La marca no
+> tiene página propia: "Quiénes somos" es una sección de `/como-elegimos/` (pregunta 2 A).
 
 | URL | Principal | Falla en | Ahora | Corrección sugerida |
 | --- | --- | --- | --- | --- |

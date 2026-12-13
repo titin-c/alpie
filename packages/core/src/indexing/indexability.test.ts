@@ -35,6 +35,18 @@ describe('productIndexability (03 §7.3: texto propio aprobado y oferta activa o
 });
 
 describe('pageIndexability', () => {
+  it('lista que comparte más de la mitad con otra más concreta: no indexable (15-seo A3)', () => {
+    expect(
+      pageIndexability({
+        kind: 'collection',
+        published: true,
+        hasApprovedText: true,
+        productCount: 8,
+        indexOverride: 'none',
+        overlapsWith: 'Por menos de 30 €',
+      }),
+    ).toEqual({ indexable: false, reason: 'overlaps_listing', overlapsWith: 'Por menos de 30 €' });
+  });
   const page = {
     kind: 'subcategory' as const,
     published: true,

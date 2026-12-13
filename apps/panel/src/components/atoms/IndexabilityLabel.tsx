@@ -7,7 +7,11 @@ export function IndexabilityLabel({ value }: { value: Indexability }) {
   if (value.indexable) return <span>{t(value.byText ? 'byText' : 'indexable')}</span>;
   return (
     <span className="font-medium">
-      {t(`reasons.${value.reason}`, { count: value.count ?? 0, threshold: value.threshold ?? 0 })}
+      {t(`reasons.${value.reason}`, {
+        count: value.count ?? 0,
+        threshold: value.threshold ?? 0,
+        with: value.overlapsWith ?? '',
+      })}
     </span>
   );
 }

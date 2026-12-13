@@ -6,8 +6,9 @@ import { readFileSync } from 'node:fs';
 import { walk } from './lib.mjs';
 
 const roots = ['apps/web/src', 'apps/panel/src', 'packages/ui/src/components'];
-// Excepciones con motivo: el favicon se genera sin CSS (lee el color de @repo/brand).
-const allow = [/apps\/web\/src\/app\/icon\.tsx$/];
+// Excepciones con motivo: el favicon y la imagen para compartir se generan sin CSS (next/og solo
+// entiende estilos en línea; leen el color de @repo/brand).
+const allow = [/apps\/web\/src\/app\/icon\.tsx$/, /apps\/web\/src\/app\/og\.png\/route\.tsx$/];
 const rules = [
   { re: /#[0-9a-fA-F]{3,8}\b(?![\w-])/g, what: 'color hexadecimal' },
   { re: /(?<![\w-])\d*\.?\d+(px|rem)\b/g, what: 'medida en px/rem' },

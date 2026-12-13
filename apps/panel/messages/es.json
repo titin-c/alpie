@@ -239,7 +239,8 @@
       "no_active_offer": "No: sin ofertas activas ni Amazon",
       "below_threshold": "No: {count} de {threshold} productos",
       "below_publish_minimum": "No: {count} productos (mínimo {threshold} para publicar)",
-      "forced_noindex": "No: quitada a mano"
+      "forced_noindex": "No: quitada a mano",
+      "overlaps_listing": "No: se parece demasiado a «{with}»"
     }
   },
   "Changes": {

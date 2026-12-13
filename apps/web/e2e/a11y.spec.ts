@@ -85,7 +85,7 @@ test('axe sin fallos con el megamenú abierto (escritorio) o el menú por nivele
     await page.getByRole('button', { name: 'Menú' }).click();
     await page.getByRole('dialog').getByRole('button', { name: 'Botas' }).click();
   }
-  await expect(page.getByRole('link', { name: 'Ver todas las botas' }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Todas las botas de fútbol' }).first()).toBeVisible();
   expect(summary(await axe(page))).toEqual([]);
 });
 

@@ -27,6 +27,8 @@ type SubcategoriesProps = {
 export function Subcategories({ data, locale, variant }: SubcategoriesProps) {
   const url = (href: Href) => getPathname({ href: toLinkHref(href), locale });
   if (variant === 'row') {
+    // Sin repetir un enlace idéntico (mismo texto y destino): con las etiquetas largas de 15-seo §6,
+    // "Material de entrenamiento" es a la vez "Todas" y el primer enlace de su grupo.
     const links = [
       { label: data.all.shortLabel, href: url(data.all.href) },
       ...data.groups
@@ -34,7 +36,10 @@ export function Subcategories({ data, locale, variant }: SubcategoriesProps) {
         .flatMap((group) =>
           group.links.map((link) => ({ label: link.label, href: url(link.href) })),
         ),
-    ];
+    ].filter(
+      (link, i, all) =>
+        all.findIndex((other) => other.href === link.href && other.label === link.label) === i,
+    );
     return (
       <nav aria-label={data.rowLabel} className="lg:hidden">
         <ScrollRow className="-mx-4 m-0 flex list-none gap-2 overflow-x-auto scrollbar-hidden px-4 py-2">
@@ -57,9 +62,10 @@ export function Subcategories({ data, locale, variant }: SubcategoriesProps) {
   const titleId = 'subcategories-title';
   return (
     <nav aria-labelledby={titleId} className="hidden w-aside shrink-0 pt-2 lg:block">
-      <h2 id={titleId} className="m-0 text-md font-semibold uppercase tracking-title">
+      {/* Rótulo, no encabezado: como H2 repetía la principal del hub en cada página hija (15-seo M1). */}
+      <p id={titleId} className="m-0 text-md font-semibold uppercase tracking-title">
         {data.title}
-      </h2>
+      </p>
       <CurrentLink
         href={url(data.all.href)}
         trackId={trackId('subcategory-column', url(data.all.href))}

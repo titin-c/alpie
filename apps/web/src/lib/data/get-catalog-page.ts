@@ -1,6 +1,7 @@
 import { getCatalogSource } from '@repo/db/catalog';
 import type { Locale } from '@repo/db/catalog-types';
 import { unstable_cache } from 'next/cache';
+import { DATA_CACHE_VERSION } from './cache-version';
 import { catalogAmazonOffers, reportAmazonDisclosure } from './amazon-disclosure-guard';
 
 /** Página de catálogo por su ruta (resolutor [...path]). */
@@ -11,7 +12,7 @@ export const getCatalogPage = (locale: Locale, path: string[]) =>
         await getCatalogSource().getCatalogPage(locale, path),
         catalogAmazonOffers,
       ),
-    ['catalog', 'v3', locale, ...path],
+    ['catalog', DATA_CACHE_VERSION, locale, ...path],
     {
       revalidate: 3600,
       tags: ['listing'],

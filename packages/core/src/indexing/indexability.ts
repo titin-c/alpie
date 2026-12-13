@@ -14,11 +14,19 @@ export type NotIndexableReason =
   | 'no_active_offer'
   | 'below_threshold'
   | 'below_publish_minimum'
-  | 'forced_noindex';
+  | 'forced_noindex'
+  | 'overlaps_listing';
 
 export type Indexability =
   | { indexable: true; byText?: boolean }
-  | { indexable: false; reason: NotIndexableReason; count?: number; threshold?: number };
+  | {
+      indexable: false;
+      reason: NotIndexableReason;
+      count?: number;
+      threshold?: number;
+      /** Lista con la que se solapa (listing-overlap.ts). */
+      overlapsWith?: string;
+    };
 
 /** Ficha (03 §7.3): texto propio aprobado y al menos una oferta activa o el botón de Amazon. */
 export function productIndexability(product: {
@@ -56,6 +64,8 @@ export function pageIndexability(page: {
   hasApprovedText: boolean;
   productCount: number;
   indexOverride: 'none' | 'force_noindex' | 'indexable_by_text';
+  /** Título de la lista más concreta que comparte más de la mitad de productos (15-seo A3). */
+  overlapsWith?: string | null;
 }): Indexability {
   if (!page.published) return { indexable: false, reason: 'not_published' };
   if (page.indexOverride === 'force_noindex') return { indexable: false, reason: 'forced_noindex' };
@@ -86,6 +96,9 @@ export function pageIndexability(page: {
       count: page.productCount,
       threshold: LISTING_INDEX_MIN,
     };
+  }
+  if (page.overlapsWith) {
+    return { indexable: false, reason: 'overlaps_listing', overlapsWith: page.overlapsWith };
   }
   return { indexable: true };
 }

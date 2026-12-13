@@ -13,9 +13,7 @@ test.describe('paginación /{categoria}/pagina/{n}/', () => {
   }) => {
     const response = await page.goto(PAGE2);
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(
-      'Botas de fútbol: cómo elegirlas y dónde comprarlas – página 2 | Cortita y al pie',
-    );
+    await expect(page).toHaveTitle('Botas de fútbol – página 2 | Cortita y al pie');
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       /\/botas-de-futbol\/pagina\/2\/$/,
@@ -81,10 +79,11 @@ test.describe('paginación /{categoria}/pagina/{n}/', () => {
     page,
   }) => {
     // Usuario, 12-12-2026, ronda 3, pregunta 2: A.
-    const sections = ['Respuesta corta', 'También te puede servir', 'Preguntas frecuentes'];
+    // 15-seo B3: "Preguntas frecuentes sobre {principal}".
+    const sections = [/^Respuesta corta$/, /^También te puede servir$/, /^Preguntas frecuentes/];
     await page.goto(HUB);
     for (const name of sections) {
-      await expect(page.getByRole('heading', { name, exact: true }), name).toHaveCount(1);
+      await expect(page.getByRole('heading', { name }), String(name)).toHaveCount(1);
     }
     const ldTypes = async () =>
       (
@@ -95,7 +94,7 @@ test.describe('paginación /{categoria}/pagina/{n}/', () => {
     expect(await ldTypes()).toContain('FAQPage');
     await page.goto(PAGE2);
     for (const name of sections) {
-      await expect(page.getByRole('heading', { name, exact: true }), name).toHaveCount(0);
+      await expect(page.getByRole('heading', { name }), String(name)).toHaveCount(0);
     }
     expect(await ldTypes()).not.toContain('FAQPage');
   });

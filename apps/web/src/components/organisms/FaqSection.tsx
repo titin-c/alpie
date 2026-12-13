@@ -11,8 +11,9 @@ type FaqSectionProps = {
   items: FaqItem[];
   isExample: boolean;
   /**
-   * Preguntas como H3 dentro del desplegable (portada, 03 §14.6: la palabra clave en un H3). El
-   * encabezado va dentro de <summary>, que lo admite, y sigue siendo el nombre del desplegable.
+   * Preguntas como H3 dentro del desplegable (03 §14.6; en todas las plantillas desde 15-seo B3: la
+   * principal en un H3). El encabezado va dentro de <summary>, que lo admite, y sigue siendo el
+   * nombre del desplegable.
    */
   questionHeadings?: boolean;
 };
@@ -26,7 +27,7 @@ export function FaqSection({
   title,
   items,
   isExample,
-  questionHeadings = false,
+  questionHeadings = true,
 }: FaqSectionProps) {
   const Question = questionHeadings ? 'h3' : 'span';
   if (items.length === 0) return null;

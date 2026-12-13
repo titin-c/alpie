@@ -23,6 +23,7 @@ import { FaqSection } from '../organisms/FaqSection';
 import { FeatureBlock } from '../organisms/FeatureBlock';
 import { ProductRow } from '../organisms/ProductRow';
 import { GiftIdeasLazy as GiftIdeas } from '../organisms/gifts/GiftIdeasLazy';
+import { pageTopic } from '@/lib/seo/topic';
 
 /**
  * Regalos por edad o para quién (boceto 4, 08-ui §2.4; CLAUDE.md): migas, H1 de SEO con Compartir,
@@ -148,7 +149,7 @@ export async function GiftTemplate({ data }: { data: GiftPageData }) {
         <div className="mx-auto mt-12 max-w-page px-4 pb-16 lg:mt-16 lg:px-8">
           <FaqSection
             id="gift-faq"
-            title={t('faqTitle')}
+            title={t('faqTitle', { topic: pageTopic(data.h1) })}
             items={data.faq}
             isExample={data.faqIsExample}
           />

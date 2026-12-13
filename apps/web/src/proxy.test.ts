@@ -1,9 +1,13 @@
 import { NextRequest } from 'next/server';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import proxy, { config } from './proxy';
 
 const robotsHeader = (url: string) =>
   proxy(new NextRequest(new URL(url, 'https://web.example'))).headers.get('X-Robots-Tag');
+
+beforeEach(() => {
+  vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://web.example');
+});
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -42,6 +46,14 @@ describe('proxy: noindex por cabecera (03 §7.2)', () => {
     expect(robotsHeader('/botas-de-futbol/?utm_source=boletin')).toBeNull();
   });
 
+  it('producción por otra dirección (*.vercel.app): noindex, follow (15-seo A2)', () => {
+    vi.stubEnv('VERCEL_ENV', 'production');
+    const response = proxy(
+      new NextRequest(new URL('/botas-de-futbol/', 'https://web-abc.vercel.app')),
+    );
+    expect(response.headers.get('X-Robots-Tag')).toBe('noindex, follow');
+  });
+
   it('fuera de producción: noindex, follow siempre', () => {
     vi.stubEnv('VERCEL_ENV', 'preview');
     expect(robotsHeader('/')).toBe('noindex, follow');
@@ -50,8 +62,8 @@ describe('proxy: noindex por cabecera (03 §7.2)', () => {
   it('el castellano no lleva prefijo: /es/... redirige a la URL sin él', () => {
     vi.stubEnv('VERCEL_ENV', 'production');
     const response = proxy(new NextRequest(new URL('https://web.example/es/botas-de-futbol/')));
-    expect(response.status).toBeGreaterThanOrEqual(300);
-    expect(response.status).toBeLessThan(400);
+    // Permanente (15-seo L3).
+    expect(response.status).toBe(308);
     // La barra final la pone después Next (trailingSlash), que aquí no interviene.
     expect(new URL(response.headers.get('location')!).pathname.replace(/\/$/, '')).toBe(
       '/botas-de-futbol',

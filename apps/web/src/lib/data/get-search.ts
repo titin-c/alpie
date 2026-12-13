@@ -1,6 +1,7 @@
 import { getCatalogSource } from '@repo/db/catalog';
 import type { Locale } from '@repo/db/catalog-types';
 import { unstable_cache } from 'next/cache';
+import { DATA_CACHE_VERSION } from './cache-version';
 
 /** Largo máximo de una búsqueda (lo demás se corta: nadie busca párrafos). */
 export const MAX_QUERY_LENGTH = 80;
@@ -12,7 +13,7 @@ export const cleanQuery = (q: string | string[] | undefined | null) =>
 export const searchCatalog = (locale: Locale, query: string, exact: boolean) =>
   unstable_cache(
     () => getCatalogSource().search(locale, query, { exact }),
-    ['search', 'v1', locale, exact ? 'exact' : 'fuzzy', query.toLowerCase()],
+    ['search', DATA_CACHE_VERSION, locale, exact ? 'exact' : 'fuzzy', query.toLowerCase()],
     { revalidate: 3600, tags: ['listing'] },
   )();
 
@@ -20,7 +21,7 @@ export const searchCatalog = (locale: Locale, query: string, exact: boolean) =>
 export const getSearchSettings = (locale: Locale) =>
   unstable_cache(
     () => getCatalogSource().getSearchSettings(locale),
-    ['search-settings', 'v1', locale],
+    ['search-settings', DATA_CACHE_VERSION, locale],
     {
       revalidate: 3600,
       tags: ['listing'],

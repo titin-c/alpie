@@ -21,6 +21,7 @@ import { ListingProductsLazy as ListingProducts } from '../organisms/listing/Lis
 import { pageOffset } from '@/lib/listing/pagination';
 import { listingResultsUrl } from '@/lib/listing/results-url';
 import type { AppLocale } from '@/i18n/routing';
+import { pageTopic, pageTopicAtStart } from '@/lib/seo/topic';
 
 /** Página del listado que se pinta (1 = la URL sin número; 03 §7.2). */
 export type ListingPagination = { page: number; pageCount: number };
@@ -64,6 +65,7 @@ export async function ListingTemplate({
         <section aria-labelledby="listing-all-title" className="min-w-0 flex-1 pt-2 pb-12 lg:pb-16">
           <h2 id="listing-all-title" className="sr-only">
             {t('allProductsTitle', {
+              topic: pageTopicAtStart(data.h1),
               plural: data.productNoun.plural,
               gender: data.productNoun.gender,
             })}
@@ -120,6 +122,7 @@ export async function ListingTemplate({
                 {data.shortAnswer.text}
               </>
             }
+            topic={pageTopic(data.h1)}
             whatToLookAt={data.shortAnswer.whatToLookAt.map((item, i) => (
               <Fragment key={item}>
                 {data.shortAnswerIsExample && i === 0 && exampleTag}
@@ -148,7 +151,7 @@ export async function ListingTemplate({
         <div className="mx-auto mt-12 max-w-page px-4 pb-16 lg:mt-16 lg:px-8">
           <FaqSection
             id="listing-faq"
-            title={t('faqTitle')}
+            title={t('faqTitle', { topic: pageTopic(data.h1) })}
             items={data.faq}
             isExample={data.faqIsExample}
           />

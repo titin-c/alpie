@@ -1,7 +1,7 @@
 import { brand } from '@repo/brand/brand';
 import type { SeoData } from '@repo/db/catalog-types';
 import { describe, expect, it } from 'vitest';
-import { buildMetadata } from './metadata';
+import { buildMetadata, withBrand } from './metadata';
 
 const seo: SeoData = { title: 'Botas de fútbol', description: 'Qué mirar.', noindex: false };
 
@@ -55,5 +55,29 @@ describe('buildMetadata', () => {
     const meta = buildMetadata({ seo, href: { kind: 'product', slug: 'bota-a' }, locale: 'es' });
     expect(meta.openGraph).toMatchObject({ locale: 'es_ES', type: 'website' });
     expect(`${JSON.stringify(meta.title)} ${meta.description}`).not.toMatch(/€|\d+,\d{2}/);
+  });
+
+  it('imagen para compartir propia de 1200×630 (15-seo M3)', () => {
+    const meta = buildMetadata({ seo, href: { kind: 'product', slug: 'bota-a' }, locale: 'es' });
+    expect(meta.openGraph?.images).toEqual([
+      { url: 'http://localhost:3000/og.png', width: 1200, height: 630, alt: brand.name },
+    ]);
+    expect(meta.twitter?.images).toEqual(['http://localhost:3000/og.png']);
+  });
+});
+
+describe('withBrand: title de 60 caracteres como máximo (15-seo M2)', () => {
+  it('corto: entero con la marca', () => {
+    expect(withBrand('Botas de fútbol')).toBe(`Botas de fútbol | ${brand.name}`);
+  });
+  it('largo: quita el complemento tras los dos puntos, no la principal ni la marca', () => {
+    expect(withBrand('Tallas de balón de fútbol: cuál usar según la edad')).toBe(
+      `Tallas de balón de fútbol | ${brand.name}`,
+    );
+  });
+  it('conserva el sufijo de paginación', () => {
+    expect(withBrand('Botas de fútbol: cómo elegirlas y dónde comprarlas – página 2')).toBe(
+      `Botas de fútbol – página 2 | ${brand.name}`,
+    );
   });
 });

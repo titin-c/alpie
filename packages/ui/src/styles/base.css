@@ -278,3 +278,10 @@
     box-shadow: 0 0 0 calc(var(--focus-width) - var(--border-control)) var(--color-error);
   }
 }
+
+/* Hueco de foto prevista (PlannedPhoto): el texto sale del atributo, no del HTML (15-seo M8). */
+@layer base {
+  [data-planned-photo]::after {
+    content: attr(data-planned-photo);
+  }
+}

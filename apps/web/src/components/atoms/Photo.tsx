@@ -106,9 +106,12 @@ export function PlannedPhoto({
         className,
       )}
     >
-      <span className="absolute inset-x-3 bottom-3 text-2xs text-text-on-subtle">
-        {t('plannedPhoto', { description })}
-      </span>
+      {/* El texto se pinta con CSS (content: attr(...)), no como texto del HTML: así no entra en el
+          texto de los enlaces ni en lo que lee Google si se publica sin la foto (15-seo M8). */}
+      <span
+        data-planned-photo={t('plannedPhoto', { description })}
+        className="absolute inset-x-3 bottom-3 text-2xs text-text-on-subtle"
+      />
     </span>
   );
 }

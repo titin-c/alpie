@@ -15,11 +15,11 @@ test.describe('cabecera (móvil)', () => {
     await dialog.getByRole('button', { name: 'Botas' }).click();
     // El foco va al título del nivel; los enlaces del nivel, con la página actual marcada.
     await expect(dialog.getByRole('heading', { name: 'Botas', level: 3 })).toBeFocused();
-    await expect(dialog.getByRole('link', { name: 'Ver todas las botas' })).toHaveAttribute(
+    await expect(dialog.getByRole('link', { name: 'Todas las botas de fútbol' })).toHaveAttribute(
       'href',
       '/botas-de-futbol/',
     );
-    await expect(dialog.getByRole('link', { name: 'Niños y niñas' })).toHaveAttribute(
+    await expect(dialog.getByRole('link', { name: 'Botas para niños y niñas' })).toHaveAttribute(
       'aria-current',
       'page',
     );
@@ -38,7 +38,7 @@ test.describe('cabecera (móvil)', () => {
       'href',
       '/botas-de-futbol/',
     );
-    await expect(row.getByRole('link', { name: 'Niños y niñas' })).toHaveAttribute(
+    await expect(row.getByRole('link', { name: 'Botas para niños y niñas' })).toHaveAttribute(
       'aria-current',
       'page',
     );
@@ -95,12 +95,12 @@ test.describe('cabecera (escritorio): megamenú y buscador a la derecha', () => 
     await expect(boots).toHaveAttribute('aria-expanded', 'true');
     const panel = page.locator(`#${await boots.getAttribute('aria-controls')}`);
     await expect(panel).toBeVisible();
-    await expect(panel.getByRole('link', { name: 'Niños y niñas' })).toHaveAttribute(
+    await expect(panel.getByRole('link', { name: 'Botas para niños y niñas' })).toHaveAttribute(
       'aria-current',
       'page',
     );
     await page.keyboard.press('Tab');
-    await expect(panel.getByRole('link', { name: 'Ver todas las botas' })).toBeFocused();
+    await expect(panel.getByRole('link', { name: 'Todas las botas de fútbol' })).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(panel).toBeHidden();
     await expect(boots).toBeFocused();
@@ -130,7 +130,7 @@ test.describe('cabecera (escritorio): megamenú y buscador a la derecha', () => 
   }) => {
     await page.goto('/botas-de-futbol/ninos/');
     const aside = page.getByRole('navigation', { name: 'Botas de fútbol' });
-    await expect(aside.getByRole('link', { name: 'Niños y niñas' })).toHaveAttribute(
+    await expect(aside.getByRole('link', { name: 'Botas para niños y niñas' })).toHaveAttribute(
       'aria-current',
       'page',
     );
