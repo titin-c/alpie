@@ -432,9 +432,11 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       v4 (`--color-`, `--radius-`, `--font-`, `--text-`, `--spacing-`…; ARCHITECTURE.md §3), y el
       nombre de código de cada componente (tabla ya en ARCHITECTURE.md §3.1). Origen: PRE del paso 9
       (respuesta 5 del usuario) y pregunta 1 del paso 9.
-- [ ] Equipo: elegir proveedor de correo para la newsletter (doble confirmación, baja en un clic,
-      RGPD) y para el resumen diario del panel. Antes de programar el formulario de newsletter o el
-      resumen. Origen: paso 9, esquema §6.4; ARCHITECTURE.md §4.5.
+- [ ] Newsletter: proveedor elegido, Brevo (usuario, 13-12-2026, A: gratis hasta 300 correos al día,
+      servidores en la UE). Falta: que el equipo cree la cuenta y guarde la clave de la API como
+      variable de entorno en Vercel (nunca en el repo ni en el chat); después programar alta con doble
+      confirmación, baja en un clic y la sección de la newsletter en la política de privacidad. Valorar
+      Brevo también para el resumen diario del panel. Origen: paso 9, esquema §6.4; ARCHITECTURE.md §4.5.
 - [x] (06-12-2026: resuelto, hace falta Pro; ver el punto "Contratar Vercel Pro") Equipo: elegir plan de Vercel antes de crear los dos proyectos (web y panel). Según las
       condiciones de Vercel, el plan gratuito (Hobby) es para uso personal no comercial; comprobarlo,
       y también el tiempo máximo de las funciones (afecta al importador). Origen: paso 9, pregunta 2.
@@ -722,7 +724,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       (e) Newsletter (08-ui 8 B): sin programar. Necesita proveedor de envío (decidir cuál), texto legal
       de la casilla y la sección de la newsletter en la política de privacidad. Hasta entonces no se
       recoge ningún correo. Sin dibujar: `/newsletter/` (alta y baja) y confirmación de alta.
-      (f) Duración de la cookie `consent` (180 días, provisional; pregunta de la ronda 7).
+      (f) ~~Duración de la cookie `consent`~~: 6 meses (180 días), decidido por el usuario el 13-12-2026 (A).
       (g) "Afiliación" y "Autenticidad de camisetas": textos "Ejemplo" (aprobación humana) y noindex
       mientras lo sean (03 pide Afiliación indexable).
       (h) Buscador: sin "Filtrar" ni "Ordenar" en los resultados de `/buscar/` (boceto §9) y el campo
