@@ -2,6 +2,7 @@ import { Button } from '@repo/ui/button';
 import { ActionLink, textLinkClassName } from '@repo/ui/text-link';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { approvedLegalTexts } from '@/lib/legal/approved-texts';
 import { ExampleTag } from '../../atoms/ExampleTag';
 import { Overline } from '../../atoms/Overline';
 
@@ -27,7 +28,7 @@ export async function CookieBanner() {
             {t('bannerTitle')}
           </Overline>
           <p className="mt-1 mb-0 text-sm">
-            <ExampleTag />
+            {!approvedLegalTexts.cookieBanner && <ExampleTag />}
             {t('bannerText')}{' '}
             <Link
               href="/cookies"

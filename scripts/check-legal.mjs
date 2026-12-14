@@ -4,12 +4,19 @@
 //   rellenan en packages/brand/src/brand.ts (holder, legalUpdatedAt) y en
 //   apps/web/src/lib/legal/cookie-list.ts (duraciones);
 // - párrafos "Relleno" (atributo data-legal-placeholder): el texto legal sin redactar de
-//   apps/web/src/lib/legal/documents.ts y messages (Legal.*), que sustituye la revisión legal.
+//   apps/web/src/lib/legal/documents.ts y messages (Legal.*), que sustituye la revisión legal;
+// - textos y datos marcados "Ejemplo" (atributo data-example; 17-qa-final M2): sin aprobar, nunca en
+//   producción (banner de cookies: apps/web/src/lib/legal/approved-texts.ts);
+// - fotos de banco sin la revisión de marcas (campo brandReview de apps/web/src/assets/photos/credits.json).
 // En la compilación de PRODUCCIÓN (VERCEL_ENV=production) falla; en la CI y en las vistas previas
 // solo avisa. Corre después de `next build` de la web (script "build" de apps/web/package.json).
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+const credits = JSON.parse(
+  readFileSync(new URL('../apps/web/src/assets/photos/credits.json', import.meta.url), 'utf8'),
+);
 
 // Relativo a este script: funciona desde la raíz (CI) y desde apps/web (compilación de Vercel).
 const appDir = fileURLToPath(new URL('../apps/web/.next/server/app/', import.meta.url));
@@ -46,7 +53,8 @@ for (const file of files) {
     (m) => m[1],
   );
   const placeholders = (html.match(/data-legal-placeholder=/g) ?? []).length;
-  if (pendingCount || placeholders) {
+  const examples = (html.match(/data-example=/g) ?? []).length;
+  if (pendingCount || placeholders || examples) {
     const parts = [];
     if (pendingCount)
       parts.push(
@@ -55,6 +63,7 @@ for (const file of files) {
           : `${pendingCount} hueco(s) de dato pendiente`,
       );
     if (placeholders) parts.push(`${placeholders} texto(s) "Relleno"`);
+    if (examples) parts.push(`${examples} texto(s) o dato(s) "Ejemplo"`);
     problems.push(`  /${relative(appDir, file).replace(/\.html$/, '')}: ${parts.join(' y ')}`);
   }
 }
@@ -69,16 +78,24 @@ if (problems.length > MAX_LISTED) {
   problems.splice(MAX_LISTED, rest, `  … y ${rest} páginas más (el panel de cookies va en todas)`);
 }
 if (missing.length) problems.push(`  No se generaron: ${missing.join(', ')}`);
+const unreviewed = Object.entries(credits)
+  .filter(([, c]) => !c.brandReview?.reviewedAt)
+  .map(([photo]) => photo);
+if (unreviewed.length)
+  problems.push(`  Fotos sin revisar marcas (credits.json, brandReview): ${unreviewed.join(', ')}`);
 if (problems.length === 0) {
-  console.log(`check-legal: ${files.length} páginas sin huecos legales ni texto "Relleno". OK.`);
+  console.log(
+    `check-legal: ${files.length} páginas sin huecos legales ni textos "Relleno" o "Ejemplo". OK.`,
+  );
   process.exit(0);
 }
 const message =
-  'check-legal: Quedan textos legales sin terminar:\n' +
+  'check-legal: Quedan textos legales o de ejemplo sin terminar:\n' +
   problems.join('\n') +
   '\nRellena los datos del titular y la fecha en packages/brand/src/brand.ts, las duraciones en ' +
   'apps/web/src/lib/legal/cookie-list.ts y el texto aprobado en messages (Legal.*) y ' +
-  'apps/web/src/lib/legal/documents.ts.';
+  'apps/web/src/lib/legal/documents.ts. Los textos "Ejemplo" se aprueban o se sustituyen por los ' +
+  'datos reales (banner de cookies: apps/web/src/lib/legal/approved-texts.ts).';
 if (isProduction) {
   console.error(`${message}\nLa compilación de producción no puede publicarse así.`);
   process.exit(1);

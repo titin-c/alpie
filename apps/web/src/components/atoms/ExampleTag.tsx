@@ -6,12 +6,15 @@ import { useTranslations } from 'next-intl';
  * Sin directiva: se pinta igual en el servidor y en las islas de cliente (filas pedidas al servidor).
  * `kind="placeholder"`: "Relleno", el texto legal sin redactar (ronda 7). Lleva `data-legal-placeholder`
  * para que la compilación de producción falle si queda alguno (scripts/check-legal.mjs).
+ * La variante "Ejemplo" lleva `data-example` (17-qa-final M2): un texto sin aprobar tampoco puede
+ * llegar a producción (CLAUDE.md: textos en nombre de la marca, nunca sin aprobación humana).
  */
 export function ExampleTag({ kind = 'example' }: { kind?: 'example' | 'placeholder' }) {
   const t = useTranslations('Common');
   return (
     <span
       data-legal-placeholder={kind === 'placeholder' ? '' : undefined}
+      data-example={kind === 'example' ? '' : undefined}
       className="mr-2 inline-block border border-text px-1 align-baseline text-2xs font-normal normal-case tracking-none text-text"
     >
       {t(kind)}

@@ -5,6 +5,7 @@ import { Icon } from '@repo/ui/icon';
 import { textLinkClassName } from '@repo/ui/text-link';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
+import { approvedLegalTexts } from '@/lib/legal/approved-texts';
 import { ExampleTag } from '../../atoms/ExampleTag';
 
 /**
@@ -47,7 +48,7 @@ export async function CookiePanel() {
         <div className="min-h-0 flex-1 overflow-y-auto p-1">
           <div className="px-3 pb-6 lg:px-5">
             <p className="mt-0 mb-4">
-              <ExampleTag />
+              {!approvedLegalTexts.cookiePanel && <ExampleTag />}
               {t('panelIntro')}
             </p>
             <fieldset className="m-0 border-0 p-0">
