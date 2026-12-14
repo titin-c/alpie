@@ -51,6 +51,14 @@ productos.
 
 - Next.js desplegado en Vercel; base de datos Supabase (Postgres).
 - Jobs programados (cron de Vercel o Supabase) para tareas periódicas.
+- Node 26 (LTS; `.nvmrc`), también en el proyecto de Vercel.
+- Panel: cada persona entra con correo, contraseña y código de un solo uso obligatorio (TOTP de
+  Supabase Auth; usuario, 13-12-2026). Límite diario de publicación automática 20 y pausa con 10
+  alertas abiertas; lo que aprueba una persona no cuenta (usuario, 13-12-2026).
+- Analítica: GA4 solo tras aceptar las cookies y solo con ID en variable de entorno, sin Tag
+  Manager; la elección de cookies se recuerda 6 meses (usuario, 13-12-2026).
+- Newsletter y correos del panel: Brevo (servidores en la UE; usuario, 13-12-2026). Clave solo
+  como variable de entorno en Vercel.
 - Código propio: nada de WordPress ni plugins de afiliación.
 - Claves y credenciales solo en variables de entorno del servidor, nunca en el repositorio.
 - Preferir feeds y APIs al scraping.
@@ -257,7 +265,7 @@ equipo) y Google Search Console cuando la web esté publicada.
 - Tono: consejo breve, claro y directo. El bloque de resumen se llama "Respuesta corta".
 - Imágenes (decisión del 05-12-2026): las de los feeds de afiliación (cedidas por el anunciante)
   y las servidas por Amazon (SiteStripe/API). No descargar ni copiar fotos de tiendas ni marcas.
-  Mientras no haya feeds, ilustración genérica o iconos por categoría.
+  Mientras no haya feeds, iconos por categoría (sin ilustraciones; usuario, 14-12-2026).
 - Nunca inventar datos técnicos ni precios.
 - Excepción aceptada: la frase obligatoria de Amazon puede ir en singular ("Como afiliado de
   Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables").
