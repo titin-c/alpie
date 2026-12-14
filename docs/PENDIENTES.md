@@ -4,12 +4,13 @@
 "pendiente" se apunta aquí en el momento en que se decide, con su origen. Ningún agente puede
 aplazar algo sin añadirlo a este archivo. Al hacerlo, se marca con `[x]` y la fecha.
 
-Última actualización: 06-12-2026 (paso 9 v1.1, integración de respuestas y del panel: secciones 9, 14 y 15). Antes, 06-12-2026 (paso 9b, panel interno: sección 15). Antes, 06-12-2026 (paso 9, arquitectura: sección 14 y notas en la sección 9). Antes, 05-12-2026 (design system v1.2: cerrados los puntos de las secciones 11 y 12 que
-resuelven las correcciones del paso 7; antes, sección 11 desde el design system, paso 6, y sección 9
-desde QA temprano, paso 5).
+Última actualización: 14-12-2026 (ronda 9 de dev-agent: limpieza pedida por 17-qa M4, decisiones del usuario del 14-12-2026 y sección 20). El historial de actualizaciones anteriores está en git.
 
 ## 1. Equipo: acciones fuera del código
 
+- [ ] Alta en el IAE (Impuesto de Actividades Económicas) para poder cobrar de Amazon Afiliados, y
+      crear la etiqueta de afiliado (`AMAZON_ASSOCIATE_TAG`, ver §20). La cuenta de Amazon es provisional
+      hasta 3 ventas en 180 días. Origen: usuario, 14-12-2026.
 - [ ] Comprobar marcas registradas "Cortita y al pie" en OEPM y EUIPO, clases 25, 28 y 35, antes
       de comprar el dominio. Hay otros usos (radio, libro, podcast, fútbol 5, tienda de camisetas).
       Origen: SEO Q1/Q2.
@@ -427,7 +428,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [x] (06-12-2026: 10-wpo-architecture.md §2, §2.2 y §2.3: índices, tabla resumen de precio, tarea horaria de umbrales y revalidación por etiquetas) wpo-agent [architecture] (paso 10): revisar índices y consultas del esquema (09-architecture.md
       §6) y cada cuánto se regeneran las páginas en caché para que "puede haber cambiado" (24 h) y el
       JSON-LD no se queden atrás. Origen: paso 9.
-- [ ] design-system-agent: añadir a 06-design-system.md la tabla de equivalencias castellano ↔ inglés
+- [x] (Hecho: 06 §9.2; cerrado en la ronda 9 por 17-qa M4.) design-system-agent: añadir a 06-design-system.md la tabla de equivalencias castellano ↔ inglés
       de cada token (respuesta A a la pregunta 1 del paso 9), con los espacios de nombres de Tailwind
       v4 (`--color-`, `--radius-`, `--font-`, `--text-`, `--spacing-`…; ARCHITECTURE.md §3), y el
       nombre de código de cada componente (tabla ya en ARCHITECTURE.md §3.1). Origen: PRE del paso 9
@@ -675,7 +676,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Paginación: `/pagina/2/` de una categoría renombrada no sigue la redirección de su base (da 404;
       solo se busca la ruta exacta en `redirects`). Valorar aplicar la redirección de la base y conservar
       el número. Origen: ronda 3.
-- [ ] Sitemap (aún sin programar): dejar fuera las páginas numeradas (03 §7.2). Origen: ronda 3.
+- [x] (Hecho en la ronda 6: `/sitemap.xml` y 3 hijos, sin páginas numeradas; cerrado por 17-qa M4.) Sitemap: dejar fuera las páginas numeradas (03 §7.2). Origen: ronda 3.
 - [ ] Al abrir un idioma: añadir su segmento de paginación en `paginationSegment` (routing.ts) y en
       `reserved_slugs` (ámbito `*`). Origen: ronda 3.
 - [ ] `queryCatalogListing` de la fuente de Supabase (filtros, orden y tanda en SQL, con
@@ -684,14 +685,11 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       ejemplo; con Supabase, de `variants` + `offers.variant_id`. Origen: ronda 2.
 - [ ] Texto de los pasos de "No sé su talla" y de la guía completa de talla de botas: los del boceto
       son de ejemplo; aprobarlos (equipo). Origen: ronda 2.
-- [ ] `/ir/` sin límite de clics por visitante: cualquiera puede inflar `outbound_clicks` con la clave
-      pública. Valorar un límite (por IP con hash diario, sin guardar la IP) o descartarlo al leer los
-      informes. Revisarlo en el paso 13 (security-agent). Origen: ronda 2.
 - [ ] `/ir/` con una oferta que ya no existe da un 404 sin página (cuerpo vacío). Valorar llevar a la
       ficha del producto o a una página "Esta oferta ya no está". Origen: ronda 2.
-- [ ] Evento `outbound_click` a GA4 junto al registro de `/ir/` (ARCHITECTURE.md §4.6), cuando se
+- [x] (Hecho en la ronda 7: `lib/analytics/events.ts`; cerrado por 17-qa M4.) Evento `outbound_click` a GA4 junto al registro de `/ir/` (ARCHITECTURE.md §4.6), cuando se
       programen el banner y GA4. Origen: ronda 2.
-- [ ] Páginas enlazadas que aún no existen (dan 404): guías, regalos, "Para ti", hubs que no son botas,
+- [x] (Hecho: el rastreo de 17-qa da 122 páginas y 0 errores.) Páginas enlazadas que aún no existen (dan 404): guías, regalos, "Para ti", hubs que no son botas,
       buscar, asistente, legales, "Cómo elegimos". Origen: paso 11.
 - [ ] Hub `/botas-de-futbol/`: usa la plantilla del listado (usuario, 07-12-2026, A) hasta que
       ui-agent diseñe la pantalla de hub. Origen: paso 11.
@@ -707,11 +705,12 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [x] (ronda 8, 13-12-2026: 308 en proxy.ts, 15-seo L3) `/es/` redirige a `/` con 307 (next-intl): valorar 308. Origen: paso 11.
 - [ ] og:type "product" en las fichas: los metadatos de Next no lo admiten; hoy "website". Origen: paso 11.
 - [ ] Región `fra1` de Vercel provisional hasta elegir la de Supabase. Origen: paso 11.
-- [ ] Fotos de portada desde `apps/web/src/assets/photos` (no desde la API de Unsplash); revisar
-      `credits.json` (campo `visibleBrandsToReview`) antes de publicar. Origen: paso 11.
+- [x] (Ronda 9, 14-12-2026: logos difuminados y cada foto marcada con `brandReview` en `credits.json`; la
+      compilación de producción falla si falta. Ver §20.) Fotos de portada desde `apps/web/src/assets/photos`;
+      revisar marcas antes de publicar. Origen: paso 11.
 - [ ] JSON-LD: pasar el Rich Results Test y el Schema Markup Validator al tener vista previa. Origen:
       ARCHITECTURE.md §6.1, punto 10.
-- [ ] CI: presupuesto de JS al límite en la ficha (174,2 de 175 KB tras Elegir talla, ronda 2); el
+- [x] (Cerrado por 17-qa M4: la ficha tiene 200 KB desde la ronda 2; hoy 175,8.) CI: presupuesto de JS al límite en la ficha (174,2 de 175 KB tras Elegir talla, ronda 2); el
       listado tiene ahora 200 KB (usuario, 07-12-2026) y va por 178,2. Cada isla nueva debe medirse
       con `pnpm check:budgets`. Origen: paso 11 y ronda 2.
 - [ ] Ronda 6 (12-12-2026), textos "Ejemplo" pendientes de aprobación humana (CLAUDE.md: textos en
@@ -749,8 +748,8 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       de ejemplo marcada `isExample` en `packages/db/src/data/example-search-terms.json`, con los
       sinónimos de 02 F6 y las búsquedas del boceto §9).
       (d) Paso 10 (accessibility-agent [interface]): combobox del buscador con lectores de pantalla
-      (VoiceOver y NVDA) y banner y panel de cookies con teclado.
-      (e) Newsletter (08-ui 8 B): sin programar. Necesita proveedor de envío (decidir cuál), texto legal
+      (VoiceOver y NVDA) y banner y panel de cookies con teclado. Sigue en §19 Accesibilidad (dispositivos).
+      (e) Newsletter (08-ui 8 B): sin programar. Proveedor: Brevo (usuario, 13-12-2026; §14). Falta el texto legal
       de la casilla y la sección de la newsletter en la política de privacidad. Hasta entonces no se
       recoge ningún correo. Sin dibujar: `/newsletter/` (alta y baja) y confirmación de alta.
       (f) ~~Duración de la cookie `consent`~~: 6 meses (180 días), decidido por el usuario el 13-12-2026 (A).
@@ -766,11 +765,12 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [x] ~~F-05~~: arreglado (07-12-2026): disparador `pages_no_parent_cycle` (migración 20261207000100) y test 07. Origen: paso 12.
 - [x] ~~F-06~~: arreglado (usuario, 07-12-2026, pregunta 1: C): sin `availability` si la tienda no confirma existencias. Origen: paso 12.
 - [x] ~~F-07~~: arreglado (usuario, 07-12-2026, pregunta 2: A): mensaje visible bajo las etiquetas de la ficha (`SaveMessage`), sin empujar el título. De paso: el corazón guardado salía negro en vez de naranja. Origen: paso 12.
-- [ ] F-08: las funciones `security definer` (`price_thresholds`, `offer_previous_low`,
+- [x] (Resuelto por 13-security M-1: funciones en `private`, con prueba SQL; cerrado por 17-qa M4.) F-08: las funciones `security definer` (`price_thresholds`, `offer_previous_low`,
       `deal_min_discount_pct`, `is_visible_product`) se pueden ejecutar con la clave pública, también
       sobre ofertas de productos no publicados. Revisarlo en el paso 13 (security-agent). Origen: paso 12.
-- [ ] F-09: la redirección antes del 404 busca la ruta sin decodificar y la página, decodificada; con
-      rutas con caracteres especiales podrían no coincidir. Origen: paso 12.
+- [x] (Cubierto por 13-security B-1, `safeDecode`, y por la ronda 9: el proxy responde 404 a la
+      codificación rota, con e2e.) F-09: la redirección antes del 404 busca la ruta sin decodificar y la
+      página, decodificada. Origen: paso 12.
 - [ ] Tests de la fuente real `supabaseCatalogSource` contra un Postgres local (lecturas, permisos con
       la clave pública, migas por la cadena de páginas padre, "desde" leído de product_price_summary)
       cuando se programe. Hoy solo se prueba que falla de forma explícita. Origen: paso 12.
@@ -788,7 +788,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       cambios) y 4 B (migas completas para lectores de pantalla, aplicado). Origen: paso 12.
 - [x] ~~Retomar (pausado el 08-12-2026): avisos opción C en el código y en 06; paginación con "…" y textos
       de la categoría solo en la página 1~~: hechos en la ronda 4 (12-12-2026; el boceto lo hace ui-agent).
-- [ ] Después de la ronda 4: ~~programar el comparador~~ (hecho en la ronda 5) y el paso 13 (seguridad).
+- [x] Después de la ronda 4: ~~programar el comparador~~ (hecho en la ronda 5) y ~~el paso 13 (seguridad)~~ (hecho, ronda 8).
       Origen: usuario, 08-12-2026.
 - [ ] testing: las pruebas e2e solo corren sobre la web compilada; un fallo que solo sale en `next dev`
       (p. ej. `t.raw` con mensajes precompilados, visto por el usuario el 08-12-2026 y ya arreglado) no
@@ -806,7 +806,7 @@ El usuario pidió no hacer nada de esto hasta el viernes. Sus palabras, resumida
       ahí si no hay navegación?"); en escritorio sobra espacio a la derecha: ¿dos columnas? (necesitan
       diseño: ui-agent). ~~Imágenes más grandes y filas más separadas; "Comparar" como icono bajo el
       corazón, siempre visible~~: hecho en la ronda 4 de 11-dev.md (12-12-2026).
-- [ ] 3. ~~Portada: buscador a la derecha.~~ (Hecho en la ronda 5, 4 A.) ~~Créditos de las fotos: ¿pueden ir en los textos legales en vez
+- [x] (Hecho: créditos en el anexo del aviso legal desde la ronda 7.) 3. ~~Portada: buscador a la derecha.~~ (Hecho en la ronda 5, 4 A.) ~~Créditos de las fotos: ¿pueden ir en los textos legales en vez
       de sobre la foto?~~ Sí: Unsplash y Pexels no exigen atribución (solo la API de Unsplash, que no
       usamos). Usuario, 12-12-2026: opción A, anexo en los textos legales; quitado de las fotos.
       Queda: al crear las páginas legales, sección "Créditos de las fotografías" (foto, autor y web)
@@ -814,7 +814,7 @@ El usuario pidió no hacer nada de esto hasta el viernes. Sus palabras, resumida
       se repartan el ancho y desaparezcan flechas, barra, contador y pausa~~: hecho en la ronda 4.
 - [x] ~~4. Dos secciones oscuras seguidas: sin margen blanco entre ellas.~~ Hecho en la ronda 4 (regla en
       el bloque; 06 §8.1, regla 2, y CLAUDE.md al día).
-- [ ] 5. Pie: ~~letras "muy bastas" (revisar grosor); añadir línea de copyright provisional y enlaces
+- [x] (Hecho: frases decididas y programadas, ronda 5.) 5. Pie: ~~letras "muy bastas" (revisar grosor); añadir línea de copyright provisional y enlaces
       a los textos legales~~ (hecho en la ronda 4: 300/500, "© {año} {marca}", Aviso legal, Privacidad y
       Cookies en `/aviso-legal/`, `/privacidad/` y `/cookies/`, rutas de 03, páginas aún sin hacer).
       ~~Queda: ¿son obligatorias las frases "Si compras desde nuestros enlaces, la tienda nos
@@ -825,12 +825,13 @@ El usuario pidió no hacer nada de esto hasta el viernes. Sus palabras, resumida
       solo se muestra con el alta en Amazon Afiliados, con la bandera `amazonAssociatesEnrolled` de
       `packages/brand/src/brand.ts` (hoy `false`: aún no estamos dados de alta y la frase sería falsa;
       el acuerdo operativo del programa exige mostrarla desde el alta).
-- [ ] Al darnos de alta en Amazon Afiliados: poner `amazonAssociatesEnrolled: true` en
-      `packages/brand/src/brand.ts` y comprobar la frase exacta con el acuerdo operativo completo y
-      vigente del programa (Associates Program Operating Agreement) ese día. Origen: usuario,
-      12-12-2026 (PENDIENTES §18.5). Recordatorio automático: si se publican ofertas reales de Amazon
-      con la bandera apagada, falla la compilación (`scripts/check-amazon-disclosure.mjs`, antes de
-      `next build` y en la CI) y el servidor de la web escribe un error que nombra el ajuste.
+- [ ] Al darnos de alta en Amazon Afiliados, cambiar A LA VEZ los dos interruptores: (1)
+      `amazonAssociatesEnrolled: true` en `packages/brand/src/brand.ts` y (2) el ajuste
+      `amazon.associates_enrolled` de la base de datos (bloquea publicar ofertas reales de Amazon, también
+      si se cambia la tienda; ronda 9, 17-qa M1). Ese día, comprobar la frase exacta con el acuerdo
+      operativo vigente. Recordatorio automático: si hay ofertas reales de Amazon con la frase apagada,
+      falla la compilación (`scripts/check-amazon-disclosure.mjs`). Origen: usuario, 12-12-2026; 13-security
+      A-2; fundido aquí por 17-qa M4.
 - [x] 6. (Hecho en la ronda 5: megamenú con foto 1 A y menú por niveles en el móvil; faltan fotos, abajo.) Cabecera: las categorías del menú (las de SEO) con megamenú: imagen de la categoría y
       subcategorías de productos ordenadas por tipos ("veo complicada la navegación tal cual está").
 - [x] ~~7. Limpiar el comparador desde la bandeja (drawer inferior).~~ Ronda 4: "Quitar todos" con Deshacer.
@@ -881,7 +882,7 @@ Origen: usuario, 08-12-2026, tras ver la web en local.
       `FilaProducto`): con filas más altas se ven unas 2,5 en 375 × 812 (ya no se cumplía del todo
       antes); pregunta 3 de la ronda 4; (e) el aviso del listado sin filas de ejemplo con precio antiguo
       no se puede ver en el listado (los datos de ejemplo no lo traen). Origen: ronda 4 de 11-dev.md.
-- [ ] (Probablemente resuelto por `9e72020`: en la ronda 4 los e2e pasan en local, también
+- [x] (Cerrado por 17-qa M4: los últimos commits de main, en verde.) (Probablemente resuelto por `9e72020`: en la ronda 4 los e2e pasan en local, también
       `header.spec.ts` en móvil; confirmar en la CI y cerrar.) CI en rojo desde el commit 05a19e4 (arreglo del carrusel): falla 1 prueba, `e2e/header.spec.ts`
       "cabecera (móvil) › Buscar abre un campo con etiqueta…": el clic en Buscar no responde en 30 s
       (también al reintentar). Averiguar si lo causa el cambio del carrusel o es inestable, y arreglarlo
@@ -962,8 +963,11 @@ ronda 8 va marcado; el detalle, en docs/pipeline/11-dev.md, "Ronda 8: correccion
 - [ ] M1: la 404 sigue llegando vacía (`__next_error__`) y se pinta con JavaScript, sin banner de cookies
       en el HTML. Probado en la ronda 8 sin éxito: 404 global con su propio `<html>`, metadatos que no
       lanzan `notFound()` y una 404 mínima; el error sube por encima del límite de `[locale]/not-found`
-      en Next 16.5. Siguiente intento: mover `<html>` al layout raíz (con `lang` de la URL) o
-      `global-not-found`. Origen: 16-wpo M1.
+      en Next 16.5. Ronda 9 (17-qa M3, intento acotado): también sale vacía una ruta sin página
+      (`/buscar/x/y/`), así que falla la 404 misma, no las páginas; probado sin éxito quitar `getLocale()`
+      de `[locale]/not-found.tsx` (idioma fijo); el servidor no escribe ningún error. Siguiente intento:
+      mover `<html>` al layout raíz (con `lang` de la URL) o `global-not-found` con
+      `experimental.globalNotFound`. Origen: 16-wpo M1 y 17-qa M3.
 - [ ] M3 (usuario, pregunta 3 A): iconos de un solo grosor dentro de las islas y `getImageProps` en las
       fotos de servidor para recuperar ~10 KB en regalos (hoy 174,7 de 175 KB). Origen: 16-wpo M3.
 - [ ] M5: etiquetas `product:{id}`, `query:{id}` y de página al conectar Supabase (hoy todo `listing`).
@@ -973,3 +977,48 @@ ronda 8 va marcado; el detalle, en docs/pipeline/11-dev.md, "Ronda 8: correccion
       Supabase, EXPLAIN de filtros EAV, presupuestos con imágenes reales y el panel con su fuente.
       Origen: 16-wpo "Para PENDIENTES".
 
+## 20. Ronda 9 (14-12-2026): productos reales por hoja, Amazon primero y lo que se oculta sin precios
+
+Decisiones del usuario del 14-12-2026 (respuestas a las preguntas 1 a 3 de 17-qa-final.md; detalle en
+docs/pipeline/11-dev.md, "Ronda 9"):
+- Productos reales antes de las redes, con foto, lo más automatizado posible (el equipo sube a diario
+  una hoja); lo que no funcione al principio se oculta hasta estar conectado.
+- Tienda inicial y fotos: Amazon Afiliados (opción A). Fotos solo por SiteStripe o su API, servidas desde
+  Amazon. Sin precio hasta su API (10 ventas en 30 días): "Ver precio en Amazon", fuera de filtros y listas
+  por precio. Cuenta provisional hasta 3 ventas en 180 días.
+- Precios (opción A): sin precios válidos se oculta solo, por los datos, todo lo que depende del precio.
+- Carga: hoja .xlsx o CSV y `pnpm load:products` (opción A del paso 17).
+- Fotos con marcas: difuminar el logo.
+
+Hecho en la ronda 9 (cerrados de "Para PENDIENTES" de 17-qa-final.md): M1 disparador en `stores` con
+prueba SQL; M2 la compilación de producción falla con algo marcado "Ejemplo" (banner y panel de cookies
+solo lo pintan sin texto aprobado) o con una foto sin revisión de marcas; A1 fotos revisadas y
+difuminadas; B1 404 en el proxy para la codificación rota (también `/api/listing/`); B2 Ajustes del panel
+con "Decidido el 13-12-2026"; B5 las e2e leen la marca de `packages/brand`; B6 aviso de title largo
+también en fichas. B3/B4 ya están en CLAUDE.md (commit f353e98).
+
+Abierto:
+- [ ] Equipo: crear la etiqueta de afiliado de Amazon y ponerla en la variable `AMAZON_ASSOCIATE_TAG`
+      del comando de carga (no es un secreto, pero no se inventa: sin ella, las filas de Amazon dan
+      error). Origen: usuario, 14-12-2026.
+- [ ] Panel: botón "Subir hoja" que haga lo mismo que `pnpm load:products` (con la vista previa de
+      `--comprobar`). Origen: usuario, 14-12-2026.
+- [ ] Programar la carga diaria cuando haya base de datos (cron de Vercel o de Supabase, leyendo la
+      hoja de una carpeta acordada) y avisar por correo (Brevo) de los errores por fila. Origen: usuario,
+      14-12-2026.
+- [ ] Panel: leer la tabla `review_queue` (casos dudosos de la carga: cruce contradictorio, precio
+      anómalo, opiniones en el nombre). Hoy el panel usa sus datos de ejemplo. Origen: ronda 9.
+- [ ] Fuente Supabase: `getPriceCoverage` (¿algún `product_price_summary` con "desde" válido?) y una
+      marca por página "solo con precios" (`priceOnlySlugs`; hoy solo la tienen los datos de ejemplo).
+      Origen: ronda 9.
+- [ ] Fuente Supabase: `offers.image_url` (foto de Amazon de la hoja) como imagen de la ficha y del
+      listado, con `unoptimized` (ya lo hace `ProductImage` para los dominios de Amazon). Origen: ronda 9.
+- [ ] Foto 120: siguen visibles los galones de las mangas (diseño de una marca de ropa); foto 101:
+      sigue el estampado de estrellas del balón de la Champions (sin logo ni texto). Pregunta en el
+      informe de la ronda 9. Origen: ronda 9.
+- [ ] Pregunta 4 de 17-qa-final.md (con qué dirección pedir el alta): sigue sin respuesta.
+- [ ] ¿Las filas de la hoja cuentan para el límite diario de 20 publicaciones automáticas? Hoy sí
+      (prudente). Pregunta en el informe de la ronda 9.
+- [ ] Comparador sin precios: hoy sin fila de precio ni botón de tienda (se llega a la tienda desde la
+      ficha). Pregunta en el informe de la ronda 9 sobre una fila "Dónde comprarlo" con "Ver en Amazon".
+- [ ] Al abrir otro idioma, `[locale]/not-found.tsx` y las 404 por idioma (ver §19 M1).

@@ -65,6 +65,16 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
   (con `postgres://postgres@localhost` pide contraseña).
 - Los selectores de Playwright por texto chocan con el megamenú ("Césped artificial" está en los dos):
   acotar a `main`.
+- Carga de productos: `pnpm load:products <hoja>` con `CATALOG_DATABASE_URL` y `AMAZON_ASSOCIATE_TAG`
+  (`--comprobar` no escribe). postgres.js no lee `?host=/socket` de la URL: usar `connect()` de
+  packages/importer/src/writer/postgres-writer.ts. exceljs no se puede usar: `pnpm audit` falla por unzipper.
+- Ver la web como al principio de verdad (solo Amazon, sin precios): `EXAMPLE_DATA_PRICES=none pnpm exec
+  next dev --port 3002` en apps/web; si se cambió la lógica de los datos, borrar antes
+  `apps/web/.next/dev/cache/fetch-cache`.
+- Lo que depende del precio se oculta en `apps/web/src/lib/data/price-gate.ts` (enlaces con `href` a
+  `priceOnlySlugs`, grupos `maxPrice`, listas `tiers` y `budget`); los componentes reciben `priceSort`,
+  `priceRow` o `withBudget` de `getPriceCoverage`.
+- `pnpm typecheck` es recursivo y se para en el primer paquete con error: mirar el código de salida.
 
 ## Gustos y decisiones del usuario en este proyecto
 

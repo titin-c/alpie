@@ -859,3 +859,74 @@ Commits en main: ce28512 (seguridad), 1d959ac (accesibilidad), 566fcf7 (SEO), 2f
    - C: reescribir los 20 ahora (seo-agent propone textos y los validas).
 
 **Respuestas del usuario (14-12-2026):** 1 A (sin www) y 2 A (se aceptan; aviso en el panel al guardar).
+
+---
+
+## Ronda 9 (14-12-2026)
+
+Encargo: decisiones del usuario del 14-12-2026 sobre 17-qa-final.md (productos reales por hoja, Amazon
+primero, ocultar lo que dependa del precio, difuminar logos) y arreglos M1, M2, M4, B1, B2, B5, B6 (M3,
+intento acotado). Estructura: la de ARCHITECTURE.md; el único paquete nuevo, `packages/importer`, se añadió
+al árbol y a la regla de dependencias de ARCHITECTURE.md.
+
+Commits (main): d11b414 Amazon M1 · e48c653 fotos · 5b0da4c Ejemplo M2 · 4e048f3 panel (B2, B5, B6) ·
+c11333f carga por hoja · 88ec6d0 arreglo de tipos de la carga · fc4fb40 ocultar sin precios · dba9dba B1 ·
+documentación (este commit).
+
+### Qué se hizo
+
+- **Carga de productos** (`pnpm load:products <hoja.xlsx|csv>`; guía en docs/guia-cargar-productos.md,
+  plantillas en docs/plantillas/). Valida cada fila (errores por fila, nunca inventa), crea y actualiza de
+  forma idempotente (cruce oferta → EAN → ASIN), marca no disponibles las ofertas que faltan en la hoja de
+  esa tienda (más de 5 y más de la mitad, solo con `--marcar-desaparecidas`), y aplica las reglas de
+  publicación: ficha noindex hasta tener texto aprobado; precio anómalo, cruce contradictorio u opiniones en
+  el nombre, a `review_queue`; límite diario y pausa automática; Amazon en borrador sin el alta (bloqueo de
+  la base). Escribe por la interfaz `CatalogWriter`, con la implementación de Postgres probada en db:check.
+  Lectura de .xlsx propia con fflate (exceljs se descartó: `pnpm audit` falla por su dependencia unzipper).
+- **Amazon**: dominios de imagen en `@repo/core/security/amazon` (una sola lista para la hoja, la CSP y la
+  web). Las fotos de Amazon se pintan `unoptimized`. **Desviación a propósito**: no van en `remotePatterns`
+  de next.config, porque el optimizador de Next las descargaría y guardaría una copia (la norma es no
+  copiarlas). Etiqueta de afiliado en `AMAZON_ASSOCIATE_TAG` (aún no existe: sin ella, error por fila).
+- **Sin precios válidos se oculta solo** (`PriceCoverage` de la fuente + `lib/data/price-gate.ts`): filtro
+  "Precio máximo" y botón "Ordenar", tramos de regalos, presupuestos de la portada, páginas "por menos de
+  X €" y "baratas" (404, sin enlaces en menú, pie, relacionados, índice, buscador ni sitemap), grupos que
+  se quedan vacíos ("Por precio"), fila de precio del comparador y pregunta de presupuesto del asistente
+  (3 preguntas; textos "{total} preguntas"). La ficha solo con Amazon dice "Precio: consúltalo en Amazon"
+  con su botón como acción principal (antes decía "Ahora no está disponible"). El "desde" y el JSON-LD ya
+  salían vacíos sin precio válido. Todo vuelve solo con el primer precio válido. Datos de ejemplo sin
+  precios: `EXAMPLE_DATA_PRICES=none` (solo afecta a los datos de ejemplo; caché aparte).
+- **Fotos**: 101, 103, 120 y 125 con logos difuminados (scripts/photos/blur-logos.py); 102 sin marcas;
+  `brandReview` en credits.json. Quedan los galones de las mangas en la 120 y el estampado de estrellas del
+  balón en la 101 (pregunta abajo).
+- **M1** disparador en `stores`; **M2** `data-example` y check-legal (falla en producción; avisa fuera);
+  **B1** 404 en el proxy para la codificación rota; **B2** "Decidido el 13-12-2026"; **B5** e2e con
+  `brand.name`; **B6** aviso de title largo con una sola regla (`@repo/core/content/title`).
+- **M3** (404 vacía): sigue abierta; lo probado, en PENDIENTES §19 M1.
+- **M4**: PENDIENTES limpio (cabecera, cerrados, duplicados, Brevo, los dos interruptores de Amazon) y
+  sección 20 nueva.
+
+### Comprobaciones (sobre el último commit de código)
+
+typecheck, lint (con check-tokens), format:check, 516 tests, db:check (14 migraciones, 13 tests SQL, aviso
+de Amazon y carga por hoja), build de web y panel, e2e web 309 + 9 saltadas, e2e panel 40, presupuestos
+(regalos 174,7 de 175 KB, sin cambio), check:static, check:amazon, check-legal (con y sin
+`VERCEL_ENV=production`) y `next dev` sin errores de consola, también con `EXAMPLE_DATA_PRICES=none`.
+
+### Preguntas para el usuario
+
+1. **¿Las filas de la hoja cuentan para el límite diario de 20 publicaciones automáticas?** Hoy sí
+   (lo prudente). Las prepara una persona del equipo, y lo que aprueba una persona no cuenta (13-12-2026).
+   - A) Que no cuenten: las ha preparado una persona. **(Recomendada.)**
+   - B) Que cuenten, como hoy.
+   - C) Que cuenten solo las fichas nuevas, no las ofertas que se actualizan.
+2. **Comparador mientras no haya precios.** Hoy no tiene fila de precio ni botón de tienda: se va a la
+   tienda desde la ficha.
+   - A) Añadir una fila "Dónde comprarlo" con "Ver en Amazon" por producto. **(Recomendada: un clic menos
+     hacia la tienda, que es la métrica principal.)**
+   - B) Dejarlo así.
+3. **Fotos 101 y 120.** En la 120 siguen los galones de las mangas (diseño de una marca de ropa, sin
+   logo ni nombre); en la 101, el estampado de estrellas del balón de la Champions (sin logo ni texto).
+   - A) Sustituir las dos por otras de Unsplash o Pexels sin marcas. **(Recomendada: es lo más seguro.)**
+   - B) Difuminar también esas zonas.
+   - C) Dejarlas así.
+4. Sigue abierta la pregunta 4 de 17-qa-final.md (con qué dirección pedir el alta en las redes).

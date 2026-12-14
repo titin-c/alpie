@@ -422,3 +422,19 @@ No he podido consultar qué exige cada red, solo que "piden web publicada con co
   es la que quedará.)**
 - B) Pedirla con una vista previa de Vercel (dirección `….vercel.app`, sin indexar).
 - C) Publicar en producción pero sin indexar hasta tener más contenido, y pedir el alta con esa dirección.
+
+### Respuestas del usuario (14-12-2026)
+
+1. **Productos reales antes de las redes: sí, con foto y lo más automatizado posible.** El equipo sube a
+   diario una hoja con los productos; lo que no funcione al principio se oculta hasta que esté conectado.
+   Tienda inicial y fotos: **Amazon Afiliados** (fotos solo por SiteStripe o su API, servidas desde
+   Amazon; sin precio hasta su API: "Ver precio en Amazon" y fuera de todo filtro o lista por precio;
+   cuenta provisional hasta 3 ventas en 180 días; para cobrar, alta en el IAE). Precios (opción A del
+   usuario): la columna de precio de la hoja queda para otras tiendas; mientras no haya precios válidos se
+   ocultan solas, por los datos, todas las piezas que dependen del precio.
+2. **A**: hoja (.xlsx o CSV) y comando de carga. Botón "Subir hoja" del panel y carga diaria programada,
+   a PENDIENTES §20.
+3. **B**: difuminar los logos y marcas visibles y marcar cada foto en `credits.json`.
+4. Sin respuesta todavía (PENDIENTES §20).
+
+Aplicado en la ronda 9 de dev-agent (docs/pipeline/11-dev.md, "Ronda 9 (14-12-2026)").
