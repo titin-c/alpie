@@ -1025,9 +1025,7 @@ Abierto:
 - [x] Comparador sin precios: cerrado con una fila "Dónde comprarlo" con "Ver en Amazon" por producto
       (usuario, 14-12-2026, opción A; ronda 10, 4ba3fb9).
 - [ ] Al abrir otro idioma, `[locale]/not-found.tsx` y las 404 por idioma (ver §19 M1).
-- [ ] ¿La pausa automática por alertas (10 abiertas) debe frenar también la hoja? Hoy sí (se dejó como
-      estaba, ronda 10): con la pausa, las fichas nuevas de la hoja quedan en borrador. Opciones: A) que
-      la frene, como hoy (recomendada: la pausa avisa de que algo va mal en los datos); B) que la hoja
-      solo respete la pausa puesta a mano. Origen: ronda 10.
+- [x] La pausa automática por alertas (10 abiertas) también frena la hoja: con la pausa, las fichas
+      nuevas de la hoja quedan en borrador (usuario, 14-12-2026, opción A; ya era así). Origen: ronda 10.
 - [ ] CLAUDE.md (Stack): añadir que la hoja de productos tampoco cuenta para el límite diario
       (usuario, 14-12-2026). Propuesto al coordinador en la ronda 10.

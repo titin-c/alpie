@@ -55,7 +55,7 @@ productos.
 - Panel: cada persona entra con correo, contraseña y código de un solo uso obligatorio (TOTP de
   Supabase Auth; usuario, 13-12-2026). Límite diario de publicación automática 20 y pausa con 10
   alertas abiertas; lo que aprueba una persona no cuenta (usuario, 13-12-2026), ni lo que carga la hoja de productos
-  (usuario, 14-12-2026).
+  (usuario, 14-12-2026); la pausa por alertas sí frena la hoja (usuario, 14-12-2026).
 - Analítica: GA4 solo tras aceptar las cookies y solo con ID en variable de entorno, sin Tag
   Manager; la elección de cookies se recuerda 6 meses (usuario, 13-12-2026).
 - Newsletter y correos del panel: Brevo (servidores en la UE; usuario, 13-12-2026). Clave solo
