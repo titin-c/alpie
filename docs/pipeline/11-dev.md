@@ -857,3 +857,5 @@ Commits en main: ce28512 (seguridad), 1d959ac (accesibilidad), 566fcf7 (SEO), 2f
      principal va al principio) y que el panel avise al guardar para acortarlos a mano cuando se pueda.
    - B: quitar la marca solo en los que no caben.
    - C: reescribir los 20 ahora (seo-agent propone textos y los validas).
+
+**Respuestas del usuario (14-12-2026):** 1 A (sin www) y 2 A (se aceptan; aviso en el panel al guardar).

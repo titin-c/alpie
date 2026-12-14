@@ -37,7 +37,8 @@ productos.
 - Marca (decisión del 05-12-2026): "Cortita y al pie" (sustituye a ALPIE), no del todo
   definitiva: el nombre, el dominio y el logo deben poder cambiarse desde una única
   configuración, sin tocar el código ni los textos uno a uno. Dominio principal
-  previsto: cortitayalpie.com, provisional y casi seguro; aún no comprado. Pendiente comprobar
+  previsto: cortitayalpie.com (sin www; la forma con www redirige, usuario 14-12-2026), provisional y casi
+  seguro; aún no comprado. Pendiente comprobar
   marcas registradas "Cortita y al pie" en OEPM y EUIPO (clases 25, 28 y 35): el autocompletar
   de Google muestra otros usos (radio, libro, podcast, fútbol 5, una tienda de camisetas).
 - Idiomas (decisión del 05-12-2026, tras el research): lanzar solo en castellano, pero con la

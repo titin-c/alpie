@@ -936,10 +936,11 @@ ronda 8 va marcado; el detalle, en docs/pipeline/11-dev.md, "Ronda 8: correccion
 - [x] B2 H1 con la principal (datos y 03 §3); B3 principal en H2 y preguntas como H3; A1 dirección de
       producción comprobada al compilar; A2 noindex por host; A3 regla C1 y solapamiento (core y panel);
       M1, M2, M4, M5, M7, M8, L1, L3, L5, L6.
-- [ ] A1: decidir con o sin `www` y redirigir la otra forma con 308 (pregunta de la ronda 8).
+- [ ] A1: sin `www` (usuario, 14-12-2026, A): `cortitayalpie.com`; `www.cortitayalpie.com` redirige con 308.
+      Configurarlo en Vercel al comprar el dominio y comprobar canonical y sitemap con la forma sin www.
 - [ ] M2: 20 titles sin dos puntos pasan de 60 caracteres con la marca (p. ej. "Regalos de fútbol para
-      niños de 8, 9 y 10 años | Cortita y al pie", 65). Pendiente de la pregunta de la ronda 8; el panel
-      debe avisar al guardar. Origen: 15-seo M2.
+      niños de 8, 9 y 10 años | Cortita y al pie", 65). Usuario, 14-12-2026, A: se aceptan; falta programar
+      en el panel el aviso al guardar un title de más de 60 caracteres para acortarlo a mano. Origen: 15-seo M2.
 - [ ] A3 con datos reales: aplicar `orderByLowestTier` y `listingsToDemote` en la fuente Supabase y en la
       comprobación del panel (hoy solo con los datos de ejemplo). Origen: 15-seo A3.
 - [ ] B2/B3 en el panel: avisar si la principal no está en el H1, en un H2 o en alguna pregunta (03 §7.4).
