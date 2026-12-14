@@ -930,3 +930,45 @@ de Amazon y carga por hoja), build de web y panel, e2e web 309 + 9 saltadas, e2e
    - B) Difuminar también esas zonas.
    - C) Dejarlas así.
 4. Sigue abierta la pregunta 4 de 17-qa-final.md (con qué dirección pedir el alta en las redes).
+
+## Ronda 10 (14-12-2026)
+
+Encargo: aplicar las respuestas del usuario (14-12-2026) a las preguntas 1 a 3 de la ronda 9.
+Estructura: la de ARCHITECTURE.md (sin paquetes nuevos).
+
+Respuestas del usuario:
+1. Límite diario y hoja: **opción A**, las filas de `pnpm load:products` no cuentan (las prepara una persona).
+2. Comparador sin precios: **opción A**, fila "Dónde comprarlo" con "Ver en Amazon" por producto.
+3. Fotos 101 y 120: **opción C**, se quedan así (galones y estampado de estrellas, sin logo ni texto).
+
+Commits (main): dbdd10f hoja sin límite · ddce86b fotos · 4ba3fb9 comparador · documentación (este commit).
+
+### Qué se hizo
+
+- **Hoja sin límite diario**: `personPreparedState` en `@repo/core/publication/safeguards` (pausa a mano y
+  pausa por alertas, sin límite). La carga ya no lee lo publicado hoy y guarda sus publicaciones en el
+  registro como `publishedBySheet`, no `autoPublished`, para que el futuro límite del importador de feeds
+  no las cuente. Se quitó `countAutoPublishedToday` del escritor (sin uso). La pausa por alertas se dejó
+  como estaba (pregunta abajo). Tests: unitarios de `personPreparedState` y db:check (con límite 0 se
+  publica; con el umbral de alertas alcanzado queda en borrador). Guía docs/guia-cargar-productos.md al día.
+- **Comparador**: sin precios válidos en la web, la primera fila es "Dónde comprarlo" (`Compare.whereToBuyRow`)
+  con el mismo `ComparePrice` en modo `buy`: solo el botón (salida `/ir/{oferta}/`, `rel="sponsored nofollow
+  noopener"`, nombre accesible "Ver en Amazon: {producto}" con el producto en sr-only). Agotado y precio
+  de más de 7 días muestran su aviso o "Todas las tiendas", sin la línea de precio. JS del comparador:
+  176,3 de 200 KB. E2E y axe contra un segundo `next start` con `EXAMPLE_DATA_PRICES=none` (puerto 3101,
+  en playwright.config.ts); el ayudante de axe pasa a `e2e/helpers/axe.ts`.
+- **Fotos 101 y 120**: `decision` en credits.json; ya tenían `brandReview.reviewedAt`, no bloquean.
+
+### Comprobaciones
+
+typecheck, lint (con check-tokens), format:check, 522 tests, db:check (13 tests SQL + carga por hoja),
+build de web, e2e del comparador y de accesibilidad (90, con las 4 nuevas sin precios), presupuestos
+(todas en verde; regalos 174,7 de 175 KB, sin cambio).
+
+### Preguntas para el usuario
+
+1. **¿La pausa automática por alertas debe frenar también la hoja?** Hoy, con 10 alertas abiertas, las
+   fichas nuevas de la hoja se quedan en borrador hasta quitar la pausa (la pausa puesta a mano también).
+   - A) Que la frene, como hoy. **(Recomendada: la pausa avisa de que algo va mal en los datos.)**
+   - B) Que la hoja solo respete la pausa puesta a mano.
+

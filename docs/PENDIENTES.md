@@ -1013,14 +1013,21 @@ Abierto:
       Origen: ronda 9.
 - [ ] Fuente Supabase: `offers.image_url` (foto de Amazon de la hoja) como imagen de la ficha y del
       listado, con `unoptimized` (ya lo hace `ProductImage` para los dominios de Amazon). Origen: ronda 9.
-- [ ] Foto 120: siguen visibles los galones de las mangas (diseño de una marca de ropa); foto 101:
-      sigue el estampado de estrellas del balón de la Champions (sin logo ni texto). Pregunta en el
-      informe de la ronda 9. Origen: ronda 9.
+- [x] Foto 120: siguen visibles los galones de las mangas (diseño de una marca de ropa); foto 101:
+      sigue el estampado de estrellas del balón de la Champions (sin logo ni texto). Cerrado: se quedan
+      así (usuario, 14-12-2026, opción C); `decision` en credits.json (ronda 10, ddce86b).
 - [ ] Alta en las redes de afiliación con `cortitayalpie.com` en producción (usuario, 14-12-2026, pregunta 4
       de 17-qa-final.md, opción A): publicar cuando estén los datos legales, los textos aprobados y la primera
       selección, y pedir el alta con esa dirección.
-- [ ] ¿Las filas de la hoja cuentan para el límite diario de 20 publicaciones automáticas? Hoy sí
-      (prudente). Pregunta en el informe de la ronda 9.
-- [ ] Comparador sin precios: hoy sin fila de precio ni botón de tienda (se llega a la tienda desde la
-      ficha). Pregunta en el informe de la ronda 9 sobre una fila "Dónde comprarlo" con "Ver en Amazon".
+- [x] ¿Las filas de la hoja cuentan para el límite diario de 20 publicaciones automáticas? Cerrado: no
+      cuentan (usuario, 14-12-2026, opción A); las pausas (a mano y con 10 alertas) se mantienen
+      (ronda 10, dbdd10f).
+- [x] Comparador sin precios: cerrado con una fila "Dónde comprarlo" con "Ver en Amazon" por producto
+      (usuario, 14-12-2026, opción A; ronda 10, 4ba3fb9).
 - [ ] Al abrir otro idioma, `[locale]/not-found.tsx` y las 404 por idioma (ver §19 M1).
+- [ ] ¿La pausa automática por alertas (10 abiertas) debe frenar también la hoja? Hoy sí (se dejó como
+      estaba, ronda 10): con la pausa, las fichas nuevas de la hoja quedan en borrador. Opciones: A) que
+      la frene, como hoy (recomendada: la pausa avisa de que algo va mal en los datos); B) que la hoja
+      solo respete la pausa puesta a mano. Origen: ronda 10.
+- [ ] CLAUDE.md (Stack): añadir que la hoja de productos tampoco cuenta para el límite diario
+      (usuario, 14-12-2026). Propuesto al coordinador en la ronda 10.

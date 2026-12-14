@@ -121,3 +121,9 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
   supabase/tests/03_rls.sql falla si queda alguna en `public` ejecutable por `anon` fuera de la lista blanca.
 - Base local para `db:check`: `pg_ctlcluster 16 main start` y
   `su postgres -c "cd /home/user/alpie && DATABASE_URL='postgresql:///postgres?host=/var/run/postgresql' node scripts/check-db.mjs"`.
+- Ronda 10: las e2e arrancan dos `next start` de la misma compilación: 3100 con precios y 3101 con
+  `EXAMPLE_DATA_PRICES=none` (`e2e/helpers/servers.ts`); las pruebas sin precios van en `*.no-prices.spec.ts`
+  con `test.use({ baseURL })`. El ayudante de axe está en `e2e/helpers/axe.ts`.
+- La hoja de productos no cuenta para el límite diario (`personPreparedState`); en `import_runs.stats`
+  guarda `publishedBySheet`, no `autoPublished`.
+
