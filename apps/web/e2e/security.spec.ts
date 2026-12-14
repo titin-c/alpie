@@ -35,10 +35,21 @@ test.describe('/ir/ (M-2)', () => {
   });
 });
 
-// B-1: las rutas con codificación rota (`/producto/%E0%A4%A/`) siguen dando 500 en `next start`, pero
-// el fallo es del propio servidor de Next, antes del proxy y de nuestras páginas (respuesta en texto
-// plano, sin nuestras cabeceras). Nuestro código ya no falla (safeDecode, prueba unitaria); queda
-// comprobarlo en Vercel (PENDIENTES, paso 13).
+// B-1 (17-qa B1, ronda 9): las rutas con codificación rota daban 500 en texto plano de Next. El proxy
+// las corta antes con un 404, también en la dirección de resultados del listado.
+test.describe('codificación rota (B-1)', () => {
+  for (const path of [
+    '/producto/%E0%A4%A/',
+    '/botas-de-futbol/%E0%A4%A/',
+    '/guias/%E0%A4%A/',
+    '/api/listing/es/%E0%A4%A/',
+  ]) {
+    test(`${path}: 404, no 500`, async ({ request }) => {
+      const response = await request.get(path, { maxRedirects: 0 });
+      expect(response.status()).toBe(404);
+    });
+  }
+});
 
 test('GA4: ninguna petición a Google sin consentimiento ni sin ID, ni al aceptar', async ({
   browser,

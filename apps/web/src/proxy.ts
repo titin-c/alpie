@@ -13,6 +13,15 @@ function isSiteHost(host: string | null): boolean {
   }
 }
 
+function isDecodable(path: string): boolean {
+  try {
+    decodeURIComponent(path);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /** Parámetros de filtro y orden de los listados: noindex, follow (03 §7.2). La paginación no. */
 const NOINDEX_PARAMS = [
   'publico',
@@ -31,6 +40,16 @@ const NOINDEX_PARAMS = [
  * lee el consentimiento: se ejecuta en cada petición, también en las que salen de la caché.
  */
 export default function proxy(request: NextRequest) {
+  // Codificación rota (`/producto/%E0%A4%A/`): 404 aquí; si no, Next 16.5 responde 500 en texto plano
+  // antes de llegar a nuestras rutas (13-security B-1, 17-qa B1).
+  if (!isDecodable(request.nextUrl.pathname)) {
+    return new NextResponse('No encontrado', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow' },
+    });
+  }
+  // La dirección de resultados solo pasa por aquí para esa comprobación.
+  if (request.nextUrl.pathname.startsWith('/api/')) return NextResponse.next();
   let response = intl(request) ?? NextResponse.next();
   // /es/… y demás normalizaciones de idioma: redirección permanente (308), no temporal (15-seo L3).
   const location = response.headers.get('location');
@@ -50,5 +69,6 @@ export default function proxy(request: NextRequest) {
 export const config = {
   // Todo salvo API, salida a tienda, favicon (/icon), archivos internos de Next.js y archivos con
   // extensión. Con barra o fin detrás, para no saltarse páginas que empiecen igual (p. ej. /irlanda/).
-  matcher: ['/((?!api/|ir/|icon(?:/|$)|_next|_vercel|.*\\..*).*)'],
+  // La dirección de resultados del listado entra solo para rechazar la codificación rota (17-qa B1).
+  matcher: ['/((?!api/|ir/|icon(?:/|$)|_next|_vercel|.*\\..*).*)', '/api/listing/:path*'],
 };
