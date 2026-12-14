@@ -50,8 +50,13 @@ Qué hace el comando:
 - Ficha completa (EAN, marca, modelo, foto y precio con fecha) → publicada; si falta algo → ficha
   básica; con opiniones, datos que no cuadran o un precio que cambia más de la mitad → a la cola de
   revisión del panel. Todas sin indexar en Google hasta aprobar su texto propio.
-- Límite de 20 fichas publicadas solas al día y pausa con 10 alertas abiertas (Ajustes del panel): lo
-  que no cabe se queda en borrador y sale en la siguiente carga.
+- La hoja **no cuenta** para el límite diario de 20 publicaciones automáticas: la prepara una persona
+  del equipo, y lo que aprueba una persona no cuenta (usuario, 14-12-2026). Todas sus fichas se
+  publican en la misma carga, sin tope.
+- Las pausas sí valen para la hoja: si la publicación está en pausa (puesta a mano en el panel, o
+  automática con 10 alertas abiertas; Ajustes del panel), las fichas nuevas se quedan en borrador y
+  salen en la siguiente carga cuando se quite la pausa. Los casos dudosos siguen yendo a la cola de
+  revisión.
 - Amazon: hasta el alta en Amazon Afiliados, sus fichas quedan en borrador (no se ven en la web).
 
 ## Ver qué tipos, atributos y categorías hay

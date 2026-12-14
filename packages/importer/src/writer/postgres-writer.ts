@@ -178,14 +178,6 @@ class PostgresWriter implements CatalogWriter {
     return row!.n;
   }
 
-  async countAutoPublishedToday(): Promise<number> {
-    const [row] = await this.sql<{ n: number }[]>`
-      select coalesce(sum((stats ->> 'autoPublished')::integer), 0)::integer as n
-      from public.import_runs
-      where (started_at at time zone 'Europe/Madrid')::date = (now() at time zone 'Europe/Madrid')::date`;
-    return row!.n;
-  }
-
   async ensureSheetFeed(storeId: string): Promise<string> {
     const [found] = await this.sql<{ id: string }[]>`
       select id from public.feeds where store_id = ${storeId} and network = 'sheet' limit 1`;

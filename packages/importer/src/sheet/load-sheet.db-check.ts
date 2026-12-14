@@ -164,6 +164,8 @@ async function main() {
     ),
     1,
   );
+  // La hoja no cuenta para el límite diario (usuario, 14-12-2026, opción A): con el límite a 0 se publica
+  // igual, y su registro no suma `autoPublished` (lo que leería el límite del importador de feeds).
   await sql`update settings set value = '0' where key = 'publication.daily_limit'`;
   report = await loadSheet(
     writer,
@@ -174,8 +176,30 @@ async function main() {
     ],
     options,
   );
-  assert.equal(report.rows[1]!.status, 'draft');
-  assert.match(report.rows[1]!.warnings.join(' '), /límite diario/);
+  assert.deepEqual([report.rows[1]!.status, report.rows[1]!.warnings], ['basic', []]);
+  assert.equal(report.published, 1);
+  assert.equal(await count(`select count(*) n from import_runs where stats ? 'autoPublished'`), 0);
+
+  // Las pausas sí se respetan: con tantas alertas abiertas como el umbral (aquí 1), la ficha nueva
+  // queda en borrador.
+  await sql`update settings set value = '1' where key = 'publication.alert_pause_threshold'`;
+  await sql`
+    insert into review_queue (kind, entity, reason, created_by_kind)
+    values ('import_alert', 'offer', 'pause_test', 'importer')`;
+  report = await loadSheet(
+    writer,
+    [
+      HEADER,
+      other('T-1', 'Bota tienda', '8412345678901'),
+      other('T-2', 'Bota tienda dos', '8412345678902'),
+      other('T-4', 'Bota tienda cuatro', '8412345678904'),
+    ],
+    options,
+  );
+  assert.equal(report.rows[2]!.status, 'draft');
+  assert.match(report.rows[2]!.warnings.join(' '), /pausa por alertas/);
+  await sql`delete from review_queue where reason = 'pause_test'`;
+  await sql`update settings set value = '10' where key = 'publication.alert_pause_threshold'`;
 
   // Otra referencia con el mismo EAN: misma ficha, sin cambiarle el nombre.
   report = await loadSheet(
@@ -184,12 +208,13 @@ async function main() {
       HEADER,
       other('T-1', 'Bota tienda', '8412345678901'),
       other('T-2', 'Bota tienda dos', '8412345678902'),
+      other('T-4', 'Bota tienda cuatro', '8412345678904'),
       other('T-3', 'Nombre distinto', '8412345678901'),
     ],
     options,
   );
   assert.match(
-    report.rows[2]!.warnings.join(' '),
+    report.rows[3]!.warnings.join(' '),
     /ya existía la ficha "Bota tienda" \(mismo EAN\)/,
   );
   assert.equal(await count(`select count(*) n from products where name = 'Nombre distinto'`), 0);
@@ -200,7 +225,9 @@ async function main() {
   report = await loadSheet(writer, [HEADER, amazon('B0PRUEBA01', 'Bota prueba uno')], options);
   assert.match(report.rows[0]!.errors.join(' '), /base de datos no la acepta: Oferta de Amazon/);
 
-  out('OK  carga de productos por hoja (Amazon, idempotencia, desaparecidas, revisión, límite)');
+  out(
+    'OK  carga de productos por hoja (Amazon, idempotencia, desaparecidas, revisión, sin límite diario, pausa)',
+  );
 }
 
 main()

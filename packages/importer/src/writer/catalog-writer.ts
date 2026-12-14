@@ -90,8 +90,6 @@ export interface CatalogWriter {
   listCollections(): Promise<CollectionRecord[]>;
   getPublicationSettings(): Promise<PublicationSettings>;
   countOpenImportAlerts(): Promise<number>;
-  /** Fichas publicadas solas hoy (día de Madrid) por las cargas anteriores. */
-  countAutoPublishedToday(): Promise<number>;
 
   /** "Feed" de la hoja de una tienda: da la clave (hoja, referencia) que hace idempotente la carga. */
   ensureSheetFeed(storeId: string): Promise<string>;

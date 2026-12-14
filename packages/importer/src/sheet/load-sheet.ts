@@ -6,12 +6,13 @@
  * - Marca como no disponibles las ofertas de esa tienda que ya no están en la hoja.
  * - Reglas de publicación de CLAUDE.md: completa → publicada; faltan datos → ficha básica; dudosa
  *   (texto valorativo, datos contradictorios, precio anómalo) → cola de revisión. Todas noindex hasta
- *   tener texto propio aprobado (lo calcula la base, page_indexability). Salvaguardas: límite diario,
- *   pausa por alertas y pausa manual (Ajustes del panel).
+ *   tener texto propio aprobado (lo calcula la base, page_indexability). Salvaguardas: pausa por
+ *   alertas y pausa manual (Ajustes del panel). La hoja NO cuenta para el límite diario de publicación
+ *   automática: la prepara una persona del equipo (usuario, 14-12-2026, opción A).
  * - Amazon: sin el alta (ajuste amazon.associates_enrolled), sus fichas quedan en borrador; la base
  *   también lo impide (13-security A-2, 17-qa M1).
  */
-import { autoPublicationState, type AutoPublicationState } from '@repo/core/publication/safeguards';
+import { personPreparedState, type PersonPreparedState } from '@repo/core/publication/safeguards';
 import { isAnomalousPrice, publicationCase } from '@repo/core/publication/rules';
 import { normalizeValue } from './columns';
 import { parseRows, type ParseOptions, type ParsedRow } from './parse-rows';
@@ -42,8 +43,9 @@ export type LoadReport = {
   fatal: string[];
   rows: RowOutcome[];
   missing: StoreMissing[];
-  publication: AutoPublicationState | null;
-  autoPublished: number;
+  publication: PersonPreparedState | null;
+  /** Fichas publicadas en esta carga (no cuentan para el límite diario). */
+  published: number;
   dryRun: boolean;
 };
 
@@ -105,7 +107,7 @@ export async function loadSheet(
     rows: parsed.rows.map(outcome),
     missing: [],
     publication: null,
-    autoPublished: 0,
+    published: 0,
     dryRun: !!options.dryRun,
   };
   if (parsed.fatal.length) return report;
@@ -132,25 +134,21 @@ async function applyRows(
   options: LoadOptions,
 ) {
   const tx = outer;
-  const [stores, types, categories, collections, settings, openAlerts, publishedToday] =
-    await Promise.all([
-      tx.listStores(),
-      tx.listTypes(),
-      tx.listCategories(),
-      tx.listCollections(),
-      tx.getPublicationSettings(),
-      tx.countOpenImportAlerts(),
-      tx.countAutoPublishedToday(),
-    ]);
-  const state = autoPublicationState({
-    publishedToday,
-    dailyLimit: settings.dailyLimit,
+  const [stores, types, categories, collections, settings, openAlerts] = await Promise.all([
+    tx.listStores(),
+    tx.listTypes(),
+    tx.listCategories(),
+    tx.listCollections(),
+    tx.getPublicationSettings(),
+    tx.countOpenImportAlerts(),
+  ]);
+  // Sin límite diario (la hoja la prepara una persona); las pausas sí se respetan.
+  const state = personPreparedState({
     openAlerts,
     alertPauseThreshold: settings.alertPauseThreshold,
     pausedByPerson: settings.autoPaused,
   });
   report.publication = state;
-  let room = state.status === 'running' ? state.remainingToday : 0;
 
   const storeByName = new Map(
     stores.filter((s) => !s.isExample).map((s) => [normalizeValue(s.name), s]),
@@ -198,7 +196,14 @@ async function applyRows(
       feed = { store, feedId, runId: run.id };
       feeds.set(store.id, feed);
       seenRefs.set(store.id, []);
-      statsByStore.set(store.id, { rows: 0, created: 0, updated: 0, errors: 0, autoPublished: 0 });
+      // `publishedBySheet`, no `autoPublished`: lo que publica la hoja no cuenta para el límite diario.
+      statsByStore.set(store.id, {
+        rows: 0,
+        created: 0,
+        updated: 0,
+        errors: 0,
+        publishedBySheet: 0,
+      });
     }
     seenRefs.get(store.id)!.push(row.ref);
 
@@ -377,7 +382,7 @@ async function applyRows(
         });
         const target: ProductStatus = decision === 'publish' ? 'published' : 'basic';
         if (status === 'basic' && target === 'published' && decision !== 'review') {
-          // Ya era pública: completarla no es una publicación nueva (no cuenta para el límite).
+          // Ya era pública: completarla no es una publicación nueva.
           await tx.setStatus(productId, target);
           status = target;
         } else if (status === 'draft' && decision !== 'review') {
@@ -385,17 +390,16 @@ async function applyRows(
             out.warnings.push(
               'Amazon sin el alta en Amazon Afiliados: la ficha queda en borrador hasta el alta.',
             );
-          } else if (room > 0) {
+          } else if (state.status === 'running') {
             await tx.setStatus(productId, target);
             status = target;
-            room--;
-            stats.autoPublished!++;
-            report.autoPublished++;
+            stats.publishedBySheet!++;
+            report.published++;
           } else {
             out.warnings.push(
-              state.status === 'running' || state.status === 'limit_reached'
-                ? 'límite diario de publicación alcanzado: queda en borrador hasta la próxima carga.'
-                : 'publicación automática en pausa: queda en borrador.',
+              state.status === 'paused_by_alerts'
+                ? 'publicación en pausa por alertas abiertas: queda en borrador hasta la próxima carga.'
+                : 'publicación en pausa (puesta a mano en el panel): queda en borrador.',
             );
           }
         }

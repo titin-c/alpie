@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { autoPublicationState, isValidSafeguardValue, splitByDailyLimit } from './safeguards';
+import {
+  autoPublicationState,
+  isValidSafeguardValue,
+  personPreparedState,
+  splitByDailyLimit,
+} from './safeguards';
 
 const base = {
   publishedToday: 0,
@@ -69,5 +74,24 @@ describe('isValidSafeguardValue', () => {
     expect(isValidSafeguardValue(-2)).toBe(false);
     expect(isValidSafeguardValue(2.5)).toBe(false);
     expect(isValidSafeguardValue(Number.NaN)).toBe(false);
+  });
+});
+
+describe('personPreparedState (hoja de productos, 14-12-2026)', () => {
+  const base = { openAlerts: 0, alertPauseThreshold: 10, pausedByPerson: false };
+  it('no tiene límite diario: sigue publicando aunque hoy ya se hayan publicado muchas', () => {
+    expect(personPreparedState(base)).toEqual({ status: 'running' });
+  });
+  it('respeta la pausa por alertas abiertas', () => {
+    expect(personPreparedState({ ...base, openAlerts: 10 })).toEqual({
+      status: 'paused_by_alerts',
+      openAlerts: 10,
+      threshold: 10,
+    });
+  });
+  it('respeta la pausa puesta a mano, antes que la de alertas', () => {
+    expect(personPreparedState({ ...base, openAlerts: 12, pausedByPerson: true })).toEqual({
+      status: 'paused_by_person',
+    });
   });
 });

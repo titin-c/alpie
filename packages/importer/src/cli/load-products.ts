@@ -65,15 +65,13 @@ export function formatReport(report: LoadReport): string {
     '',
     `Resumen: ${count((r) => r.action === 'created')} creadas, ${count((r) => r.action === 'updated')} actualizadas, ` +
       `${count((r) => r.errors.length > 0)} con errores, ${count((r) => r.review.length > 0)} a revisión, ` +
-      `${report.autoPublished} publicadas solas hoy en esta carga.`,
+      `${report.published} publicadas en esta carga (la hoja no cuenta para el límite diario).`,
   );
   if (state && state.status !== 'running')
     lines.push(
-      state.status === 'limit_reached'
-        ? 'Publicación automática: límite diario alcanzado (Ajustes del panel).'
-        : state.status === 'paused_by_alerts'
-          ? `Publicación automática en pausa: ${state.openAlerts} alertas abiertas (umbral ${state.threshold}).`
-          : 'Publicación automática en pausa (puesta a mano en el panel).',
+      state.status === 'paused_by_alerts'
+        ? `Publicación en pausa: ${state.openAlerts} alertas abiertas (umbral ${state.threshold}).`
+        : 'Publicación en pausa (puesta a mano en el panel).',
     );
   lines.push('Las fichas nuevas quedan sin indexar hasta aprobar su texto propio en el panel.');
   return lines.join('\n');
