@@ -1,9 +1,9 @@
 // Recorridos de extremo a extremo (paso 12) contra la web compilada con los datos de ejemplo.
-// Antes: `pnpm build`. Local: `pnpm test:e2e` (arranca `next start` en el puerto 3100).
+// Antes: `pnpm build`. Local: `pnpm test:e2e` (arranca `next start` en el puerto 3100, y en el 3101
+// la misma compilación sin precios).
 // En CI se instala Chromium con `playwright install --with-deps chromium`.
 import { defineConfig, devices } from '@playwright/test';
-
-const PORT = 3100;
+import { NO_PRICES_PORT, PORT } from './e2e/helpers/servers';
 
 export default defineConfig({
   testDir: './e2e',
@@ -44,10 +44,19 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 } },
     },
   ],
-  webServer: {
-    command: `pnpm exec next start --port ${PORT}`,
-    url: `http://localhost:${PORT}/`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
-  },
+  webServer: [
+    {
+      command: `pnpm exec next start --port ${PORT}`,
+      url: `http://localhost:${PORT}/`,
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+    },
+    {
+      command: `pnpm exec next start --port ${NO_PRICES_PORT}`,
+      url: `http://localhost:${NO_PRICES_PORT}/`,
+      env: { EXAMPLE_DATA_PRICES: 'none' },
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+    },
+  ],
 });

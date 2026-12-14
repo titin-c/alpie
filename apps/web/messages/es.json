@@ -204,6 +204,7 @@
     "otherType": "Solo se comparan productos del mismo tipo. Fuera de esta comparación:",
     "missing": "{count, plural, one {# producto ya no está disponible.} other {# productos ya no están disponibles.}}",
     "priceRow": "Precio",
+    "whereToBuyRow": "Dónde comprarlo",
     "noData": "Sin dato",
     "unchecked": "Sin precio comprobado",
     "allStores": "Todas las tiendas",

@@ -56,4 +56,48 @@ describe('ComparePrice (celda de precio del comparador)', () => {
     expect(screen.getByText('Precio: consúltalo en Amazon')).toBeTruthy();
     expect(screen.getByRole('link', { name: /^Ver en Amazon: Bota X/ })).toBeTruthy();
   });
+
+  describe('modo "Dónde comprarlo" (sin precios válidos en la web; usuario, 14-12-2026, opción A)', () => {
+    it('Amazon: solo "Ver en Amazon", salida real a /ir/ con rel de afiliado, sin línea de precio', async () => {
+      await renderWithIntl(
+        <ComparePrice
+          product={product}
+          exampleNoteId="n"
+          mode="buy"
+          price={{ kind: 'amazon', offerId: 'o2' }}
+        />,
+      );
+      expect(screen.queryByText('Precio: consúltalo en Amazon')).toBeNull();
+      const exit = screen.getByRole('link', { name: /^Ver en Amazon: Bota X/ });
+      expect(exit.getAttribute('href')).toBe('/ir/o2/');
+      expect(exit.getAttribute('rel')).toBe('sponsored nofollow noopener');
+      expect(exit.getAttribute('data-track-id')).toBeTruthy();
+    });
+
+    it('más de 7 días: "Todas las tiendas", sin "Sin precio comprobado"', async () => {
+      await renderWithIntl(
+        <ComparePrice
+          product={product}
+          exampleNoteId="n"
+          mode="buy"
+          price={{ kind: 'unchecked' }}
+        />,
+      );
+      expect(screen.queryByText('Sin precio comprobado')).toBeNull();
+      expect(screen.getByRole('link', { name: 'Todas las tiendas: Bota X' })).toBeTruthy();
+    });
+
+    it('datos de ejemplo: botón desactivado con el mismo nombre accesible', async () => {
+      await renderWithIntl(
+        <ComparePrice
+          product={{ ...product, isExample: true }}
+          exampleNoteId="n"
+          mode="buy"
+          price={{ kind: 'amazon', offerId: 'o2' }}
+        />,
+      );
+      const button = screen.getByRole('button', { name: 'Ver en Amazon: Bota X' });
+      expect(button.getAttribute('aria-disabled')).toBe('true');
+    });
+  });
 });

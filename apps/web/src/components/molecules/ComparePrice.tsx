@@ -15,6 +15,12 @@ type ComparePriceProps = {
   product: Pick<ProductSummary, 'name' | 'slug' | 'isExample'>;
   /** Id de la nota "Enlace de ejemplo…" que describe los botones desactivados de los datos de ejemplo. */
   exampleNoteId: string;
+  /**
+   * `price` (por defecto): fila "Precio". `buy`: fila "Dónde comprarlo", la que sale mientras la web
+   * no tiene precios válidos (usuario, 14-12-2026, opción A): el mismo botón de tienda, sin la línea
+   * de precio.
+   */
+  mode?: 'price' | 'buy';
 };
 
 /**
@@ -24,8 +30,11 @@ type ComparePriceProps = {
  * API: "Precio: consúltalo en Amazon" + "Ver en Amazon". Agotado: aviso corto + "Ver alternativas".
  * Más de 7 días sin comprobar (usuario, 08-12-2026, 3 A): "Sin precio comprobado" + "Todas las
  * tiendas". Sin directiva: la pinta la isla del comparador.
+ * Modo `buy` ("Dónde comprarlo"): sin la línea de precio ni la tienda en metadato; Amazon, solo
+ * "Ver en Amazon"; agotado y sin comprobar, igual que en `price` pero sin "Sin precio comprobado".
  */
-export function ComparePrice({ price, product, exampleNoteId }: ComparePriceProps) {
+export function ComparePrice({ price, product, exampleNoteId, mode = 'price' }: ComparePriceProps) {
+  const withPrice = mode === 'price';
   const t = useTranslations('Compare');
   const tProduct = useTranslations('Product');
   const productHref = (hash: string) => ({
@@ -45,7 +54,7 @@ export function ComparePrice({ price, product, exampleNoteId }: ComparePriceProp
     </Link>
   );
   const exit = (offerId: string, label: string, storeName: string, sr: string) => (
-    <div className="mt-2">
+    <div className={withPrice ? 'mt-2' : undefined}>
       {product.isExample ? (
         <Button
           variant="primary"
@@ -75,8 +84,12 @@ export function ComparePrice({ price, product, exampleNoteId }: ComparePriceProp
     case 'from':
       return (
         <>
-          <Price price={{ ...price, kind: 'from' }} isExample={product.isExample} />
-          <p className="mt-1 mb-0 text-xs text-text-meta">{price.storeName}</p>
+          {withPrice && (
+            <>
+              <Price price={{ ...price, kind: 'from' }} isExample={product.isExample} />
+              <p className="mt-1 mb-0 text-xs text-text-meta">{price.storeName}</p>
+            </>
+          )}
           {exit(
             price.offerId,
             tProduct('goToStore'),
@@ -89,7 +102,7 @@ export function ComparePrice({ price, product, exampleNoteId }: ComparePriceProp
     case 'amazon':
       return (
         <>
-          <Price price={{ kind: 'amazon' }} isExample={product.isExample} />
+          {withPrice && <Price price={{ kind: 'amazon' }} isExample={product.isExample} />}
           {exit(
             price.offerId,
             tProduct('goToAmazon'),
@@ -117,7 +130,7 @@ export function ComparePrice({ price, product, exampleNoteId }: ComparePriceProp
     case 'unchecked':
       return (
         <>
-          <p className="m-0 text-sm font-medium">{t('unchecked')}</p>
+          {withPrice && <p className="m-0 text-sm font-medium">{t('unchecked')}</p>}
           {allStores}
         </>
       );

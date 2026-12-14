@@ -22,7 +22,10 @@ type CompareTableProps = {
   removeRef: (productId: string) => Ref<HTMLButtonElement>;
   /** Fila fija de nombres: el comparador mide su alto para scroll-padding-top. */
   headRowRef: Ref<HTMLTableRowElement>;
-  /** Fila de precio: solo con precios válidos en la web (usuario, 14-12-2026; price-gate.ts). */
+  /**
+   * Fila de precio: solo con precios válidos en la web (usuario, 14-12-2026; price-gate.ts). Sin
+   * ellos, en su lugar, fila "Dónde comprarlo" con el botón de tienda (usuario, 14-12-2026, opción A).
+   */
   priceRow?: boolean;
 };
 
@@ -37,7 +40,8 @@ const cell = 'pr-3 align-top text-left last:pr-0 lg:pr-6';
  * (compare-col). Cabecera: fila 1 con imagen y X "Quitar de la comparación: {producto}"; fila 2 con
  * los nombres en `th scope="col"`, fija arriba al desplazar (CabeceraComparar). Un `tbody` por fila
  * de datos con su rótulo en `th scope="rowgroup"` encima de los valores; cada celda lleva
- * `headers="{rótulo} {producto}"`. Primera fila, Precio (PrecioComparar); después, los atributos
+ * `headers="{rótulo} {producto}"`. Primera fila, Precio (PrecioComparar) o, sin precios válidos en la
+ * web, "Dónde comprarlo" (solo el botón de tienda); después, los atributos
  * comparables del tipo, con "Sin dato" si falta. Sin directiva: la pinta la isla del comparador.
  */
 export function CompareTable({
@@ -118,22 +122,28 @@ export function CompareTable({
           ))}
         </tr>
       </thead>
-      {priceRow && (
-        <tbody>
-          {rowGroup('price', t('priceRow'))}
-          <tr>
-            {items.map(({ product, price }) => (
+      <tbody>
+        {priceRow ? rowGroup('price', t('priceRow')) : rowGroup('buy', t('whereToBuyRow'))}
+        <tr>
+          {items.map(({ product, price }) => {
+            const row = priceRow ? 'price' : 'buy';
+            return (
               <td
                 key={product.id}
-                headers={`${cellId('r', 'price')} ${cellId('p', product.id)}`}
+                headers={`${cellId('r', row)} ${cellId('p', product.id)}`}
                 className={cx(cell, 'pb-4')}
               >
-                <ComparePrice price={price} product={product} exampleNoteId={exampleNoteId} />
+                <ComparePrice
+                  price={price}
+                  product={product}
+                  exampleNoteId={exampleNoteId}
+                  mode={row}
+                />
               </td>
-            ))}
-          </tr>
-        </tbody>
-      )}
+            );
+          })}
+        </tr>
+      </tbody>
       {attributes.map(({ key, label }) => (
         <tbody key={key} hidden={hidden.has(key)}>
           {rowGroup(key, label)}
