@@ -166,6 +166,9 @@ el primer archivo que va dentro, no antes.
 │   ├── importer/                   importador de feeds: descarga, normaliza, cruza, aplica reglas, resumen diario
 │   │   └── src/                    feeds/ (un adaptador por red: awin.ts, tradedoubler.ts…) normalize/ steps/
 │   │                               lectura en flujo, por lotes de 500 filas, con continuación en la siguiente ejecución si no le da tiempo (§4.9)
+│   │                               sheet/ (dev-agent, ronda 9, 14-12-2026): carga de productos por hoja Excel o CSV (columnas, lectura,
+│   │                               comprobación por fila, carga); writer/: interfaz CatalogWriter y su implementación Postgres; cli/: comando
+│   │                               `pnpm load:products` (guía: docs/guia-cargar-productos.md; plantilla: docs/plantillas/)
 │   ├── agent/                      agente de contenido: herramientas, pasos del flujo de 09b §8.1 e instrucciones *(cuando se monte el agente; ver §4.7)*
 │   │   └── src/                    tools/ (una por acción permitida al agente) steps/ instructions/
 │   └── config/                     configuración compartida de herramientas
@@ -257,7 +260,7 @@ apps/web  ─┐
 apps/panel ┼─►  @repo/ui ─► @repo/brand
            ├─►  @repo/db
            ├─►  @repo/core
-           ├─►  @repo/importer (solo apps/panel) ─► @repo/core, @repo/db
+           ├─►  @repo/importer (solo apps/panel) ─► @repo/core, @repo/db, @repo/brand (nombre para el aviso de title largo)
            └─►  @repo/agent    (solo apps/panel) ─► @repo/core, @repo/db
 ```
 

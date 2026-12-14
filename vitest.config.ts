@@ -13,7 +13,7 @@ export default defineConfig({
         test: {
           name: 'packages',
           environment: 'node',
-          include: ['packages/{brand,core,db}/src/**/*.test.ts'],
+          include: ['packages/{brand,core,db,importer}/src/**/*.test.ts'],
         },
       },
       {
@@ -47,7 +47,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: [
-        'packages/{brand,core,db,ui}/src/**/*.{ts,tsx}',
+        'packages/{brand,core,db,importer,ui}/src/**/*.{ts,tsx}',
         'apps/{web,panel}/src/**/*.{ts,tsx}',
       ],
       exclude: [

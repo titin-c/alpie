@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { ProductImage as ProductImageData } from '@repo/db/catalog-types';
+import { isAmazonImageUrl } from '@repo/core/security/amazon';
 import { cx } from '@repo/ui/cx';
 
 type ProductImageProps = {
@@ -33,7 +34,8 @@ export function ProductImage({
           sizes={sizes}
           preload={priority}
           className="object-contain"
-          unoptimized={image.src.includes('amazon')}
+          // Amazon: directa desde sus servidores, sin pasar por el optimizador (nunca una copia).
+          unoptimized={isAmazonImageUrl(image.src)}
         />
       ) : (
         <span

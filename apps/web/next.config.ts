@@ -1,5 +1,6 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import { AMAZON_IMAGE_HOSTS } from '@repo/core/security/amazon';
 import { securityHeaders } from '@repo/core/security/headers';
 
 const withNextIntl = createNextIntlPlugin({
@@ -26,6 +27,9 @@ const config: NextConfig = {
     imageSizes: [56, 72, 96, 112, 128, 140, 192, 256, 280, 384],
     qualities: [60, 75],
     // Un dominio por red de afiliación, uno a uno, cuando se den de alta (ARCHITECTURE.md §4.9).
+    // Amazon NO va aquí a propósito (usuario, 14-12-2026): el optimizador descargaría y guardaría una
+    // copia de sus fotos, y su acuerdo exige servirlas desde Amazon. ProductImage las pinta sin
+    // optimizador (unoptimized), directas desde sus dominios (AMAZON_IMAGE_HOSTS), que sí van en la CSP.
     remotePatterns: [],
   },
   // Cabeceras de seguridad (13-security A-1; usuario, 13-12-2026, pregunta 3 A): CSP primero solo
@@ -38,8 +42,9 @@ const config: NextConfig = {
           analytics: true,
           dev: process.env.NODE_ENV === 'development',
           enforce: false,
-          // Los mismos dominios que images.remotePatterns, cuando se den de alta.
-          imageHosts: [],
+          // Fotos servidas por Amazon (SiteStripe o su API) y, cuando se den de alta, los mismos
+          // dominios que images.remotePatterns.
+          imageHosts: AMAZON_IMAGE_HOSTS.map((host) => `https://${host}`),
           reportUri: '/api/csp-report/',
         }),
       },

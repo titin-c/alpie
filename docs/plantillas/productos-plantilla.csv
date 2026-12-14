@@ -1,0 +1,3 @@
+﻿tienda;asin_o_referencia;nombre;marca;modelo;tipo;categorias;colecciones;imagen_url;enlace;ean;disponibilidad;precio;precio_comprobado;fuente_datos;atr_surface
+Amazon;EJEMPLO: ASIN de 10 letras y cifras;EJEMPLO (borra esta fila): nombre del producto como lo da el fabricante;EJEMPLO: marca;EJEMPLO: modelo;EJEMPLO: bota;"EJEMPLO: botas-de-futbol/ninos; botas-de-futbol";;EJEMPLO: dirección de la imagen de SiteStripe;;;;;;EJEMPLO: dirección de la ficha de donde salen los datos;EJEMPLO: ag
+EJEMPLO: tienda ya dada de alta;EJEMPLO: referencia de la tienda;EJEMPLO (borra esta fila): nombre del producto;;;EJEMPLO: balón;;;;EJEMPLO: enlace de afiliado https://…;EJEMPLO: código de barras;EJEMPLO: en stock;EJEMPLO: 24,99;EJEMPLO: 14/12/2026 10:30;;

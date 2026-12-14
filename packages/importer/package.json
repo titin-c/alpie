@@ -1,0 +1,26 @@
+{
+  "name": "@repo/importer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./sheet/columns": "./src/sheet/columns.ts",
+    "./sheet/load-sheet": "./src/sheet/load-sheet.ts",
+    "./writer/catalog-writer": "./src/writer/catalog-writer.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/brand": "workspace:*",
+    "@repo/core": "workspace:*",
+    "fflate": "^0.8.2",
+    "postgres": "^3.4.7"
+  },
+  "devDependencies": {
+    "@repo/config": "workspace:*",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "~6.0.3"
+  }
+}

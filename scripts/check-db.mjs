@@ -79,23 +79,51 @@ function checkAmazonGuard() {
   return true;
 }
 
-psql(adminUrl, ['-c', `drop database if exists ${dbName}`, '-c', `create database ${dbName}`]);
-let failed = false;
-try {
-  for (const file of files) {
+/** Base nueva con las migraciones y el seed (y, si se pide, los tests SQL). */
+function applyAll(withTests) {
+  psql(adminUrl, ['-c', `drop database if exists ${dbName}`, '-c', `create database ${dbName}`]);
+  for (const file of files.filter((f) => withTests || !f.startsWith('supabase/tests/'))) {
     try {
       const out = execFileSync('psql', [checkUrl.href, '-v', 'ON_ERROR_STOP=1', '-q', '-f', file], {
         stdio: ['ignore', 'pipe', 'pipe'],
       });
-      console.log(`OK  ${file}${out.toString().trim() ? `\n${out.toString().trim()}` : ''}`);
+      if (withTests)
+        console.log(`OK  ${file}${out.toString().trim() ? `\n${out.toString().trim()}` : ''}`);
     } catch (error) {
       console.error(`ERR ${file}\n${error.stderr?.toString() ?? error}`);
-      failed = true;
-      break;
+      return false;
     }
   }
-  if (!failed) failed = !checkAmazonGuard();
+  return true;
+}
+
+/**
+ * Carga de productos por hoja (packages/importer) contra una base recién creada: la prueba cambia
+ * ajustes y tiendas, así que no comparte base con las demás.
+ */
+function checkProductSheet() {
+  if (!applyAll(false)) return false;
+  try {
+    const out = execFileSync(
+      'packages/importer/node_modules/.bin/tsx',
+      ['packages/importer/src/sheet/load-sheet.db-check.ts'],
+      {
+        env: { ...process.env, CATALOG_DATABASE_URL: checkUrl.href },
+        stdio: ['ignore', 'pipe', 'pipe'],
+      },
+    );
+    console.log(out.toString().trim());
+    return true;
+  } catch (error) {
+    console.error(`ERR carga de productos por hoja\n${error.stdout ?? ''}${error.stderr ?? error}`);
+    return false;
+  }
+}
+
+let ok;
+try {
+  ok = applyAll(true) && checkAmazonGuard() && checkProductSheet();
 } finally {
   psql(adminUrl, ['-c', `drop database if exists ${dbName}`]);
 }
-process.exit(failed ? 1 : 0);
+process.exit(ok ? 0 : 1);
