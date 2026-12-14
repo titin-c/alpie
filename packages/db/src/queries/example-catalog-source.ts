@@ -33,6 +33,7 @@ import type {
   SubcategoryNav,
   SummaryPrice,
 } from './catalog-types';
+import { productTitle } from '@repo/core/content/title';
 import { orderByLowestTier } from '@repo/core/indexing/listing-overlap';
 import { LISTING_PAGE_SIZE, runListingQuery } from '@repo/core/product-query/listing-query';
 import type { SizeKind } from '@repo/core/types/product';
@@ -1997,7 +1998,7 @@ function productPage(key: string): ProductPageData | null {
     tags: p.tags,
     seo: {
       // 03 §7.4 (ficha): "{Marca} {Modelo} {versión}: precios y análisis". Ficha básica de ejemplo: noindex.
-      title: `${p.name}: precios y análisis`,
+      title: productTitle(p.name),
       description: `${p.reason} Compara el precio en varias tiendas, con fecha y hora de comprobación.`,
       noindex: true,
     },

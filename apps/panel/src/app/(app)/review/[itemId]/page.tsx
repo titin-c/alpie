@@ -1,3 +1,4 @@
+import { brand } from '@repo/brand/brand';
 import { checkTexts, hasBlockingCheck } from '@repo/core/content/checks';
 import { Tag } from '@repo/ui/tag';
 import { TextArea, TextField } from '@repo/ui/text-field';
@@ -65,7 +66,9 @@ export default async function ReviewItemPage({ params, searchParams }: Props) {
   }
 
   const subject = queueSubject(item, products, pages);
-  const checks = item.kind === 'page_revision' ? checkTexts(item.proposed) : [];
+  // Largo medido sobre el title que pinta la web, con " | {marca}" (17-qa B6).
+  const checks =
+    item.kind === 'page_revision' ? checkTexts({ ...item.proposed, brandName: brand.name }) : [];
   const blocked = hasBlockingCheck(checks);
   const isOpen = item.status === 'open';
 

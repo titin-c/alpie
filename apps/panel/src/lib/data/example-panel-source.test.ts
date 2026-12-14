@@ -129,13 +129,14 @@ describe('registro con deshacer', () => {
 });
 
 describe('ajustes y equipo', () => {
-  it('valida límite y umbral (enteros de 1 en adelante) y deja de marcarlos como ejemplo', async () => {
+  it('valida límite y umbral (enteros de 1 en adelante); 20 y 10 ya no son de ejemplo', async () => {
     const s = fresh();
+    expect((await s.getSettings()).exampleValues).toEqual([]);
     expect((await s.updateSettings({ dailyLimit: 0 }, actor)).ok).toBe(false);
     expect((await s.updateSettings({ dailyLimit: 25 }, actor)).ok).toBe(true);
     const settings = await s.getSettings();
     expect(settings.dailyLimit).toBe(25);
-    expect(settings.exampleValues).toEqual(['alertPauseThreshold']);
+    expect(settings.exampleValues).toEqual([]);
   });
 
   it('no deja quitar el último administrador', async () => {

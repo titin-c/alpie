@@ -1,3 +1,5 @@
+import { brand } from '@repo/brand/brand';
+import { longTitleLength, productTitle } from '@repo/core/content/title';
 import { productIndexability } from '@repo/core/indexing/indexability';
 import { DataTable } from '@repo/ui/data-table';
 import type { Metadata } from 'next';
@@ -7,6 +9,7 @@ import { Example } from '@/components/atoms/Example';
 import { IndexabilityLabel } from '@/components/atoms/IndexabilityLabel';
 import { NextPageLink } from '@/components/atoms/NextPageLink';
 import { PageTitle } from '@/components/atoms/PageTitle';
+import { AlertLine } from '@/components/molecules/StatusMessage';
 import { getPanelSource } from '@/lib/data/panel-source';
 import { requireUser } from '@/lib/auth/session';
 
@@ -41,6 +44,16 @@ export default async function ProductsPage({
     ),
   );
   const c = (key: string) => t(`columns.${key}`);
+  // Aviso de title largo también en fichas (usuario, 14-12-2026, 2 A; 17-qa B6): el title automático
+  // de la ficha con " | {marca}", medido igual que en la web. Se acepta; se acorta a mano si se quiere.
+  const longTitle = (name: string) => {
+    const length = longTitleLength(productTitle(name), brand.name);
+    return length ? (
+      <span className="mt-1 block">
+        <AlertLine>{t('longTitle', { count: length })}</AlertLine>
+      </span>
+    ) : null;
+  };
   return (
     <>
       <PageTitle>{t('title')}</PageTitle>
@@ -59,6 +72,7 @@ export default async function ProductsPage({
                 <>
                   <Example show={p.isExample} />
                   {p.fields.name}
+                  {longTitle(p.fields.name)}
                 </>
               ),
               cells: [

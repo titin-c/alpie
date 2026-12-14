@@ -461,7 +461,8 @@ export function createExampleState(now = Date.now()): ExampleState {
       autoPublicationPausedByPerson: false,
       agentPaused: false,
       agentWeeklyLimit: 10,
-      exampleValues: ['dailyLimit', 'alertPauseThreshold'],
+      // Los dos valores los decidió el usuario el 13-12-2026 (20 y 10): ya no son de ejemplo (17-qa B2).
+      exampleValues: [],
     },
     systemAlerts: [
       {

@@ -149,7 +149,7 @@
     "checkCodes": {
       "price_in_meta": "Bloquea: hay un precio escrito en el title o en la description.",
       "bestsellers_without_source": "Bloquea: dice «más vendidos» sin fuente válida.",
-      "title_too_long": "Aviso: el title tiene {value} caracteres (máximo 60).",
+      "title_too_long": "Aviso: con la marca, el title tiene {value} caracteres (máximo 60). Se acepta; acórtalo a mano si quieres.",
       "description_length": "Aviso: la description tiene {value} caracteres (entre 120 y 155)."
     },
     "blocked": "No se puede aprobar mientras haya comprobaciones que bloquean. Usa «Editar» o «Pedir cambios».",
@@ -228,6 +228,7 @@
       "retired": "Retirada"
     },
     "pendingText": "Texto en revisión",
+    "longTitle": "Title de {count} caracteres con la marca (máximo 60): se acepta; acórtalo a mano si quieres.",
     "empty": "Aún no hay productos."
   },
   "Indexing": {
@@ -273,9 +274,9 @@
     "title": "Ajustes",
     "publication": "Publicación automática",
     "dailyLimit": "Límite diario de fichas publicadas solas",
-    "dailyLimitHint": "Al llegar al límite, el resto espera al día siguiente. Lo que aprueba una persona no cuenta.",
+    "dailyLimitHint": "Al llegar al límite, el resto espera al día siguiente. Lo que aprueba una persona no cuenta. Decidido el 13-12-2026: 20.",
     "alertPauseThreshold": "Pausa automática con este número de alertas abiertas",
-    "alertPauseThresholdHint": "Cuentan los avisos del importador abiertos en la cola y los fallos de feed.",
+    "alertPauseThresholdHint": "Cuentan los avisos del importador abiertos en la cola y los fallos de feed. Decidido el 13-12-2026: 10.",
     "exampleValue": "Valor de ejemplo: el equipo aún no lo ha decidido.",
     "invalidNumber": "Escribe un número entero de 1 en adelante.",
     "save": "Guardar",

@@ -11,10 +11,13 @@
     "./search/search": "./src/search/search.ts",
     "./publication/safeguards": "./src/publication/safeguards.ts",
     "./publication/amazon-disclosure": "./src/publication/amazon-disclosure.ts",
+    "./publication/rules": "./src/publication/rules.ts",
     "./indexing/indexability": "./src/indexing/indexability.ts",
     "./indexing/listing-overlap": "./src/indexing/listing-overlap.ts",
     "./content/checks": "./src/content/checks.ts",
-    "./security/headers": "./src/security/headers.ts"
+    "./content/title": "./src/content/title.ts",
+    "./security/headers": "./src/security/headers.ts",
+    "./security/amazon": "./src/security/amazon.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

@@ -4,6 +4,8 @@
  * reservado) llegan con Supabase (PENDIENTES §15). "Invita a menores a comprar" no se puede detectar
  * con seguridad: el panel lo deja como comprobación manual de quien aprueba.
  */
+import { TITLE_MAX, fullTitle } from './title';
+
 export type CheckLevel = 'block' | 'warn';
 
 export type CheckCode =
@@ -11,7 +13,7 @@ export type CheckCode =
 
 export type CheckResult = { code: CheckCode; level: CheckLevel; value?: number };
 
-export const TITLE_MAX = 60;
+export { TITLE_MAX };
 export const DESCRIPTION_MIN = 120;
 export const DESCRIPTION_MAX = 155;
 
@@ -25,6 +27,8 @@ export function checkTexts(input: {
   description: string;
   body: string;
   hasBestsellerSource?: boolean;
+  /** Marca del sitio: el largo se mide sobre el title completo que pinta la web (" | {marca}"; 17-qa B6). */
+  brandName?: string;
 }): CheckResult[] {
   const results: CheckResult[] = [];
   if (PRICE.test(input.title) || PRICE.test(input.description)) {
@@ -34,8 +38,9 @@ export function checkTexts(input: {
   if (BESTSELLERS.test(all) && !input.hasBestsellerSource) {
     results.push({ code: 'bestsellers_without_source', level: 'block' });
   }
-  if (input.title.length > TITLE_MAX) {
-    results.push({ code: 'title_too_long', level: 'warn', value: input.title.length });
+  const shownTitle = input.brandName ? fullTitle(input.title, input.brandName) : input.title;
+  if (shownTitle.length > TITLE_MAX) {
+    results.push({ code: 'title_too_long', level: 'warn', value: shownTitle.length });
   }
   const d = input.description.length;
   if (d < DESCRIPTION_MIN || d > DESCRIPTION_MAX) {

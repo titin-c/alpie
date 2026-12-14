@@ -2,6 +2,7 @@
 // /{categoria}/pagina/{n}/ estática, canonical a sí misma, title con " – página N", enlaces <a href>
 // a las páginas, /pagina/1/ → 308 a la URL sin número y número fuera de rango → 404.
 // Datos de ejemplo: el hub /botas-de-futbol/ tiene 28 botas (2 páginas); niños, 5 (1 página).
+import { brand } from '@repo/brand/brand';
 import { expect, test } from '@playwright/test';
 
 const HUB = '/botas-de-futbol/';
@@ -13,7 +14,7 @@ test.describe('paginación /{categoria}/pagina/{n}/', () => {
   }) => {
     const response = await page.goto(PAGE2);
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle('Botas de fútbol – página 2 | Cortita y al pie');
+    await expect(page).toHaveTitle(`Botas de fútbol – página 2 | ${brand.name}`);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       'href',
       /\/botas-de-futbol\/pagina\/2\/$/,

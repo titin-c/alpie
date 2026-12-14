@@ -1,4 +1,5 @@
 import { brand } from '@repo/brand/brand';
+import { fullTitle } from '@repo/core/content/title';
 import type { Href, SeoData } from '@repo/db/catalog-types';
 import type { Metadata } from 'next';
 import type { AppLocale } from '@/i18n/routing';
@@ -10,21 +11,12 @@ import { absoluteUrl } from './urls';
 export const shareImage = { width: 1200, height: 630, alt: brand.name } as const;
 const shareImageUrl = () => `${env.siteUrl}/og.png`;
 
-/** Largo máximo del title completo (03 §7.4). */
-export const TITLE_MAX = 60;
-
 /**
  * Title completo (03 §7.4 y §14.4): principal delante y " | {marca}" al final, en todas las páginas.
- * Si pasa de 60 caracteres, se quita el complemento tras los dos puntos (nunca la principal ni la
- * marca), conservando el sufijo de paginación (15-seo M2). Si aun así no cabe, se deja entero.
+ * La regla vive en @repo/core/content/title (la usa también el aviso de title largo del panel).
  */
 export function withBrand(title: string): string {
-  const full = `${title} | ${brand.name}`;
-  if (full.length <= TITLE_MAX) return full;
-  const colon = title.indexOf(':');
-  if (colon < 0) return full;
-  const page = /( – página \d+)$/.exec(title)?.[1] ?? '';
-  return `${title.slice(0, colon).trim()}${page} | ${brand.name}`;
+  return fullTitle(title, brand.name);
 }
 
 /**

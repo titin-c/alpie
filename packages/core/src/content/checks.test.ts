@@ -32,4 +32,14 @@ describe('checkTexts (09b §8.2)', () => {
     ]);
     expect(hasBlockingCheck(r)).toBe(false);
   });
+  it('con la marca, mide el title completo que pinta la web (17-qa B6)', () => {
+    const title = 'Regalos de fútbol para niños de 12 años';
+    const brandName = 'Marca de prueba larga';
+    expect(checkTexts({ ...ok, title }).some((c) => c.code === 'title_too_long')).toBe(false);
+    expect(checkTexts({ ...ok, title, brandName })).toContainEqual({
+      code: 'title_too_long',
+      level: 'warn',
+      value: `${title} | ${brandName}`.length,
+    });
+  });
 });

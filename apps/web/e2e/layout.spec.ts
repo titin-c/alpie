@@ -1,6 +1,7 @@
 // Ajustes de la revisión del usuario en local (08-12-2026, PENDIENTES §18; ronda 4 de 11-dev.md):
 // bloques oscuros seguidos sin aire blanco (§18.4), carrusel corto que reparte el ancho sin
 // controles (§18.3) y pie con copyright y textos legales (§18.5).
+import { brand } from '@repo/brand/brand';
 import { expect, test, type Page } from '@playwright/test';
 
 /** Hueco en px entre el final del último bloque de <main> y el principio del pie. */
@@ -68,7 +69,7 @@ test.describe('carrusel corto (§18.3)', () => {
 test('pie: copyright con la marca y enlaces a los textos legales', async ({ page }) => {
   await page.goto('/');
   const footer = page.locator('footer');
-  await expect(footer).toContainText(`© ${new Date().getFullYear()} Cortita y al pie`);
+  await expect(footer).toContainText(`© ${new Date().getFullYear()} ${brand.name}`);
   const legal = footer.getByRole('navigation', { name: 'Textos legales' });
   await expect(legal.getByRole('link')).toHaveText(['Aviso legal', 'Privacidad', 'Cookies']);
   await expect(legal.getByRole('link', { name: 'Aviso legal' })).toHaveAttribute(
