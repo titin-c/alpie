@@ -8,7 +8,8 @@
     "license": "Unsplash License (https://unsplash.com/license)",
     "brandReview": {
       "reviewedAt": "2026-12-14",
-      "note": "logo difuminado (logos de la Champions League en el balón y parche de la manga)"
+      "note": "logo difuminado (logos de la Champions League en el balón y parche de la manga); queda el estampado de estrellas del balón, sin logo ni texto",
+      "decision": "Se queda así: el estampado de estrellas no lleva logo ni texto (usuario, 14-12-2026, opción C, ronda 10)"
     },
     "modified": "Logos difuminados con scripts/photos/blur-logos.py (la licencia permite modificar)."
   },
@@ -46,7 +47,8 @@
     "license": "Unsplash License (https://unsplash.com/license)",
     "brandReview": {
       "reviewedAt": "2026-12-14",
-      "note": "logo difuminado (logos y escudos de las camisetas, patrocinador, rayas del pantalón y de las botas); quedan los galones de las mangas, ver PENDIENTES"
+      "note": "logo difuminado (logos y escudos de las camisetas, patrocinador, rayas del pantalón y de las botas); quedan los galones de las mangas, sin logo ni texto",
+      "decision": "Se queda así: los galones de las mangas no llevan logo ni texto (usuario, 14-12-2026, opción C, ronda 10)"
     },
     "modified": "Logos difuminados con scripts/photos/blur-logos.py (la licencia permite modificar)."
   },
