@@ -1016,7 +1016,9 @@ Abierto:
 - [ ] Foto 120: siguen visibles los galones de las mangas (diseño de una marca de ropa); foto 101:
       sigue el estampado de estrellas del balón de la Champions (sin logo ni texto). Pregunta en el
       informe de la ronda 9. Origen: ronda 9.
-- [ ] Pregunta 4 de 17-qa-final.md (con qué dirección pedir el alta): sigue sin respuesta.
+- [ ] Alta en las redes de afiliación con `cortitayalpie.com` en producción (usuario, 14-12-2026, pregunta 4
+      de 17-qa-final.md, opción A): publicar cuando estén los datos legales, los textos aprobados y la primera
+      selección, y pedir el alta con esa dirección.
 - [ ] ¿Las filas de la hoja cuentan para el límite diario de 20 publicaciones automáticas? Hoy sí
       (prudente). Pregunta en el informe de la ronda 9.
 - [ ] Comparador sin precios: hoy sin fila de precio ni botón de tienda (se llega a la tienda desde la

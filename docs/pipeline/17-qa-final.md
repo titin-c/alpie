@@ -435,6 +435,7 @@ No he podido consultar qué exige cada red, solo que "piden web publicada con co
 2. **A**: hoja (.xlsx o CSV) y comando de carga. Botón "Subir hoja" del panel y carga diaria programada,
    a PENDIENTES §20.
 3. **B**: difuminar los logos y marcas visibles y marcar cada foto en `credits.json`.
-4. Sin respuesta todavía (PENDIENTES §20).
+4. **A**: publicar en `cortitayalpie.com` (producción) en cuanto estén los datos legales, los textos
+   aprobados y la primera selección, y pedir el alta en las redes con esa dirección.
 
 Aplicado en la ronda 9 de dev-agent (docs/pipeline/11-dev.md, "Ronda 9 (14-12-2026)").
