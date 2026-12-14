@@ -2,15 +2,19 @@ import { getCatalogSource } from '@repo/db/catalog';
 import type { Locale } from '@repo/db/catalog-types';
 import { unstable_cache } from 'next/cache';
 import { DATA_CACHE_VERSION } from './cache-version';
+import { gatePrices } from './get-price-coverage';
 import { catalogAmazonOffers, reportAmazonDisclosure } from './amazon-disclosure-guard';
 
 /** Página de catálogo por su ruta (resolutor [...path]). */
 export const getCatalogPage = (locale: Locale, path: string[]) =>
   unstable_cache(
     async () =>
-      reportAmazonDisclosure(
-        await getCatalogSource().getCatalogPage(locale, path),
-        catalogAmazonOffers,
+      gatePrices(
+        locale,
+        reportAmazonDisclosure(
+          await getCatalogSource().getCatalogPage(locale, path),
+          catalogAmazonOffers,
+        ),
       ),
     ['catalog', DATA_CACHE_VERSION, locale, ...path],
     {

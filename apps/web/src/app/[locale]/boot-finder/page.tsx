@@ -7,6 +7,8 @@ import { BootFinderTemplate } from '@/components/templates/BootFinderTemplate';
 import { ClientMessages } from '@/i18n/client-messages';
 import { routing } from '@/i18n/routing';
 import { getBootFinder } from '@/lib/data/get-boot-finder';
+import { getPriceCoverage } from '@/lib/data/get-price-coverage';
+import { pricesHidden } from '@/lib/data/price-gate';
 import { buildBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { simplePageJsonLd } from '@/lib/seo/json-ld/content';
 import { buildMetadata } from '@/lib/seo/metadata';
@@ -31,6 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function BootFinderPage({ params }: Props) {
   const { locale, data, breadcrumbs } = await load(params);
+  // Sin precios válidos, sin pregunta de presupuesto (usuario, 14-12-2026; price-gate.ts).
+  const withBudget = !pricesHidden(await getPriceCoverage(locale));
   const { jsonLd } = buildBreadcrumbs(breadcrumbs, locale);
   return (
     <>
@@ -51,12 +55,12 @@ export default async function BootFinderPage({ params }: Props) {
         breadcrumbs={breadcrumbs}
         fallback={
           <ClientMessages extra={['BootFinder']}>
-            <BootFinderFirstQuestion />
+            <BootFinderFirstQuestion withBudget={withBudget} />
           </ClientMessages>
         }
       >
         <ClientMessages extra={['BootFinder']}>
-          <BootFinder />
+          <BootFinder withBudget={withBudget} />
         </ClientMessages>
       </BootFinderTemplate>
     </>

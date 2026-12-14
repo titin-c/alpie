@@ -15,6 +15,16 @@ export type CompleteAnswers = Required<Answers>;
 
 export const QUESTION_ORDER: QuestionKey[] = ['who', 'field', 'budget', 'laces'];
 
+/**
+ * Preguntas que se hacen: sin precios válidos en la web, la de presupuesto no (usuario, 14-12-2026;
+ * price-gate.ts): no se puede filtrar por gasto sin precios. Vuelve sola cuando los haya.
+ */
+export const questionOrder = (withBudget: boolean): QuestionKey[] =>
+  withBudget ? QUESTION_ORDER : QUESTION_ORDER.filter((key) => key !== 'budget');
+
+/** Sin la pregunta de presupuesto, la respuesta es "No tengo un límite" (no filtra por gasto). */
+export const withoutBudgetQuestion = (answers: Answers): Answers => ({ ...answers, budget: 'sin' });
+
 /** Parámetro de la URL de cada pregunta (en castellano: la URL es pública). */
 export const PARAM: Record<QuestionKey, string> = {
   who: 'quien',
@@ -43,8 +53,10 @@ export function readAnswers(get: (param: string) => string | null | undefined): 
   return answers;
 }
 
-export const isComplete = (answers: Answers): answers is CompleteAnswers =>
-  QUESTION_ORDER.every((key) => answers[key] !== undefined);
+export const isComplete = (
+  answers: Answers,
+  order: readonly QuestionKey[] = QUESTION_ORDER,
+): answers is CompleteAnswers => order.every((key) => answers[key] !== undefined);
 
 /** Búsqueda de la URL del resultado (`?quien=…&campo=…&gasto=…&cordones=…`). */
 export function answersQuery(answers: Answers): Record<string, string> {
@@ -57,7 +69,7 @@ export function answersQuery(answers: Answers): Record<string, string> {
 }
 
 /** Cuántas preguntas seguidas, desde la primera, están respondidas. */
-export const answeredCount = (answers: Answers) => {
-  const index = QUESTION_ORDER.findIndex((key) => answers[key] === undefined);
-  return index === -1 ? QUESTION_ORDER.length : index;
+export const answeredCount = (answers: Answers, order: readonly QuestionKey[] = QUESTION_ORDER) => {
+  const index = order.findIndex((key) => answers[key] === undefined);
+  return index === -1 ? order.length : index;
 };

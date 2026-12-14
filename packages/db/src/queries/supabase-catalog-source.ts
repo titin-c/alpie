@@ -29,5 +29,6 @@ export const supabaseCatalogSource: CatalogSource = {
   listSitemapEntries: async () => notReady(),
   search: async () => notReady(),
   getSearchSettings: async () => notReady(),
+  getPriceCoverage: async () => notReady(),
   findRedirect: async () => notReady(),
 };

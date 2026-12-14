@@ -181,3 +181,10 @@ describe('dirección de resultados: parámetros y tanda', () => {
     expect(parseBatch('?desde=abc', 24)).toEqual({ offset: 0, limit: 24 });
   });
 });
+
+describe('parseState sin precios válidos (usuario, 14-12-2026)', () => {
+  it('ignora la ordenación por precio', () => {
+    expect(parseState('?orden=precio-asc', groups).sort).toBe('price_asc');
+    expect(parseState('?orden=precio-asc', groups, { priceSort: false }).sort).toBe('editorial');
+  });
+});

@@ -20,6 +20,9 @@ import { FeatureBlock } from '../organisms/FeatureBlock';
 import { ListingProductsLazy as ListingProducts } from '../organisms/listing/ListingProductsLazy';
 import { pageOffset } from '@/lib/listing/pagination';
 import { listingResultsUrl } from '@/lib/listing/results-url';
+import { getPriceCoverage } from '@/lib/data/get-price-coverage';
+import { questionOrder } from '@/lib/boot-finder/answers';
+import { pricesHidden } from '@/lib/data/price-gate';
 import type { AppLocale } from '@/i18n/routing';
 import { pageTopic, pageTopicAtStart } from '@/lib/seo/topic';
 
@@ -42,6 +45,8 @@ export async function ListingTemplate({
 }) {
   const t = await getTranslations('Listing');
   const locale = (await getLocale()) as AppLocale;
+  // Sin precios válidos no se ordena por precio (usuario, 14-12-2026; price-gate.ts).
+  const priceSort = !pricesHidden(await getPriceCoverage(locale));
   const exampleTag = <ExampleTag />;
   const typeLabel = data.products[0]?.typeLabel ?? data.productNoun.plural;
   return (
@@ -89,6 +94,7 @@ export async function ListingTemplate({
             isExample={data.products.some((p) => p.isExample)}
             shareTitle={data.h1}
             typeLabel={typeLabel}
+            priceSort={priceSort}
           />
         </section>
       </div>
@@ -101,7 +107,7 @@ export async function ListingTemplate({
           >
             {t('finderTitle')}
           </h2>
-          <p className="mt-2 mb-4">{t('finderText')}</p>
+          <p className="mt-2 mb-4">{t('finderText', { total: questionOrder(priceSort).length })}</p>
           <Link
             href="/boot-finder"
             data-track-id={trackId('listing-finder-cta', 'boot-finder')}

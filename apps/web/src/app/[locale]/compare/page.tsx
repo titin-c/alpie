@@ -13,6 +13,8 @@ import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { parseCompareIds, parseFromPath } from '@/lib/compare/compare-tray';
 import { getComparePage } from '@/lib/data/get-compare-page';
+import { getPriceCoverage } from '@/lib/data/get-price-coverage';
+import { pricesHidden } from '@/lib/data/price-gate';
 import { withBrand } from '@/lib/seo/metadata';
 
 type Props = {
@@ -44,7 +46,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 }
 
 export default async function ComparePage(props: Props) {
-  const { data, from } = await load(props);
+  const { locale, data, from } = await load(props);
   const t = await getTranslations('Compare');
   const tCommon = await getTranslations('Common');
   if (!data) {
@@ -73,6 +75,7 @@ export default async function ComparePage(props: Props) {
             key={data.products.map(({ product }) => product.id).join(',')}
             data={data}
             addMoreHref={addMoreHref}
+            priceRow={!pricesHidden(await getPriceCoverage(locale))}
           />
         </ClientMessages>
       </div>

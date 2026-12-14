@@ -19,7 +19,7 @@ import {
   answersQuery,
   isComplete,
   lacesOptions,
-  QUESTION_ORDER,
+  questionOrder,
   QUESTIONS,
   type QuestionKey,
   readAnswers,
@@ -49,8 +49,8 @@ const PREFIX: Record<QuestionKey, string> = {
  * dejaste?". Tras la cuarta, el resultado (`/encuentra-tu-bota/resultado/?…`, calculado en el
  * servidor). `?pregunta=N` (desde "Cambiar" del resultado, con sus respuestas) abre esa pregunta.
  */
-export function BootFinder() {
-  return <BootFinderView params={useSearchParams()} />;
+export function BootFinder({ withBudget = true }: { withBudget?: boolean }) {
+  return <BootFinderView params={useSearchParams()} withBudget={withBudget} />;
 }
 
 const NO_PARAMS = { get: () => null };
@@ -60,11 +60,19 @@ const NO_PARAMS = { get: () => null };
  * mismo HTML que el asistente sin parámetros. Sin ella, el HTML llegaba sin pregunta y el pie subía y
  * bajaba al hidratar (CLS 0,444).
  */
-export function BootFinderFirstQuestion() {
-  return <BootFinderView params={NO_PARAMS} />;
+export function BootFinderFirstQuestion({ withBudget = true }: { withBudget?: boolean }) {
+  return <BootFinderView params={NO_PARAMS} withBudget={withBudget} />;
 }
 
-function BootFinderView({ params }: { params: { get(name: string): string | null } }) {
+function BootFinderView({
+  params,
+  withBudget,
+}: {
+  params: { get(name: string): string | null };
+  /** Pregunta de presupuesto: solo con precios válidos en la web (usuario, 14-12-2026). */
+  withBudget: boolean;
+}) {
+  const order = questionOrder(withBudget);
   const t = useTranslations('BootFinder');
   const router = useRouter();
   const { answers: stored, ready, save } = useFinderAnswers();
@@ -72,7 +80,7 @@ function BootFinderView({ params }: { params: { get(name: string): string | null
   const requested = Number(params.get('pregunta'));
   const [draft, setDraft] = useState<Answers | null>(null);
   const [step, setStep] = useState<number | null>(
-    requested >= 1 && requested <= 4 ? requested - 1 : null,
+    requested >= 1 && requested <= order.length ? requested - 1 : null,
   );
   const [status, setStatus] = useState('');
   const [confirmRestart, setConfirmRestart] = useState(false);
@@ -82,7 +90,7 @@ function BootFinderView({ params }: { params: { get(name: string): string | null
   const timer = useRef<number | undefined>(undefined);
 
   const answers = draft ?? (Object.keys(urlAnswers).length > 0 ? urlAnswers : stored);
-  const count = answeredCount(stored);
+  const count = answeredCount(stored, order);
   const resume = step === null && ready && count > 0;
   const current = step ?? 0;
 
@@ -116,9 +124,9 @@ function BootFinderView({ params }: { params: { get(name: string): string | null
     setStatus(t('chosen', { option: label }));
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
-      if (current < QUESTION_ORDER.length - 1) goTo(current + 1);
-      else if (isComplete(next)) showResult(next);
-      else goTo(answeredCount(next));
+      if (current < order.length - 1) goTo(current + 1);
+      else if (isComplete(next, order)) showResult(next);
+      else goTo(answeredCount(next, order));
     }, ADVANCE_MS);
   };
 
@@ -131,11 +139,11 @@ function BootFinderView({ params }: { params: { get(name: string): string | null
         >
           {t('resumeTitle')}
         </h2>
-        <p className="mt-2 mb-6">{t('resumeText', { count })}</p>
+        <p className="mt-2 mb-6">{t('resumeText', { count, total: order.length })}</p>
         <div role="group" aria-labelledby="finder-resume-title" className="flex flex-wrap gap-2">
           <Button
             variant="primary"
-            onClick={() => (isComplete(stored) ? showResult(stored) : goTo(count))}
+            onClick={() => (isComplete(stored, order) ? showResult(stored) : goTo(count))}
             data-track-id={trackId('boot-finder-resume', 'continue')}
           >
             {t('resumeContinue')}
@@ -174,7 +182,7 @@ function BootFinderView({ params }: { params: { get(name: string): string | null
     );
   }
 
-  const key = QUESTION_ORDER[current]!;
+  const key = order[current]!;
   const values: readonly string[] = key === 'laces' ? lacesOptions(answers.who) : QUESTIONS[key];
   const question =
     key === 'laces' ? t(answers.who === 'nino' ? 'q_laces_kids' : 'q_laces_adult') : t(`q_${key}`);
@@ -203,8 +211,11 @@ function BootFinderView({ params }: { params: { get(name: string): string | null
           <Icon icon={X} size="lg" />
         </Link>
       </div>
-      <div aria-hidden="true" className="mt-2 grid grid-cols-4 gap-1">
-        {QUESTION_ORDER.map((q, i) => (
+      <div
+        aria-hidden="true"
+        className={cx('mt-2 grid gap-1', order.length === 4 ? 'grid-cols-4' : 'grid-cols-3')}
+      >
+        {order.map((q, i) => (
           <span
             key={q}
             className={cx(
@@ -216,7 +227,7 @@ function BootFinderView({ params }: { params: { get(name: string): string | null
       </div>
       {/* "Pregunta 2 de 4" se oye al llegar a la pregunta (14-accessibility M2). */}
       <p id="finder-progress" className="mt-2 mb-0 text-xs text-text-meta">
-        {t('progress', { current: current + 1, total: QUESTION_ORDER.length })}
+        {t('progress', { current: current + 1, total: order.length })}
       </p>
       <h2
         ref={questionRef}

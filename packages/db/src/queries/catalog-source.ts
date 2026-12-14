@@ -11,6 +11,7 @@ import type {
   HomePageData,
   Locale,
   NavigationData,
+  PriceCoverage,
   ProductPageData,
   RedirectResult,
   SearchResults,
@@ -65,6 +66,8 @@ export type CatalogSource = {
   search(locale: Locale, query: string, options?: { exact?: boolean }): Promise<SearchResults>;
   /** Búsquedas populares del buscador abierto y de "sin resultados". */
   getSearchSettings(locale: Locale): Promise<SearchSettings>;
+  /** ¿Hay precios válidos en la web y qué páginas dependen de ellos? (usuario, 14-12-2026). */
+  getPriceCoverage(locale: Locale): Promise<PriceCoverage>;
   /** Redirección de una ruta que no existe (solo antes de dar 404; ARCHITECTURE.md §4.9). */
   findRedirect(locale: Locale, path: string): Promise<RedirectResult | null>;
 };

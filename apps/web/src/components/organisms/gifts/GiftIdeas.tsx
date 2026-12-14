@@ -90,32 +90,35 @@ export function GiftIdeas({
 
   return (
     <>
-      <div className="mx-auto max-w-page px-4 lg:px-8">
-        <ScrollRow
-          aria-label={t('tiersLabel')}
-          className="-mx-4 m-0 flex list-none gap-2 overflow-x-auto px-4 py-1 scrollbar-hidden lg:mx-0 lg:flex-wrap lg:px-0"
-        >
-          {tiers.map((option) => (
-            <li key={option.value}>
-              <TierButton
-                ref={(node) => {
-                  if (node) tierButtons.current.set(option.value, node);
-                  else tierButtons.current.delete(option.value);
-                }}
-                pressed={tier === option.value}
-                onClick={() => choose(option.value)}
-                data-track-id={trackId('gift-tier', option.value)}
-              >
-                {option.label}
-              </TierButton>
-            </li>
-          ))}
-        </ScrollRow>
-        <p role="status" className="sr-only">
-          {tierLabel ? t('tierStatus', { tier: tierLabel.toLowerCase() }) : t('tierStatusAll')}
-        </p>
-        {tierLabel && <p className="mt-2 mb-0 text-xs text-text-meta">{t('tierNote')}</p>}
-      </div>
+      {/* Sin precios válidos no hay tramos (usuario, 14-12-2026; price-gate.ts): todas las ideas. */}
+      {tiers.length > 0 && (
+        <div className="mx-auto max-w-page px-4 lg:px-8">
+          <ScrollRow
+            aria-label={t('tiersLabel')}
+            className="-mx-4 m-0 flex list-none gap-2 overflow-x-auto px-4 py-1 scrollbar-hidden lg:mx-0 lg:flex-wrap lg:px-0"
+          >
+            {tiers.map((option) => (
+              <li key={option.value}>
+                <TierButton
+                  ref={(node) => {
+                    if (node) tierButtons.current.set(option.value, node);
+                    else tierButtons.current.delete(option.value);
+                  }}
+                  pressed={tier === option.value}
+                  onClick={() => choose(option.value)}
+                  data-track-id={trackId('gift-tier', option.value)}
+                >
+                  {option.label}
+                </TierButton>
+              </li>
+            ))}
+          </ScrollRow>
+          <p role="status" className="sr-only">
+            {tierLabel ? t('tierStatus', { tier: tierLabel.toLowerCase() }) : t('tierStatusAll')}
+          </p>
+          {tierLabel && <p className="mt-2 mb-0 text-xs text-text-meta">{t('tierNote')}</p>}
+        </div>
+      )}
 
       {visible.isEmpty && tierLabel ? (
         <div className="mx-auto max-w-page px-4 pt-8 lg:px-8">

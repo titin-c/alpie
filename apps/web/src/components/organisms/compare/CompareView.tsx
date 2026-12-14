@@ -24,6 +24,8 @@ type CompareViewProps = {
   data: ComparePageData;
   /** "Añadir más": la lista de la que se venía o, si no se sabe, la del tipo (08-ui 1 A). */
   addMoreHref: Href;
+  /** Sin precios válidos en la web, sin fila de precio (usuario, 14-12-2026; price-gate.ts). */
+  priceRow?: boolean;
 };
 
 const TITLE_ID = 'compare-title';
@@ -38,7 +40,7 @@ const EXAMPLE_NOTE_ID = 'compare-example-note';
  * bandeja guardada; "Quitado de la comparación: {producto}. Deshacer" no desaparece solo. El foco
  * pasa a la X que ocupa su sitio (o la anterior) y, si queda 1, al H1; "Deshacer" lo lleva a su X.
  */
-export function CompareView({ data, addMoreHref }: CompareViewProps) {
+export function CompareView({ data, addMoreHref, priceRow = true }: CompareViewProps) {
   const t = useTranslations('Compare');
   const tProduct = useTranslations('Product');
   const [items, setItems] = useState(data.products);
@@ -236,6 +238,7 @@ export function CompareView({ data, addMoreHref }: CompareViewProps) {
             onRemove={remove}
             removeRef={removeRef}
             headRowRef={headRow}
+            priceRow={priceRow}
           />
           {/* Frase de afiliación junto a los botones de tienda; la del pie se oculta (ronda 5, 6 B). */}
           <AffiliateNote placement="offers" className="mt-4 max-w-measure" />

@@ -22,6 +22,8 @@ type CompareTableProps = {
   removeRef: (productId: string) => Ref<HTMLButtonElement>;
   /** Fila fija de nombres: el comparador mide su alto para scroll-padding-top. */
   headRowRef: Ref<HTMLTableRowElement>;
+  /** Fila de precio: solo con precios válidos en la web (usuario, 14-12-2026; price-gate.ts). */
+  priceRow?: boolean;
 };
 
 /** Id de un encabezado: los de producto y fila se citan en `headers` de cada celda. */
@@ -47,6 +49,7 @@ export function CompareTable({
   onRemove,
   removeRef,
   headRowRef,
+  priceRow = true,
 }: CompareTableProps) {
   const t = useTranslations('Compare');
   const rowGroup = (key: string, label: string) => (
@@ -115,20 +118,22 @@ export function CompareTable({
           ))}
         </tr>
       </thead>
-      <tbody>
-        {rowGroup('price', t('priceRow'))}
-        <tr>
-          {items.map(({ product, price }) => (
-            <td
-              key={product.id}
-              headers={`${cellId('r', 'price')} ${cellId('p', product.id)}`}
-              className={cx(cell, 'pb-4')}
-            >
-              <ComparePrice price={price} product={product} exampleNoteId={exampleNoteId} />
-            </td>
-          ))}
-        </tr>
-      </tbody>
+      {priceRow && (
+        <tbody>
+          {rowGroup('price', t('priceRow'))}
+          <tr>
+            {items.map(({ product, price }) => (
+              <td
+                key={product.id}
+                headers={`${cellId('r', 'price')} ${cellId('p', product.id)}`}
+                className={cx(cell, 'pb-4')}
+              >
+                <ComparePrice price={price} product={product} exampleNoteId={exampleNoteId} />
+              </td>
+            ))}
+          </tr>
+        </tbody>
+      )}
       {attributes.map(({ key, label }) => (
         <tbody key={key} hidden={hidden.has(key)}>
           {rowGroup(key, label)}

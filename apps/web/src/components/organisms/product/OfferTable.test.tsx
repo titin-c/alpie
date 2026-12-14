@@ -159,3 +159,13 @@ describe('OfferTable (tabla de ofertas de la ficha)', () => {
     ).toBe('offers');
   });
 });
+
+describe('OfferTable solo con Amazon sin cifra (usuario, 14-12-2026)', () => {
+  it('dice "consúltalo en Amazon" y su botón va arriba, no "Ahora no está disponible"', async () => {
+    const amazon = offers.filter((o) => o.isAmazon);
+    await renderTable({ offers: amazon, fromCents: null, countedStores: 0 });
+    expect(screen.queryByText('Ahora no está disponible')).toBeNull();
+    expect(screen.getAllByText(/consúltalo en Amazon/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/tiendas? más/)).toBeNull();
+  });
+});

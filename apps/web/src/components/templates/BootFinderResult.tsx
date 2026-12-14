@@ -9,8 +9,9 @@ import { hrefTrackKey, trackId } from '@/lib/analytics/track-id';
 import {
   answersQuery,
   type CompleteAnswers,
+  type QuestionKey,
   PARAM,
-  QUESTION_ORDER,
+  questionOrder,
 } from '@/lib/boot-finder/answers';
 import { type Pick, recommend } from '@/lib/boot-finder/recommend';
 import { Disclosure } from '../molecules/Disclosure';
@@ -29,14 +30,19 @@ const resultTitle = 'm-0 text-page-title font-semibold uppercase tracking-displa
 export async function BootFinderResult({
   data,
   answers,
+  withBudget = true,
 }: {
   data: BootFinderData;
   answers: CompleteAnswers;
+  /** Sin precios válidos no se pregunta el presupuesto ni se enseña (usuario, 14-12-2026). */
+  withBudget?: boolean;
 }) {
+  const order = questionOrder(withBudget);
   const t = await getTranslations('BootFinder');
   const results = recommend(data.products, answers);
   const query = answersQuery(answers);
-  const label = (key: (typeof QUESTION_ORDER)[number]) => t(`${key}_${answers[key]}`);
+  if (!withBudget) delete query[PARAM.budget];
+  const label = (key: QuestionKey) => t(`${key}_${answers[key]}`);
   const questionLabel = {
     who: 'answer_who',
     field: 'answer_field',
@@ -44,7 +50,7 @@ export async function BootFinderResult({
     laces: 'answer_laces',
   } as const;
   const changeQuery = (index: number) => ({ ...query, pregunta: String(index + 1) });
-  const items = QUESTION_ORDER.map((key, index) => ({
+  const items = order.map((key, index) => ({
     key: PARAM[key],
     question: t(questionLabel[key]),
     answer: label(key),
@@ -71,7 +77,7 @@ export async function BootFinderResult({
 
   const header = (
     <div className="mt-4 flex items-start justify-between gap-4">
-      <p className="m-0 text-sm">{QUESTION_ORDER.map((key) => label(key)).join(' · ')}</p>
+      <p className="m-0 text-sm">{order.map((key) => label(key)).join(' · ')}</p>
       <div className="flex shrink-0">
         <ClientMessages extra={['BootFinder']}>
           <AnswersDrawer items={items} />

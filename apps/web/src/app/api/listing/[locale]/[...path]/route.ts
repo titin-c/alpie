@@ -4,6 +4,8 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { routing } from '@/i18n/routing';
 import { getCatalogPage } from '@/lib/data/get-catalog-page';
 import { getListingResults } from '@/lib/data/get-listing-results';
+import { getPriceCoverage } from '@/lib/data/get-price-coverage';
+import { pricesHidden } from '@/lib/data/price-gate';
 import { parseBatch, parseState } from '@/lib/listing/filter-state';
 import { safeDecodeAll } from '@/lib/routing/safe-decode';
 
@@ -32,7 +34,10 @@ export async function GET(request: NextRequest, { params }: Context) {
   if (!page) return NextResponse.json({ error: 'not_found' }, { status: 404, headers });
 
   const search = request.nextUrl.search;
-  const { selection, sort } = parseState(search, page.filters);
+  const coverage = await getPriceCoverage(locale);
+  const { selection, sort } = parseState(search, page.filters, {
+    priceSort: !pricesHidden(coverage),
+  });
   const { offset, limit } = parseBatch(search, LISTING_PAGE_SIZE);
   try {
     const result = await getListingResults(locale, segments, { selection, sort, offset, limit });

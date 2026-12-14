@@ -463,6 +463,21 @@ export type SitemapEntry = {
   noindex: boolean;
 };
 
+/**
+ * Cobertura de precios (usuario, 14-12-2026, opción A): sin ningún precio válido en la web (regla
+ * única de CLAUDE.md: comprobado en los últimos 7 días), se ocultan solas todas las piezas que
+ * dependen del precio. Sale de los datos, no de una bandera: vuelven en cuanto haya precios válidos.
+ */
+export type PriceCoverage = {
+  /** ¿Hay al menos un producto publicado con "desde" válido? */
+  hasValidPrices: boolean;
+  /**
+   * Páginas de contenido que solo tienen sentido con precios ("por menos de 30 €", "baratas"): sin
+   * precios válidos no se publican, no se enlazan ni entran en el sitemap.
+   */
+  priceOnlySlugs: string[];
+};
+
 /** Resultado de página o guía del buscador (02-ux F6). */
 export type SearchHit = { title: string; description: string; href: Href };
 

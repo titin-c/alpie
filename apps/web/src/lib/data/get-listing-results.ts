@@ -3,6 +3,7 @@ import { getCatalogSource } from '@repo/db/catalog';
 import type { Locale } from '@repo/db/catalog-types';
 import { unstable_cache } from 'next/cache';
 import { DATA_CACHE_VERSION } from './cache-version';
+import { gatePrices } from './get-price-coverage';
 import { reportAmazonDisclosure, summaryAmazonOffers } from './amazon-disclosure-guard';
 
 /** Clave estable de una consulta: grupos y valores en orden, para una sola entrada por combinación. */
@@ -22,9 +23,12 @@ export function listingQueryKey({ selection, sort, offset, limit }: ListingQuery
 export const getListingResults = (locale: Locale, path: string[], query: ListingQuery) =>
   unstable_cache(
     async () =>
-      reportAmazonDisclosure(
-        await getCatalogSource().queryCatalogListing(locale, path, query),
-        (result) => (result ? summaryAmazonOffers(result.items) : []),
+      gatePrices(
+        locale,
+        reportAmazonDisclosure(
+          await getCatalogSource().queryCatalogListing(locale, path, query),
+          (result) => (result ? summaryAmazonOffers(result.items) : []),
+        ),
       ),
     ['listing-results', DATA_CACHE_VERSION, locale, ...path, listingQueryKey(query)],
     { revalidate: 3600, tags: ['listing'] },

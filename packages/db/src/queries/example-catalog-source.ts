@@ -442,6 +442,21 @@ const GIFT_TIERS = [
   { value: 'mas-70', label: 'Más de 70 €', min: 70, max: Number.POSITIVE_INFINITY },
 ];
 
+/**
+ * Conjunto de ejemplo sin precios (usuario, 14-12-2026): con `EXAMPLE_DATA_PRICES=none` todos los
+ * productos de ejemplo quedan como al principio de verdad (solo Amazon, sin cifra) y la web oculta
+ * sola lo que depende del precio. Solo afecta a los datos de ejemplo; sirve para verlo y probarlo.
+ */
+const EXAMPLE_NO_PRICES = process.env.EXAMPLE_DATA_PRICES === 'none';
+if (EXAMPLE_NO_PRICES) for (const p of Object.values(products)) p.price = 'amazon';
+
+/** Contenido que solo tiene sentido con precios (por menos de X €, baratas): ver PriceCoverage. */
+const PRICE_ONLY_SLUGS = [
+  'botas-de-futbol-baratas',
+  ...PRICE_TIERS.map((euros) => `botas-de-futbol-por-menos-de-${euros}-euros`),
+  'regalos-de-futbol-baratos',
+];
+
 function summaryPrice(kind: ExampleProduct['price']): SummaryPrice {
   if (kind === 'amazon') return { kind: 'amazon' };
   return {
@@ -1915,7 +1930,7 @@ const bySize = (a: string, b: string) => Number(a) - Number(b) || a.localeCompar
 function exampleOffers(p: ExampleProduct): OfferView[] {
   const base = { priceCents: 0, isAmazon: false, isExample: true } as const;
   const sizes = p.sizes ?? null;
-  return [
+  const offers: OfferView[] = [
     {
       ...base,
       sizes,
@@ -1964,6 +1979,8 @@ function exampleOffers(p: ExampleProduct): OfferView[] {
       checkedAt: ago(4),
     },
   ];
+  // Sin precios (EXAMPLE_DATA_PRICES=none): solo la fila de Amazon, sin cifra.
+  return EXAMPLE_NO_PRICES ? offers.filter((o) => o.isAmazon) : offers;
 }
 
 /** Migas de la categoría principal: la primera subcategoría (o hub) que lista el producto. */
@@ -3382,6 +3399,12 @@ export const exampleCatalogSource: CatalogSource = {
       popular: searchTerms.popular,
       isExample: searchTerms.isExample,
       shortcuts: [link('Regalos de fútbol', content('regalos-de-futbol'))],
+    };
+  },
+  async getPriceCoverage() {
+    return {
+      hasValidPrices: Object.values(products).some((p) => p.price !== 'amazon'),
+      priceOnlySlugs: PRICE_ONLY_SLUGS,
     };
   },
   async findRedirect(_locale, path) {

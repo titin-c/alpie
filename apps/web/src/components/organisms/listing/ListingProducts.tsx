@@ -70,6 +70,11 @@ type ListingProductsProps = {
   shareTitle: string;
   /** Texto del hueco del estado vacío ("Botas"). */
   typeLabel: string;
+  /**
+   * Ordenar por precio: solo con precios válidos en la web (usuario, 14-12-2026; price-gate.ts). Sin
+   * ellos solo queda nuestro orden, así que el botón "Ordenar" no se pinta.
+   */
+  priceSort?: boolean;
 };
 
 const ORDER_LABEL = {
@@ -103,12 +108,16 @@ export function ListingProducts({
   isExample,
   shareTitle,
   typeLabel,
+  priceSort = true,
 }: ListingProductsProps) {
   const t = useTranslations('Listing');
   const tCommon = useTranslations('Common');
   const tCompare = useTranslations('Compare');
   const [search, replaceSearch] = useLocationSearch();
-  const { selection, sort } = useMemo(() => parseState(search, groups), [search, groups]);
+  const { selection, sort } = useMemo(
+    () => parseState(search, groups, { priceSort }),
+    [search, groups, priceSort],
+  );
   const [panel, setPanel] = useState<'filters' | 'sort' | null>(null);
   const [draft, setDraft] = useState<Selection>({});
   const [draftSort, setDraftSort] = useState<SortKey>('editorial');
@@ -234,23 +243,25 @@ export function ListingProducts({
           {t('filter')}
           {activeCount > 0 && ` (${activeCount})`}
         </Button>
-        <Button
-          ref={sortButton}
-          variant="secondary"
-          filter
-          size="md"
-          aria-haspopup="dialog"
-          onPointerEnter={preloadDrawer}
-          onFocus={preloadDrawer}
-          onClick={() => {
-            setDraftSort(sort);
-            setPanel('sort');
-          }}
-          data-track-id="listing-sort-open"
-          className="-ml-px flex-1 px-5 lg:flex-none"
-        >
-          {t('sort')}
-        </Button>
+        {priceSort && (
+          <Button
+            ref={sortButton}
+            variant="secondary"
+            filter
+            size="md"
+            aria-haspopup="dialog"
+            onPointerEnter={preloadDrawer}
+            onFocus={preloadDrawer}
+            onClick={() => {
+              setDraftSort(sort);
+              setPanel('sort');
+            }}
+            data-track-id="listing-sort-open"
+            className="-ml-px flex-1 px-5 lg:flex-none"
+          >
+            {t('sort')}
+          </Button>
+        )}
       </div>
 
       <div className="flex items-start justify-between gap-3">

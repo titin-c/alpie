@@ -71,8 +71,28 @@ export function OfferTable({
   const groups = (['checked', 'stale', 'noPrice', 'outOfStock'] as GroupKey[])
     .map((key) => ({ key, items: offers.filter((o) => groupOf(o) === key) }))
     .filter((g) => g.items.length > 0);
-  const [main, ...rest] =
-    groups[0]?.key === 'checked' ? groups : [{ key: 'checked' as const, items: [] }, ...groups];
+  // Solo Amazon sin cifra (al principio, antes de su API; usuario, 14-12-2026): "Precio: consúltalo
+  // en Amazon" arriba y su botón como acción principal, en vez de "Ahora no está disponible".
+  const amazonOnly =
+    (fromCents === null || countedStores === 0) &&
+    !groups.some((g) => g.key === 'checked') &&
+    offers.some((o) => o.isAmazon && groupOf(o) === 'noPrice');
+  const [main, ...rest] = amazonOnly
+    ? [
+        {
+          key: 'noPrice' as const,
+          items: offers.filter((o) => o.isAmazon && groupOf(o) === 'noPrice'),
+        },
+        ...groups
+          .map((g) => ({
+            ...g,
+            items: g.items.filter((o) => !(o.isAmazon && g.key === 'noPrice')),
+          }))
+          .filter((g) => g.items.length > 0),
+      ]
+    : groups[0]?.key === 'checked'
+      ? groups
+      : [{ key: 'checked' as const, items: [] }, ...groups];
   const restCount = rest.reduce((n, g) => n + g.items.length, 0);
 
   const offerRow = (offer: OfferView, primary: boolean) => {
@@ -155,6 +175,8 @@ export function OfferTable({
             {tPrice('inStores', { count: countedStores })}
           </span>
         </p>
+      ) : amazonOnly ? (
+        <p className="m-0 text-title-sm font-semibold">{tPrice('amazonNoFigure')}</p>
       ) : (
         <div>
           <p className="m-0 text-title-sm font-semibold">{t('noOffersTitle')}</p>

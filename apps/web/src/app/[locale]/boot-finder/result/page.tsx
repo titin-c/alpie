@@ -6,7 +6,9 @@ import { BootFinderResult } from '@/components/templates/BootFinderResult';
 import { BootFinderTemplate } from '@/components/templates/BootFinderTemplate';
 import { getPathname } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
-import { isComplete, readAnswers } from '@/lib/boot-finder/answers';
+import { isComplete, readAnswers, withoutBudgetQuestion } from '@/lib/boot-finder/answers';
+import { getPriceCoverage } from '@/lib/data/get-price-coverage';
+import { pricesHidden } from '@/lib/data/price-gate';
 import { getBootFinder } from '@/lib/data/get-boot-finder';
 import { withBrand } from '@/lib/seo/metadata';
 
@@ -34,16 +36,19 @@ export default async function BootFinderResultPage({ params, searchParams }: Pro
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const search = await searchParams;
-  const answers = readAnswers((param) => {
+  const read = readAnswers((param) => {
     const value = search[param];
     return typeof value === 'string' ? value : null;
   });
+  // Sin precios válidos no se pregunta el presupuesto: cuenta como "No tengo un límite" (price-gate.ts).
+  const withBudget = !pricesHidden(await getPriceCoverage(locale));
+  const answers = withBudget ? read : withoutBudgetQuestion(read);
   // Sin las 4 respuestas, al asistente (sigue donde lo dejó con lo guardado en el navegador).
   if (!isComplete(answers)) redirect(getPathname({ href: '/boot-finder', locale }));
   const data = await getBootFinder(locale);
   return (
     <BootFinderTemplate data={data} breadcrumbs={data.breadcrumbs} currentIsLast={false}>
-      <BootFinderResult data={data} answers={answers} />
+      <BootFinderResult data={data} answers={answers} withBudget={withBudget} />
     </BootFinderTemplate>
   );
 }

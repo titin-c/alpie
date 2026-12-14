@@ -27,6 +27,8 @@ const sortToParam: Record<Exclude<SortKey, 'editorial'>, string> = {
 export function parseState(
   search: string,
   groups: FilterGroup[],
+  /** `priceSort: false`: sin precios válidos en la web, `?orden=precio-…` se ignora (price-gate.ts). */
+  { priceSort = true }: { priceSort?: boolean } = {},
 ): { selection: Selection; sort: SortKey } {
   const params = new URLSearchParams(search);
   const selection: Selection = {};
@@ -38,7 +40,7 @@ export function parseState(
     ].slice(0, group.control === 'radio' ? 1 : undefined);
     if (values.length) selection[group.key] = values;
   }
-  const sortParam = params.get(SORT_PARAM);
+  const sortParam = priceSort ? params.get(SORT_PARAM) : null;
   const sort =
     (Object.entries(sortToParam).find(([, v]) => v === sortParam)?.[0] as SortKey | undefined) ??
     'editorial';

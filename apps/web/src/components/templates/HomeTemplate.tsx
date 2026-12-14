@@ -107,16 +107,19 @@ export async function HomeTemplate({ data }: { data: HomePageData }) {
         />
       </div>
 
-      <div className="mx-auto mt-8 max-w-page px-4 lg:mt-16 lg:px-8">
-        <Carousel
-          id="home-budget"
-          title={t('budgetTitle')}
-          layout="collections"
-          items={data.budget.map((item) => (
-            <CollectionLink key={item.title} item={item} trackZone="home-budget" />
-          ))}
-        />
-      </div>
+      {/* Sin precios válidos, sin enlaces por presupuesto (usuario, 14-12-2026; price-gate.ts). */}
+      {data.budget.length > 0 && (
+        <div className="mx-auto mt-8 max-w-page px-4 lg:mt-16 lg:px-8">
+          <Carousel
+            id="home-budget"
+            title={t('budgetTitle')}
+            layout="collections"
+            items={data.budget.map((item) => (
+              <CollectionLink key={item.title} item={item} trackZone="home-budget" />
+            ))}
+          />
+        </div>
+      )}
 
       <FeatureBlock
         background="photo"
