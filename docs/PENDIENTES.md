@@ -897,8 +897,13 @@ ronda 8 va marcado; el detalle, en docs/pipeline/11-dev.md, "Ronda 8: correccion
 ### Seguridad (13-security)
 - [x] A-1 cabeceras y CSP en web y panel (CSP en modo informe, `/api/csp-report/`), con e2e.
 - [ ] Pasar la CSP de modo informe a activa tras 1-2 semanas en la vista previa, revisando los avisos de
-      `/api/csp-report/` (sobre todo los dominios de Google de GA4) y añadiendo `frame-ancestors` y
-      `upgrade-insecure-requests`. Origen: 13-security A-1, pregunta 3 A.
+      `/api/csp-report/` (sobre todo los dominios de Google de GA4: con las señales de Google activadas,
+      gtag.js pide también a `www.google.com` y `stats.g.doubleclick.net`). Origen: 13-security A-1,
+      pregunta 3 A. Ronda 11B (18-12-2026): `frame-ancestors 'none'` y `upgrade-insecure-requests` ya van
+      activos en su propia cabecera; recorrido de la web (GA4 simulado) y del panel con 0 avisos. Pendiente
+      de la respuesta del usuario a la pregunta de 11-dev.md, ronda 11B (A ya / B 1-2 semanas / C solo panel).
+- [ ] CSP del panel: si el panel pasa a hablar con Supabase desde el navegador (supabase-js en el cliente),
+      añadir su dominio a `connect-src` antes de activarla. Origen: ronda 11B.
 - [x] A-3 `buildCommand` en `apps/web/vercel.json`, `data-legal-pending=` en `check-legal.mjs` y segunda
       red en `PendingValue`; también `check-site-url.mjs` (15-seo A1).
 - [x] A-2 ofertas reales de Amazon fuera de la web y bloqueadas en la base mientras no haya alta
@@ -960,14 +965,9 @@ ronda 8 va marcado; el detalle, en docs/pipeline/11-dev.md, "Ronda 8: correccion
       precios en una pasada (4.000 productos: 26,1 s → 0,33 s); A4 panel por páginas y recuentos; M2
       esqueleto de `/buscar/` con la altura de la pantalla; M4 búsqueda con marca, modelo y tipo, sin
       tildes, con índice GIN.
-- [ ] M1: la 404 sigue llegando vacía (`__next_error__`) y se pinta con JavaScript, sin banner de cookies
-      en el HTML. Probado en la ronda 8 sin éxito: 404 global con su propio `<html>`, metadatos que no
-      lanzan `notFound()` y una 404 mínima; el error sube por encima del límite de `[locale]/not-found`
-      en Next 16.5. Ronda 9 (17-qa M3, intento acotado): también sale vacía una ruta sin página
-      (`/buscar/x/y/`), así que falla la 404 misma, no las páginas; probado sin éxito quitar `getLocale()`
-      de `[locale]/not-found.tsx` (idioma fijo); el servidor no escribe ningún error. Siguiente intento:
-      mover `<html>` al layout raíz (con `lang` de la URL) o `global-not-found` con
-      `experimental.globalNotFound`. Origen: 16-wpo M1 y 17-qa M3.
+- [x] M1 (y 17-qa M3): 404 completa en el HTML, con estado 404 y noindex (ronda 11B, 18-12-2026, 077359d).
+      Causa: en Next 16.5 cualquier `notFound()` lanzado al pintar una página vacía el HTML; las páginas
+      devuelven `NotFoundResponse` y `notFoundMetadata`. Detalle en 11-dev.md, ronda 11B.
 - [ ] M3 (usuario, pregunta 3 A): iconos de un solo grosor dentro de las islas y `getImageProps` en las
       fotos de servidor para recuperar ~10 KB en regalos (hoy 174,7 de 175 KB). Origen: 16-wpo M3.
 - [ ] M5: etiquetas `product:{id}`, `query:{id}` y de página al conectar Supabase (hoy todo `listing`).
@@ -1024,7 +1024,9 @@ Abierto:
       (ronda 10, dbdd10f).
 - [x] Comparador sin precios: cerrado con una fila "Dónde comprarlo" con "Ver en Amazon" por producto
       (usuario, 14-12-2026, opción A; ronda 10, 4ba3fb9).
-- [ ] Al abrir otro idioma, `[locale]/not-found.tsx` y las 404 por idioma (ver §19 M1).
+- [ ] Al abrir otro idioma, las 404 por idioma: la de la codificación rota (proxy → `/es/not-found-page/`) y
+      la de las direcciones con extensión (`app/not-found.tsx`) usan el idioma por defecto; leer el prefijo
+      de la URL cuando haya más de uno. Origen: §19 M1 y ronda 11B.
 - [x] La pausa automática por alertas (10 abiertas) también frena la hoja: con la pausa, las fichas
       nuevas de la hoja quedan en borrador (usuario, 14-12-2026, opción A; ya era así). Origen: ronda 10.
 - [ ] CLAUDE.md (Stack): añadir que la hoja de productos tampoco cuenta para el límite diario

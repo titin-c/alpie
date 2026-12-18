@@ -115,8 +115,18 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
   bloquea las ofertas reales de Amazon mientras sea `false`). Propuesto al coordinador para CLAUDE.md.
 - Next 16.5 responde 500 en texto plano, antes del proxy y de nuestras páginas, a rutas con codificación
   rota (`/producto/%E0%A4%A/`): no se puede probar en e2e; comprobar en Vercel.
-- La 404 de las rutas bajo demanda llega vacía (`__next_error__`) aunque exista `[locale]/not-found.tsx`
-  (16-wpo M1, sin resolver; lo probado está en PENDIENTES §19).
+- 404 (ronda 11B): en Next 16.5, `notFound()` lanzado al pintar una página (o en `generateMetadata`) deja
+  el HTML vacío (`__next_error__`). Una página que no encuentra su dato devuelve
+  `<NotFoundResponse locale={locale} />` (components/templates/NotFoundTemplate.tsx) y su
+  `generateMetadata`, `notFoundMetadata(locale)`; nunca `notFound()`. La codificación rota la reescribe el
+  proxy a `/es/not-found-page/`; las direcciones con extensión pasan por el proxy salvo robots.txt,
+  sitemaps y og.png (si se crea `public/`, añadir sus archivos a la exclusión del `matcher`).
+- e2e con otro agente a la vez: `E2E_PORT=3300 E2E_NO_PRICES_PORT=3301 pnpm exec playwright test` (por
+  defecto 3100/3101). Para compilar sin pisar la `.next` del otro agente, trabajar en un `git worktree`
+  propio (`pnpm install --offline` tarda segundos) y publicar con `git push origin HEAD:main`.
+- `next dev` crea `apps/*/AGENTS.md`: no subirlo.
+- CSP: `frame-ancestors` y `upgrade-insecure-requests` van siempre activos en una cabecera aparte; el resto,
+  en modo informe hasta que el usuario decida (PENDIENTES §19).
 - Funciones `security definer` nuevas: en el esquema `private` (o con `revoke`); la prueba de
   supabase/tests/03_rls.sql falla si queda alguna en `public` ejecutable por `anon` fuera de la lista blanca.
 - Base local para `db:check`: `pg_ctlcluster 16 main start` y

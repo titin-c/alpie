@@ -972,3 +972,81 @@ build de web, e2e del comparador y de accesibilidad (90, con las 4 nuevas sin pr
    - A) Que la frene, como hoy. **(Recomendada: la pausa avisa de que algo va mal en los datos.)**
    - B) Que la hoja solo respete la pausa puesta a mano.
 
+
+## Ronda 11B (18-12-2026): 404 completa y CSP
+
+Encargo (usuario, 18-12-2026, opción C: dos agentes en paralelo; la 11A, fuente Supabase y "Subir hoja",
+va en su propia sección): 404 completa (17-qa M3, PENDIENTES §19 M1) y CSP (13-security A-1).
+Estructura: la de ARCHITECTURE.md; plantillas nuevas en `components/templates/`, metadatos en `lib/seo/`.
+
+Commits (main): db176ec puertos de e2e · 077359d 404 completa · 99a4d21 CSP · documentación (este commit).
+
+### 404 completa
+
+- **Causa, probada en una aplicación Next mínima** (solo layout, `[x]/page.tsx` y `not-found.tsx`): en
+  Next 16.5, cualquier `notFound()` lanzado al pintar una página en el servidor deja el HTML vacío
+  (`<html id="__next_error__">`), con o sin `not-found.tsx` propio, con `global-not-found` +
+  `experimental.globalNotFound`, sin layout raíz que solo pasa el contenido, en páginas estáticas, ISR o
+  dinámicas. Solo sale completa la 404 de una ruta que no existe en absoluto (`_not-found`). El error
+  sube a la raíz porque el límite 404 de Next es de cliente y el servidor no lo usa.
+- **Arreglo**: las páginas pintan la 404 ellas mismas. `NotFoundResponse`
+  (components/templates/NotFoundTemplate.tsx) = la plantilla de siempre + `notFound()` dentro de un
+  `Suspense` sin contenido de espera: el error se queda en ese límite, el resto sale en el HTML y Next pone
+  igual el estado 404 y `<meta name="robots" content="noindex">`. En el navegador, el límite de
+  `[locale]/not-found.tsx` pinta la misma plantilla (sin cambio visible). `generateMetadata` ya no lanza
+  `notFound()` (`notFoundMetadata`, lib/seo/not-found-metadata.ts): eso también vaciaba el HTML.
+- **Dónde**: `[...path]` (rutas y subcategorías que no existen, `/buscar/x/y/`, páginas numeradas fuera de
+  rango o mal escritas), fichas y guías. Codificación rota: el proxy reescribe (sin redirigir) a
+  `/es/not-found-page/` (antes, "No encontrado" en texto); `/api/listing/` sigue en texto. Direcciones con
+  extensión (`/no-existe.html`, `/wp-login.php`): ahora pasan por el proxy (salvo robots.txt, sitemaps y
+  og.png), porque sin él `[locale]` recibía "no-existe.html" como idioma; `app/not-found.tsx` pinta lo
+  mismo con el documento compartido `SiteDocument` (sacado de `[locale]/layout.tsx`).
+- Probado y descartado: `dynamicParams = false` en `[locale]/layout.tsx` (da la 404 completa a las rutas
+  con extensión, pero se hereda y las fichas reales pasaban a 404).
+- e2e/not-found.spec.ts: 8 casos (HTML con cabecera, H1, pie, banner, un title, un H1, noindex y 404),
+  sin JavaScript (se ve entera), con JavaScript (sin errores en la consola, un solo H1) y una ficha real
+  sigue en 200. Captura: /tmp/claude-0/s/602081858549/scratchpad/ronda11-404.png (1280 px, a 2×).
+
+### CSP
+
+- `frame-ancestors 'none'` y `upgrade-insecure-requests`: el navegador los ignora en modo informe, así que
+  van ya activos en una segunda cabecera `Content-Security-Policy` con solo esas dos directivas (en
+  `next dev`, solo la primera). La política completa sigue en modo informe. Web y panel (mismo
+  constructor, packages/core/src/security/headers.ts; el next.config del panel no se tocó).
+- Recorrido con Playwright, escuchando `securitypolicyviolation`, la consola y `/api/csp-report/`: las
+  130 páginas enlazadas de la web, compilada con un ID de GA4 de prueba, aceptando cookies y provocando la
+  carga de GA4; menú, sugerencias del buscador, panel de cookies, Compartir, comparador, asistente,
+  ruleta, filtros y 404. Panel: login y las 7 pantallas en `next dev` con perfiles de ejemplo, y login en
+  `next start`. **0 avisos.** Se comprobó que el recorrido sí detecta un aviso (imagen y `fetch` a un
+  dominio ajeno).
+- Límite de la prueba: Google no es accesible desde la sesión, así que gtag.js se sustituyó por un guion
+  que hace las peticiones de la guía de CSP de Google para GA4 (script de googletagmanager, `collect` a
+  region1.google-analytics.com y analytics.google.com, imagen a google-analytics.com). Si la propiedad de
+  GA4 tiene activadas las señales de Google, gtag.js real pide también a `www.google.com` y
+  `stats.g.doubleclick.net`: eso solo se verá con avisos reales en la vista previa.
+
+### Comprobaciones
+
+typecheck, lint (con check-tokens), format, 536 unitarios, build de web (y del panel), e2e de la web
+(335, con E2E_PORT=3300), presupuestos (sin cambios; regalos 174,7 de 175 KB) y `check:static`. Las e2e
+del panel no se pasaron (usan los puertos 3001/3202 del otro agente); solo cambia una cabecera.
+
+### Desviaciones
+
+- La 404 de una página ya no sale de `notFound()` sino de `NotFoundResponse` (motivo arriba). Quien añada
+  una página dinámica nueva debe devolver `NotFoundResponse` y `notFoundMetadata`, no lanzar `notFound()`.
+- Ruta interna `/not-found-page/` (si alguien la pide directamente, recibe la misma 404).
+
+### Preguntas para el usuario
+
+1. **¿Cuándo activamos del todo la CSP?** (Hoy "solo avisa": si algo de la página no está en la lista de
+   permitidos, el navegador lo apunta pero no lo bloquea. Activa, lo bloquearía.) En nuestras pruebas no
+   ha salido ningún aviso, pero GA4 lo hemos simulado (Google no es accesible desde aquí), y el día que la
+   web lea fotos de Amazon o el panel hable con Supabase desde el navegador pueden aparecer dominios nuevos.
+   El riesgo de activarla antes de tiempo es que algo deje de cargar sin que nadie lo note (por ejemplo,
+   que GA4 no cuente visitas o que una foto no salga), hasta que alguien mire.
+   - A) Activarla ya en la vista previa en cuanto exista, y mirar los avisos allí.
+   - B) Esperar 1-2 semanas de avisos reales en la vista previa con GA4 aceptado, como se decidió el
+     13-12-2026, y activarla después. **(Recomendada: es lo acordado y es la única forma de ver lo que pide
+     gtag.js de verdad; mientras tanto la web ya está protegida contra marcos y fuerza https.)**
+   - C) Activarla ya solo en el panel (sin GA4 ni fotos externas; menos riesgo) y la web con la opción B.
