@@ -75,6 +75,25 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
   `priceOnlySlugs`, grupos `maxPrice`, listas `tiers` y `budget`); los componentes reciben `priceSort`,
   `priceRow` o `withBudget` de `getPriceCoverage`.
 - `pnpm typecheck` es recursivo y se para en el primer paquete con error: mirar el código de salida.
+- Ronda 11A, fuentes reales: la web elige con `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+  (sin ellas, ejemplo; con `VERCEL_ENV=production` sin ellas, la compilación falla) y el panel con
+  `CATALOG_DATABASE_URL` (conexión directa, solo servidor; el login real con las dos de Supabase).
+  Fuente de la web: packages/db/src/queries/supabase/ (instantánea + `build.ts`); del panel:
+  apps/panel/src/lib/data/supabase-panel-source.ts; "Subir hoja": apps/panel/src/lib/sheet/.
+- `db:check` completo (también la fuente de la web con PostgREST): añadir
+  `POSTGREST_BIN=/home/user/alpie/node_modules/.cache/postgrest/postgrest` (v12.2.3; el usuario postgres
+  no entra en /tmp/claude-0, así que el binario va en node_modules/.cache). Sin esa variable se salta.
+- Las comprobaciones en TypeScript del panel se lanzan con `--conditions=react-server` (por `server-only`)
+  e importan con rutas relativas (tsx no lee el alias `@/` del panel). En Vitest, `server-only` es un
+  sustituto vacío (vitest.config.ts).
+- Contrato de bloques de las revisiones: packages/core/src/content/blocks.ts (lo que la web pinta y el
+  panel edita); un bloque desconocido se ignora y se cuenta.
+- Panel con la base local en `next dev` (capturas): base con scripts/db/supabase-stubs.sql + migraciones +
+  seed, rol `root` superusuario en el Postgres local y una fila en `team_members`; sin las variables de
+  Supabase Auth se entra con los perfiles de ese equipo. e2e del panel en otros puertos: `E2E_PORT` y
+  `E2E_PROD_PORT`.
+- Las capturas con Playwright inyectan `caret-color` en los campos y `next dev` lo marca como diferencia
+  de hidratación ("Issue" en la esquina): `caret: 'initial'` y esperar a `networkidle`.
 
 ## Gustos y decisiones del usuario en este proyecto
 

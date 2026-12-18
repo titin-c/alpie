@@ -973,6 +973,92 @@ build de web, e2e del comparador y de accesibilidad (90, con las 4 nuevas sin pr
    - B) Que la hoja solo respete la pausa puesta a mano.
 
 
+## Ronda 11A (18-12-2026): conexión real a la base (web y panel) y "Subir hoja"
+
+Encargo: dejar todo listo para que, el día que el equipo tenga la cuenta de Supabase (UE), solo falten
+las variables de entorno. En paralelo con la ronda 11B (otro agente: 404 y CSP); sin tocar sus archivos.
+
+### Estructura seguida
+
+La de ARCHITECTURE.md (paso 9): lecturas de la web en `packages/db/src/queries/`, del panel en
+`apps/panel/src/lib/data/`, acciones junto a su pantalla, textos en `messages/es.json`. Nuevo:
+`apps/panel/src/lib/sheet/` (Subir hoja) y `packages/core/src/content/blocks.ts` (contrato de bloques).
+
+### Base de datos
+
+- Migración `20261218000100_live_sources.sql`: `team_members`, `change_log` (registro con deshacer),
+  `review_queue.proposed`, `review_comments`, `sheet_uploads` (archivo + informe, máximo 4 MB, se borran a
+  los 7 días con `private.purge_sheet_uploads()`), ajustes del agente, traducciones de atributos, árbol de
+  menú, `pages.requires_prices`, `search_terms` y `page_indexability` con `approved_by_person`. Las cuatro
+  tablas internas con RLS y sin nada para `anon`. Prueba: `supabase/tests/14_live_sources.sql`.
+- El importador crea ya la revisión publicada de la ficha (autor `importer`): la ficha se ve y queda
+  noindex hasta que una persona apruebe su texto.
+
+### Web: fuente Supabase (commit 4ba8057)
+
+Las 18 lecturas de la interfaz con la clave pública (RLS de verdad), sobre una instantánea del catálogo
+que se renueva cada minuto. Regla única del precio (vistas `offer_price_status` y
+`product_price_summary`), noindex de fichas automáticas (`page_indexability`), umbrales de colecciones,
+Amazon oculto sin el alta, `getPriceCoverage` + `priceOnlySlugs` y `offers.image_url` como foto. Sin
+variables: datos de ejemplo; con `VERCEL_ENV=production` y sin variables, la compilación falla
+(`scripts/check-data-source.mjs`). Probada contra Postgres con PostgREST y un token `anon`
+(`catalog.db-check.ts`).
+
+### Panel: fuente y acceso (commits 6cde09e y a95943b)
+
+- `supabase-panel-source.ts`: las 25 operaciones con la conexión directa `CATALOG_DATABASE_URL` (solo
+  servidor, como la carga). Cada escritura en una transacción con su entrada en `change_log`; deshacer
+  con conflicto si alguien tocó después lo mismo. Amazon sin el alta: la base rechaza publicar y el panel
+  responde "bloqueado por comprobaciones" sin cambiar nada. En producción sin la base: error, nunca datos
+  de ejemplo.
+- Acceso: correo y contraseña → código de la app (o alta con QR la primera vez) → panel. El proxy
+  renueva la sesión y solo deja pasar con aal2; cada página comprueba la fila activa en `team_members`.
+  Cookies sb-* httpOnly, sin `domain` (no se comparten con la web). Mensajes que no dicen si el correo
+  existe. Con una app ya verificada, la contraseña sola no deja dar de alta otra.
+- En `next dev` sin Supabase Auth sigue la entrada de ejemplo, ahora con el equipo de la fuente (con la
+  base local, las filas de `team_members`).
+
+### "Subir hoja"
+
+Productos → Subir hoja. 1) Elegir el .xlsx o .csv (máximo 4 MB; tipo comprobado también por el
+contenido). 2) Comprobación sin guardar nada (`--comprobar`): resumen, pausa si la hay, ofertas que
+desaparecen y fila a fila los errores (primero) y avisos. 3) "Cargar N filas" carga ese mismo archivo una
+sola vez y queda en el Registro (sin deshacer automático). Igual que el comando: no cuenta para el
+límite diario de 20 y la pausa (a mano o con 10 alertas) deja las fichas nuevas en borrador. La subida
+va por una ruta propia (las acciones de servidor admiten 1 MB) con mismo origen, aal2 y permiso.
+Capturas (deviceScaleFactor 2): `ronda11-subir-hoja-1-elegir.png`,
+`ronda11-subir-hoja-2-comprobacion-errores.png` y `ronda11-subir-hoja-3-confirmada.png`.
+
+### Comprobaciones
+
+typecheck, lint (con check-tokens), 559 pruebas unitarias (con el acceso simulado: contraseña, código,
+alta y proxy), db:check (14 tests SQL, carga por hoja, fuente de la web con PostgREST y fuente del panel
+con Subir hoja), build de web y panel, e2e de la web (335) y del panel (44, con Subir hoja y su
+accesibilidad), presupuesto del panel (/login 145,9 de 350 KB).
+
+### Desviaciones
+
+- La configuración de Next del panel no se ha tocado (la CSP es de la ronda 11B): `@repo/importer`
+  compila sin añadirlo a `transpilePackages`.
+- El e2e del panel admite `E2E_PORT` y `E2E_PROD_PORT` para no pisar a otros agentes.
+
+### Preguntas para el usuario
+
+1. **¿Quién puede subir hojas?** Hoy, Administración y Edición.
+   - A) Las dos, como hoy. **(Recomendada: Edición ya aprueba fichas en la cola; la hoja tiene las
+     mismas salvaguardas.)**
+   - B) Solo Administración.
+2. **El panel habla con la base por la conexión directa** (la misma cadena que `pnpm load:products`),
+   no por la API con la clave de servicio.
+   - A) Conexión directa, como hoy. **(Recomendada: transacciones de verdad para aprobar y deshacer, y
+     una sola credencial de servidor para el panel y la carga.)**
+   - B) API de Supabase con la clave de servicio (sin transacciones entre tablas).
+3. **Deshacer una carga de hoja**: hoy no se puede desde el Registro (se corrige con otra hoja o en la
+   cola).
+   - A) Dejarlo así por ahora. **(Recomendada: deshacer cientos de filas a la vez puede tocar cambios
+     posteriores; mejor diseñarlo aparte.)**
+   - B) Programar el deshacer completo de la carga.
+
 ## Ronda 11B (18-12-2026): 404 completa y CSP
 
 Encargo (usuario, 18-12-2026, opción C: dos agentes en paralelo; la 11A, fuente Supabase y "Subir hoja",

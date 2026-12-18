@@ -600,16 +600,17 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
   - [ ] Segundo factor obligatorio en el panel (usuario, 13-12-2026, opción A): correo y contraseña más código TOTP
         de una app de autenticación. Hecho en el código (ronda 8): la interfaz de acceso exige `aal2`
         (`apps/panel/src/lib/auth/supabase-auth.ts`, prueba en `supabase-auth.test.ts`). Falta:
-    - [ ] Al crear el proyecto de Supabase: activar MFA (TOTP) en Supabase Auth, programar la lectura
-          real de la sesión (claim `aal`) y las pantallas de alta del factor (código QR) y de
-          verificación del código tras la contraseña. Origen: decisión del usuario, 13-12-2026.
+    - [x] Lectura real de la sesión (claim `aal` con `getClaims`) y pantallas de alta del factor
+          (QR, `/login/alta`) y del código tras la contraseña (`/login/codigo`): hecho en la ronda 11A
+          (18-12-2026), probado con un cliente simulado. Lo que falta con la cuenta real: §21.
     - [ ] Definir y programar la recuperación si alguien pierde el dispositivo: una persona con
           Administración borra su factor (Equipo) y la persona lo vuelve a dar de alta al entrar;
           queda en el registro de cambios. Nunca códigos por correo ni desactivar el MFA a una
           persona de forma permanente. Origen: decisión del usuario, 13-12-2026.
-  - [ ] Conectar Supabase: `supabase-panel-source.ts` y `supabase-auth.ts` (cookie en el subdominio),
-        tablas de equipo con rol, cola, comentarios, registro de cambios, revisiones y claves de
-        `settings`; `SUPABASE_SERVICE_ROLE_KEY` solo en el servidor; alta del equipo en Supabase Auth.
+  - [x] Conectar Supabase: `supabase-panel-source.ts` (conexión directa `CATALOG_DATABASE_URL`, solo
+        servidor) y `supabase-auth.ts`; tablas `team_members`, `review_comments`, `change_log`,
+        `review_queue.proposed`, `sheet_uploads`. Hecho en la ronda 11A (18-12-2026); probado contra
+        Postgres en `pnpm db:check`. Queda el alta del equipo en Supabase Auth (§21).
   - [x] (13-12-2026, usuario: 1 A, 2 A y 3 A) Usuario: confirmar el límite diario (ejemplo 20), las alertas que pausan (ejemplo 10) y que
         límite y pausa solo frenan la publicación automática (preguntas 1-3 de la sección). Quedan
         20 y 10; lo aprobado por una persona no cuenta para el límite ni se frena con la pausa.
@@ -625,8 +626,9 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [ ] Probar las migraciones con `supabase db reset` (Supabase CLI + Docker). En el paso 11 se
       validaron en un Postgres 16 local con `scripts/check-db.mjs` y una imitación mínima de Supabase,
       porque no había Docker. Origen: paso 11.
-- [ ] Programar la fuente real `supabaseCatalogSource` (hoy lanza un error si se configura Supabase) y
-      su paso de la ficha por id (etiqueta `product:{id}`). Origen: paso 11.
+- [x] Programar la fuente real `supabaseCatalogSource`: hecha en la ronda 11A (18-12-2026), con la
+      clave pública y RLS, probada con PostgREST en `pnpm db:check`. La etiqueta `product:{id}` sigue
+      en §19 (M5). Origen: paso 11.
 - [ ] Resto del esquema de 09 §6 que no entró en el paso 11: `people` ya está; faltan `preview_tokens`,
       `seo_keywords`, `page_links`, `search_synonyms`, `bestseller_rankings`, `gift_ideas`,
       `match_candidates`, equipo y revisión (`team_members`, `review_queue`, `review_comments`,
@@ -656,8 +658,7 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       icono "plus"~~: alta en 06 §7.6 (ronda 5). Origen: 08-ui "Comparador".
 - [x] ~~Comparador: orden de las filas de atributos~~: el del `sort_order` del seed (usuario,
       12-12-2026, ronda 5, A). Origen: ronda 5 de 11-dev.md.
-- [ ] Comparador con la fuente Supabase: `getComparePage` sin programar (como el resto de la fuente
-      real). Origen: ronda 5 de 11-dev.md.
+- [x] Comparador con la fuente Supabase: `getComparePage` hecho en la ronda 11A. Origen: ronda 5 de 11-dev.md.
 - [x] ~~Usuario: preguntas 1 a 3 del comparador~~: respondidas (08-12-2026): 1 A, 2 A, 3 A (08-ui). Origen: ui-agent.
 - [ ] Comparador sin ningún producto válido (enlace roto): sin diseñar; provisional (programado en la
       ronda 5), título "Comparar", "No hemos podido cargar la comparación." y enlace a Inicio. Diseño
@@ -698,8 +699,8 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
 - [x] Banner de cookies propio y GA4 con `lib/analytics/events.ts` (el atributo `data-track-id` ya está
       en todos los elementos clicables con la forma `{zona}:{destino}`; se mantiene, usuario 07-12-2026). Origen: paso 11.
       Hecho en la ronda 7 (12-12-2026): GA4 solo tras aceptar y solo con `NEXT_PUBLIC_GA_MEASUREMENT_ID`.
-- [ ] Panel: acceso real con Supabase Auth, cookie limitada a su subdominio y `team_members`; hoy el
-      proxy deja a todo el mundo en /login (falla cerrado). Con segundo factor TOTP obligatorio (aal2; usuario, 13-12-2026, ver §15). Origen: paso 11.
+- [x] Panel: acceso real con Supabase Auth (cookies sb-* httpOnly del propio dominio, sin `domain`),
+      `team_members` y segundo factor TOTP obligatorio (aal2): hecho en la ronda 11A. Origen: paso 11.
 - [ ] 410 de `redirects` desde un resolutor (Next no lo permite desde una página; hoy sale 404) y 301
       que sale como 308. Origen: ARCHITECTURE.md §6.1, punto 14.
 - [x] (ronda 8, 13-12-2026: 308 en proxy.ts, 15-seo L3) `/es/` redirige a `/` con 307 (next-intl): valorar 308. Origen: paso 11.
@@ -1001,18 +1002,17 @@ Abierto:
 - [ ] Equipo: crear la etiqueta de afiliado de Amazon y ponerla en la variable `AMAZON_ASSOCIATE_TAG`
       del comando de carga (no es un secreto, pero no se inventa: sin ella, las filas de Amazon dan
       error). Origen: usuario, 14-12-2026.
-- [ ] Panel: botón "Subir hoja" que haga lo mismo que `pnpm load:products` (con la vista previa de
-      `--comprobar`). Origen: usuario, 14-12-2026.
+- [x] Panel: botón "Subir hoja" que haga lo mismo que `pnpm load:products` (con la vista previa de
+      `--comprobar`). Hecho en la ronda 11A (Productos → Subir hoja). Origen: usuario, 14-12-2026.
 - [ ] Programar la carga diaria cuando haya base de datos (cron de Vercel o de Supabase, leyendo la
       hoja de una carpeta acordada) y avisar por correo (Brevo) de los errores por fila. Origen: usuario,
       14-12-2026.
-- [ ] Panel: leer la tabla `review_queue` (casos dudosos de la carga: cruce contradictorio, precio
-      anómalo, opiniones en el nombre). Hoy el panel usa sus datos de ejemplo. Origen: ronda 9.
-- [ ] Fuente Supabase: `getPriceCoverage` (¿algún `product_price_summary` con "desde" válido?) y una
-      marca por página "solo con precios" (`priceOnlySlugs`; hoy solo la tienen los datos de ejemplo).
-      Origen: ronda 9.
-- [ ] Fuente Supabase: `offers.image_url` (foto de Amazon de la hoja) como imagen de la ficha y del
-      listado, con `unoptimized` (ya lo hace `ProductImage` para los dominios de Amazon). Origen: ronda 9.
+- [x] Panel: leer la tabla `review_queue` (casos dudosos de la carga). Hecho en la ronda 11A, con
+      aprobar, pedir cambios, descartar, editar y deshacer. Origen: ronda 9.
+- [x] Fuente Supabase: `getPriceCoverage` y `priceOnlySlugs` (columna `pages.requires_prices`). Hecho
+      en la ronda 11A. Origen: ronda 9.
+- [x] Fuente Supabase: `offers.image_url` como imagen de la ficha y del listado (`unoptimized` para
+      Amazon, en `ProductImage`). Hecho en la ronda 11A. Origen: ronda 9.
 - [x] Foto 120: siguen visibles los galones de las mangas (diseño de una marca de ropa); foto 101:
       sigue el estampado de estrellas del balón de la Champions (sin logo ni texto). Cerrado: se quedan
       así (usuario, 14-12-2026, opción C); `decision` en credits.json (ronda 10, ddce86b).
@@ -1031,3 +1031,35 @@ Abierto:
       nuevas de la hoja quedan en borrador (usuario, 14-12-2026, opción A; ya era así). Origen: ronda 10.
 - [ ] CLAUDE.md (Stack): añadir que la hoja de productos tampoco cuenta para el límite diario
       (usuario, 14-12-2026). Propuesto al coordinador en la ronda 10.
+
+## 21. Ronda 11A (18-12-2026): conexión real a la base (web y panel) y "Subir hoja"
+
+Hecho (detalle en docs/pipeline/11-dev.md, "Ronda 11A"): fuente Supabase de la web con la clave pública
+(RLS), fuente del panel por conexión directa, entrada con contraseña y código TOTP (aal2), "Subir hoja"
+con comprobación previa. El día de la cuenta solo faltan las variables (nombres en `apps/web/.env.example`
+y `apps/panel/.env.example`).
+
+Abierto:
+- [ ] Con la cuenta real de Supabase (no se puede probar sin ella; hoy, con un cliente simulado):
+      activar MFA TOTP en Supabase Auth; dar de alta al equipo en Auth y su fila en `team_members` (mismo
+      id); recorrer entrada, alta del QR, código, salida y renovación de la sesión en el proxy; comprobar
+      que `getClaims` verifica la firma con las claves del proyecto; límites de intentos de Auth.
+      Origen: ronda 11A.
+- [ ] Antes de producción, el equipo crea en la base las páginas que la web exige (si faltan, la
+      compilación falla con `MissingContentError`): portada con "Cómo elegimos" y foto, índice de guías,
+      asistente, "Cómo elegimos" y el menú (`navigation_items`). Origen: ronda 11A.
+- [ ] Fuente de la web: hoy lee el catálogo entero en una instantánea por minuto (bien para cientos de
+      productos). Con miles, pasar listados y fichas a consultas por página. Origen: ronda 11A.
+- [ ] Fuente de la web: páginas de marca, ofertas, más vendidos y jugador sin publicar con la base (no
+      hay contenido aprobado). Búsquedas populares: tabla `search_terms` vacía hasta que el equipo las
+      elija. Origen: ronda 11A.
+- [ ] Panel: historial de cambios de indexación para el resumen de "Hoy" (`indexingChanges` vacío) y
+      candidatas de la publicación automática (las dará el importador de feeds). Origen: ronda 11A.
+- [ ] Panel: deshacer una carga de hoja (hoy queda en el registro sin deshacer: se corrige con otra hoja
+      o en la cola). Origen: ronda 11A.
+- [ ] Panel: la descripción de la ficha (`fields.description`) no tiene columna propia; corregirla en la
+      cola no se guarda en la ficha. Decidir dónde vive (revisión de la ficha). Origen: ronda 11A.
+- [ ] Tarea diaria que llame a `private.purge_sheet_uploads()` (borra las hojas subidas de más de 7 días).
+      Origen: ronda 11A.
+- [ ] Confirmar quién puede subir hojas (hoy Administración y Edición) y el resto de preguntas de la
+      ronda 11A en 11-dev.md. Origen: ronda 11A.
