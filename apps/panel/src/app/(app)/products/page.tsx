@@ -12,6 +12,8 @@ import { PageTitle } from '@/components/atoms/PageTitle';
 import { AlertLine } from '@/components/molecules/StatusMessage';
 import { getPanelSource } from '@/lib/data/panel-source';
 import { requireUser } from '@/lib/auth/session';
+import { can } from '@/lib/auth/permissions';
+import { buttonClassName } from '@repo/ui/button';
 
 export const metadata: Metadata = { title: 'Productos' };
 
@@ -25,7 +27,7 @@ export default async function ProductsPage({
   searchParams: Promise<{ desde?: string }>;
 }) {
   // Sesión comprobada también en cada página, no solo en el proxy y el layout (13-security M-4).
-  await requireUser();
+  const user = await requireUser();
   const t = await getTranslations('Products');
   const source = getPanelSource();
   const { desde } = await searchParams;
@@ -56,7 +58,17 @@ export default async function ProductsPage({
   };
   return (
     <>
-      <PageTitle>{t('title')}</PageTitle>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <PageTitle>{t('title')}</PageTitle>
+        {can(user.role, 'load_sheet') && (
+          <Link
+            href="/products/upload"
+            className={buttonClassName({ variant: 'secondary', size: 'md' })}
+          >
+            {t('upload')}
+          </Link>
+        )}
+      </div>
       {products.length === 0 ? (
         <p className="m-0 text-md">{t('empty')}</p>
       ) : (

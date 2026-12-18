@@ -6,6 +6,7 @@
  */
 import assert from 'node:assert/strict';
 import postgres from 'postgres';
+import { checkAndStoreSheet, confirmSheetLoad, getSheetUpload } from '../sheet/sheet-uploads';
 import { createSqlPanelSource } from './supabase-panel-source';
 import type { Actor } from './types';
 
@@ -211,7 +212,59 @@ try {
   assert.equal((await source.getAutoPublication()).publishedToday, 0);
   assert.equal((await source.getDailySummary()).isExample, false);
 
-  out('OK  fuente del panel (cola, aprobar, deshacer, ajustes, roles, Amazon sin alta)');
+  // "Subir hoja": comprobar sin guardar, ver errores por fila, cargar una sola vez y dejarlo en el registro.
+  process.env.AMAZON_ASSOCIATE_TAG = 'prueba-21';
+  const csv = [
+    'tienda;asin_o_referencia;nombre;marca;modelo;tipo;categorias;imagen_url;fuente_datos',
+    'Amazon;B0PANEL001;Bota del panel;Marca Panel;Modelo 1;botas;botas-de-futbol/ninos;https://m.media-amazon.com/images/I/B0PANEL001.jpg;https://www.amazon.es/dp/B0PANEL001',
+    'Amazon;B0PANEL002;Bota sin tipo;Marca Panel;Modelo 2;no-existe;botas-de-futbol/ninos;;',
+  ].join('\n');
+  const before = Number((await sql`select count(*)::int as n from public.products`)[0]!.n);
+  const uploadId = await checkAndStoreSheet(EDITOR, 'hoja.csv', new TextEncoder().encode(csv), sql);
+  const checked = await getSheetUpload(uploadId, sql);
+  assert.equal(checked?.status, 'checked');
+  assert.equal(checked?.checkReport.dryRun, true);
+  assert.deepEqual(
+    checked?.checkReport.rows.map((r) => [r.line, r.errors.length > 0]),
+    [
+      [2, false],
+      [3, true],
+    ],
+  );
+  assert.equal(
+    Number((await sql`select count(*)::int as n from public.products`)[0]!.n),
+    before,
+    'la comprobación no guarda nada',
+  );
+  const editor: Actor = { kind: 'person', memberId: EDITOR, name: 'Persona 2' };
+  assert.equal(await confirmSheetLoad(uploadId, editor, false, sql), 'loaded');
+  assert.equal(await confirmSheetLoad(uploadId, editor, false, sql), 'already_used');
+  const loaded = await getSheetUpload(uploadId, sql);
+  assert.equal(loaded?.status, 'loaded');
+  assert.equal(loaded?.loadReport?.rows[0]?.action, 'created');
+  assert.equal(
+    Number((await sql`select count(*)::int as n from public.products`)[0]!.n),
+    before + 1,
+  );
+  const [entry] = await sql`select action, subject, effects from public.change_log
+    where batch_id = ${uploadId}`;
+  assert.deepEqual({ ...entry }, { action: 'load_sheet', subject: 'hoja.csv', effects: [] });
+  const sheetChange = (await source.listChanges()).items.find((c) => c.action === 'load_sheet')!;
+  const notUndoable = await source.undo(sheetChange.id, editor);
+  assert.equal(notUndoable.ok ? null : notUndoable.error, 'not_undoable');
+  // Un Excel dañado: informe con el aviso, nada que cargar.
+  const broken = await checkAndStoreSheet(
+    EDITOR,
+    'rota.xlsx',
+    new Uint8Array([0x50, 0x4b, 0x03, 0x04, 0, 0, 0]),
+    sql,
+  );
+  assert.ok((await getSheetUpload(broken, sql))?.checkReport.fatal.length);
+  assert.equal(await confirmSheetLoad('no-es-un-id', editor, false, sql), 'not_found');
+
+  out(
+    'OK  fuente del panel (cola, aprobar, deshacer, ajustes, roles, Amazon sin alta, Subir hoja)',
+  );
 } finally {
   await sql.end();
 }

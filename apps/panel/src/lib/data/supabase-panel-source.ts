@@ -460,6 +460,8 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
 
   async function undoEntry(db: Sql, entry: ChangeEntry, actor: Actor, batchId?: string) {
     if (entry.undoneAt) return { ok: false, error: 'already_undone' } as WriteResult;
+    // Cargas de hoja: sin deshacer automático (PENDIENTES §21).
+    if (entry.effects.length === 0) return { ok: false, error: 'not_undoable' } as WriteResult;
     const conflict = await conflictOf(db, entry);
     if (conflict) return { ok: false, error: 'undo_conflict', detail: conflict } as WriteResult;
     const result = await commit(

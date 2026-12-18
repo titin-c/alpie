@@ -9,11 +9,13 @@ export type Permission =
   | 'undo' // deshacer cambios propios y de otros
   | 'pause' // pausar y reanudar la publicación automática y el agente
   | 'settings' // límites y umbrales
-  | 'team'; // equipo y roles
+  | 'team' // equipo y roles
+  | 'load_sheet'; // "Subir hoja": cargar productos con la hoja (lo mismo que pnpm load:products)
 
 const byRole: Record<Role, readonly Permission[]> = {
-  admin: ['review', 'undo', 'pause', 'settings', 'team'],
-  editor: ['review', 'undo', 'pause'],
+  admin: ['review', 'undo', 'pause', 'settings', 'team', 'load_sheet'],
+  // Edición también sube hojas (ronda 11A; pendiente de confirmar con el equipo, PENDIENTES §21).
+  editor: ['review', 'undo', 'pause', 'load_sheet'],
 };
 
 export const can = (role: Role, permission: Permission) => byRole[role].includes(permission);

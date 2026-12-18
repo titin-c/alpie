@@ -5,12 +5,18 @@ import type { Actor, TeamMember } from '@/lib/data/types';
 import { exampleAuth } from './example-auth';
 import { getAuthMode } from './mode';
 import { can, type Permission } from './permissions';
-import { closedAuth, supabaseAuth } from './supabase-auth';
+import { closedAuth, supabaseAuthWith } from './supabase-auth';
+import { verifiedSession } from './supabase-client';
 import type { PanelAuth } from './types';
 
 export function getPanelAuth(): PanelAuth {
   const mode = getAuthMode();
-  if (mode === 'supabase') return supabaseAuth;
+  if (mode === 'supabase') {
+    return supabaseAuthWith({
+      readSession: (cookies) => verifiedSession(cookies),
+      findMember: (id) => getPanelSource().getMember(id),
+    });
+  }
   if (mode === 'example') return exampleAuth(() => getPanelSource().listTeam());
   return closedAuth;
 }

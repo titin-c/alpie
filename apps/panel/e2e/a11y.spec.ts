@@ -44,6 +44,7 @@ for (const [name, url] of [
   ['Revisión: bloqueada', '/review/cola-mas-vendidos'],
   ['Páginas', '/pages'],
   ['Productos', '/products'],
+  ['Subir hoja', '/products/upload'],
   ['Registro', '/changes'],
   ['Ajustes', '/settings'],
 ]) {

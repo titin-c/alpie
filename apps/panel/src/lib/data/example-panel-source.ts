@@ -150,6 +150,7 @@ export function createExamplePanelSource(
 
   function undoEntry(entry: ChangeEntry, actor: Actor, batchId?: string): WriteResult {
     if (entry.undoneAt) return { ok: false, error: 'already_undone' };
+    if (entry.effects.length === 0) return { ok: false, error: 'not_undoable' };
     const conflict = conflictOf(entry);
     if (conflict) return { ok: false, error: 'undo_conflict', detail: conflict };
     const result = commit(

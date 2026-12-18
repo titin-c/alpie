@@ -3,10 +3,9 @@ import { REQUIRED_AAL, type CookieReader, type PanelAuth, type VerifiedSession }
 
 /**
  * Supabase Auth (cada persona con su cuenta; 09b §3) con segundo factor obligatorio (usuario,
- * 13-12-2026, opción A: correo, contraseña y código TOTP de una app de autenticación). La lectura de
- * la sesión está sin programar hasta que exista el proyecto de Supabase (PENDIENTES §15 y §16): leerá
- * las cookies sb-* limitadas al subdominio del panel y el claim `aal` del token. Esta envoltura fija el
- * contrato: sin sesión, sin aal2 o sin fila activa en `team_members`, nadie entra.
+ * 13-12-2026, opción A: correo, contraseña y código TOTP de una app de autenticación). Sin sesión, sin
+ * aal2 o sin fila activa en `team_members`, nadie entra. La sesión real la lee supabase-client.ts
+ * (firma del token comprobada); aquí queda la regla, probada con un cliente simulado.
  */
 export function supabaseAuthWith(deps: {
   readSession(cookies: CookieReader): Promise<VerifiedSession | null>;
@@ -22,16 +21,6 @@ export function supabaseAuthWith(deps: {
     },
   };
 }
-
-/** Sin programar: ninguna sesión todavía, así que falla cerrado. */
-export const supabaseAuth: PanelAuth = supabaseAuthWith({
-  async readSession() {
-    return null;
-  },
-  async findMember() {
-    return null;
-  },
-});
 
 export const closedAuth: PanelAuth = {
   mode: 'closed',

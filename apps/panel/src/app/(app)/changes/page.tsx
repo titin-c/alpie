@@ -96,7 +96,10 @@ export default async function ChangesPage({
                     ))}
                   </div>
                 </details>
-                {mayUndo && !entry.undoneAt && (
+                {entry.effects.length === 0 && (
+                  <p className="m-0 text-xs font-normal">{t('notUndoable')}</p>
+                )}
+                {mayUndo && !entry.undoneAt && entry.effects.length > 0 && (
                   <div className="flex flex-wrap gap-3">
                     {undoForm(entry)}
                     {firstOfBatch &&

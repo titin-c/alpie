@@ -13,19 +13,22 @@ afterEach(() => {
 });
 
 describe('proxy del panel (falla cerrado)', () => {
-  it.each(['/', '/review', '/api/cron/publish-scheduled'])('%s sin sesión → /login', (path) => {
-    const response = run(path);
-    expect(response.status).toBe(307);
-    expect(new URL(response.headers.get('location')!).pathname).toBe('/login');
-  });
+  it.each(['/', '/review', '/api/cron/publish-scheduled'])(
+    '%s sin sesión → /login',
+    async (path) => {
+      const response = await run(path);
+      expect(response.status).toBe(307);
+      expect(new URL(response.headers.get('location')!).pathname).toBe('/login');
+    },
+  );
 
-  it('no arrastra la consulta original a /login', () => {
-    const location = new URL(run('/review?id=1&token=x').headers.get('location')!);
+  it('no arrastra la consulta original a /login', async () => {
+    const location = new URL((await run('/review?id=1&token=x')).headers.get('location')!);
     expect(location.search).toBe('');
   });
 
-  it('/login se sirve (sin bucle de redirecciones)', () => {
-    const response = run('/login');
+  it('/login se sirve (sin bucle de redirecciones)', async () => {
+    const response = await run('/login');
     expect(response.headers.get('location')).toBeNull();
     expect(response.status).toBe(200);
   });
@@ -39,37 +42,41 @@ describe('proxy del panel (falla cerrado)', () => {
 
   it.each(['/productos/adidas-x-18.3', '/api/export.csv', '/review/a.b'])(
     'una ruta con punto (%s) también pasa por el proxy y sin sesión va a /login',
-    (path) => {
+    async (path) => {
       const matcher = new RegExp(`^${config.matcher[0]}$`);
       expect(matcher.test(path)).toBe(true);
-      expect(run(path).status).toBe(307);
+      expect((await run(path)).status).toBe(307);
     },
   );
 
-  it('en desarrollo sin Supabase, un perfil de ejemplo entra', () => {
+  it('en desarrollo sin Supabase, un perfil de ejemplo entra', async () => {
     vi.stubEnv('NODE_ENV', 'development');
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', '');
-    expect(run('/', 'ejemplo-admin').headers.get('location')).toBeNull();
+    expect((await run('/', 'ejemplo-admin')).headers.get('location')).toBeNull();
   });
 
-  it('en desarrollo, un perfil que no existe no entra', () => {
+  it('en desarrollo, una cookie con forma rara no entra (que la persona exista lo miran las páginas)', async () => {
     vi.stubEnv('NODE_ENV', 'development');
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', '');
-    expect(run('/', 'cualquiera').status).toBe(307);
+    expect((await run('/', '<cualquiera>')).status).toBe(307);
   });
 
-  it('en producción, el perfil de ejemplo NUNCA entra', () => {
+  it('en producción, el perfil de ejemplo NUNCA entra', async () => {
     vi.stubEnv('NODE_ENV', 'production');
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', '');
-    const response = run('/', 'ejemplo-admin');
+    const response = await run('/', 'ejemplo-admin');
     expect(response.status).toBe(307);
     expect(new URL(response.headers.get('location')!).pathname).toBe('/login');
   });
 
-  it('con Supabase configurado (aún sin programar), nadie entra, ni con perfil de ejemplo', () => {
+  it('con Supabase configurado y sin su sesión, nadie entra, ni con perfil de ejemplo', async () => {
     vi.stubEnv('NODE_ENV', 'development');
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://proyecto.example');
     vi.stubEnv('NEXT_PUBLIC_SUPABASE_ANON_KEY', 'clave-publica-de-prueba');
-    expect(run('/', 'ejemplo-admin').status).toBe(307);
+    const response = await run('/', 'ejemplo-admin');
+    expect(response.status).toBe(307);
+    expect(new URL(response.headers.get('location')!).pathname).toBe('/login');
+    expect((await run('/login/codigo')).status).toBe(307);
+    expect((await run('/login')).status).toBe(200);
   });
 });

@@ -40,7 +40,8 @@ export function slugify(text: string): string {
  */
 export function connect(url: string): postgres.Sql {
   const socket = new URL(url).searchParams.get('host');
-  const options = { max: 1, onnotice: () => {} };
+  // prepare: false: el pooler de Supabase en modo transacción no admite sentencias preparadas.
+  const options = { max: 1, prepare: false, onnotice: () => {} };
   if (socket?.startsWith('/')) {
     const clean = new URL(url);
     clean.searchParams.delete('host');

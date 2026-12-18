@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { exampleProfileFrom } from './example-auth';
+import { exampleAuth, exampleProfileFrom } from './example-auth';
 import { getAuthMode } from './mode';
 import { can } from './permissions';
 
 const env = (vars: Record<string, string>) => vars as unknown as NodeJS.ProcessEnv;
 const cookies = (value?: string) => ({
   get: (name: string) => (name === 'panel-example-profile' && value ? { value } : undefined),
+  getAll: () => (value ? [{ name: 'panel-example-profile', value }] : []),
 });
 
 describe('getAuthMode', () => {
@@ -41,9 +42,31 @@ describe('exampleProfileFrom', () => {
       exampleProfileFrom(cookies('ejemplo-edicion'), env({ NODE_ENV: 'production' })),
     ).toBeNull();
   });
-  it('perfiles desconocidos o sin cookie: sin sesión', () => {
-    expect(exampleProfileFrom(cookies('otro'), env({ NODE_ENV: 'development' }))).toBeNull();
+  it('valores con forma rara o sin cookie: sin sesión', () => {
+    expect(exampleProfileFrom(cookies('<script>'), env({ NODE_ENV: 'development' }))).toBeNull();
     expect(exampleProfileFrom(cookies(), env({ NODE_ENV: 'development' }))).toBeNull();
+  });
+  it('solo entra quien está activo en el equipo de la fuente (la de ejemplo o la base local)', async () => {
+    const previous = process.env.NODE_ENV;
+    (process.env as Record<string, string>).NODE_ENV = 'development';
+    try {
+      const team = [
+        {
+          id: 'ejemplo-edicion',
+          name: 'P',
+          role: 'editor' as const,
+          active: true,
+          isExample: true,
+        },
+        { id: 'inactiva', name: 'Q', role: 'admin' as const, active: false, isExample: true },
+      ];
+      const auth = exampleAuth(async () => team);
+      expect((await auth.getUser(cookies('ejemplo-edicion')))?.id).toBe('ejemplo-edicion');
+      expect(await auth.getUser(cookies('inactiva'))).toBeNull();
+      expect(await auth.getUser(cookies('otro'))).toBeNull();
+    } finally {
+      (process.env as Record<string, string | undefined>).NODE_ENV = previous;
+    }
   });
 });
 

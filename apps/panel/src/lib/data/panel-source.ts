@@ -34,7 +34,8 @@ export type WriteError =
   | 'invalid_value'
   | 'last_admin'
   | 'undo_conflict'
-  | 'already_undone';
+  | 'already_undone'
+  | 'not_undoable';
 
 /**
  * Lecturas y escrituras del panel. Dos implementaciones con la misma interfaz, como la web

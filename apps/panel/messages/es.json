@@ -34,9 +34,29 @@
     "title": "Entrar al panel",
     "exampleIntro": "Solo en desarrollo, sin Supabase: elige un perfil de ejemplo. No hay contraseña porque no es un acceso real; en cualquier despliegue esta entrada no existe.",
     "enterAs": "Entrar como {name} ({role})",
-    "closed": "El acceso no está configurado: nadie puede entrar. Falta conectar Supabase (PENDIENTES §16).",
-    "supabasePending": "El acceso con Supabase aún no está programado: nadie puede entrar todavía (PENDIENTES §16).",
-    "signedOut": "Has salido del panel."
+    "closed": "El acceso no está configurado: nadie puede entrar. Faltan las variables de Supabase Auth del panel.",
+    "signedOut": "Has salido del panel.",
+    "email": "Correo",
+    "password": "Contraseña",
+    "continue": "Continuar",
+    "secondFactorNote": "Después te pediremos el código de 6 cifras de tu app de autenticación.",
+    "credentialsError": "El correo o la contraseña no son correctos. Revísalos y vuelve a intentarlo.",
+    "codeTitle": "Código de acceso",
+    "codeIntro": "Abre tu app de autenticación y escribe el código de 6 cifras del panel.",
+    "code": "Código de 6 cifras",
+    "codeHint": "Cambia cada 30 segundos.",
+    "codeError": "El código no es correcto o ha caducado. Escribe el que muestra ahora la app.",
+    "enter": "Entrar",
+    "cancel": "Salir y volver a empezar",
+    "enrolTitle": "Configura tu código de acceso",
+    "enrolStep1": "Instala una app de autenticación en el móvil, si no tienes ninguna (por ejemplo, la de tu gestor de contraseñas).",
+    "enrolStep2": "En la app, añade una cuenta nueva y escanea este código QR, o escribe la clave que aparece debajo.",
+    "enrolStep3": "Escribe el código de 6 cifras que te muestra la app para terminar.",
+    "enrolQrAlt": "Código QR para añadir el panel a tu app de autenticación. Si no puedes escanearlo, usa la clave escrita debajo.",
+    "enrolSecret": "Clave para escribirla a mano:",
+    "enrolConfirm": "Terminar y entrar",
+    "enrolCodeError": "El código no es correcto. Escribe el que muestra ahora la app; si sigue fallando, vuelve a empezar.",
+    "enrolError": "No se ha podido preparar el código de acceso. Sal y vuelve a entrar; si se repite, avisa a Administración."
   },
   "Today": {
     "metaTitle": "Hoy",
@@ -179,7 +199,8 @@
       "invalid_value": "No había nada que cambiar.",
       "last_admin": "Tiene que quedar al menos una persona con Administración.",
       "undo_conflict": "No se puede deshacer solo este cambio: después se cambió «{detail}».",
-      "already_undone": "Este cambio ya estaba deshecho."
+      "already_undone": "Este cambio ya estaba deshecho.",
+      "not_undoable": "Las cargas de hoja no se deshacen desde aquí: corrige con otra hoja o en la cola."
     },
     "changesLabel": "Qué hay que cambiar",
     "discardLabel": "Por qué se descarta",
@@ -229,7 +250,8 @@
     },
     "pendingText": "Texto en revisión",
     "longTitle": "Title de {count} caracteres con la marca (máximo 60): se acepta; acórtalo a mano si quieres.",
-    "empty": "Aún no hay productos."
+    "empty": "Aún no hay productos.",
+    "upload": "Subir hoja"
   },
   "Indexing": {
     "indexable": "Indexable",
@@ -268,7 +290,8 @@
     "before": "Antes",
     "after": "Después",
     "details": "Antes y después",
-    "done": "Deshecho: {subject}."
+    "done": "Deshecho: {subject}.",
+    "notUndoable": "Sin deshacer automático: lo cargado se corrige con otra hoja o desde la cola de revisión."
   },
   "Settings": {
     "metaTitle": "Ajustes",
@@ -314,5 +337,73 @@
     "retry": "Reintentar",
     "notFoundTitle": "Esta pantalla no existe",
     "home": "Ir a Hoy"
+  },
+  "Upload": {
+    "metaTitle": "Subir hoja",
+    "title": "Subir hoja",
+    "products": "Productos",
+    "intro": "Carga productos y ofertas con la hoja de productos (la misma plantilla que pnpm load:products). Primero se comprueba sin guardar nada y ves los errores fila a fila; después confirmas la carga.",
+    "file": "Hoja de productos",
+    "fileHint": "Excel (.xlsx) o CSV (.csv), de 4 MB como máximo.",
+    "check": "Comprobar la hoja",
+    "rulesNote": "Las fichas de la hoja no cuentan para el límite diario de publicación automática, pero la pausa (a mano o por alertas abiertas) sí las frena: se cargan en borrador.",
+    "errors": {
+      "missing": "Elige un archivo antes de comprobar.",
+      "empty": "El archivo está vacío.",
+      "too_large": "El archivo ocupa más de 4 MB. Divide la hoja en varias.",
+      "bad_type": "El archivo no es un Excel (.xlsx) ni un CSV (.csv). Guárdalo en uno de esos formatos y vuelve a subirlo.",
+      "no_database": "Subir hoja necesita la base de datos (variable CATALOG_DATABASE_URL del panel). Con los datos de ejemplo no se puede cargar nada."
+    },
+    "checkTitle": "Comprobación de la hoja",
+    "loadedTitle": "Hoja cargada",
+    "fileMeta": "{file} · subida por {who} el {when}",
+    "nothingSaved": "Comprobación: todavía no se ha guardado nada en el catálogo.",
+    "fatal": "No se puede cargar nada de esta hoja:",
+    "summary": {
+      "total": "{count, plural, one {# fila} other {# filas}}",
+      "loadable": "{count, plural, one {# se puede cargar} other {# se pueden cargar}}",
+      "errors": "{count, plural, =0 {ninguna con errores} one {# con errores (no se carga)} other {# con errores (no se cargan)}}",
+      "review": "{count, plural, =0 {ninguna a revisión} one {# a revisión} other {# a revisión}}",
+      "published": "{count, plural, =0 {ninguna publicada en esta carga} one {# publicada en esta carga} other {# publicadas en esta carga}}",
+      "loaded": "{count, plural, one {# cargada} other {# cargadas}}"
+    },
+    "pausedByAlerts": "Publicación en pausa: hay {count} alertas abiertas (umbral {threshold}). Las fichas nuevas se cargan en borrador.",
+    "pausedByPerson": "Publicación en pausa (puesta a mano en Ajustes). Las fichas nuevas se cargan en borrador.",
+    "missingMarked": "{store}: {count, plural, one {# oferta ya no está} other {# ofertas ya no están}} en la hoja y se marcan como no disponibles.",
+    "missingHeld": "{store}: {count, plural, one {# oferta ya no está} other {# ofertas ya no están}} en la hoja, más de la mitad de la tienda: no se marcan como no disponibles salvo que lo confirmes abajo.",
+    "rowsTitle": "Fila a fila",
+    "rowsCaption": "Resultado de cada fila de la hoja",
+    "columns": {
+      "row": "Fila",
+      "status": "Resultado",
+      "product": "Producto",
+      "notes": "Errores y avisos"
+    },
+    "rowLabel": "Fila {line}",
+    "noName": "Sin nombre",
+    "rowStatus": {
+      "error": "No se carga",
+      "ok": "Se puede cargar",
+      "created": "Creada",
+      "updated": "Actualizada",
+      "skipped": "Sin cambios"
+    },
+    "note": {
+      "error": "Error: {text}",
+      "review": "A revisión: {text}",
+      "warning": "Aviso: {text}"
+    },
+    "noindexNote": "Las fichas nuevas quedan sin indexar hasta que se apruebe su texto propio en Revisar.",
+    "confirmTitle": "Confirmar la carga",
+    "confirmText": "Se cargarán {loadable, plural, one {# fila} other {# filas}}. {errors, plural, =0 {} one {La fila con errores no se carga: corrígela y súbela en otra hoja.} other {Las # filas con errores no se cargan: corrígelas y súbelas en otra hoja.}}",
+    "allowMassMissing": "Sí, marcar como no disponibles las ofertas que ya no están en la hoja, aunque sean más de la mitad de la tienda",
+    "confirm": "Cargar {count, plural, one {# fila} other {# filas}}",
+    "results": {
+      "loaded": "Hoja cargada. Queda en el Registro.",
+      "already_used": "Esta hoja ya se ha cargado (o se está cargando). Para volver a cargarla, súbela otra vez.",
+      "failed": "La carga ha fallado y no se ha guardado nada. Vuelve a subir la hoja; si se repite, avisa a Administración.",
+      "not_found": "Esta hoja ya no existe (se borran a los 7 días). Súbela otra vez."
+    },
+    "another": "Subir otra hoja"
   }
 }

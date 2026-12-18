@@ -6,7 +6,9 @@
   "exports": {
     "./sheet/columns": "./src/sheet/columns.ts",
     "./sheet/load-sheet": "./src/sheet/load-sheet.ts",
-    "./writer/catalog-writer": "./src/writer/catalog-writer.ts"
+    "./writer/catalog-writer": "./src/writer/catalog-writer.ts",
+    "./sheet/read-table": "./src/sheet/read-table.ts",
+    "./writer/postgres-writer": "./src/writer/postgres-writer.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

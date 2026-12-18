@@ -21,6 +21,7 @@ const ERRORS = [
   'last_admin',
   'undo_conflict',
   'already_undone',
+  'not_undoable',
 ] as const;
 
 /**
