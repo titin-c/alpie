@@ -1,7 +1,8 @@
 // Ronda 8 (13-12-2026): accesibilidad de docs/pipeline/14-accessibility-interface.md (B1-B4, A2).
 import { expect, test, type Page } from '@playwright/test';
+import { BASE_URL } from './helpers/servers';
 
-const BASE = 'http://localhost:3100';
+const BASE = BASE_URL;
 const LISTING = '/botas-de-futbol/ninos/';
 
 /** Recorre con el tabulador y devuelve, por parada, si queda tapada por la capa y su tamaño. */

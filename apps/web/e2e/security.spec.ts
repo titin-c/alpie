@@ -1,7 +1,8 @@
 // Ronda 8 (13-12-2026): cabeceras de seguridad, /ir/ y GA4 (docs/pipeline/13-security.md).
 import { expect, test } from '@playwright/test';
+import { BASE_URL } from './helpers/servers';
 
-const BASE = 'http://localhost:3100';
+const BASE = BASE_URL;
 const OFFER = '/ir/0b6f9c0e-4c7a-4a59-9d3e-2f7f5f0b2a11/';
 
 test.describe('cabeceras de seguridad (A-1)', () => {

@@ -2,6 +2,7 @@
 // auditoría manual del paso 13 (accessibility-agent [interface]).
 import { expect, test } from '@playwright/test';
 import { axe, summary } from './helpers/axe';
+import { BASE_URL } from './helpers/servers';
 
 for (const [name, url] of [
   ['portada', '/'],
@@ -63,7 +64,7 @@ test('axe sin fallos con el megamenú abierto (escritorio) o el menú por nivele
 test('axe sin fallos con el banner de cookies y con el panel abierto', async ({ browser }) => {
   const context = await browser.newContext({ storageState: { cookies: [], origins: [] } });
   const page = await context.newPage();
-  await page.goto('http://localhost:3100/');
+  await page.goto(`${BASE_URL}/`);
   await expect(page.getByRole('region', { name: 'Cookies' })).toBeVisible();
   expect(summary(await axe(page))).toEqual([]);
   await page

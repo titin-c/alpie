@@ -1,5 +1,6 @@
 // Ronda 6 (12-12-2026): regalos con la ruleta, asistente, guías, hubs y sitemap.
 import { expect, test } from '@playwright/test';
+import { BASE_URL } from './helpers/servers';
 
 const GIFTS = '/guias/regalos-de-futbol-ninos-11-y-12-anos/';
 
@@ -24,7 +25,7 @@ test.describe('regalos y ruleta', () => {
   test('con reducir movimiento, la idea sale sin giro', async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: 'reduce' });
     const page = await context.newPage();
-    await page.goto(`http://localhost:3100${GIFTS}`);
+    await page.goto(`${BASE_URL}${GIFTS}`);
     const roulette = page.getByRole('region', { name: '¿Sigues sin decidirte?' });
     await roulette.getByRole('button', { name: 'Ruleta de regalos' }).click();
     // Sin animación: la idea (enlace a su ficha) está ya, sin esperar el giro de 900 ms.
@@ -136,8 +137,8 @@ test('ningún enlace interno de la web pública da 404 (recorrido completo desde
     if (!(response.headers()['content-type'] ?? '').includes('text/html')) continue;
     const html = await response.text();
     for (const [, raw] of html.matchAll(/<a\b[^>]*?\shref="([^"#]+)/g)) {
-      const url = new URL(raw!.replaceAll('&amp;', '&'), 'http://localhost:3100');
-      if (url.origin !== 'http://localhost:3100') continue;
+      const url = new URL(raw!.replaceAll('&amp;', '&'), BASE_URL);
+      if (url.origin !== BASE_URL) continue;
       // /ir/ redirige a la tienda (fuera de la web); /api/ no son páginas.
       if (/^\/(ir|api)\//.test(url.pathname)) continue;
       const key = url.pathname + url.search;

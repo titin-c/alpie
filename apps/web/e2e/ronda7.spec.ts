@@ -1,7 +1,8 @@
 // Ronda 7 (12-12-2026): buscador, textos legales, cookies, 404 y aviso del asistente.
 import { expect, test, type Browser } from '@playwright/test';
+import { BASE_URL } from './helpers/servers';
 
-const BASE = 'http://localhost:3100';
+const BASE = BASE_URL;
 
 /** Contexto sin la cookie `consent` de playwright.config.ts: como un visitante nuevo. */
 async function freshPage(browser: Browser, viewport = { width: 1280, height: 900 }) {
