@@ -26,7 +26,6 @@ import type {
   OfferView,
   ProductPageData,
   RedirectResult,
-  SearchHit,
   SearchResults,
   ProductNoun,
   ProductSummary,
@@ -37,8 +36,10 @@ import { productTitle } from '@repo/core/content/title';
 import { orderByLowestTier } from '@repo/core/indexing/listing-overlap';
 import { LISTING_PAGE_SIZE, runListingQuery } from '@repo/core/product-query/listing-query';
 import type { SizeKind } from '@repo/core/types/product';
-import { buildIndex, related, search, type SearchDoc } from '@repo/core/search/search';
+import { buildIndex, type SearchDoc } from '@repo/core/search/search';
+import { searchResults, type SearchEntry } from './search-results';
 import searchTerms from '../data/example-search-terms.json';
+import { GIFT_TIERS, PRICE_TIERS, giftTiersOf, maxPriceTiers } from './price-tiers';
 
 const HOUR = 3_600_000;
 const ago = (hours: number) => new Date(Date.now() - hours * HOUR).toISOString();
@@ -427,21 +428,6 @@ extraBootLetters.forEach((letter, i) => {
   };
 });
 
-/** Tramos del filtro "Precio máximo" (en euros). */
-const PRICE_TIERS = ['30', '50', '100'];
-
-/**
- * Tramos de regalos (02-ux F2, validados por el usuario): el "desde" válido entra en uno (de min,
- * excluido, a max, incluido). Con los precios simbólicos de ejemplo (0 €), todos en "Hasta 10 €".
- */
-const GIFT_TIERS = [
-  { value: 'hasta-10', label: 'Hasta 10 €', min: -1, max: 10 },
-  { value: '10-20', label: 'Entre 10 y 20 €', min: 10, max: 20 },
-  { value: '20-40', label: 'Entre 20 y 40 €', min: 20, max: 40 },
-  { value: '40-70', label: 'Entre 40 y 70 €', min: 40, max: 70 },
-  { value: 'mas-70', label: 'Más de 70 €', min: 70, max: Number.POSITIVE_INFINITY },
-];
-
 /**
  * Conjunto de ejemplo sin precios (usuario, 14-12-2026): con `EXAMPLE_DATA_PRICES=none` todos los
  * productos de ejemplo quedan como al principio de verdad (solo Amazon, sin cifra) y la web oculta
@@ -496,10 +482,8 @@ function summary(key: string): ProductSummary {
       // Como lo calcularía la fuente real: tramos que cumple el "desde" válido (Amazon sin cifra, ninguno).
       ...(price.kind === 'from'
         ? {
-            maxPrice: PRICE_TIERS.filter((tier) => price.fromCents <= Number(tier) * 100),
-            giftTier: GIFT_TIERS.filter(
-              (tier) => price.fromCents > tier.min * 100 && price.fromCents <= tier.max * 100,
-            ).map((tier) => tier.value),
+            maxPrice: maxPriceTiers(price.fromCents),
+            giftTier: giftTiersOf(price.fromCents),
           }
         : {}),
     },
@@ -3167,11 +3151,6 @@ function sitemapEntries(): SitemapEntry[] {
 // Índice de ejemplo: colecciones y categorías, guías y productos. Sinónimos y búsquedas populares de
 // data/example-search-terms.json (lista de EJEMPLO hasta que la dé el equipo; PENDIENTES §13).
 
-type SearchEntry =
-  | { kind: 'page'; hit: SearchHit; products: ProductSummary[]; isHub: boolean }
-  | { kind: 'guide'; hit: SearchHit }
-  | { kind: 'product'; product: ProductSummary };
-
 let searchIndexCache: ReturnType<typeof buildIndex<SearchEntry>> | null = null;
 function searchIndex() {
   if (searchIndexCache) return searchIndexCache;
@@ -3227,36 +3206,8 @@ function searchIndex() {
   return searchIndexCache;
 }
 
-const SEARCH_PRODUCTS_LIMIT = 24;
-
 function exampleSearch(query: string, exact: boolean): SearchResults {
-  const index = searchIndex();
-  const outcome = search(index, query, searchTerms.synonyms, { exact });
-  const pages = outcome.matches.flatMap((m) => (m.kind === 'page' ? [m] : []));
-  const guides = outcome.matches.flatMap((m) => (m.kind === 'guide' ? [m.hit] : []));
-  const featured = pages[0] ?? null;
-  let found = outcome.matches.flatMap((m) => (m.kind === 'product' ? [m.product] : []));
-  // Sin productos que coincidan, los de la página destacada (02 F6: primero esa colección).
-  if (found.length === 0 && featured) found = featured.products;
-  const unique = [...new Map(found.map((p) => [p.id, p])).values()].slice(0, SEARCH_PRODUCTS_LIMIT);
-  const empty = outcome.matches.length === 0;
-  const relatedPages = empty
-    ? related(index, query, 6).flatMap((m) => (m.kind === 'page' ? [m.hit] : []))
-    : [];
-  const hubs = index.docs.flatMap((d) =>
-    d.data.kind === 'page' && d.data.isHub ? [d.data.hit] : [],
-  );
-  const fallback = empty && exact ? search(index, query, searchTerms.synonyms) : null;
-  return {
-    synonym: outcome.synonym,
-    correction: outcome.correction,
-    featured: featured?.hit ?? null,
-    pages: pages.map((p) => p.hit),
-    products: unique,
-    guides,
-    related: empty ? (relatedPages.length > 0 ? relatedPages : hubs).slice(0, 3) : [],
-    didYouMean: fallback?.correction ?? null,
-  };
+  return searchResults(searchIndex(), searchTerms.synonyms, query, exact);
 }
 
 const productBySlug = new Map(Object.entries(products).map(([key, p]) => [p.slug, key]));

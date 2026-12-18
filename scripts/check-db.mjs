@@ -120,9 +120,41 @@ function checkProductSheet() {
   }
 }
 
+/**
+ * Comprobaciones en TypeScript contra una base recién creada (cada una cambia datos a su manera):
+ * la fuente Supabase de la web (con PostgREST, si está: POSTGREST_BIN) y la del panel.
+ */
+function checkScript(label, script, extraEnv = {}) {
+  if (!applyAll(false)) return false;
+  try {
+    const out = execFileSync('packages/importer/node_modules/.bin/tsx', [script], {
+      env: { ...process.env, CATALOG_DATABASE_URL: checkUrl.href, ...extraEnv },
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    console.log(out.toString().trim());
+    return true;
+  } catch (error) {
+    console.error(`ERR ${label}\n${error.stdout ?? ''}${error.stderr ?? error}`);
+    return false;
+  }
+}
+
+function checkWebSource() {
+  if (!process.env.POSTGREST_BIN) {
+    console.log(
+      '--  fuente Supabase de la web: sin PostgREST (POSTGREST_BIN), no se comprueba aquí',
+    );
+    return true;
+  }
+  return checkScript(
+    'fuente Supabase de la web',
+    'packages/db/src/queries/supabase/catalog.db-check.ts',
+  );
+}
+
 let ok;
 try {
-  ok = applyAll(true) && checkAmazonGuard() && checkProductSheet();
+  ok = applyAll(true) && checkAmazonGuard() && checkProductSheet() && checkWebSource();
 } finally {
   psql(adminUrl, ['-c', `drop database if exists ${dbName}`]);
 }

@@ -33,7 +33,11 @@ export type PhotoKey =
  */
 export type ProductNoun = { singular: string; plural: string; gender: 'masculine' | 'feminine' };
 
-export type ProductImage = { src: string; alt: string; width: number; height: number };
+/**
+ * Foto de producto (feed o Amazon; se pinta con `fill`, sin recortar). Las medidas, si la tienda las da:
+ * Amazon (SiteStripe) no las da y la hoja solo trae la dirección.
+ */
+export type ProductImage = { src: string; alt: string; width?: number; height?: number };
 
 /** Precio de un producto en listas (de `product_price_summary`, ya con la regla aplicada). */
 export type SummaryPrice =

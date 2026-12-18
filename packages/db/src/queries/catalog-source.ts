@@ -74,12 +74,20 @@ export type CatalogSource = {
 
 export type CatalogSourceName = 'supabase' | 'example';
 
-/** Elige la fuente: la base de datos si está configurada; si no, los datos de ejemplo. */
-export function getCatalogSourceName(): CatalogSourceName {
-  return process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-    ? 'supabase'
-    : 'example';
+/**
+ * Elige la fuente por variables de entorno (ronda 11A): la base de datos si están la dirección y la
+ * clave pública de Supabase; si no, los datos de ejemplo (desarrollo, CI y vistas previas). En el
+ * despliegue de producción de Vercel sin base, error: la compilación falla
+ * (scripts/check-data-source.mjs lo comprueba antes de `next build`) en vez de publicar los ejemplos.
+ */
+export function getCatalogSourceName(env: NodeJS.ProcessEnv = process.env): CatalogSourceName {
+  if (env.NEXT_PUBLIC_SUPABASE_URL && env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return 'supabase';
+  if (env.VERCEL_ENV === 'production') throw new Error(MISSING_DATABASE);
+  return 'example';
 }
+
+export const MISSING_DATABASE =
+  'Producción sin base de datos: faltan NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY en Vercel (la web no publica los datos de ejemplo).';
 
 export function getCatalogSource(): CatalogSource {
   return getCatalogSourceName() === 'supabase' ? supabaseCatalogSource : exampleCatalogSource;

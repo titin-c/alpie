@@ -38,7 +38,14 @@ jobs:
       - run: pnpm format:check
       - name: Tests unitarios y de componentes (Vitest) con cobertura
         run: pnpm test:coverage
-      - name: Migraciones, seed y tests SQL
+      # PostgREST (lo que usa Supabase para la clave pública): prueba la fuente Supabase de la web con RLS.
+      - name: PostgREST para db:check
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/postgrest.tar.xz" \
+            https://github.com/PostgREST/postgrest/releases/download/v12.2.3/postgrest-v12.2.3-linux-static-x64.tar.xz
+          tar -xf "$RUNNER_TEMP/postgrest.tar.xz" -C "$RUNNER_TEMP"
+          echo "POSTGREST_BIN=$RUNNER_TEMP/postgrest" >> "$GITHUB_ENV"
+      - name: Migraciones, seed, tests SQL y fuentes Supabase (web y panel)
         run: pnpm db:check
         env:
           DATABASE_URL: postgres://postgres@localhost:5432/postgres
