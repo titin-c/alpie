@@ -17,6 +17,10 @@ test.describe('cabeceras de seguridad (A-1)', () => {
       expect(h['referrer-policy']).toBe('strict-origin-when-cross-origin');
       expect(h['permissions-policy']).toContain('camera=()');
       expect(h['content-security-policy-report-only']).toContain("object-src 'none'");
+      // Ronda 11B: las dos directivas que el modo informe ignora, ya activas y solas.
+      expect(h['content-security-policy']).toBe(
+        "frame-ancestors 'none'; upgrade-insecure-requests",
+      );
     });
   }
 });

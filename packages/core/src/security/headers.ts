@@ -6,6 +6,10 @@
  * - CSP compatible con la caché de CDN (sin nonce: Next mete scripts en línea en cada página). Primero
  *   solo informa (`Content-Security-Policy-Report-Only`) 1-2 semanas en la vista previa con GA4
  *   aceptado; después se activa poniendo `enforce: true` (PENDIENTES, paso 13).
+ * - `frame-ancestors` y `upgrade-insecure-requests` (ronda 11B): el navegador los ignora en modo informe,
+ *   así que van ya activos en una cabecera `Content-Security-Policy` aparte, con solo esas dos
+ *   directivas. No cambian nada visible: los marcos ya los cerraba X-Frame-Options y la web solo pide
+ *   recursos por https. Con `enforce: true` pasan a la política completa.
  * - Dominios de Google: los de la guía de CSP de Google para GA4 (por comprobar con la guía vigente
  *   antes de activarla; PENDIENTES). Cada dominio de imágenes de una red de afiliación o de Amazon se
  *   añade a `imageHosts` a la vez que a `images.remotePatterns` de next.config.ts.
@@ -57,15 +61,22 @@ export function contentSecurityPolicy({
     ['form-action', "'self'"],
   ];
   // `frame-ancestors` y `upgrade-insecure-requests` no valen en modo informe (el navegador lo avisa
-  // en la consola): mientras tanto, los marcos los cierra X-Frame-Options. En local (http) no se
-  // fuerza https.
-  if (enforce) {
-    directives.push(['frame-ancestors', "'none'"]);
-    if (!dev) directives.push(['upgrade-insecure-requests']);
-  }
+  // en la consola): mientras tanto van activos en su propia cabecera (`alwaysEnforced`).
+  if (enforce) directives.push(...alwaysEnforced(dev));
   if (reportUri) directives.push(['report-uri', reportUri]);
-  return directives.map((d) => d.join(' ')).join('; ');
+  return serialize(directives);
 }
+
+/** Directivas que solo existen activas. En `next dev` (http) no se fuerza https. */
+function alwaysEnforced(dev: boolean): [string, ...string[]][] {
+  return [
+    ['frame-ancestors', "'none'"],
+    ...(dev ? [] : [['upgrade-insecure-requests'] as [string]]),
+  ];
+}
+
+const serialize = (directives: [string, ...string[]][]) =>
+  directives.map((d) => d.join(' ')).join('; ');
 
 export function securityHeaders(options: SecurityHeadersOptions): { key: string; value: string }[] {
   return [
@@ -80,5 +91,9 @@ export function securityHeaders(options: SecurityHeadersOptions): { key: string;
       key: options.enforce ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only',
       value: contentSecurityPolicy(options),
     },
+    // En modo informe, las dos directivas que no se pueden informar van activas aparte (ronda 11B).
+    ...(options.enforce
+      ? []
+      : [{ key: 'Content-Security-Policy', value: serialize(alwaysEnforced(options.dev)) }]),
   ];
 }

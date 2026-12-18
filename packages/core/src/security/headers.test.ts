@@ -15,12 +15,28 @@ describe('cabeceras de seguridad (13-security A-1)', () => {
   });
 
   it('CSP primero solo informa; activada, cierra marcos y fuerza https', () => {
-    expect(header('Content-Security-Policy')).toBeUndefined();
     const reportOnly = header('Content-Security-Policy-Report-Only')!;
+    expect(reportOnly).toMatch(/default-src 'self'/);
     expect(reportOnly).not.toMatch(/frame-ancestors|upgrade-insecure-requests/);
     const enforced = header('Content-Security-Policy', { ...base, enforce: true })!;
+    expect(enforced).toMatch(/default-src 'self'/);
     expect(enforced).toMatch(/frame-ancestors 'none'/);
     expect(enforced).toMatch(/upgrade-insecure-requests/);
+    expect(
+      header('Content-Security-Policy-Report-Only', { ...base, enforce: true }),
+    ).toBeUndefined();
+  });
+
+  it('en modo informe, frame-ancestors y upgrade-insecure-requests ya van activos, solos (ronda 11B)', () => {
+    expect(header('Content-Security-Policy')).toBe(
+      "frame-ancestors 'none'; upgrade-insecure-requests",
+    );
+    // En `next dev` (http) no se fuerza https.
+    expect(header('Content-Security-Policy', { ...base, dev: true })).toBe(
+      "frame-ancestors 'none'",
+    );
+    const keys = securityHeaders(base).map((h) => h.key);
+    expect(keys.filter((k) => k === 'Content-Security-Policy')).toHaveLength(1);
   });
 
   it('GA4 solo en la web; eval solo en desarrollo; nunca objetos', () => {
