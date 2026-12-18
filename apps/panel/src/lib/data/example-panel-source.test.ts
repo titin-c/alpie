@@ -151,24 +151,20 @@ describe('ajustes y equipo', () => {
 });
 
 describe('fuente de datos del panel', () => {
-  it('sin Supabase (URL y clave de servicio): datos de ejemplo', () => {
+  it('sin la conexión a la base (CATALOG_DATABASE_URL): datos de ejemplo, solo fuera de producción', () => {
     expect(getPanelSourceName({} as NodeJS.ProcessEnv)).toBe('example');
     expect(
       getPanelSourceName({
-        NEXT_PUBLIC_SUPABASE_URL: 'https://x.example',
-      } as unknown as NodeJS.ProcessEnv),
-    ).toBe('example');
-    expect(
-      getPanelSourceName({
-        NEXT_PUBLIC_SUPABASE_URL: 'https://x.example',
-        SUPABASE_SERVICE_ROLE_KEY: 'k',
+        CATALOG_DATABASE_URL: 'postgresql:///x',
       } as unknown as NodeJS.ProcessEnv),
     ).toBe('supabase');
+    expect(() =>
+      getPanelSourceName({ VERCEL_ENV: 'production' } as unknown as NodeJS.ProcessEnv),
+    ).toThrow(/MISSING_DATABASE/);
   });
 
-  it('la fuente Supabase falla de forma explícita (sin programar)', async () => {
-    await expect(supabasePanelSource.listQueue()).rejects.toThrow(/Supabase/);
-    await expect(supabasePanelSource.approve('x', actor)).rejects.toThrow(/Supabase/);
+  it('la fuente de la base no se conecta hasta que se usa', () => {
+    expect(typeof supabasePanelSource.listQueue).toBe('function');
   });
 });
 

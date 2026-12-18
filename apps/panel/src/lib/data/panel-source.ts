@@ -39,8 +39,8 @@ export type WriteError =
 /**
  * Lecturas y escrituras del panel. Dos implementaciones con la misma interfaz, como la web
  * (packages/db/src/queries/catalog-source.ts):
- * - supabasePanelSource: la base de datos con la clave de servicio, solo en el servidor del panel
- *   (sin programar hasta que exista el proyecto de Supabase: lanza un error explícito).
+ * - supabasePanelSource: la base de datos por su conexión directa (CATALOG_DATABASE_URL), solo en el
+ *   servidor del panel (ronda 11A).
  * - examplePanelSource: datos de ejemplo marcados como tales, en memoria del servidor (se pierden al
  *   reiniciar), para ver y probar el panel sin cuentas.
  * Los permisos (quién puede qué) se comprueban antes, en lib/auth; aquí solo las reglas de los datos.
@@ -90,9 +90,16 @@ export type PanelSource = {
 
 export type PanelSourceName = 'supabase' | 'example';
 
-/** La base de datos si está configurada (URL y clave de servicio); si no, los datos de ejemplo. */
+/**
+ * La base de datos si está su conexión (CATALOG_DATABASE_URL); si no, los datos de ejemplo, solo fuera
+ * de producción: en producción, sin la base el panel no arranca con datos falsos (lanza un error).
+ */
 export function getPanelSourceName(env: NodeJS.ProcessEnv = process.env): PanelSourceName {
-  return env.NEXT_PUBLIC_SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY ? 'supabase' : 'example';
+  if (env.CATALOG_DATABASE_URL) return 'supabase';
+  if (env.VERCEL_ENV === 'production') {
+    throw new Error('MISSING_DATABASE: el panel de producción necesita CATALOG_DATABASE_URL.');
+  }
+  return 'example';
 }
 
 export function getPanelSource(): PanelSource {

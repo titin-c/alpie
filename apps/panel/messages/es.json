@@ -258,7 +258,8 @@
       "undo": "Deshizo un cambio en",
       "settings": "Cambió",
       "role": "Cambió el rol de",
-      "auto_publish": "Publicó sola la ficha"
+      "auto_publish": "Publicó sola la ficha",
+      "load_sheet": "Cargó la hoja"
     },
     "batch": "Lote {id}",
     "undoBatch": "Deshacer todo el lote",

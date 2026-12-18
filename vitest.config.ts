@@ -36,7 +36,12 @@ export default defineConfig({
         },
       },
       {
-        resolve: { alias: { '@': here('./apps/panel/src') } },
+        resolve: {
+          alias: {
+            '@': here('./apps/panel/src'),
+            'server-only': here('./apps/panel/src/test/server-only.ts'),
+          },
+        },
         test: {
           name: 'panel',
           environment: 'node',

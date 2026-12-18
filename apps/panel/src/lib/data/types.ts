@@ -136,7 +136,8 @@ export type ChangeAction =
   | 'undo'
   | 'settings'
   | 'role'
-  | 'auto_publish';
+  | 'auto_publish'
+  | 'load_sheet';
 
 export type ChangeEntry = {
   id: string;

@@ -152,9 +152,25 @@ function checkWebSource() {
   );
 }
 
+/** Fuente del panel (conexión directa); `server-only` necesita la condición react-server. */
+function checkPanelSource() {
+  return checkScript(
+    'fuente del panel',
+    'apps/panel/src/lib/data/supabase-panel-source.db-check.ts',
+    {
+      NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --conditions=react-server`.trim(),
+    },
+  );
+}
+
 let ok;
 try {
-  ok = applyAll(true) && checkAmazonGuard() && checkProductSheet() && checkWebSource();
+  ok =
+    applyAll(true) &&
+    checkAmazonGuard() &&
+    checkProductSheet() &&
+    checkWebSource() &&
+    checkPanelSource();
 } finally {
   psql(adminUrl, ['-c', `drop database if exists ${dbName}`]);
 }
