@@ -280,9 +280,20 @@ class PostgresWriter implements CatalogWriter {
     const used = new Set(taken.map((t) => t.path));
     let slug = base;
     for (let n = 2; used.has(`producto/${slug}`); n++) slug = `${base}-${n}`;
-    await this.sql`
+    const [translation] = await this.sql<{ id: string }[]>`
       insert into public.page_translations (page_id, locale, path, date_published, date_modified)
-      values (${page!.id}, 'es', ${`producto/${slug}`}, now(), now())`;
+      values (${page!.id}, 'es', ${`producto/${slug}`}, now(), now())
+      returning id`;
+    // Revisión publicada del importador, sin textos: la ficha automática se ve (si el producto está
+    // publicado o es ficha básica) pero no se indexa hasta tener texto propio aprobado (CLAUDE.md, SEO;
+    // page_indexability: 'no_own_text'). Sin revisión publicada, la clave pública no vería la página.
+    const [revision] = await this.sql<{ id: string }[]>`
+      insert into public.content_revisions (page_translation_id, number, status, author_kind)
+      values (${translation!.id}, 1, 'published', 'importer')
+      returning id`;
+    await this.sql`
+      update public.page_translations set published_revision_id = ${revision!.id}
+      where id = ${translation!.id}`;
     return { id: product!.id, slug };
   }
 

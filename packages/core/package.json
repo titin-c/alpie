@@ -17,7 +17,8 @@
     "./content/checks": "./src/content/checks.ts",
     "./content/title": "./src/content/title.ts",
     "./security/headers": "./src/security/headers.ts",
-    "./security/amazon": "./src/security/amazon.ts"
+    "./security/amazon": "./src/security/amazon.ts",
+    "./content/blocks": "./src/content/blocks.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"
