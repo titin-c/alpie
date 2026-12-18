@@ -1,5 +1,8 @@
 -- Indexación por fila de 03 §7.3 (ronda 8, 15-seo B1). Cada caso crea una página real (no de
 -- ejemplo) con revisión publicada y comprueba el motivo que da `page_indexability`.
+-- Ronda 12: la base ya no deja publicar texto del agente sin aprobar en una página real
+-- (15_page_editor.sql); aquí se apaga esa regla para seguir probando la vista con esos casos.
+alter table public.page_translations disable trigger page_translations_check_published;
 create function pg_temp.mkpage(p_kind text, p_path text, p_author text, p_entity uuid default null,
   p_role text default null) returns uuid
 language plpgsql as $$
@@ -123,3 +126,5 @@ begin
   raise notice 'indexability: OK';
 end;
 $$;
+
+alter table public.page_translations enable trigger page_translations_check_published;

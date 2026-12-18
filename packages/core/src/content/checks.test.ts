@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { checkTexts, hasBlockingCheck } from './checks';
+import { checkRevision, checkTexts, hasBlockingCheck } from './checks';
 
 const ok = {
   title: 'Botas de fútbol para niños: cómo acertar',
@@ -41,5 +41,62 @@ describe('checkTexts (09b §8.2)', () => {
       level: 'warn',
       value: `${title} | ${brandName}`.length,
     });
+  });
+});
+
+describe('checkRevision (editor por bloques)', () => {
+  const seo = {
+    keyword: 'talla de balón de fútbol',
+    h1: 'Qué talla de balón de fútbol necesitas',
+    title: 'Talla de balón de fútbol: guía por edades',
+    description: 'x'.repeat(130),
+  };
+  const blocks = [{ type: 'short_answer', text: 'Respuesta.' }];
+  it('revisión correcta: sin avisos', () => {
+    expect(checkRevision({ seo, blocks, brandName: 'Marca' })).toEqual([]);
+  });
+  it('principal de otra página bloquea y dice cuál', () => {
+    const r = checkRevision({
+      seo,
+      blocks,
+      brandName: 'Marca',
+      keywordOwners: [{ pageId: 'p', title: 'Otra guía', path: '/guias/otra/' }],
+    });
+    expect(r[0]).toEqual({
+      code: 'keyword_taken',
+      level: 'block',
+      detail: 'Otra guía (/guias/otra/)',
+    });
+  });
+  it('sin H1, bloque a medias o HTML bloquean; title largo y principal fuera del H1 avisan', () => {
+    const r = checkRevision({
+      seo: { ...seo, h1: '', title: 'x'.repeat(70) },
+      blocks: [
+        { type: 'faq', items: [{ question: '', answer: '' }] },
+        { type: 'intro', text: '<b>x</b>' },
+      ],
+      brandName: 'Marca',
+    });
+    expect(r.filter((c) => c.level === 'block').map((c) => c.code)).toEqual([
+      'missing_h1',
+      'incomplete_block',
+      'html_in_text',
+    ]);
+    expect(r.find((c) => c.code === 'incomplete_block')?.detail).toBe('1');
+    expect(r.map((c) => c.code)).toContain('title_too_long');
+    const notInH1 = checkRevision({ seo: { ...seo, h1: 'Otra cosa' }, blocks, brandName: 'M' });
+    expect(notInH1.map((c) => c.code)).toEqual(['keyword_not_in_h1']);
+    expect(
+      checkRevision({ seo: { ...seo, keyword: '' }, blocks, brandName: 'M' }).map((c) => c.code),
+    ).toEqual(['keyword_missing']);
+  });
+  it('"más vendidos" en un bloque cuenta; un bloque apagado no', () => {
+    const text = [{ type: 'intro', text: 'Las botas más vendidas.' }];
+    expect(checkRevision({ seo, blocks: text, brandName: 'M' }).map((c) => c.code)).toContain(
+      'bestsellers_without_source',
+    );
+    expect(
+      checkRevision({ seo, blocks: [{ ...text[0], enabled: false }], brandName: 'M' }),
+    ).toEqual([]);
   });
 });
