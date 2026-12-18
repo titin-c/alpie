@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { GuideTemplate } from '@/components/templates/GuideTemplate';
+import { NotFoundResponse } from '@/components/templates/NotFoundTemplate';
 import { ListingTemplate, type ListingPagination } from '@/components/templates/ListingTemplate';
 import { getPathname } from '@/i18n/navigation';
 import { routing, type AppLocale } from '@/i18n/routing';
@@ -25,6 +26,7 @@ import { buildBreadcrumbs } from '@/lib/seo/breadcrumbs';
 import { catalogJsonLd } from '@/lib/seo/json-ld/catalog';
 import { guideJsonLd } from '@/lib/seo/json-ld/content';
 import { buildMetadata } from '@/lib/seo/metadata';
+import { notFoundMetadata } from '@/lib/seo/not-found-metadata';
 import { safeDecodeAll } from '@/lib/routing/safe-decode';
 
 // Resolutor de catálogo y páginas de servicio (ARCHITECTURE.md §2 y §4.9): hubs y servicio se
@@ -52,17 +54,21 @@ export async function generateStaticParams({ params }: { params: { locale: strin
 }
 
 type Loaded = { locale: AppLocale; data: CatalogPageData; pagination: ListingPagination };
-type Resolved = Loaded | { locale: AppLocale; service: GuidePageData };
+/** Ruta que no existe: la página pinta la 404 sin lanzar notFound() (NotFoundResponse; ronda 11B). */
+type Missing = { locale: AppLocale; missing: true };
+type Resolved = Loaded | { locale: AppLocale; service: GuidePageData } | Missing;
+
+const missing = (locale: AppLocale): Missing => ({ locale, missing: true });
 
 async function load(params: Props['params']): Promise<Resolved> {
   const { locale, path } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const segments = safeDecodeAll(path);
-  if (!segments) notFound();
+  if (!segments) return missing(locale);
 
   const paged = parsePagedPath(segments, locale);
-  if (paged.kind === 'invalid') notFound();
+  if (paged.kind === 'invalid') return missing(locale);
   if (paged.kind === 'page') return loadPage(locale, paged.basePath, paged.page);
 
   const data = await getCatalogPage(locale, segments);
@@ -77,7 +83,7 @@ async function load(params: Props['params']): Promise<Resolved> {
       );
     }
     // 410: pendiente de una página propia que devuelva 410 (PENDIENTES §16); por ahora, 404.
-    notFound();
+    return missing(locale);
   }
   return { locale, data, pagination: { page: 1, pageCount: pageCount(data.productCount) } };
 }
@@ -86,23 +92,27 @@ async function load(params: Props['params']): Promise<Resolved> {
  * Página numerada `/{base}/pagina/{n}/` (03 §7.2): sus 24 productos en nuestro orden, sin filtros.
  * `/pagina/1/` redirige (308) a la URL sin número; un número mayor que el de páginas, 404.
  */
-async function loadPage(locale: AppLocale, basePath: string[], page: number): Promise<Loaded> {
+async function loadPage(
+  locale: AppLocale,
+  basePath: string[],
+  page: number,
+): Promise<Loaded | Missing> {
   const base = await getCatalogPage(locale, basePath);
-  if (!base) notFound();
+  if (!base) return missing(locale);
   if (page === 1) {
     permanentRedirect(
       getPathname({ href: { pathname: '/[...path]', params: { path: basePath } }, locale }),
     );
   }
   const pages = pageCount(base.productCount);
-  if (page > pages) notFound();
+  if (page > pages) return missing(locale);
   const result = await getListingResults(locale, basePath, {
     selection: {},
     sort: 'editorial',
     offset: pageOffset(page),
     limit: LISTING_PAGE_SIZE,
   });
-  if (!result || result.items.length === 0) notFound();
+  if (!result || result.items.length === 0) return missing(locale);
   return {
     locale,
     // Respuesta corta, "También te puede servir" y preguntas frecuentes, solo en la página 1.
@@ -120,6 +130,7 @@ async function pageTitle(data: CatalogPageData, pagination: ListingPagination, l
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const resolved = await load(params);
+  if ('missing' in resolved) return notFoundMetadata(resolved.locale);
   if ('service' in resolved) {
     const { locale, service } = resolved;
     return buildMetadata({ seo: service.seo, href: service.href, locale });
@@ -135,6 +146,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function CatalogPage({ params }: Props) {
   const resolved = await load(params);
+  if ('missing' in resolved) return <NotFoundResponse locale={resolved.locale} />;
   if ('service' in resolved) {
     const { locale, service } = resolved;
     const { jsonLd } = buildBreadcrumbs(service.breadcrumbs, locale);

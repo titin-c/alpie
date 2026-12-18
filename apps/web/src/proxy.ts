@@ -41,15 +41,28 @@ const NOINDEX_PARAMS = [
  */
 export default function proxy(request: NextRequest) {
   // Codificación rota (`/producto/%E0%A4%A/`): 404 aquí; si no, Next 16.5 responde 500 en texto plano
-  // antes de llegar a nuestras rutas (13-security B-1, 17-qa B1).
+  // antes de llegar a nuestras rutas (13-security B-1, 17-qa B1). La dirección de resultados, en texto;
+  // las páginas, con la 404 completa (cabecera, mensaje, enlaces y pie; 17-qa M3, ronda 11B).
+  const isApi = request.nextUrl.pathname.startsWith('/api/');
   if (!isDecodable(request.nextUrl.pathname)) {
-    return new NextResponse('No encontrado', {
-      status: 404,
-      headers: { 'Content-Type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow' },
-    });
+    if (isApi) {
+      return new NextResponse('No encontrado', {
+        status: 404,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'X-Robots-Tag': 'noindex, nofollow',
+        },
+      });
+    }
+    // Idioma: el de por defecto (la ruta no se puede leer). Al abrir /ca/… (PENDIENTES §20).
+    const response = NextResponse.rewrite(
+      new URL(`/${routing.defaultLocale}/not-found-page/`, request.url),
+    );
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return response;
   }
   // La dirección de resultados solo pasa por aquí para esa comprobación.
-  if (request.nextUrl.pathname.startsWith('/api/')) return NextResponse.next();
+  if (isApi) return NextResponse.next();
   let response = intl(request) ?? NextResponse.next();
   // /es/… y demás normalizaciones de idioma: redirección permanente (308), no temporal (15-seo L3).
   const location = response.headers.get('location');
@@ -67,8 +80,15 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Todo salvo API, salida a tienda, favicon (/icon), archivos internos de Next.js y archivos con
-  // extensión. Con barra o fin detrás, para no saltarse páginas que empiecen igual (p. ej. /irlanda/).
+  // Todo salvo API, salida a tienda, favicon (/icon), archivos internos de Next.js y las rutas con
+  // extensión que existen (robots.txt, sitemaps y og.png). Con barra o fin detrás, para no
+  // saltarse páginas que empiecen igual (p. ej. /irlanda/). Otra dirección con extensión
+  // (`/no-existe.html`, `/wp-login.php`) sí entra: así llega a la 404 completa y no al HTML vacío que
+  // da Next cuando `[locale]` recibe "no-existe.html" como idioma (ronda 11B). Si se añade una
+  // carpeta `public/`, sus archivos van también en esta lista.
   // La dirección de resultados del listado entra solo para rechazar la codificación rota (17-qa B1).
-  matcher: ['/((?!api/|ir/|icon(?:/|$)|_next|_vercel|.*\\..*).*)', '/api/listing/:path*'],
+  matcher: [
+    '/((?!api/|ir/|icon(?:/|$)|_next|_vercel|robots\\.txt$|sitemap[^/]*\\.xml$|og\\.png$).*)',
+    '/api/listing/:path*',
+  ],
 };
