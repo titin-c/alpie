@@ -902,7 +902,8 @@ ronda 8 va marcado; el detalle, en docs/pipeline/11-dev.md, "Ronda 8: correccion
       gtag.js pide también a `www.google.com` y `stats.g.doubleclick.net`). Origen: 13-security A-1,
       pregunta 3 A. Ronda 11B (18-12-2026): `frame-ancestors 'none'` y `upgrade-insecure-requests` ya van
       activos en su propia cabecera; recorrido de la web (GA4 simulado) y del panel con 0 avisos. Pendiente
-      de la respuesta del usuario a la pregunta de 11-dev.md, ronda 11B (A ya / B 1-2 semanas / C solo panel).
+      Usuario (18-12-2026, opción B): esperar 1-2 semanas de avisos reales en la vista previa, con GA4
+      aceptado, y activarla después en web y panel.
 - [ ] CSP del panel: si el panel pasa a hablar con Supabase desde el navegador (supabase-js en el cliente),
       añadir su dominio a `connect-src` antes de activarla. Origen: ronda 11B.
 - [x] A-3 `buildCommand` en `apps/web/vercel.json`, `data-legal-pending=` en `check-legal.mjs` y segunda
@@ -1055,11 +1056,12 @@ Abierto:
       elija. Origen: ronda 11A.
 - [ ] Panel: historial de cambios de indexación para el resumen de "Hoy" (`indexingChanges` vacío) y
       candidatas de la publicación automática (las dará el importador de feeds). Origen: ronda 11A.
-- [ ] Panel: deshacer una carga de hoja (hoy queda en el registro sin deshacer: se corrige con otra hoja
-      o en la cola). Origen: ronda 11A.
+- [ ] Panel: deshacer una carga de hoja entera. Por ahora no (usuario, 18-12-2026, opción A): se corrige
+      con otra hoja o en la cola; diseñarlo aparte más adelante. Origen: ronda 11A.
 - [ ] Panel: la descripción de la ficha (`fields.description`) no tiene columna propia; corregirla en la
       cola no se guarda en la ficha. Decidir dónde vive (revisión de la ficha). Origen: ronda 11A.
 - [ ] Tarea diaria que llame a `private.purge_sheet_uploads()` (borra las hojas subidas de más de 7 días).
       Origen: ronda 11A.
-- [ ] Confirmar quién puede subir hojas (hoy Administración y Edición) y el resto de preguntas de la
-      ronda 11A en 11-dev.md. Origen: ronda 11A.
+- [x] Respuestas del usuario (18-12-2026, recomendadas): suben hojas Administración y Edición; el panel
+      habla con la base por la conexión directa de servidor (la de `pnpm load:products`); deshacer una carga
+      entera, por ahora no. Origen: ronda 11A.

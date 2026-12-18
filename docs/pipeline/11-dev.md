@@ -1136,3 +1136,9 @@ del panel no se pasaron (usan los puertos 3001/3202 del otro agente); solo cambi
      13-12-2026, y activarla después. **(Recomendada: es lo acordado y es la única forma de ver lo que pide
      gtag.js de verdad; mientras tanto la web ya está protegida contra marcos y fuerza https.)**
    - C) Activarla ya solo en el panel (sin GA4 ni fotos externas; menos riesgo) y la web con la opción B.
+
+### Respuestas del usuario (18-12-2026)
+
+Todas las recomendadas. Ronda 11A: 1 A (suben hojas Administración y Edición), 2 A (conexión directa de
+servidor), 3 A (sin deshacer una carga entera por ahora). Ronda 11B: B (CSP activa tras 1-2 semanas de
+avisos reales en la vista previa con GA4 aceptado).
