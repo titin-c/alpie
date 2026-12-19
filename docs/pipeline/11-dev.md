@@ -1145,7 +1145,7 @@ avisos reales en la vista previa con GA4 aceptado).
 
 ## Ronda 12 (18/19-12-2026): editor de páginas por bloques
 
-Encargo: punto 4 de 09b ("Editor de página"; PENDIENTES §15), opción A del usuario. Commits de95738 (core,
+Encargo: punto 4 de 09b ("Editor de página"; PENDIENTES §15), opción A del usuario. Commits de90738 (core,
 migración y pruebas SQL), 1b2ca0a (fuentes del panel), 35f0772 (revalidación de la web) y 311a547
 (pantallas del panel).
 
