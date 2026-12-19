@@ -80,6 +80,8 @@ export function createSupabaseCatalogSource(
     listPrebuiltCatalogPaths: async (locale) => prebuiltCatalogPaths(await view(locale)),
     getProductPage: async (locale, slug) => buildProductPage(await view(locale), slug),
     getComparePage: async (locale, ids) => buildComparePage(await view(locale), ids),
+    getProductSummaries: async (locale, ids) =>
+      (await view(locale)).summaries(ids.map((id) => ({ id }))),
     getContentPage: async (locale, slug) => buildContentPage(await view(locale), slug),
     listContentSlugs: async (locale) => contentSlugs(await view(locale)),
     getContentIndex: async (locale) => buildContentIndex(await view(locale)),

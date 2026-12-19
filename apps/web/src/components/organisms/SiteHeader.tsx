@@ -1,10 +1,12 @@
+import { Heart } from '@phosphor-icons/react/dist/ssr/Heart';
 import { List } from '@phosphor-icons/react/dist/ssr/List';
 import { MagnifyingGlass } from '@phosphor-icons/react/dist/ssr/MagnifyingGlass';
 import { brand } from '@repo/brand/brand';
 import { Icon } from '@repo/ui/icon';
+import { iconButtonClassName } from '@repo/ui/icon-button';
 import type { Href, NavMenuItem } from '@repo/db/catalog-types';
 import { getTranslations } from 'next-intl/server';
-import { getPathname } from '@/i18n/navigation';
+import { Link, getPathname } from '@/i18n/navigation';
 import { toLinkHref } from '@/i18n/href';
 import type { AppLocale } from '@/i18n/routing';
 import { slugifyTarget } from '@/lib/analytics/track-id';
@@ -59,34 +61,48 @@ export async function SiteHeader({ locale, menu }: SiteHeaderProps) {
       <div className="mx-auto max-w-page px-4 lg:px-8">
         <div className="flex items-center justify-between gap-4 py-3 lg:gap-6 lg:py-4">
           <Logo />
-          <SearchBox
-            {...search}
-            id="search-desktop"
-            variant="dropdown"
-            className="hidden w-full max-w-search lg:block"
-          />
-          <HeaderActions
-            locale={locale}
-            menu={items.map(({ key, label, href, panel }) => ({
-              key,
-              label,
-              href,
-              level: panel && <MegaPanel idPrefix={`level-${key}`} panel={panel} layout="mobile" />,
-            }))}
-            search={<SearchBox {...search} id="search-drawer" variant="fixed" autoFocus />}
-            icons={{
-              search: <Icon icon={MagnifyingGlass} size="lg" />,
-              menu: <Icon icon={List} size="lg" />,
-            }}
-            labels={{
-              search: t('search'),
-              menu: t('menu'),
-              close: (await getTranslations('Common'))('close'),
-              navDrawer: t('mainNavDrawer'),
-              backHint: t('menuBackHint'),
-              opensLevel: t('menuOpensLevel'),
-            }}
-          />
+          {/* Mi lista (ronda 13, 18-qa P3 A): corazón, el mismo icono que Guardar, con nombre accesible.
+              Va antes del buscador: el buscador sigue en el otro extremo del logo (08-ui 4 A). */}
+          <div className="flex min-w-0 flex-1 items-center justify-end lg:gap-4">
+            <Link
+              href="/my-list"
+              aria-label={t('myList')}
+              className={iconButtonClassName('plain', 'text-current')}
+              data-track-id="header-my-list"
+            >
+              <Icon icon={Heart} size="lg" />
+            </Link>
+            <SearchBox
+              {...search}
+              id="search-desktop"
+              variant="dropdown"
+              className="hidden w-full max-w-search lg:block"
+            />
+            <HeaderActions
+              locale={locale}
+              menu={items.map(({ key, label, href, panel }) => ({
+                key,
+                label,
+                href,
+                level: panel && (
+                  <MegaPanel idPrefix={`level-${key}`} panel={panel} layout="mobile" />
+                ),
+              }))}
+              search={<SearchBox {...search} id="search-drawer" variant="fixed" autoFocus />}
+              icons={{
+                search: <Icon icon={MagnifyingGlass} size="lg" />,
+                menu: <Icon icon={List} size="lg" />,
+              }}
+              labels={{
+                search: t('search'),
+                menu: t('menu'),
+                close: (await getTranslations('Common'))('close'),
+                navDrawer: t('mainNavDrawer'),
+                backHint: t('menuBackHint'),
+                opensLevel: t('menuOpensLevel'),
+              }}
+            />
+          </div>
         </div>
         <SearchField
           id="search-mobile"

@@ -19,6 +19,7 @@ const defaults = [
   ['/botas-de-futbol/pagina/2/', TOOL_JS],
   ['/producto/ejemplo-bota-multitacos-nino-modelo-a/', TOOL_JS],
   ['/comparar/?ids=example-a,example-b,example-c', TOOL_JS],
+  ['/mi-lista/?ids=example-a,example-b', TOOL_JS],
   // Ronda 6: regalos (con tramos y ruleta) y guías son páginas públicas; hubs, listas y asistente,
   // herramientas.
   ['/guias/regalos-de-futbol-ninos-11-y-12-anos/', PUBLIC_JS],

@@ -79,7 +79,13 @@ describe('robots.txt en producción', () => {
 
   it('búsqueda interna, comparador, salida a tienda y API, fuera para todos', async () => {
     const robots = await loadRobots('production');
-    for (const path of ['/buscar/?q=botas', '/comparar/?ids=1,2', '/ir/oferta-1/', '/api/x']) {
+    for (const path of [
+      '/buscar/?q=botas',
+      '/comparar/?ids=1,2',
+      '/mi-lista/?ids=1',
+      '/ir/oferta-1/',
+      '/api/x',
+    ]) {
       expect(isAllowed(robots, 'Googlebot', path)).toBe(false);
     }
   });

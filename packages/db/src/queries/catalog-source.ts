@@ -13,6 +13,7 @@ import type {
   NavigationData,
   PriceCoverage,
   ProductPageData,
+  ProductSummary,
   RedirectResult,
   SearchResults,
   SearchSettings,
@@ -47,6 +48,11 @@ export type CatalogSource = {
    * de un producto que exista.
    */
   getComparePage(locale: Locale, ids: string[]): Promise<ComparePageData | null>;
+  /**
+   * "Mi lista" (ronda 13): productos visibles por id, en el orden pedido; los que ya no existen (o no
+   * se ven) se omiten.
+   */
+  getProductSummaries(locale: Locale, ids: string[]): Promise<ProductSummary[]>;
   /** Contenido de `/guias/{slug}/` (guía, regalos o lista). */
   getContentPage(locale: Locale, slug: string): Promise<ContentPageData | null>;
   /** Slugs de contenido que se compilan por adelantado (todos los publicados). */

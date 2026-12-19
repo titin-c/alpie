@@ -3321,6 +3321,12 @@ export const exampleCatalogSource: CatalogSource = {
   async getComparePage(_locale, ids) {
     return comparePage(ids);
   },
+  async getProductSummaries(_locale, ids) {
+    return ids
+      .map((id) => id.replace(/^example-/, ''))
+      .filter((key) => key in products)
+      .map((key) => summary(key));
+  },
   async getContentPage(_locale, slug) {
     return contentPages()[slug] ?? null;
   },

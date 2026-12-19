@@ -57,12 +57,12 @@ async function waitReady(port: number) {
   throw new Error('PostgREST no arranca');
 }
 
-/** Arranca PostgREST contra la base y devuelve un cliente con la clave pública. */
+/** Arranca PostgREST contra la base y devuelve un cliente con la clave pública (y la clave, para una web local). */
 export async function startPostgrest(
   dbUrl: string,
   bin: string,
   ports: { pgrst: number; proxy: number },
-): Promise<{ client: SupabaseClient; stop: () => void }> {
+): Promise<{ client: SupabaseClient; anonKey: string; stop: () => void }> {
   const secret = randomBytes(32).toString('hex');
   const pgrst = spawn(bin, [], {
     env: {
@@ -92,5 +92,5 @@ export async function startPostgrest(
   const client = createClient(`http://127.0.0.1:${ports.proxy}`, anonKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  return { client, stop };
+  return { client, anonKey, stop };
 }

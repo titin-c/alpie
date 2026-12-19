@@ -22,6 +22,8 @@ export const routing = defineRouting({
     '/boot-finder/result': { es: '/encuentra-tu-bota/resultado' },
     '/search': { es: '/buscar' },
     '/compare': { es: '/comparar' },
+    // Mi lista (ronda 13, 18-qa P3 A): lo guardado con el corazón en este dispositivo; noindex.
+    '/my-list': { es: '/mi-lista' },
     // Textos legales (ronda 7; 03 §7, "Legales"): rutas propias, contenido en messages y @repo/brand.
     '/legal-notice': { es: '/aviso-legal' },
     '/privacy': { es: '/privacidad' },

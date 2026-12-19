@@ -1,10 +1,11 @@
-import { useCallback, useSyncExternalStore } from 'react';
+import { useCallback, useMemo, useSyncExternalStore } from 'react';
 
 /** Clave del almacenamiento local de "Mi lista" (en inglés, neutra, sin la marca; ARCHITECTURE.md §3). */
 const STORAGE_KEY = 'my-list';
 const CHANGE_EVENT = 'my-list-change';
 
 function readRaw(): string | null {
+  // null: no hay lista (o no se puede leer el almacenamiento); nunca undefined (eso es "en el servidor").
   try {
     return window.localStorage.getItem(STORAGE_KEY);
   } catch {
@@ -21,6 +22,16 @@ function parse(raw: string | null): string[] {
   }
 }
 
+/** Escribe la lista entera (Deshacer y "Quitarlos de la lista" en /mi-lista/). */
+export function writeSavedList(ids: readonly string[]) {
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+    window.dispatchEvent(new Event(CHANGE_EVENT));
+  } catch (error) {
+    console.error('No se ha podido guardar la lista en este dispositivo', error);
+  }
+}
+
 function subscribe(onChange: () => void) {
   window.addEventListener('storage', onChange);
   window.addEventListener(CHANGE_EVENT, onChange);
@@ -28,6 +39,15 @@ function subscribe(onChange: () => void) {
     window.removeEventListener('storage', onChange);
     window.removeEventListener(CHANGE_EVENT, onChange);
   };
+}
+
+/**
+ * Toda la lista guardada, en el orden en que se guardó; null antes de leer el dispositivo (en el
+ * servidor y en el primer pintado), para no confundir "aún no se sabe" con "vacía".
+ */
+export function useSavedList(): string[] | null {
+  const raw = useSyncExternalStore(subscribe, readRaw, () => undefined);
+  return useMemo(() => (raw === undefined ? null : parse(raw)), [raw]);
 }
 
 /**

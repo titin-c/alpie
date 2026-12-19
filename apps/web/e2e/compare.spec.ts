@@ -83,4 +83,11 @@ test.describe('comparador', () => {
     await expect(page.getByText('No hemos podido cargar la comparación.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Inicio' }).last()).toBeVisible();
   });
+
+  test('sin productos: estado vacío con los accesos de la portada (18-qa B1)', async ({ page }) => {
+    await page.goto('/comparar/');
+    await expect(page.getByText(/^Aún no has elegido nada para comparar\./)).toBeVisible();
+    await expect(page.getByText('No hemos podido cargar la comparación.')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /Para regalar/ })).toBeVisible();
+  });
 });

@@ -20,7 +20,8 @@
     "mainNav": "Principal",
     "mainNavDrawer": "Principal (menú)",
     "menuBackHint": ": volver",
-    "menuOpensLevel": "Abre sus secciones"
+    "menuOpensLevel": "Abre sus secciones",
+    "myList": "Mi lista"
   },
   "SiteFooter": {
     "affiliate": "Si compras desde nuestros enlaces, la tienda nos paga una pequeña comisión. A ti no te cuesta más.",
@@ -62,6 +63,19 @@
     "saveShort": "Guardar en mi lista",
     "saved": "Guardado en tu lista.",
     "removed": "Quitado de tu lista.",
+    "undo": "Deshacer"
+  },
+  "MyList": {
+    "title": "Mi lista",
+    "count": "{count, plural, one {# producto guardado} other {# productos guardados}}",
+    "deviceNote": "Se guarda solo en este dispositivo.",
+    "listTitle": "Productos guardados",
+    "loading": "Cargando tu lista…",
+    "empty": "Aún no has guardado nada. Toca el corazón en cualquier producto para tenerlo aquí.",
+    "unavailable": "{count, plural, one {Un producto que guardaste ya no está disponible.} other {# productos que guardaste ya no están disponibles.}}",
+    "removeUnavailable": "{count, plural, one {Quitarlo de la lista} other {Quitarlos de la lista}}",
+    "removed": "Quitado de tu lista: {product}.",
+    "removedUnavailable": "Quitados de tu lista.",
     "undo": "Deshacer"
   },
   "SharePanel": {
@@ -211,6 +225,7 @@
     "seeAlternatives": "Ver alternativas",
     "loadError": "No hemos podido cargar la comparación. Inténtalo de nuevo.",
     "invalidLink": "No hemos podido cargar la comparación.",
+    "empty": "Aún no has elegido nada para comparar. En un listado, toca el botón de comparar de cada producto para verlos aquí, uno al lado del otro.",
     "productSr": ": {product}"
   },
   "SizePicker": {
