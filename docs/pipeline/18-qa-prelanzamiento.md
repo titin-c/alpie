@@ -253,6 +253,20 @@ vacía y ni la web compila ni la hoja de productos carga nada.
 - B) Esconder el corazón hasta tener la página.
 - C) Dejarlo así.
 
+## Respuestas del usuario (19-12-2026: "todas las recomendadas")
+
+1. **A.** Publicar primero con guías y categorías; pedir el alta en Amazon Afiliados con la web publicada;
+   al aprobarla, encender a la vez los dos interruptores (`amazonAssociatesEnrolled` en
+   `packages/brand/src/brand.ts` y el ajuste `amazon.associates_enrolled`, ahora en el panel: Ajustes >
+   Amazon Afiliados) y subir la primera hoja.
+2. **A.** Comando de carga inicial (`pnpm db:seed-content`, con `--comprobar`; guía en
+   `docs/guia-carga-inicial.md`) y después retoques con el editor. Hecho en la ronda 13.
+3. **A.** `/mi-lista/` sencilla. Hecha en la ronda 13.
+
+Estado de los hallazgos tras la ronda 13 (detalle en 11-dev.md, ronda 13): A1, M1, M2, M4 (sin cuadro
+gris; fotos por decidir), B1, B2, B3 y B4 resueltos. M3 (H1 del resultado del asistente) espera una
+respuesta: 03-seo-strategy no define palabra clave para el resultado (noindex).
+
 ## Para PENDIENTES
 
 Añadir (origen: 18-qa-prelanzamiento): A1 caché por fuente; A2 / pregunta 3; M1 aviso de los dos

@@ -1069,10 +1069,13 @@ Abierto:
 ## 22. Ronda 12 (18/19-12-2026): editor de páginas por bloques
 
 Origen de todo: ronda 12 de docs/pipeline/11-dev.md.
-- [ ] Vista previa con el diseño de la web (enlace temporal con `draftMode`, ARCHITECTURE decisión 23);
-      hoy, vista previa en el panel. Pregunta 1 de la ronda 12 (recomendada: B, con la base conectada).
+- [ ] Vista previa con el diseño de la web (enlace temporal con `draftMode`, ARCHITECTURE decisión 23),
+      cuando la base esté conectada; hoy, vista previa en el panel. Pregunta 1 de la ronda 12: respuesta B
+      (usuario, 19-12-2026).
 - [ ] Bloqueos de edición simultánea (`edit_locks`, aviso "X está editando"); hoy se rechaza el guardado
-      en conflicto. Pregunta 3 (recomendada: A, después del lanzamiento).
+      en conflicto. Pregunta 3 de la ronda 12: respuesta A, después del lanzamiento (usuario, 19-12-2026).
+- [x] Frase principal repetida: se mantiene el bloqueo al publicar. Pregunta 2 de la ronda 12: respuesta A
+      (usuario, 19-12-2026).
 - [ ] Editar en el editor los bloques que hoy solo se conservan: fotos, tablas de guía (con fuente),
       enlaces a otras páginas, bloque destacado, ruleta, asistente; y el slug.
 - [ ] "Nueva página" desde Páginas (09b FP2) y publicación programada.
@@ -1088,3 +1091,22 @@ Origen de todo: ronda 12 de docs/pipeline/11-dev.md.
 - [ ] Tras la ronda 13, revisar las 9 PR de Dependabot (titin-c/alpie#1 a #9): aceptar las que pasen la CI
       y arreglar o cerrar las que fallan (#9 @playwright/test y #5 next-intl daban un 503 en el listado de
       las e2e). Origen: usuario, 19-12-2026 ("revisarlas tras la ronda").
+
+## 24. Prelanzamiento y ronda 13 (19-12-2026)
+
+Origen: docs/pipeline/18-qa-prelanzamiento.md y ronda 13 de docs/pipeline/11-dev.md.
+- [ ] Orden de lanzamiento (18-qa, pregunta 1 A): publicar con guías y categorías, pedir el alta en Amazon
+      Afiliados, al aprobarla encender los dos interruptores (brand.ts y Ajustes > Amazon Afiliados) y subir
+      la primera hoja.
+- [ ] Carga inicial en la base real con `pnpm db:seed-content` (docs/guia-carga-inicial.md) y revisión con
+      el editor: todas las páginas entran como "Ejemplo" y noindex hasta que una persona las apruebe.
+- [ ] Búsquedas populares del buscador: la carga inicial no las crea (las de ejemplo no son datos reales);
+      que el equipo elija cuáles.
+- [ ] Enlaces de los textos de ejemplo a fichas de producto y a /aviso-legal/ que la carga inicial no lleva
+      (en la base aún no hay productos y los legales no son páginas de la base); revisarlos en el editor.
+- [ ] Mi lista: "Ya no disponible" con alternativas (02-ux §7, E de la lista); hoy se avisa y se puede quitar.
+- [ ] Mi lista con cuenta y compartible (fase 2, 02-ux §5).
+- [ ] H1 propio del resultado del asistente (18-qa M3; pregunta de la ronda 13).
+- [ ] Fotos de las tres entradas de la portada (18-qa M4; pregunta de la ronda 13). Mientras tanto van sin
+      hueco de foto. Siguen con "Foto prevista" otros bloques (p. ej. "Por tipo de producto").
+

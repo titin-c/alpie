@@ -95,6 +95,25 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
 - Las capturas con Playwright inyectan `caret-color` en los campos y `next dev` lo marca como diferencia
   de hidratación ("Issue" en la esquina): `caret: 'initial'` y esperar a `networkidle`.
 
+- Carga inicial (ronda 13): `pnpm db:seed-content` lleva a una base nueva la estructura y los textos de
+  ejemplo (todo "Ejemplo" y noindex, sin productos ni precios); `--comprobar` no escribe. Ids estables
+  (uuid v5) y `on conflict do nothing`: repetir no crea ni pisa lo editado. Guía: docs/guia-carga-inicial.md.
+- Probar la web contra una base local: `packages/db/src/queries/supabase/postgrest-harness.ts`
+  (`startPostgrest`) arranca PostgREST con su clave pública (`anonKey`); `next build` con
+  `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY` apuntando ahí. Con la base vacía la compilación falla a propósito
+  ("Falta la portada publicada").
+- La clave de la caché de datos lleva la fuente (`ejemplo`, `supabase-<hash de la URL>`): cambiar de base o
+  de datos de ejemplo no reutiliza lo guardado de la otra (cache-version.ts).
+- `check-db.mjs`: `applyAll(withTests, { withSeed })`; las comprobaciones que necesitan una base sin
+  seed.sql (carga inicial) lo piden con `withSeed: false`.
+- Panel con la base local para capturas: `CATALOG_DATABASE_URL=… next dev`; la entrada de ejemplo lista el
+  equipo de la base (`team_members`), así que en una base de prueba hay que crear una persona.
+- Mi lista: la lista vive en `localStorage` (`my-list`); la isla pone los ids en `?ids=` y el servidor pinta
+  las filas (ProductRow sin enviar su código). Constantes compartidas en `lib/my-list/saved-ids.ts`, no en
+  el módulo del hook ni en la isla.
+- En la cabecera, el buscador debe seguir en el borde derecho en escritorio (e2e header): lo nuevo va a su
+  izquierda, dentro del mismo grupo.
+
 ## Gustos y decisiones del usuario en este proyecto
 
 - Avisos: nada de fondos negros ("muy invasivos"); opción C (texto e icono naranja, línea lateral en

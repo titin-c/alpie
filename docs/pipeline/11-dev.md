@@ -1241,3 +1241,92 @@ escritorio y móvil, y 4 de producción), presupuesto del panel. Capturas a 2x e
    - A) Dejarlo así al lanzar (sois pocas personas) y hacer el aviso "X está editando" después.
      **(Recomendada.)**
    - B) Hacer ya el aviso y el bloqueo de edición (09b §9.3).
+
+### Respuestas del usuario (19-12-2026: "todas las recomendadas")
+
+1. **B.** Vista previa con la página real (enlace temporal con el borrador) cuando la base esté conectada.
+   No se programa ahora: queda en PENDIENTES §22.
+2. **A.** Se mantiene el bloqueo de la frase principal repetida.
+3. **A.** Edición simultánea como está; el aviso "X está editando" queda en PENDIENTES §22.
+
+## Ronda 13 (19-12-2026): listo para publicar
+
+Encargo: lo pendiente de docs/pipeline/18-qa-prelanzamiento.md con las respuestas del usuario (todas las
+recomendadas: 18-qa P1 A, P2 A, P3 A; ronda 12 P1 B, P2 A, P3 A).
+
+### Qué hay
+
+- **A1. Caché por fuente.** La clave de la caché de datos lleva la fuente (`ejemplo`, `ejemplo-sin-precios`
+  o `supabase-<hash de la dirección>`; `apps/web/src/lib/data/cache-version.ts`, con prueba). Con la base
+  real vacía la compilación falla con "Falta la portada publicada… lanza antes la carga inicial: pnpm
+  db:seed-content" y nunca sale con datos de ejemplo (probado: base vacía → falla; base cargada → compila
+  y responde, 52 páginas sin enlaces rotos).
+- **18-qa P2 A. Carga inicial** `pnpm db:seed-content` (`packages/db/src/seed/`): tipos y atributos,
+  reglas de precio, categorías, colecciones, 63 páginas (portada, hubs, guías, servicio, índice,
+  asistente), menús y sinónimos. Todo "Ejemplo", noindex y de autor "agente", así que nada se indexa hasta
+  que una persona lo apruebe en el editor. Sin productos, tiendas ni precios. Idempotente y con
+  `--comprobar` (no escribe). La dirección de la base solo por variable (`CATALOG_DATABASE_URL`). Guía en
+  lenguaje llano: `docs/guia-carga-inicial.md`. Comprobación en `check-db.mjs` (base vacía falla,
+  `--comprobar` no escribe, contenido igual al de ejemplo, repetir no crea ni pisa, la hoja encuentra tipos
+  y categorías).
+- **18-qa P3 A. Mi lista** (`/mi-lista/`): lo guardado con el corazón en el dispositivo, lo más nuevo
+  arriba, con la misma fila de producto de los listados (pintada en el servidor). Vacía: texto E12 de 02-ux
+  y los tres accesos de la portada (como la 404). Quitar con el corazón: "Quitado de tu lista: {producto}.
+  Deshacer", con el foco en Deshacer. Guardados que ya no existen: aviso y "Quitarlo(s) de la lista".
+  noindex y `Disallow` en robots.txt. Enlace: corazón en la cabecera (a la izquierda del buscador en
+  escritorio; en el móvil, junto a la lupa y el menú). JS 163 KB (límite 200). e2e con axe.
+- **M1. Amazon.** El aviso de Hoy y `check:amazon` nombran los dos interruptores. Ajustes > Amazon
+  Afiliados enseña los dos (el de la base y el de brand.ts), avisa si no coinciden y deja encender o apagar
+  el de la base (solo Administración), con su entrada en Cambios y Deshacer (e2e y db-check).
+- **M2. Subir hoja** enseña "Valores válidos de la hoja": tipos con sus atributos y valores, categorías y
+  selecciones hechas a mano, leídos de la base (lo mismo que `pnpm load:products --tipos`, ahora en
+  `packages/importer/src/sheet/catalog-guide.ts`).
+- **M4.** Las tres entradas de la portada van sin hueco de foto (ya no hay cuadro gris). Fotos: pregunta 2.
+- **B1.** `/comparar/` sin productos: estado vacío con los accesos de la portada (el error queda para
+  enlaces con ids que no existen).
+- **B2.** Plurales del panel con ICU: "Se cargará 1 fila", "1 producto nuevo", "1 oferta actualizada",
+  "1 propuesta", "hay 1 alerta abierta", "1 producto (mínimo…)".
+- **B3.** Hoy con 0 candidatas: "No hay ninguna esperando."
+- **B4.** `check-amazon-disclosure.mjs` sin tablas o sin conexión: mensaje claro y sale con error (sin la
+  traza de Node).
+
+### Decisiones técnicas
+
+- Mi lista: estado local + la lista del dispositivo (`useSyncExternalStore`); la isla pide las filas
+  cambiando `?ids=` (máximo 60). Sin Context ni librería de estado.
+- Las fichas que no existen se detectan en el servidor (no vuelven en la consulta) y se avisan en la isla.
+- La carga inicial no crea búsquedas populares (las de ejemplo no son datos reales) ni enlaces a fichas o
+  a /aviso-legal/ dentro de los textos (en PENDIENTES §24).
+
+### Comprobaciones
+
+typecheck, lint, formato, marca y unitarios (todo); `db:check` completo; compilación de la web con datos de
+ejemplo; `check:static` (16 + 1 ISR); `check:amazon`; presupuestos (todas las rutas en límite; Mi lista
+163,1 KB; regalos sigue en 174,7 de 175); e2e web 360 (un fallo de maquetación de la cabecera, corregido y
+vuelto a pasar) y e2e panel 58.
+
+### Desviaciones
+
+- El texto vacío del comparador se adapta del E12 de 02-ux (el E12 habla del corazón, y el comparador usa
+  su propio botón): "Aún no has elegido nada para comparar. En un listado, toca el botón de comparar de cada
+  producto…".
+- E12 pide accesos a "Más vendidos" y Regalos; "Más vendidos" no se publica sin fuente válida (CLAUDE.md),
+  así que van los tres accesos de la portada (uno es "Para regalar").
+- M3 sin cambiar: 03-seo-strategy no define palabra clave para el resultado del asistente (pregunta 1).
+
+### Preguntas para el usuario
+
+1. **Título (H1) del resultado del asistente.** Hoy el resultado repite el del asistente ("¿Qué botas
+   necesitas?") y quien navega por títulos no distingue pregunta y respuesta. La página es noindex y la
+   estrategia SEO no le da palabra clave.
+   - A) "Tus botas recomendadas" (título de servicio, sin palabra clave; el texto de "Te recomendamos
+     estas…" sigue debajo). **(Recomendada: es noindex, así que no compite con ninguna página.)**
+   - B) "Botas de fútbol recomendadas para ti".
+   - C) Dejarlo como está.
+2. **Fotos de las tres entradas de la portada** ("Para mi hijo o hija", "Para regalar", "Para mí"). Hoy van
+   sin foto, solo texto y flecha.
+   - A) Usar fotos de banco ya aprobadas de assets/photos (hay 5 y ya salen en la portada y el menú: se
+     repetirían).
+   - B) Un icono por entrada (Phosphor Light).
+   - C) Seguir sin foto (texto y flecha, como ahora) hasta que elijáis 3 fotos nuevas de banco (Unsplash o
+     Pexels, sin marcas). **(Recomendada: no repite fotos, no inventa iconos para "Para mí" y no se ve roto.)**
