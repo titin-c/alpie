@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    "./sheet/catalog-guide": "./src/sheet/catalog-guide.ts",
     "./sheet/columns": "./src/sheet/columns.ts",
     "./sheet/load-sheet": "./src/sheet/load-sheet.ts",
     "./writer/catalog-writer": "./src/writer/catalog-writer.ts",

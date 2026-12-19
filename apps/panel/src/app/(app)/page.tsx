@@ -86,8 +86,10 @@ export default async function TodayPage() {
         <p className="m-0 text-sm">
           <Example show={exampleData} />
           {t('publishedToday', { published: auto.publishedToday, limit: auto.dailyLimit })}{' '}
-          {t('willPublish', { count: auto.publish.length })}{' '}
-          {t('held', { count: auto.held.length })}
+          {/* 18-qa B3: sin candidatas no es "límite alcanzado", es que no hay ninguna esperando. */}
+          {auto.publish.length === 0 && auto.held.length === 0
+            ? t('noneWaiting')
+            : `${t('willPublish', { count: auto.publish.length })} ${t('held', { count: auto.held.length })}`}
         </p>
         {auto.held.length > 0 && (
           <div>

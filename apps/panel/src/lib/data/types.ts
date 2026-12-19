@@ -223,6 +223,11 @@ export type PanelSettings = {
   agentPaused: boolean;
   /** Páginas nuevas por semana del agente: 10 al empezar (09b, pregunta 2 = B). */
   agentWeeklyLimit: number;
+  /**
+   * Ajuste `amazon.associates_enrolled` de la base: con false, la base no deja publicar ofertas reales de
+   * Amazon. Se enciende el día del alta, a la vez que `amazonAssociatesEnrolled` de brand.ts (CLAUDE.md).
+   */
+  amazonAssociatesEnrolled: boolean;
   /** Qué valores son de ejemplo (sin decidir por el equipo). */
   exampleValues: ('dailyLimit' | 'alertPauseThreshold')[];
 };

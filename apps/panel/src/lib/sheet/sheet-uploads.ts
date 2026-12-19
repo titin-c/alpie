@@ -5,6 +5,7 @@
 //    cuentan para el límite diario de 20, pero la pausa (a mano o con 10 alertas) sí las frena.
 import 'server-only';
 import { brand } from '@repo/brand/brand';
+import { describeCatalog, type CatalogGuide } from '@repo/importer/sheet/catalog-guide';
 import { loadSheet, type LoadReport } from '@repo/importer/sheet/load-sheet';
 import { readTable } from '@repo/importer/sheet/read-table';
 import { createPostgresWriter } from '@repo/importer/writer/postgres-writer';
@@ -48,6 +49,16 @@ async function runLoad(
       dryRun,
       allowMassMissing,
     });
+  } finally {
+    await writer.close();
+  }
+}
+
+/** Valores válidos de la hoja (tipos, atributos, categorías y selecciones) según la base (18-qa M2). */
+export async function getCatalogGuide(): Promise<CatalogGuide> {
+  const writer = createPostgresWriter(databaseUrl());
+  try {
+    return await describeCatalog(writer);
   } finally {
     await writer.close();
   }

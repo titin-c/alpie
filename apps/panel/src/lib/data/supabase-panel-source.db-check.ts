@@ -185,6 +185,17 @@ try {
   const [paused] = await sql`select value from public.settings where key = 'agent.paused'`;
   assert.equal(paused?.value, true);
 
+  // Ajuste de Amazon (ronda 13, 18-qa M1): se lee, se cambia con registro y se deshace; la base lo usa.
+  assert.equal((await source.getSettings()).amazonAssociatesEnrolled, false);
+  const enrol = await source.updateSettings({ amazonAssociatesEnrolled: true }, admin);
+  assert.equal(enrol.ok, true);
+  const [enrolled] = await sql`select private.amazon_enrolled() as on`;
+  assert.equal(enrolled?.on, true);
+  assert.equal((await source.undo(enrol.ok ? enrol.changeId : '', admin)).ok, true);
+  assert.equal((await source.getSettings()).amazonAssociatesEnrolled, false);
+  const [unenrolled] = await sql`select private.amazon_enrolled() as on`;
+  assert.equal(unenrolled?.on, false);
+
   // Roles: nunca sin Administración.
   const lastAdmin = await source.setRole(ADMIN, 'editor', admin);
   assert.equal(lastAdmin.ok ? null : lastAdmin.error, 'last_admin');

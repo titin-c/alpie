@@ -38,6 +38,19 @@ export async function togglePause(formData: FormData) {
   back({ hecho: 'settings' });
 }
 
+/**
+ * Ajuste `amazon.associates_enrolled` (ronda 13, 18-qa M1): solo Administración, con su entrada en
+ * Cambios y su Deshacer (como el resto de ajustes). El de brand.ts se cambia en el código.
+ */
+export async function setAmazonEnrolled(formData: FormData) {
+  const user = await requirePermission('settings');
+  await getPanelSource().updateSettings(
+    { amazonAssociatesEnrolled: formData.get('value') === 'true' },
+    actorOf(user),
+  );
+  back({ hecho: 'amazon' });
+}
+
 export async function changeRole(formData: FormData) {
   const user = await requirePermission('team');
   const role = formData.get('role') === 'admin' ? 'admin' : ('editor' satisfies Role);

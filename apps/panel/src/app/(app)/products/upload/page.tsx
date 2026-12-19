@@ -4,8 +4,10 @@ import { Breadcrumb } from '@/components/molecules/Breadcrumb';
 import { PageTitle } from '@/components/atoms/PageTitle';
 import { SubmitButton } from '@/components/atoms/SubmitButton';
 import { StatusMessage } from '@/components/molecules/StatusMessage';
+import { SheetGuide } from '@/components/organisms/SheetGuide';
 import { requirePermission } from '@/lib/auth/session';
 import { getPanelSourceName } from '@/lib/data/panel-source';
+import { getCatalogGuide } from '@/lib/sheet/sheet-uploads';
 
 export const metadata: Metadata = { title: 'Subir hoja' };
 
@@ -25,6 +27,7 @@ export default async function UploadPage({
   const { error } = await searchParams;
   const known = ERRORS.find((e) => e === error);
   const hasDatabase = getPanelSourceName() === 'supabase';
+  const guide = hasDatabase ? await getCatalogGuide() : null;
   return (
     <>
       <Breadcrumb href="/products" label={t('products')} />
@@ -64,6 +67,7 @@ export default async function UploadPage({
           <p className="m-0 text-sm font-light">{t('rulesNote')}</p>
         </form>
       )}
+      {guide && <SheetGuide guide={guide} />}
     </>
   );
 }

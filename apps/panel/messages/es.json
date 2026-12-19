@@ -64,9 +64,9 @@
     "alerts": "Alertas",
     "noAlerts": "No hay alertas.",
     "amazonDisclosure": "Hay ofertas de Amazon publicadas y la frase de afiliado de Amazon está desactivada.",
-    "amazonDisclosureHelp": "Si ya estamos dados de alta en Amazon Afiliados, poned amazonAssociatesEnrolled: true en packages/brand/src/brand.ts y comprobad la frase con el acuerdo vigente.",
+    "amazonDisclosureHelp": "Si ya estamos dados de alta en Amazon Afiliados, encended los dos interruptores a la vez: amazonAssociatesEnrolled: true en packages/brand/src/brand.ts (frase de la web) y el ajuste amazon.associates_enrolled en Ajustes > Amazon Afiliados (base de datos). Comprobad la frase con el acuerdo vigente.",
     "feedFailed": "El feed de {feed} falló en la última importación ({when}).",
-    "pausedByAlerts": "Publicación automática en pausa: hay {count} alertas abiertas y el umbral es {threshold}.",
+    "pausedByAlerts": "Publicación automática en pausa: {count, plural, one {hay # alerta abierta} other {hay # alertas abiertas}} y el umbral es {threshold}.",
     "pausedByPerson": "Publicación automática en pausa (la pausó una persona).",
     "agentPaused": "El agente está en pausa.",
     "queue": "Por revisar",
@@ -75,12 +75,13 @@
     "autoPublication": "Publicación automática de fichas",
     "publishedToday": "Publicadas solas hoy: {published} de {limit} (límite diario).",
     "willPublish": "{count, plural, =0 {Hoy no se publica ninguna más.} one {Se publicará # más hoy.} other {Se publicarán # más hoy.}}",
+    "noneWaiting": "No hay ninguna esperando.",
     "held": "{count, plural, =0 {Ninguna espera.} one {# espera a mañana por el límite o la pausa.} other {# esperan a mañana por el límite o la pausa.}}",
     "heldList": "En espera",
     "summary": "Resumen del día",
     "summaryNote": "El envío por correo irá con Brevo cuando haya cuenta.",
-    "summaryImport": "Importación: {newProducts} productos nuevos, {updatedOffers} ofertas actualizadas, {unavailableOffers} ofertas ya no disponibles.",
-    "summaryAgent": "Agente: {proposals} propuestas y {drafts} borradores.",
+    "summaryImport": "Importación: {newProducts, plural, one {# producto nuevo} other {# productos nuevos}}, {updatedOffers, plural, one {# oferta actualizada} other {# ofertas actualizadas}}, {unavailableOffers, plural, one {# oferta ya no disponible} other {# ofertas ya no disponibles}}.",
+    "summaryAgent": "Agente: {proposals, plural, one {# propuesta} other {# propuestas}} y {drafts, plural, one {# borrador} other {# borradores}}.",
     "summaryIndexing": "Cambios de indexación",
     "nowIndexable": "{subject}: ahora indexable",
     "nowNotIndexable": "{subject}: deja de ser indexable"
@@ -274,7 +275,7 @@
       "no_approved_text": "No: sin texto propio aprobado",
       "no_active_offer": "No: sin ofertas activas ni Amazon",
       "below_threshold": "No: {count} de {threshold} productos",
-      "below_publish_minimum": "No: {count} productos (mínimo {threshold} para publicar)",
+      "below_publish_minimum": "No: {count, plural, one {# producto} other {# productos}} (mínimo {threshold} para publicar)",
       "forced_noindex": "No: quitada a mano",
       "overlaps_listing": "No: se parece demasiado a «{with}»"
     }
@@ -344,7 +345,24 @@
     "roleSaved": "Rol cambiado.",
     "resetExample": "Volver a los datos de ejemplo iniciales",
     "resetExampleHint": "Solo en desarrollo: deshace todo lo que hayas probado y vuelve a crear la cola, las fichas y el registro de ejemplo.",
-    "resetDone": "Datos de ejemplo reiniciados."
+    "resetDone": "Datos de ejemplo reiniciados.",
+    "amazon": {
+      "title": "Amazon Afiliados",
+      "intro": "Hay dos interruptores y se encienden a la vez el día que Amazon apruebe el alta: el de la base de datos (aquí) y el de la frase de afiliado de la web (en el código).",
+      "databaseLabel": "Ofertas de Amazon en la base de datos (ajuste amazon.associates_enrolled)",
+      "databaseOn": "Encendido: se pueden publicar ofertas de Amazon.",
+      "databaseOff": "Apagado: la base de datos no deja publicar ofertas reales de Amazon.",
+      "brandLabel": "Frase de afiliado de Amazon en la web (amazonAssociatesEnrolled en packages/brand/src/brand.ts)",
+      "brandOn": "Encendida: la web muestra la frase de afiliado de Amazon.",
+      "brandOff": "Apagada: la web no muestra la frase. Se enciende en el código y hay que volver a publicar la web.",
+      "mismatch": "Los dos interruptores no coinciden. Enciende o apaga los dos a la vez: con ofertas de Amazon publicadas, la web tiene que mostrar la frase de afiliado.",
+      "turnOn": "Encender el ajuste de Amazon",
+      "turnOff": "Apagar el ajuste de Amazon",
+      "turnOnHint": "Solo cuando Amazon haya aprobado el alta. Enciende también el de brand.ts y comprueba la frase con el acuerdo vigente. Se puede deshacer en Cambios.",
+      "turnOffHint": "Al apagarlo, la base de datos no dejará publicar ofertas reales de Amazon nuevas. Se puede deshacer en Cambios.",
+      "adminOnly": "Este ajuste lo cambia Administración.",
+      "saved": "Ajuste de Amazon guardado. Recuerda cambiar también el de brand.ts."
+    }
   },
   "Errors": {
     "title": "Algo ha fallado",
@@ -361,6 +379,15 @@
     "file": "Hoja de productos",
     "fileHint": "Excel (.xlsx) o CSV (.csv), de 4 MB como máximo.",
     "check": "Comprobar la hoja",
+    "guide": {
+      "title": "Valores válidos de la hoja",
+      "intro": "Lo que admite ahora la base de datos en las columnas tipo, atr_…, categorias y colecciones. Para el tipo vale la clave o el nombre.",
+      "types": "{count, plural, one {# tipo de producto y sus atributos} other {# tipos de producto y sus atributos}}",
+      "requiresSource": "(exige fuente_datos)",
+      "categories": "{count, plural, one {# categoría} other {# categorías}}",
+      "collections": "{count, plural, one {# selección hecha a mano} other {# selecciones hechas a mano}}",
+      "noCollections": "Aún no hay selecciones hechas a mano. Las de regla (por precio, por ejemplo) se llenan solas."
+    },
     "rulesNote": "Las fichas de la hoja no cuentan para el límite diario de publicación automática, pero la pausa (a mano o por alertas abiertas) sí las frena: se cargan en borrador.",
     "errors": {
       "missing": "Elige un archivo antes de comprobar.",
@@ -382,7 +409,7 @@
       "published": "{count, plural, =0 {ninguna publicada en esta carga} one {# publicada en esta carga} other {# publicadas en esta carga}}",
       "loaded": "{count, plural, one {# cargada} other {# cargadas}}"
     },
-    "pausedByAlerts": "Publicación en pausa: hay {count} alertas abiertas (umbral {threshold}). Las fichas nuevas se cargan en borrador.",
+    "pausedByAlerts": "Publicación en pausa: {count, plural, one {hay # alerta abierta} other {hay # alertas abiertas}} (umbral {threshold}). Las fichas nuevas se cargan en borrador.",
     "pausedByPerson": "Publicación en pausa (puesta a mano en Ajustes). Las fichas nuevas se cargan en borrador.",
     "missingMarked": "{store}: {count, plural, one {# oferta ya no está} other {# ofertas ya no están}} en la hoja y se marcan como no disponibles.",
     "missingHeld": "{store}: {count, plural, one {# oferta ya no está} other {# ofertas ya no están}} en la hoja, más de la mitad de la tienda: no se marcan como no disponibles salvo que lo confirmes abajo.",
@@ -410,7 +437,7 @@
     },
     "noindexNote": "Las fichas nuevas quedan sin indexar hasta que se apruebe su texto propio en Revisar.",
     "confirmTitle": "Confirmar la carga",
-    "confirmText": "Se cargarán {loadable, plural, one {# fila} other {# filas}}. {errors, plural, =0 {} one {La fila con errores no se carga: corrígela y súbela en otra hoja.} other {Las # filas con errores no se cargan: corrígelas y súbelas en otra hoja.}}",
+    "confirmText": "{loadable, plural, one {Se cargará # fila} other {Se cargarán # filas}}. {errors, plural, =0 {} one {La fila con errores no se carga: corrígela y súbela en otra hoja.} other {Las # filas con errores no se cargan: corrígelas y súbelas en otra hoja.}}",
     "allowMassMissing": "Sí, marcar como no disponibles las ofertas que ya no están en la hoja, aunque sean más de la mitad de la tienda",
     "confirm": "Cargar {count, plural, one {# fila} other {# filas}}",
     "results": {

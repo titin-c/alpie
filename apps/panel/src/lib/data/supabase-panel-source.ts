@@ -64,6 +64,7 @@ const SETTING_KEYS = {
   autoPublicationPausedByPerson: 'publication.auto_paused',
   agentPaused: 'agent.paused',
   agentWeeklyLimit: 'agent.weekly_limit',
+  amazonAssociatesEnrolled: 'amazon.associates_enrolled',
 } as const;
 type SettingKey = keyof typeof SETTING_KEYS;
 
@@ -557,6 +558,7 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
       autoPublicationPausedByPerson: value('autoPublicationPausedByPerson') === true,
       agentPaused: value('agentPaused') === true,
       agentWeeklyLimit: Number(value('agentWeeklyLimit') ?? 10),
+      amazonAssociatesEnrolled: value('amazonAssociatesEnrolled') === true,
     };
   }
 

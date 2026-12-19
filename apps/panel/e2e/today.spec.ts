@@ -76,3 +76,33 @@ test('no deja quitar el último administrador', async ({ page }) => {
     'Tiene que quedar al menos una persona con Administración.',
   );
 });
+
+test('Ajustes > Amazon Afiliados: los dos interruptores, encender con aviso si no coinciden y Deshacer', async ({
+  page,
+}) => {
+  await page.goto('/settings');
+  const amazon = page.getByRole('region', { name: 'Amazon Afiliados' });
+  await expect(amazon.getByText(/^Apagado: la base de datos no deja publicar/)).toBeVisible();
+  await expect(amazon.getByText(/^Apagada: la web no muestra la frase/)).toBeVisible();
+  await submit(page, amazon.getByRole('button', { name: 'Encender el ajuste de Amazon' }));
+  await expect(page.getByRole('status')).toHaveText(
+    'Ajuste de Amazon guardado. Recuerda cambiar también el de brand.ts.',
+  );
+  await expect(amazon.getByText(/^Encendido: se pueden publicar/)).toBeVisible();
+  await expect(amazon.getByText(/^Los dos interruptores no coinciden/)).toBeVisible();
+
+  // Con su entrada en Cambios y Deshacer.
+  await page.goto('/changes');
+  await submit(
+    page,
+    page
+      .getByRole('main')
+      .getByRole('listitem')
+      .filter({ hasText: 'Ajustes' })
+      .first()
+      .getByRole('button', { name: 'Deshacer', exact: true }),
+  );
+  await page.goto('/settings');
+  await expect(amazon.getByText(/^Apagado: la base de datos no deja publicar/)).toBeVisible();
+  await expect(amazon.getByText(/^Los dos interruptores no coinciden/)).toHaveCount(0);
+});

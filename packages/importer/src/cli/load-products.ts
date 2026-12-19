@@ -15,6 +15,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { brand } from '@repo/brand/brand';
+import { describeCatalog, formatCatalogGuide } from '../sheet/catalog-guide';
 import { loadSheet, type LoadReport } from '../sheet/load-sheet';
 import { readTable } from '../sheet/read-table';
 import { templateRows } from '../sheet/template';
@@ -102,7 +103,7 @@ async function main(args: string[]): Promise<number> {
   const writer = createPostgresWriter(url);
   try {
     if (flag('--tipos')) {
-      out(await describeCatalog(writer));
+      out(formatCatalogGuide(await describeCatalog(writer)));
       return 0;
     }
     const file = args.find((a) => !a.startsWith('--'));
@@ -126,35 +127,6 @@ async function main(args: string[]): Promise<number> {
   } finally {
     await writer.close();
   }
-}
-
-async function describeCatalog(writer: ReturnType<typeof createPostgresWriter>): Promise<string> {
-  const [types, categories, collections] = await Promise.all([
-    writer.listTypes(),
-    writer.listCategories(),
-    writer.listCollections(),
-  ]);
-  const lines = ['TIPOS (columna "tipo": la clave o el nombre) Y SUS ATRIBUTOS (columnas atr_…)'];
-  for (const type of types) {
-    lines.push(`- ${type.key}${type.names.length ? ` (${type.names.join(', ')})` : ''}`);
-    for (const a of await writer.listAttributes(type.id)) {
-      const values = a.options.length
-        ? a.options.map((o) => `${o.value} = ${o.label}`).join('; ')
-        : a.valueKind === 'boolean'
-          ? 'sí / no'
-          : a.valueKind === 'number'
-            ? 'número'
-            : 'texto';
-      lines.push(`    atr_${a.key}: ${values}${a.requiresSource ? ' (exige fuente_datos)' : ''}`);
-    }
-  }
-  lines.push('', 'CATEGORÍAS (columna "categorias")', ...categories.map((c) => `- ${c.path}`));
-  lines.push(
-    '',
-    'SELECCIONES HECHAS A MANO (columna "colecciones")',
-    ...collections.filter((c) => c.kind === 'curated').map((c) => `- ${c.path}`),
-  );
-  return lines.join('\n');
 }
 
 main(process.argv.slice(2)).then((code) => {

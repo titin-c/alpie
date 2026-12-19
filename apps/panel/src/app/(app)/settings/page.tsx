@@ -1,5 +1,9 @@
+import { Warning } from '@phosphor-icons/react/dist/ssr/Warning';
 import { DataTable } from '@repo/ui/data-table';
+import { Icon } from '@repo/ui/icon';
+import { InlineAlert } from '@repo/ui/inline-alert';
 import { SelectField, TextField } from '@repo/ui/text-field';
+import { brand } from '@repo/brand/brand';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { Example } from '@/components/atoms/Example';
@@ -11,7 +15,13 @@ import { can } from '@/lib/auth/permissions';
 import { requireUser } from '@/lib/auth/session';
 import { getAuthMode } from '@/lib/auth/mode';
 import { getPanelSource, getPanelSourceName } from '@/lib/data/panel-source';
-import { changeRole, resetExampleData, saveLimits, togglePause } from './actions';
+import {
+  changeRole,
+  resetExampleData,
+  saveLimits,
+  setAmazonEnrolled,
+  togglePause,
+} from './actions';
 
 export const metadata: Metadata = { title: 'Ajustes' };
 
@@ -56,6 +66,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       <PageTitle>{t('title')}</PageTitle>
       {hecho === 'settings' && <StatusMessage>{t('saved')}</StatusMessage>}
       {hecho === 'role' && <StatusMessage>{t('roleSaved')}</StatusMessage>}
+      {hecho === 'amazon' && <StatusMessage>{t('amazon.saved')}</StatusMessage>}
       {hecho === 'reset' && <StatusMessage>{t('resetDone')}</StatusMessage>}
       {error === 'last_admin' && <StatusMessage tone="error">{t('lastAdmin')}</StatusMessage>}
 
@@ -113,6 +124,41 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
         {pauseForm('auto', settings.autoPublicationPausedByPerson)}
         {pauseForm('agent', settings.agentPaused)}
         <p className="m-0 text-sm">{t('agentWeeklyLimit', { count: settings.agentWeeklyLimit })}</p>
+      </section>
+
+      <section aria-labelledby="amazon" className="flex max-w-measure flex-col gap-4">
+        <SectionTitle id="amazon">{t('amazon.title')}</SectionTitle>
+        <p className="m-0 text-sm">{t('amazon.intro')}</p>
+        <dl className="m-0 flex flex-col gap-3 text-sm">
+          <div>
+            <dt className="font-semibold">{t('amazon.databaseLabel')}</dt>
+            <dd className="m-0">
+              {t(settings.amazonAssociatesEnrolled ? 'amazon.databaseOn' : 'amazon.databaseOff')}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-semibold">{t('amazon.brandLabel')}</dt>
+            <dd className="m-0">
+              {t(brand.amazonAssociatesEnrolled ? 'amazon.brandOn' : 'amazon.brandOff')}
+            </dd>
+          </div>
+        </dl>
+        {settings.amazonAssociatesEnrolled !== brand.amazonAssociatesEnrolled && (
+          <InlineAlert icon={<Icon icon={Warning} />}>{t('amazon.mismatch')}</InlineAlert>
+        )}
+        {mayEdit ? (
+          <form action={setAmazonEnrolled} className="flex flex-col gap-2">
+            <input type="hidden" name="value" value={String(!settings.amazonAssociatesEnrolled)} />
+            <p className="m-0 text-xs font-normal">
+              {t(settings.amazonAssociatesEnrolled ? 'amazon.turnOffHint' : 'amazon.turnOnHint')}
+            </p>
+            <SubmitButton variant="secondary" className="self-start">
+              {t(settings.amazonAssociatesEnrolled ? 'amazon.turnOff' : 'amazon.turnOn')}
+            </SubmitButton>
+          </form>
+        ) : (
+          <p className="m-0 text-xs font-normal">{t('amazon.adminOnly')}</p>
+        )}
       </section>
 
       {getAuthMode() === 'example' && getPanelSourceName() === 'example' && (

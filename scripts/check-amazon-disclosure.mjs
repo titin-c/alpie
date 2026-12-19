@@ -42,7 +42,9 @@ async function countRealAmazonOffers() {
   const dbUrl = process.env.CATALOG_DATABASE_URL;
   if (dbUrl) {
     return Number(
-      execFileSync('psql', [dbUrl, '-At', '-v', 'ON_ERROR_STOP=1', '-c', SQL]).toString(),
+      execFileSync('psql', [dbUrl, '-At', '-v', 'ON_ERROR_STOP=1', '-c', SQL], {
+        stdio: ['ignore', 'pipe', 'pipe'],
+      }).toString(),
     );
   }
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -54,20 +56,41 @@ async function countRealAmazonOffers() {
     const res = await fetch(`${url}/rest/v1/offers?${query}`, {
       headers: { apikey: key, Authorization: `Bearer ${key}` },
     });
-    if (!res.ok) throw new Error(`Supabase respondió ${res.status}`);
+    if (!res.ok) {
+      const body = await res.text().catch(() => '');
+      throw new Error(`Supabase respondió ${res.status} ${body}`.trim());
+    }
     return (await res.json()).length;
   }
   return null;
 }
 
-const count = await countRealAmazonOffers();
+// 18-qa B4: sin tablas o sin conexión, un mensaje claro (sin la traza de Node) y falla: sin poder
+// comprobarlo no se da por bueno.
+let count;
+try {
+  count = await countRealAmazonOffers();
+} catch (error) {
+  const detail = `${error.stderr ?? ''}${error.message ?? ''}`;
+  const noTables = /does not exist|no existe|PGRST205|42P01|schema cache/i.test(detail);
+  console.error(
+    noTables
+      ? 'check-amazon: la base de datos no tiene las tablas del catálogo (ofertas, tiendas, productos).\n' +
+          'Aplica antes las migraciones (supabase/migrations) y, en una base nueva, la carga inicial ' +
+          '(pnpm db:seed-content; docs/guia-carga-inicial.md).'
+      : 'check-amazon: no he podido consultar la base de datos para comprobar las ofertas de Amazon.\n' +
+          `Revisa la dirección y la clave de la base. Detalle: ${detail.split('\n')[0].slice(0, 300)}`,
+  );
+  process.exit(1);
+}
 if (count === null) {
   console.log('check-amazon: sin base de datos configurada (solo datos de ejemplo). OK.');
 } else if (count > 0) {
   console.error(
     'check-amazon: Hay ofertas de Amazon publicadas y la frase de afiliado de Amazon está desactivada.\n' +
-      `Pon \`amazonAssociatesEnrolled: true\` en ${BRAND_FILE} y comprueba la frase con el acuerdo ` +
-      'operativo vigente de Amazon Afiliados.',
+      `Si ya estamos dados de alta, enciende los dos interruptores a la vez: \`amazonAssociatesEnrolled: true\` ` +
+      `en ${BRAND_FILE} y el ajuste amazon.associates_enrolled (panel: Ajustes > Amazon Afiliados). ` +
+      'Comprueba la frase con el acuerdo operativo vigente de Amazon Afiliados.',
   );
   process.exit(1);
 } else {
