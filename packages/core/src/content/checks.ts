@@ -52,7 +52,7 @@ export function checkTexts(input: {
   return results;
 }
 
-export const hasBlockingCheck = (results: readonly CheckResult[]) =>
+export const hasBlockingCheck = (results: readonly { level: CheckLevel }[]) =>
   results.some((r) => r.level === 'block');
 
 // --- Revisión completa (editor por bloques, ronda 12) ------------------------------------------

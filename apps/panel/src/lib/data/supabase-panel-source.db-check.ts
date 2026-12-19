@@ -262,8 +262,123 @@ try {
   assert.ok((await getSheetUpload(broken, sql))?.checkReport.fatal.length);
   assert.equal(await confirmSheetLoad('no-es-un-id', editor, false, sql), 'not_found');
 
+  // Editor de páginas por bloques (ronda 12): borrador, conflicto, cola, publicar, principal única,
+  // "Ejemplo" fuera al aprobar, deshacer, HTML, buscar productos y descartar.
+  {
+    const HUB = '00000000-0000-4000-d000-000000000002';
+    const SUB = '00000000-0000-4000-d000-000000000003';
+    const description =
+      'Descripción de prueba del editor de páginas, con la frase principal, de largo correcto para la meta description de la página.';
+    const hubContent = {
+      seo: {
+        keyword: 'botas de fútbol',
+        h1: 'Botas de fútbol',
+        title: 'Botas de fútbol: cómo elegirlas',
+        description,
+      },
+      blocks: [
+        { type: 'short_answer' as const, text: 'Respuesta corta de prueba.' },
+        { type: 'product_list' as const, role: 'main' as const, product_ids: [PRODUCT_A] },
+      ],
+    };
+    let hub = (await source.getPageEditor(HUB))!;
+    assert.equal(hub.page.kind, 'hub');
+    assert.ok(hub.published && !hub.draft);
+    const firstVersion = hub.version;
+    const saved = await source.saveRevision(HUB, editor, {
+      content: hubContent,
+      version: hub.version,
+      intent: 'draft',
+    });
+    assert.ok(saved.ok, JSON.stringify(saved));
+    hub = (await source.getPageEditor(HUB))!;
+    assert.equal(hub.draft?.status, 'draft');
+    assert.equal(hub.draft?.content.seo.h1, 'Botas de fútbol');
+    const stale = await source.saveRevision(HUB, editor, {
+      content: hubContent,
+      version: firstVersion,
+      intent: 'draft',
+    });
+    assert.equal(stale.ok ? null : stale.error, 'version_conflict');
+    const same = await source.saveRevision(HUB, editor, {
+      content: hubContent,
+      version: hub.version,
+      intent: 'draft',
+    });
+    assert.equal(same.ok ? null : same.error, 'no_changes');
+    const sent = await source.saveRevision(HUB, editor, {
+      content: hubContent,
+      version: hub.version,
+      intent: 'review',
+    });
+    assert.ok(sent.ok);
+    hub = (await source.getPageEditor(HUB))!;
+    assert.equal(hub.draft?.status, 'in_review');
+    assert.ok(hub.draft?.queueOpen);
+    const inQueue = await source.getQueueItem(hub.draft!.queueItemId!);
+    assert.equal(inQueue?.kind === 'page_revision' && inQueue.reason, 'brand_text');
+    // Publicar: la revisión pasa a publicada, la página deja de ser de ejemplo y la cola se cierra.
+    const published = await source.saveRevision(HUB, admin, {
+      content: hubContent,
+      version: hub.version,
+      intent: 'publish',
+    });
+    assert.ok(published.ok, JSON.stringify(published));
+    hub = (await source.getPageEditor(HUB))!;
+    assert.equal(hub.draft, null);
+    assert.equal(hub.published?.content.seo.keyword, 'botas de fútbol');
+    const [hubRow] =
+      await sql`select p.is_example, r.approved_by_person, r.status from public.pages p
+    join public.page_translations t on t.page_id = p.id
+    join public.content_revisions r on r.id = t.published_revision_id where p.id = ${HUB}`;
+    assert.deepEqual(
+      { ...hubRow },
+      { is_example: false, approved_by_person: true, status: 'published' },
+    );
+    assert.equal((await source.getQueueItem(inQueue!.id))?.status, 'approved');
+    // Una URL = una palabra clave: la subcategoría no puede publicar la misma principal.
+    assert.equal((await source.findKeywordOwners('Botas de Futbol', SUB))[0]?.pageId, HUB);
+    let sub = (await source.getPageEditor(SUB))!;
+    const taken = await source.saveRevision(SUB, admin, {
+      content: {
+        ...hubContent,
+        seo: { ...hubContent.seo, keyword: 'Botas de Futbol', h1: 'Botas de futbol para niños' },
+      },
+      version: sub.version,
+      intent: 'publish',
+    });
+    assert.equal(taken.ok ? null : taken.error, 'keyword_taken');
+    // HTML: la base lo rechaza aunque llegue sin sanear.
+    const html = await source.saveRevision(SUB, admin, {
+      content: { seo: { h1: 'x' }, blocks: [{ type: 'intro', text: '<script>x</script>' }] },
+      version: sub.version,
+      intent: 'draft',
+    });
+    assert.equal(html.ok ? null : html.error, 'blocked_by_checks');
+    // Deshacer la publicación: vuelve lo publicado antes, la marca "Ejemplo" y la revisión a la cola.
+    const undonePublish = await source.undo(published.ok ? published.changeId : '', admin);
+    assert.ok(undonePublish.ok, JSON.stringify(undonePublish));
+    hub = (await source.getPageEditor(HUB))!;
+    assert.equal(hub.published?.revisionId, '00000000-0000-4000-d200-000000000002');
+    assert.equal(hub.draft?.status, 'in_review');
+    assert.ok(hub.draft?.queueOpen);
+    assert.equal(
+      (await sql`select is_example from public.pages where id = ${HUB}`)[0]!.is_example,
+      true,
+    );
+    // Descartar el borrador y buscar productos para enlazar.
+    const discarded = await source.discardDraft(HUB, editor, hub.version);
+    assert.ok(discarded.ok);
+    assert.equal((await source.getPageEditor(HUB))!.draft, null);
+    const found = await source.searchProducts('MULTITACOS de nino');
+    assert.ok(found.some((p) => p.id === PRODUCT_A));
+    assert.deepEqual(await source.searchProducts('%'), []);
+    sub = (await source.getPageEditor(SUB))!;
+    assert.equal(sub.page.path, '/botas-de-futbol/ninos/');
+  }
+
   out(
-    'OK  fuente del panel (cola, aprobar, deshacer, ajustes, roles, Amazon sin alta, Subir hoja)',
+    'OK  fuente del panel (cola, aprobar, deshacer, ajustes, roles, Amazon sin alta, Subir hoja, editor de páginas)',
   );
 } finally {
   await sql.end();

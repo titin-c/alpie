@@ -194,3 +194,105 @@ describe('lecturas sin cargar tablas enteras (16-wpo A4)', () => {
     expect(counts.every((c) => c.count > 0)).toBe(true);
   });
 });
+
+describe('editor de páginas (ronda 12)', () => {
+  const editorActor: Actor = {
+    kind: 'person',
+    memberId: 'ejemplo-edicion',
+    name: 'Persona de ejemplo 2',
+  };
+
+  it('guardar borrador, enviar a revisión, publicar y deshacer', async () => {
+    const s = fresh();
+    let ed = (await s.getPageEditor('pagina-talla-balon'))!;
+    expect(ed.published && !ed.draft).toBeTruthy();
+    const content = {
+      ...ed.published!.content,
+      seo: { ...ed.published!.content.seo, h1: 'Qué talla de balón de fútbol necesitas (nuevo)' },
+    };
+    expect(
+      (
+        await s.saveRevision('pagina-talla-balon', editorActor, {
+          content,
+          version: 'otra',
+          intent: 'draft',
+        })
+      ).ok,
+    ).toBe(false);
+    expect(
+      (
+        await s.saveRevision('pagina-talla-balon', editorActor, {
+          content,
+          version: ed.version,
+          intent: 'review',
+        })
+      ).ok,
+    ).toBe(true);
+    ed = (await s.getPageEditor('pagina-talla-balon'))!;
+    expect(ed.draft).toMatchObject({ status: 'in_review', queueOpen: true });
+    const item = await s.getQueueItem(ed.draft!.queueItemId!);
+    expect(item).toMatchObject({ kind: 'page_revision', status: 'open', reason: 'brand_text' });
+    const pub = await s.saveRevision('pagina-talla-balon', actor, {
+      content,
+      version: ed.version,
+      intent: 'publish',
+    });
+    expect(pub.ok).toBe(true);
+    ed = (await s.getPageEditor('pagina-talla-balon'))!;
+    expect(ed.draft).toBeNull();
+    expect(ed.page).toMatchObject({
+      isExample: false,
+      title: 'Qué talla de balón de fútbol necesitas (nuevo)',
+    });
+    expect((await s.getQueueItem(item!.id))?.status).toBe('approved');
+    expect((await s.undo(pub.ok ? pub.changeId : '', actor)).ok).toBe(true);
+    ed = (await s.getPageEditor('pagina-talla-balon'))!;
+    expect(ed.page.isExample).toBe(true);
+    expect(ed.draft?.status).toBe('in_review');
+    expect(ed.published?.revisionId).toBe('rev-talla-balon-1');
+  });
+
+  it('una URL = una palabra clave: no se publica la principal de otra página', async () => {
+    const s = fresh();
+    const ed = (await s.getPageEditor('pagina-talla-guantes'))!;
+    const content = {
+      ...ed.draft!.content,
+      seo: { ...ed.draft!.content.seo, keyword: 'Talla de balon de futbol' },
+    };
+    const r = await s.saveRevision('pagina-talla-guantes', actor, {
+      content,
+      version: ed.version,
+      intent: 'publish',
+    });
+    expect(r).toEqual({
+      ok: false,
+      error: 'keyword_taken',
+      detail: 'Qué talla de balón de fútbol necesitas',
+    });
+    expect((await s.findKeywordOwners('talla de balón de fútbol', 'x'))[0]?.pageId).toBe(
+      'pagina-talla-balon',
+    );
+  });
+
+  it('aprobar en la cola publica la revisión del editor; pedir cambios la devuelve', async () => {
+    const s = fresh();
+    expect((await s.requestChanges('cola-guia-agente', actor, 'Falta la fuente.')).ok).toBe(true);
+    let ed = (await s.getPageEditor('pagina-talla-guantes'))!;
+    expect(ed.draft?.status).toBe('changes_requested');
+    expect(ed.draft?.comments[0]?.text).toBe('Falta la fuente.');
+    const ok = await s.approve('cola-cambio-hub', actor);
+    expect(ok.ok).toBe(true);
+    ed = (await s.getPageEditor('pagina-guantes'))!;
+    expect(ed.published?.revisionId).toBe('rev-guantes-2');
+    expect(ed.page.isExample).toBe(false);
+  });
+
+  it('buscar productos visibles y descartar un borrador', async () => {
+    const s = fresh();
+    expect((await s.searchProducts('modelo b')).map((p) => p.id)).toEqual(['ejemplo-bota-b']);
+    const ed = (await s.getPageEditor('pagina-guantes'))!;
+    expect((await s.discardDraft('pagina-guantes', actor, ed.version)).ok).toBe(true);
+    expect((await s.getPageEditor('pagina-guantes'))!.draft).toBeNull();
+    expect((await s.listQueue()).items.some((q) => q.id === 'cola-cambio-hub')).toBe(false);
+  });
+});

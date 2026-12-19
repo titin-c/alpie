@@ -27,8 +27,8 @@ export const HTML_TAG = /<\s*\/?\s*[a-z!?][^>]*>/gi;
 // rechaza la base de datos.
 const TAG_START = /<(?=\s*\/?\s*[a-z!?])/gi;
 // Controles invisibles (salvo salto de línea y tabulador) y caracteres de dirección del texto.
-// eslint-disable-next-line no-control-regex
 const CONTROL =
+  // eslint-disable-next-line no-control-regex
   /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/g;
 
 /**

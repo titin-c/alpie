@@ -4,11 +4,24 @@
 // en una transacción, con su entrada en `change_log` (antes y después) para poder deshacerla.
 // Probada contra Postgres con las migraciones: supabase-panel-source.db-check.ts (pnpm db:check).
 import 'server-only';
-import { checkTexts, hasBlockingCheck } from '@repo/core/content/checks';
+import { checkTexts, hasBlockingCheck, type KeywordOwner } from '@repo/core/content/checks';
+import { isEditablePageKind } from '@repo/core/content/templates';
 import { isValidSafeguardValue } from '@repo/core/publication/safeguards';
 import type postgres from 'postgres';
 import type { PanelSource, WriteResult } from './panel-source';
 import { getPanelSql } from './panel-sql';
+import {
+  contentKey,
+  contentTitle,
+  emptyContent,
+  nextStatus,
+  parseContent,
+  reviewReason,
+  revisionChecks,
+  stableStringify,
+  versionOf,
+  withTexts,
+} from '../editor/revision';
 import type {
   Actor,
   ActorKind,
@@ -18,18 +31,21 @@ import type {
   Effect,
   EntityRef,
   ImportReason,
+  PageEditorData,
   PageRecord,
   PanelSettings,
   ProductFields,
   ProductRecord,
   QueueItem,
   QueueQuery,
+  RevisionContent,
+  RevisionStatus,
   RevisionTexts,
   Snapshot,
   TeamMember,
   TextReason,
 } from './types';
-import { PANEL_PAGE_SIZE, PRODUCT_FIELD_KEYS } from './types';
+import { IN_PROGRESS_STATUSES, PANEL_PAGE_SIZE, PRODUCT_FIELD_KEYS } from './types';
 
 type Sql = postgres.Sql | postgres.TransactionSql;
 type Row = Record<string, unknown>;
@@ -176,6 +192,7 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
               ? { kind: 'product', productId: rev.entity_id as string }
               : { kind: 'page', pageId: rev.page_id as string },
           revisionNumber: Number(rev.number),
+          revisionId,
           proposed: proposedTexts,
           published: rev.pub_seo ? revisionTexts(rev.pub_seo, rev.pub_blocks) : null,
         });
@@ -259,9 +276,31 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
       }
       case 'page': {
         const [t] = await db<Row[]>`
-          select published_revision_id from public.page_translations
-          where page_id = ${ref.id} and locale = 'es'`;
-        for (const k of keys) out[k] = (t?.published_revision_id as string) ?? null;
+          select t.published_revision_id, p.is_example from public.page_translations t
+          join public.pages p on p.id = t.page_id
+          where t.page_id = ${ref.id} and t.locale = 'es'`;
+        for (const k of keys) {
+          out[k] =
+            k === 'isExample'
+              ? t?.is_example === true
+              : ((t?.published_revision_id as string) ?? null);
+        }
+        return out;
+      }
+      case 'revision': {
+        const [r] = await db<Row[]>`
+          select status, seo, blocks, approved_by_person from public.content_revisions
+          where id = ${ref.id}`;
+        for (const k of keys) {
+          out[k] =
+            k === 'status'
+              ? ((r?.status as string) ?? null)
+              : k === 'approvedByPerson'
+                ? r?.approved_by_person === true
+                : r
+                  ? stableStringify(parseContent(r.seo, r.blocks))
+                  : null;
+        }
         return out;
       }
       case 'settings': {
@@ -319,6 +358,12 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
         return;
       }
       case 'page': {
+        // Primero la marca "Ejemplo": la base comprueba al publicar que una página real tenga el
+        // texto aprobado por una persona (migración 20261218000200).
+        if (typeof values.isExample === 'boolean') {
+          await db`update public.pages set is_example = ${values.isExample} where id = ${ref.id}`;
+        }
+        if (!('publishedRevisionId' in values)) return;
         const next = values.publishedRevisionId as string | null;
         const [t] = await db<Row[]>`
           select id, published_revision_id from public.page_translations
@@ -332,6 +377,24 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
         }
         await db`update public.page_translations
           set published_revision_id = ${next}, date_modified = now() where id = ${t.id as string}`;
+        return;
+      }
+      case 'revision': {
+        if (typeof values.content === 'string') {
+          const raw = JSON.parse(values.content) as { seo?: unknown; blocks?: unknown };
+          const content = parseContent(raw.seo, raw.blocks);
+          await db`update public.content_revisions
+            set seo = ${db.json(content.seo as postgres.JSONValue)},
+              blocks = ${db.json(content.blocks as unknown as postgres.JSONValue)}
+            where id = ${ref.id}`;
+        }
+        if (typeof values.approvedByPerson === 'boolean') {
+          await db`update public.content_revisions
+            set approved_by_person = ${values.approvedByPerson} where id = ${ref.id}`;
+        }
+        if (typeof values.status === 'string') {
+          await db`update public.content_revisions set status = ${values.status} where id = ${ref.id}`;
+        }
         return;
       }
       case 'settings': {
@@ -395,6 +458,7 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
   /** Transacción que se deshace entera si devuelve un error (o si la base rechaza algo). */
   async function write(
     fn: (db: postgres.TransactionSql) => Promise<WriteResult>,
+    onConflict: 'version_conflict' | 'undo_conflict' = 'version_conflict',
   ): Promise<WriteResult> {
     try {
       return (await sql().begin(async (db) => {
@@ -407,6 +471,10 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
       // Reglas de la base (p. ej. Amazon sin el alta en Amazon Afiliados): no se hace nada.
       if ((error as { code?: string }).code === '23514') {
         return { ok: false, error: 'blocked_by_checks', detail: (error as Error).message };
+      }
+      // Otra escritura a la vez (una revisión en curso por página, un aviso abierto por cosa).
+      if ((error as { code?: string }).code === '23505') {
+        return { ok: false, error: onConflict };
       }
       throw error;
     }
@@ -536,9 +604,9 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
       select r.seo from public.content_revisions r where r.page_translation_id = tr.id
       order by r.number desc limit 1
     ) last on true
-    where pg.kind in ('hub', 'subcategory', 'collection', 'gift', 'guide')`;
+    where pg.kind in ('home', 'hub', 'subcategory', 'collection', 'gift', 'guide')`;
 
-  const pagePath = (kind: string, path: string) => `/${path}/`;
+  const pagePath = (kind: string, path: string) => (kind === 'home' || !path ? '/' : `/${path}/`);
 
   const pageRecord = (r: Row): PageRecord => {
     const seo = (r.seo ?? {}) as Record<string, unknown>;
@@ -623,6 +691,142 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
     };
   }
 
+  // --- Editor de páginas (ronda 12) -------------------------------------------------------------
+
+  /** Otras páginas publicadas (no retiradas) con esta principal, comparada como en la base. */
+  async function keywordOwners(
+    db: Sql,
+    keyword: string | undefined,
+    pageId: string,
+  ): Promise<KeywordOwner[]> {
+    if (!keyword?.trim()) return [];
+    const rows = await db<Row[]>`
+      select pg.id, tr.path, pub.seo from public.page_translations tr
+      join public.content_revisions pub on pub.id = tr.published_revision_id
+      join public.pages pg on pg.id = tr.page_id
+      where tr.locale = 'es' and pg.id <> ${pageId} and pg.retired_at is null
+        and private.normalize_keyword(pub.seo->>'keyword') = private.normalize_keyword(${keyword})
+      limit 5`;
+    return rows.map((r) => {
+      const seo = (r.seo ?? {}) as Record<string, unknown>;
+      return {
+        pageId: r.id as string,
+        title: str(seo.h1) || str(seo.title) || str(r.path),
+        path: str(r.path) ? `/${str(r.path)}/` : '/',
+      };
+    });
+  }
+
+  /**
+   * Publicar una revisión como efectos del registro (deshacibles): primero el texto y la aprobación,
+   * luego la página (la base sustituye la anterior) y por último el estado de la revisión.
+   */
+  const publishChanges = (
+    revisionId: string,
+    pageId: string,
+    content: RevisionContent,
+    dropExample: boolean,
+  ): { entity: EntityRef; after: Snapshot }[] => [
+    {
+      entity: { kind: 'revision', id: revisionId },
+      after: { content: stableStringify(content), approvedByPerson: true },
+    },
+    {
+      entity: { kind: 'page', id: pageId },
+      // "Ejemplo" se quita al aprobar: el texto ya lo ha aprobado una persona.
+      after: dropExample
+        ? { isExample: false, publishedRevisionId: revisionId }
+        : { publishedRevisionId: revisionId },
+    },
+    { entity: { kind: 'revision', id: revisionId }, after: { status: 'published' } },
+  ];
+
+  /** La revisión sigue a la cola al pedir cambios o descartar (09b §5.1). */
+  async function revisionFollows(db: Sql, row: Row, status: RevisionStatus) {
+    if (row.kind !== 'page_revision') return [];
+    const revisionId = str(((row.details ?? {}) as Row).revision_id);
+    if (!revisionId) return [];
+    const [rev] = await db<
+      Row[]
+    >`select status from public.content_revisions where id = ${revisionId}`;
+    return rev && IN_PROGRESS_STATUSES.includes(rev.status as RevisionStatus)
+      ? [{ entity: { kind: 'revision', id: revisionId } as EntityRef, after: { status } }]
+      : [];
+  }
+
+  /** Todo lo del editor de una página; con `lock`, bloquea su fila hasta acabar la transacción. */
+  async function editorContext(db: Sql, pageId: string, lock = false) {
+    const [t] = lock
+      ? await db<Row[]>`select t.id, t.published_revision_id from public.page_translations t
+          where t.page_id = ${pageId} and t.locale = 'es' for update`
+      : await db<Row[]>`select t.id, t.published_revision_id from public.page_translations t
+          where t.page_id = ${pageId} and t.locale = 'es'`;
+    if (!t) return null;
+    const [pageRow] = await db<Row[]>`${db.unsafe(PAGE_SELECT)} and pg.id = ${pageId}`;
+    if (!pageRow) return null;
+    const page = pageRecord(pageRow);
+    const [pub] = t.published_revision_id
+      ? await db<Row[]>`select id, number, seo, blocks from public.content_revisions
+          where id = ${t.published_revision_id as string}`
+      : [];
+    const [cur] = await db<Row[]>`
+      select r.id, r.number, r.status, r.seo, r.blocks, r.author_kind, m.name as author_name,
+        r.author_id
+      from public.content_revisions r left join public.team_members m on m.id = r.author_id
+      where r.page_translation_id = ${t.id as string}
+        and r.status in ('draft', 'in_review', 'changes_requested', 'approved')`;
+    const [queue] = cur
+      ? await db<Row[]>`
+          select ${db.unsafe(QUEUE_COLUMNS)} from public.review_queue q
+          where q.kind = 'page_revision' and q.details->>'revision_id' = ${cur.id as string}
+          order by (q.status = 'open') desc, q.created_at desc limit 1`
+      : [];
+    const comments = queue
+      ? await db<Row[]>`select id, author_kind, author_member_id, author_name, text, created_at
+          from public.review_comments where queue_id = ${queue.id as string} order by created_at, id`
+      : [];
+    const overrides = pick(
+      (queue?.status === 'open' ? queue.proposed : {}) as Record<string, string>,
+      REVISION_KEYS,
+    );
+    const draftContent = cur ? withTexts(parseContent(cur.seo, cur.blocks), overrides) : null;
+    const data: PageEditorData = {
+      page,
+      published: pub
+        ? {
+            revisionId: pub.id as string,
+            number: Number(pub.number),
+            content: parseContent(pub.seo, pub.blocks),
+          }
+        : null,
+      draft:
+        cur && draftContent
+          ? {
+              revisionId: cur.id as string,
+              number: Number(cur.number),
+              status: cur.status as RevisionStatus,
+              content: draftContent,
+              author: actorOf(cur.author_kind, cur.author_id, cur.author_name),
+              queueItemId: (queue?.id as string) ?? null,
+              queueOpen: queue?.status === 'open',
+              comments: comments.map((c) => ({
+                id: c.id as string,
+                author: actorOf(c.author_kind, c.author_member_id, c.author_name),
+                at: iso(c.created_at)!,
+                text: str(c.text),
+              })),
+            }
+          : null,
+      version: versionOf({
+        draftId: (cur?.id as string) ?? null,
+        status: (cur?.status as RevisionStatus) ?? null,
+        content: draftContent,
+        publishedId: (pub?.id as string) ?? null,
+      }),
+    };
+    return { data, translationId: t.id as string, queue: queue ?? null, overrides };
+  }
+
   // --- La fuente ------------------------------------------------------------------------------
 
   return {
@@ -690,12 +894,13 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
         if (hasBlockingCheck(checkTexts(item.proposed)))
           return { ok: false, error: 'blocked_by_checks' };
         // Revisión de texto: aprobar = publicar (con lo corregido en la cola) y, en una ficha, pasarla a
-        // indexable (texto propio aprobado; 09b §5.3).
+        // indexable (texto propio aprobado; 09b §5.3). Todo como efectos del registro: Deshacer
+        // devuelve el texto, la revisión a la cola y lo publicado antes.
         const revisionId = str(((found.row.details ?? {}) as Row).revision_id);
-        await applyRevisionTexts(db, revisionId, item.proposed);
-        await db`update public.content_revisions
-          set approved_by_person = true, reviewed_by = ${actor.memberId ?? null}, reviewed_at = now()
-          where id = ${revisionId}`;
+        const [rev] = await db<Row[]>`
+          select seo, blocks from public.content_revisions where id = ${revisionId || null}`;
+        if (!rev) return { ok: false, error: 'not_found' };
+        const content = withTexts(parseContent(rev.seo, rev.blocks), item.proposed);
         const pageId =
           item.target.kind === 'page'
             ? item.target.pageId
@@ -704,9 +909,17 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
                   Row[]
                 >`select id from public.pages where kind = 'product' and entity_id = ${item.target.productId}`
               )[0]?.id as string);
+        if (item.target.kind === 'page') {
+          const owners = await keywordOwners(db, content.seo.keyword, pageId);
+          if (owners.length) return { ok: false, error: 'keyword_taken', detail: owners[0]!.title };
+          if (hasBlockingCheck(revisionChecks(content)))
+            return { ok: false, error: 'blocked_by_checks' };
+        }
+        await db`update public.content_revisions
+          set reviewed_by = ${actor.memberId ?? null}, reviewed_at = now() where id = ${revisionId}`;
         const changes: { entity: EntityRef; after: Snapshot }[] = [
           close,
-          { entity: { kind: 'page', id: pageId }, after: { publishedRevisionId: revisionId } },
+          ...publishChanges(revisionId, pageId, content, item.target.kind === 'page'),
         ];
         if (item.target.kind === 'product') {
           changes.push({
@@ -726,6 +939,7 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
         await addComment(db, id, actor, comment.trim());
         return commit(db, actor, 'request_changes', await subjectOf(db, found.item), [
           { entity: { kind: 'queue_item', id }, after: { status: 'changes_requested' } },
+          ...(await revisionFollows(db, found.row, 'changes_requested')),
         ]);
       }),
 
@@ -738,6 +952,7 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
         await addComment(db, id, actor, comment.trim());
         return commit(db, actor, 'discard', await subjectOf(db, found.item), [
           { entity: { kind: 'queue_item', id }, after: { status: 'discarded' } },
+          ...(await revisionFollows(db, found.row, 'discarded')),
         ]);
       }),
 
@@ -792,6 +1007,145 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
       return rows.map(pageRecord);
     },
 
+    async getPageEditor(pageId) {
+      if (!isUuid(pageId)) return null;
+      return (await editorContext(sql(), pageId))?.data ?? null;
+    },
+
+    saveRevision: (pageId, actor, input) =>
+      write(async (db) => {
+        if (!isUuid(pageId)) return { ok: false, error: 'not_found' };
+        const ctx = await editorContext(db, pageId, true);
+        if (!ctx) return { ok: false, error: 'not_found' };
+        const { data: editor } = ctx;
+        const { page } = editor;
+        if (!isEditablePageKind(page.kind)) return { ok: false, error: 'not_editable' };
+        if (editor.version !== input.version) return { ok: false, error: 'version_conflict' };
+        const content = parseContent(input.content.seo, input.content.blocks);
+        const current = editor.draft?.content ?? editor.published?.content ?? emptyContent();
+        const changed = contentKey(content) !== contentKey(current);
+        if (!changed && (input.intent === 'draft' || !editor.draft)) {
+          return { ok: false, error: 'no_changes' };
+        }
+        if (input.intent === 'publish') {
+          const owners = await keywordOwners(db, content.seo.keyword, pageId);
+          if (owners.length) return { ok: false, error: 'keyword_taken', detail: owners[0]!.title };
+          if (hasBlockingCheck(revisionChecks(content))) {
+            return { ok: false, error: 'blocked_by_checks' };
+          }
+        }
+        // Revisión en curso: la que hay o una nueva, creada "descartada" para que el registro la
+        // pueda devolver a ese estado al deshacer (como mucho una en curso por página; 09b §5.1).
+        let revisionId = editor.draft?.revisionId;
+        if (!revisionId) {
+          const [row] = await db<Row[]>`
+            insert into public.content_revisions (page_translation_id, number, status, author_kind, author_id)
+            select ${ctx.translationId}, coalesce(max(number), 0) + 1, 'discarded', 'person', ${actor.memberId ?? null}
+            from public.content_revisions where page_translation_id = ${ctx.translationId}
+            returning id`;
+          revisionId = row!.id as string;
+        }
+        const subject = contentTitle(content, page.title);
+        const queue = ctx.queue;
+        const openQueueId = queue?.status === 'open' ? (queue.id as string) : null;
+        // Lo corregido en la cola ya está en el contenido: se quita de la cola.
+        const clearOverrides: Snapshot = Object.fromEntries(
+          Object.keys(ctx.overrides).map((k) => [`proposed.${k}`, null]),
+        );
+        if (input.intent === 'publish') {
+          await db`update public.content_revisions
+            set reviewed_by = ${actor.memberId ?? null}, reviewed_at = now() where id = ${revisionId}`;
+          return commit(db, actor, 'publish', subject, [
+            ...publishChanges(revisionId, pageId, content, true),
+            ...(openQueueId
+              ? [
+                  {
+                    entity: { kind: 'queue_item', id: openQueueId } as EntityRef,
+                    after: { status: 'approved', ...clearOverrides },
+                  },
+                ]
+              : []),
+          ]);
+        }
+        const changes: { entity: EntityRef; after: Snapshot }[] = [
+          {
+            entity: { kind: 'revision', id: revisionId },
+            after: {
+              content: stableStringify(content),
+              status: nextStatus(editor.draft?.status ?? null, input.intent),
+            },
+          },
+        ];
+        if (openQueueId) {
+          if (Object.keys(clearOverrides).length) {
+            changes.push({
+              entity: { kind: 'queue_item', id: openQueueId },
+              after: clearOverrides,
+            });
+          }
+        } else if (input.intent === 'review') {
+          let queueId = queue?.id as string | undefined;
+          if (!queueId) {
+            const [row] = await db<Row[]>`
+              insert into public.review_queue (kind, entity, entity_id, reason, details, status, created_by_kind)
+              values ('page_revision', 'page', ${pageId},
+                ${reviewReason(page.kind as Parameters<typeof reviewReason>[0], !!editor.published)},
+                ${db.json({ revision_id: revisionId })}, 'discarded', 'person')
+              returning id`;
+            queueId = row!.id as string;
+          }
+          changes.push({
+            entity: { kind: 'queue_item', id: queueId },
+            after: { status: 'open', ...clearOverrides },
+          });
+        }
+        return commit(
+          db,
+          actor,
+          input.intent === 'review' ? 'submit_review' : 'edit',
+          subject,
+          changes,
+        );
+      }),
+
+    discardDraft: (pageId, actor, version) =>
+      write(async (db) => {
+        if (!isUuid(pageId)) return { ok: false, error: 'not_found' };
+        const ctx = await editorContext(db, pageId, true);
+        const draft = ctx?.data.draft;
+        if (!ctx || !draft) return { ok: false, error: 'not_found' };
+        if (ctx.data.version !== version) return { ok: false, error: 'version_conflict' };
+        return commit(db, actor, 'discard', contentTitle(draft.content, ctx.data.page.title), [
+          { entity: { kind: 'revision', id: draft.revisionId }, after: { status: 'discarded' } },
+          ...(ctx.queue?.status === 'open'
+            ? [
+                {
+                  entity: { kind: 'queue_item', id: ctx.queue.id as string } as EntityRef,
+                  after: { status: 'discarded' },
+                },
+              ]
+            : []),
+        ]);
+      }),
+
+    findKeywordOwners: (keyword, excludePageId) =>
+      isUuid(excludePageId) ? keywordOwners(sql(), keyword, excludePageId) : Promise.resolve([]),
+
+    async searchProducts(term) {
+      const t = term.trim().slice(0, 80);
+      if (!t) return [];
+      const like = `%${t.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
+      const db = sql();
+      const rows = await db<Row[]>`
+        ${db.unsafe(PRODUCT_SELECT)}
+        left join public.brands pb on pb.id = p.brand_id
+        where p.status in ('published', 'basic')
+          and private.unaccent_text(lower(concat_ws(' ', p.name, pb.name)))
+            like private.unaccent_text(lower(${like})) escape '\\'
+        order by p.name, p.id limit 20`;
+      return productRecords(db, rows);
+    },
+
     listChanges: (query = {}) => paged(sql(), 'change_log', query, (rows) => rows.map(toChange)),
     undo: (changeId, actor) =>
       write(async (db) => {
@@ -799,7 +1153,7 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
         const entry = await changeById(db, changeId, true);
         if (!entry) return { ok: false, error: 'not_found' };
         return undoEntry(db, entry, actor);
-      }),
+      }, 'undo_conflict'),
     undoBatch: (batchId, actor) =>
       write(async (db) => {
         if (!isUuid(batchId)) return { ok: false, error: 'not_found' };
@@ -815,7 +1169,7 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
           if (!last.ok) return last;
         }
         return last;
-      }),
+      }, 'undo_conflict'),
 
     async getSettings(): Promise<PanelSettings> {
       return { ...(await readSettings(sql())), exampleValues: [] } as PanelSettings;
@@ -912,29 +1266,6 @@ export function createSqlPanelSource(getSql: () => postgres.Sql): PanelSource {
       return { publishedToday: Number(row?.n ?? 0), candidates: [] };
     },
   };
-
-  async function applyRevisionTexts(db: Sql, revisionId: string, texts: RevisionTexts) {
-    const [rev] = await db<
-      Row[]
-    >`select seo, blocks from public.content_revisions where id = ${revisionId}`;
-    if (!rev) return;
-    const seo = {
-      ...((rev.seo ?? {}) as Row),
-      title: texts.title,
-      description: texts.description,
-      h1: texts.h1,
-    };
-    const blocks = Array.isArray(rev.blocks) ? [...(rev.blocks as Row[])] : [];
-    const i = blocks.findIndex((b) => b?.type === 'short_answer');
-    if (texts.body.trim()) {
-      const block = { ...(i >= 0 ? blocks[i] : {}), type: 'short_answer', text: texts.body };
-      if (i >= 0) blocks[i] = block;
-      else blocks.unshift(block);
-    }
-    await db`update public.content_revisions
-      set seo = ${db.json(seo as postgres.JSONValue)}, blocks = ${db.json(blocks as postgres.JSONValue)}
-      where id = ${revisionId}`;
-  }
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

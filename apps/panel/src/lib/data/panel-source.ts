@@ -1,3 +1,4 @@
+import type { KeywordOwner } from '@repo/core/content/checks';
 import type {
   Actor,
   AmazonOfferCount,
@@ -7,6 +8,7 @@ import type {
   PageQuery,
   PageRecord,
   PagesQuery,
+  PageEditorData,
   Paged,
   PanelSettings,
   ProductFields,
@@ -16,6 +18,7 @@ import type {
   QueueQuery,
   RevisionTexts,
   Role,
+  SaveRevisionInput,
   SystemAlert,
   TeamMember,
 } from './types';
@@ -35,7 +38,11 @@ export type WriteError =
   | 'last_admin'
   | 'undo_conflict'
   | 'already_undone'
-  | 'not_undoable';
+  | 'not_undoable'
+  | 'version_conflict'
+  | 'not_editable'
+  | 'no_changes'
+  | 'keyword_taken';
 
 /**
  * Lecturas y escrituras del panel. Dos implementaciones con la misma interfaz, como la web
@@ -73,6 +80,19 @@ export type PanelSource = {
   getPagesByIds(ids: readonly string[]): Promise<PageRecord[]>;
 
   /** Del más reciente al más antiguo. */
+  /** Editor de páginas (ronda 12): lo publicado y la revisión en curso de una página. */
+  getPageEditor(pageId: string): Promise<PageEditorData | null>;
+  /**
+   * Guarda la revisión en curso (la crea si no hay) y, según `intent`, la deja en borrador, la manda a
+   * la cola o la publica (comprobaciones de 09b §8.2; quien publica es la persona que aprueba).
+   */
+  saveRevision(pageId: string, actor: Actor, input: SaveRevisionInput): Promise<WriteResult>;
+  discardDraft(pageId: string, actor: Actor, version: string): Promise<WriteResult>;
+  /** Otras páginas publicadas con esta frase principal (una URL = una palabra clave). */
+  findKeywordOwners(keyword: string, excludePageId: string): Promise<KeywordOwner[]>;
+  /** Fichas visibles (publicadas o básicas) cuyo nombre o marca contiene el texto; 20 como mucho. */
+  searchProducts(term: string): Promise<ProductRecord[]>;
+
   listChanges(query?: PageQuery): Promise<Paged<ChangeEntry>>;
   undo(changeId: string, actor: Actor): Promise<WriteResult>;
   undoBatch(batchId: string, actor: Actor): Promise<WriteResult>;

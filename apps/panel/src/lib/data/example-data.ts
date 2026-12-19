@@ -5,6 +5,8 @@
 // las del plan SEO (03-seo-strategy.md); sus números de productos son de ejemplo. Ninguna contraseña:
 // la entrada de desarrollo elige un perfil sin contraseña (lib/auth/example-auth.ts).
 import { brand } from '@repo/brand/brand';
+import type { Block } from '@repo/core/content/blocks';
+import { stableStringify, textsOf } from '../editor/revision';
 import type {
   Actor,
   AutoPublicationData,
@@ -14,6 +16,8 @@ import type {
   PanelSettings,
   ProductRecord,
   QueueItem,
+  RevisionContent,
+  RevisionStatus,
   SystemAlert,
   TeamMember,
 } from './types';
@@ -63,11 +67,27 @@ const person = (memberId: string): Actor => ({
 const title = (text: string) => `${text} | ${brand.name}`;
 const EXAMPLE_TEXT = 'Texto de ejemplo, pendiente de redactar y aprobar por el equipo.';
 
+/**
+ * Revisión de una página en la fuente de ejemplo (como `content_revisions`). El contenido va como JSON
+ * con las claves ordenadas, para que el registro guarde el antes y el después como texto simple.
+ */
+export type ExampleRevision = {
+  id: string;
+  pageId: string;
+  number: number;
+  status: RevisionStatus;
+  content: string;
+  approvedByPerson: boolean;
+  author: Actor;
+  isExample: boolean;
+};
+
 export type ExampleState = {
   team: TeamMember[];
   queue: QueueItem[];
   products: ProductRecord[];
   pages: PageRecord[];
+  revisions: ExampleRevision[];
   changes: ChangeEntry[];
   settings: PanelSettings;
   systemAlerts: SystemAlert[];
@@ -137,6 +157,18 @@ export function createExampleState(now = Date.now()): ExampleState {
   ];
 
   const pages: PageRecord[] = [
+    {
+      id: 'pagina-portada',
+      kind: 'home',
+      title: 'Material de fútbol para niños, familias y entrenadores',
+      path: '/',
+      primaryKeyword: '',
+      published: true,
+      hasApprovedText: true,
+      productCount: 0,
+      indexOverride: 'none',
+      isExample: true,
+    },
     {
       id: 'pagina-botas-ninos',
       kind: 'subcategory',
@@ -328,6 +360,7 @@ export function createExampleState(now = Date.now()): ExampleState {
       origin: agentActor,
       target: { kind: 'page', pageId: 'pagina-talla-guantes' },
       revisionNumber: 1,
+      revisionId: 'rev-talla-guantes-1',
       proposed: {
         title: title('Talla de guantes de portero: cómo medir la mano'),
         description:
@@ -355,6 +388,7 @@ export function createExampleState(now = Date.now()): ExampleState {
       origin: person('ejemplo-edicion'),
       target: { kind: 'page', pageId: 'pagina-guantes' },
       revisionNumber: 2,
+      revisionId: 'rev-guantes-2',
       proposed: {
         title: title('Guantes de portero: cómo elegirlos y precios'),
         description:
@@ -380,6 +414,7 @@ export function createExampleState(now = Date.now()): ExampleState {
       origin: agentActor,
       target: { kind: 'page', pageId: 'pagina-botas-baratas' },
       revisionNumber: 3,
+      revisionId: 'rev-botas-baratas-3',
       proposed: {
         title: title('Botas de fútbol baratas: las mejores por menos de 30 €'),
         description: 'Texto de ejemplo demasiado corto.',
@@ -397,6 +432,245 @@ export function createExampleState(now = Date.now()): ExampleState {
       isExample: true,
     },
   ];
+
+  // Revisiones de las páginas (editor por bloques, ronda 12): lo publicado y, en tres páginas, la
+  // revisión en curso que está en la cola. Textos de ejemplo, ningún dato real.
+  const faq = (n: number): Block => ({
+    type: 'faq',
+    items: Array.from({ length: n }, (_, i) => ({
+      question: `Pregunta de ejemplo ${i + 1}`,
+      answer: EXAMPLE_TEXT,
+    })),
+  });
+  const short: Block = {
+    type: 'short_answer',
+    text: EXAMPLE_TEXT,
+    what_to_look_at: ['Qué mirar de ejemplo 1', 'Qué mirar de ejemplo 2'],
+  };
+  const description = `Texto de ejemplo para la meta description, pendiente de redactar y aprobar por el equipo, con la frase principal.`;
+  const seoOf = (pageId: string, extra: RevisionContent['seo'] = {}): RevisionContent['seo'] => {
+    const page = pages.find((p) => p.id === pageId)!;
+    return {
+      ...(page.primaryKeyword ? { keyword: page.primaryKeyword } : {}),
+      h1: page.title,
+      title: page.title,
+      description,
+      ...extra,
+    };
+  };
+  const listing = (ids: string[] = []): Block => ({
+    type: 'product_list',
+    role: 'main',
+    product_ids: ids,
+  });
+  const fromQueue = (queueId: string, blocks: Block[]): RevisionContent => {
+    const item = queue.find((q) => q.id === queueId)!;
+    if (item.kind !== 'page_revision') throw new Error(queueId);
+    const page = pages.find((p) => item.target.kind === 'page' && p.id === item.target.pageId)!;
+    return {
+      seo: {
+        ...(page.primaryKeyword ? { keyword: page.primaryKeyword } : {}),
+        h1: item.proposed.h1,
+        title: item.proposed.title.replace(` | ${brand.name}`, ''),
+        description: item.proposed.description,
+      },
+      blocks: [{ type: 'short_answer', text: item.proposed.body }, ...blocks],
+    };
+  };
+  const rev = (
+    id: string,
+    pageId: string,
+    number: number,
+    status: RevisionStatus,
+    content: RevisionContent,
+    author: Actor,
+    approvedByPerson = author.kind === 'person',
+  ): ExampleRevision => ({
+    id,
+    pageId,
+    number,
+    status,
+    content: stableStringify(content),
+    approvedByPerson,
+    author,
+    isExample: true,
+  });
+  const editor = person('ejemplo-edicion');
+  const guideSections: Block[] = [
+    {
+      type: 'guide_section',
+      id: 'por-edades',
+      title: 'Sección de ejemplo: por edades',
+      paragraphs: [EXAMPLE_TEXT, EXAMPLE_TEXT],
+    },
+    {
+      type: 'guide_section',
+      id: 'como-probarlo',
+      title: 'Sección de ejemplo: cómo probarlo',
+      paragraphs: [EXAMPLE_TEXT],
+    },
+  ];
+  const revisions: ExampleRevision[] = [
+    rev(
+      'rev-portada-1',
+      'pagina-portada',
+      1,
+      'published',
+      {
+        seo: {
+          h1: 'Material de fútbol para niños, familias y entrenadores',
+          commercial_title: 'Título comercial de ejemplo',
+          title: 'Material de fútbol para niños, familias y entrenadores',
+          description,
+        },
+        blocks: [
+          { type: 'photo', photo: 'unsplash-101' },
+          { type: 'intro', text: EXAMPLE_TEXT },
+          {
+            type: 'product_list',
+            role: 'selection',
+            title: 'Selección de ejemplo',
+            product_ids: ['ejemplo-bota-nino-a'],
+          },
+          {
+            type: 'how_we_choose',
+            title: 'Cómo elegimos',
+            text: EXAMPLE_TEXT,
+            link_label: 'Cómo elegimos',
+            page_id: 'pagina-como-elegimos',
+            photo: 'unsplash-102',
+          },
+          faq(2),
+        ],
+      },
+      editor,
+    ),
+    rev(
+      'rev-botas-ninos-1',
+      'pagina-botas-ninos',
+      1,
+      'published',
+      {
+        seo: seoOf('pagina-botas-ninos'),
+        blocks: [short, listing(['ejemplo-bota-nino-a', 'ejemplo-bota-b']), faq(2)],
+      },
+      editor,
+    ),
+    rev(
+      'rev-guantes-1',
+      'pagina-guantes',
+      1,
+      'published',
+      {
+        seo: seoOf('pagina-guantes'),
+        blocks: [{ type: 'short_answer', text: `Respuesta corta: ${EXAMPLE_TEXT}` }, listing()],
+      },
+      agentActor,
+      false,
+    ),
+    rev(
+      'rev-guantes-2',
+      'pagina-guantes',
+      2,
+      'in_review',
+      fromQueue('cola-cambio-hub', [listing(), faq(1)]),
+      editor,
+    ),
+    rev(
+      'rev-guantes-ninos-1',
+      'pagina-guantes-ninos',
+      1,
+      'published',
+      {
+        seo: seoOf('pagina-guantes-ninos'),
+        blocks: [short, listing()],
+      },
+      editor,
+    ),
+    rev(
+      'rev-botas-baratas-2',
+      'pagina-botas-baratas',
+      2,
+      'published',
+      {
+        seo: seoOf('pagina-botas-baratas'),
+        blocks: [short, listing(['ejemplo-bota-b', 'ejemplo-bota-c']), faq(2)],
+      },
+      editor,
+    ),
+    rev(
+      'rev-botas-baratas-3',
+      'pagina-botas-baratas',
+      3,
+      'in_review',
+      fromQueue('cola-mas-vendidos', [listing(['ejemplo-bota-b', 'ejemplo-bota-c'])]),
+      agentActor,
+      false,
+    ),
+    rev(
+      'rev-botas-50-1',
+      'pagina-botas-50',
+      1,
+      'published',
+      {
+        seo: seoOf('pagina-botas-50'),
+        blocks: [short, listing(['ejemplo-bota-nino-a', 'ejemplo-bota-b', 'ejemplo-bota-c'])],
+      },
+      editor,
+    ),
+    rev(
+      'rev-talla-balon-1',
+      'pagina-talla-balon',
+      1,
+      'published',
+      {
+        seo: seoOf('pagina-talla-balon', {
+          h1: 'Qué talla de balón de fútbol necesitas',
+          title: 'Talla de balón de fútbol: guía por edades',
+        }),
+        blocks: [
+          short,
+          ...guideSections,
+          faq(3),
+          {
+            type: 'product_list',
+            role: 'recommended',
+            title: 'Balones de ejemplo',
+            product_ids: ['ejemplo-balon-b'],
+          },
+        ],
+      },
+      editor,
+    ),
+    rev(
+      'rev-talla-guantes-1',
+      'pagina-talla-guantes',
+      1,
+      'in_review',
+      fromQueue('cola-guia-agente', [
+        {
+          type: 'guide_section',
+          id: 'como-medir',
+          title: 'Cómo medir la mano',
+          paragraphs: [EXAMPLE_TEXT],
+        },
+      ]),
+      agentActor,
+      false,
+    ),
+  ];
+  for (const page of pages) {
+    page.publishedRevisionId =
+      revisions.find((r) => r.pageId === page.id && r.status === 'published')?.id ?? null;
+  }
+  // Lo que la cola enseña sale de la revisión (como en la base): el mismo texto en los dos sitios.
+  for (const item of queue) {
+    if (item.kind !== 'page_revision' || !item.revisionId) continue;
+    const r = revisions.find((x) => x.id === item.revisionId)!;
+    item.proposed = textsOf(JSON.parse(r.content) as RevisionContent);
+    const pub = revisions.find((x) => x.pageId === r.pageId && x.status === 'published');
+    item.published = pub ? textsOf(JSON.parse(pub.content) as RevisionContent) : null;
+  }
 
   const autoBatch = 'lote-importacion-ejemplo';
   const changes: ChangeEntry[] = [
@@ -454,6 +728,7 @@ export function createExampleState(now = Date.now()): ExampleState {
     queue,
     products,
     pages,
+    revisions,
     changes,
     settings: {
       dailyLimit: 20,

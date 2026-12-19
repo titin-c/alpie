@@ -1,5 +1,6 @@
 // Tipos del panel (09b §3-§5 y 09-architecture §6: team_members, review_queue, review_comments,
 // content_revisions, change_log, settings). Las dos fuentes (ejemplo y Supabase) devuelven esto.
+import type { Block, RevisionSeo } from '@repo/core/content/blocks';
 import type { IndexablePageKind, ProductStatus } from '@repo/core/indexing/indexability';
 
 export type Role = 'admin' | 'editor';
@@ -81,6 +82,8 @@ export type PageRevisionItem = QueueBase & {
   published: RevisionTexts | null;
   /** Revisiones del agente: palabra clave, fuente y fecha (09b §4 "Revisión de un elemento"). */
   keyword?: { phrase: string; source: string; sourceDate: string; volumeRange: string };
+  /** Revisión de la página que se publica al aprobar (editor por bloques; ronda 12). */
+  revisionId?: string;
 };
 
 export type QueueItem = ImportAlertItem | PageRevisionItem;
@@ -112,7 +115,59 @@ export type PageRecord = {
   indexOverride: 'none' | 'force_noindex' | 'indexable_by_text';
   /** Lista más concreta con la que comparte más de la mitad de productos (listing-overlap.ts). */
   overlapsWith?: string | null;
+  /** Revisión publicada (solo la fuente de ejemplo la guarda aquí; en la base, page_translations). */
+  publishedRevisionId?: string | null;
   isExample: boolean;
+};
+
+// --- Editor de páginas por bloques (09b §5.1 y §6; ronda 12) ------------------------------------
+
+/** Textos SEO y bloques de una revisión (`content_revisions.seo` y `.blocks`). */
+export type RevisionContent = { seo: RevisionSeo; blocks: Block[] };
+
+export type RevisionStatus =
+  | 'draft'
+  | 'in_review'
+  | 'changes_requested'
+  | 'approved'
+  | 'published'
+  | 'superseded'
+  | 'discarded';
+export const IN_PROGRESS_STATUSES: readonly RevisionStatus[] = [
+  'draft',
+  'in_review',
+  'changes_requested',
+  'approved',
+];
+
+/** Lo que el editor necesita de una página: lo publicado y la revisión en curso (como mucho una). */
+export type PageEditorData = {
+  page: PageRecord;
+  published: { revisionId: string; number: number; content: RevisionContent } | null;
+  draft: {
+    revisionId: string;
+    number: number;
+    status: RevisionStatus;
+    content: RevisionContent;
+    author: Actor;
+    /** Elemento de la cola de esta revisión (abierto o el último cerrado) y sus comentarios. */
+    queueItemId: string | null;
+    queueOpen: boolean;
+    comments: ReviewComment[];
+  } | null;
+  /**
+   * Huella de lo que se ve al abrir el editor: si al guardar ya no coincide, otra persona ha cambiado
+   * la página entretanto y no se pisa su trabajo (09b §9.3, edición simultánea).
+   */
+  version: string;
+};
+
+/** Qué se hace al guardar: borrador, enviar a la cola o publicar (con permiso de aprobar). */
+export type SaveIntent = 'draft' | 'review' | 'publish';
+export type SaveRevisionInput = {
+  content: RevisionContent;
+  version: string;
+  intent: SaveIntent;
 };
 
 // --- Registro de cambios con deshacer ----------------------------------------------------------
@@ -122,7 +177,8 @@ export type EntityRef =
   | { kind: 'page'; id: string }
   | { kind: 'queue_item'; id: string }
   | { kind: 'settings'; id: 'panel' }
-  | { kind: 'member'; id: string };
+  | { kind: 'member'; id: string }
+  | { kind: 'revision'; id: string };
 
 export type Snapshot = Record<string, string | number | boolean | null>;
 /** Un cambio puede tocar varias cosas a la vez (aprobar = cerrar el elemento + publicar la ficha). */
@@ -137,7 +193,9 @@ export type ChangeAction =
   | 'settings'
   | 'role'
   | 'auto_publish'
-  | 'load_sheet';
+  | 'load_sheet'
+  | 'submit_review'
+  | 'publish';
 
 export type ChangeEntry = {
   id: string;

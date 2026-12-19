@@ -1,10 +1,25 @@
 // Fuente de ejemplo del panel: las mismas reglas que tendrá la de Supabase, sobre un estado en
 // memoria del servidor (se reinicia al arrancar). Cada escritura deja su cambio en el registro con
 // lo que había antes y después, para poder deshacerla (CLAUDE.md, salvaguardas).
-import { checkTexts, hasBlockingCheck } from '@repo/core/content/checks';
+import { checkTexts, hasBlockingCheck, type KeywordOwner } from '@repo/core/content/checks';
+import { normalizeKeyword } from '@repo/core/content/keyword';
+import { isEditablePageKind } from '@repo/core/content/templates';
 import { isValidSafeguardValue } from '@repo/core/publication/safeguards';
 import type { PanelSource, WriteResult } from './panel-source';
-import { createExampleState, type ExampleState } from './example-data';
+import { createExampleState, type ExampleRevision, type ExampleState } from './example-data';
+import {
+  contentKey,
+  contentTitle,
+  emptyContent,
+  nextStatus,
+  parseContent,
+  reviewReason,
+  revisionChecks,
+  stableStringify,
+  textsOf,
+  versionOf,
+  withTexts,
+} from '../editor/revision';
 import { queueSubject } from './subject';
 import { pageIndexability } from '@repo/core/indexing/indexability';
 import { paginate } from './paginate';
@@ -15,12 +30,16 @@ import type {
   ChangeEntry,
   Effect,
   EntityRef,
+  PageEditorData,
+  PageRecord,
+  PageRevisionItem,
   PanelSettings,
   QueueCount,
   QueueItem,
+  RevisionContent,
   Snapshot,
 } from './types';
-import { PRODUCT_FIELD_KEYS } from './types';
+import { IN_PROGRESS_STATUSES, PRODUCT_FIELD_KEYS } from './types';
 
 const REVISION_KEYS = ['title', 'description', 'h1', 'body'] as const;
 
@@ -71,6 +90,13 @@ export function createExamplePanelSource(
         return holder.state.settings as unknown as Record<string, unknown>;
       case 'member':
         return holder.state.team.find((m) => m.id === ref.id) ?? null;
+      case 'revision':
+        return (
+          (holder.state.revisions.find((r) => r.id === ref.id) as unknown as Record<
+            string,
+            unknown
+          >) ?? null
+        );
     }
   }
 
@@ -179,6 +205,112 @@ export function createExamplePanelSource(
         return a.createdAt.localeCompare(b.createdAt);
       });
 
+  // --- Editor de páginas (ronda 12) ---------------------------------------------------------------
+
+  const revisionRef = (id: string): EntityRef => ({ kind: 'revision', id });
+  const contentOf = (r: ExampleRevision): RevisionContent => {
+    const raw = JSON.parse(r.content || '{}') as { seo?: unknown; blocks?: unknown };
+    return parseContent(raw.seo, raw.blocks);
+  };
+  const publishedOf = (page: PageRecord) =>
+    holder.state.revisions.find((r) => r.id === page.publishedRevisionId) ?? null;
+  const draftOf = (pageId: string) =>
+    holder.state.revisions.find(
+      (r) => r.pageId === pageId && IN_PROGRESS_STATUSES.includes(r.status),
+    ) ?? null;
+  /** Elemento de la cola de esta revisión: el abierto o, si no, el último. */
+  const queueOf = (revisionId: string): PageRevisionItem | null => {
+    const items = holder.state.queue.filter(
+      (q): q is PageRevisionItem => q.kind === 'page_revision' && q.revisionId === revisionId,
+    );
+    return items.find((q) => q.status === 'open') ?? items.at(-1) ?? null;
+  };
+
+  function editorData(pageId: string): PageEditorData | null {
+    const page = holder.state.pages.find((p) => p.id === pageId);
+    if (!page) return null;
+    const pub = publishedOf(page);
+    const draft = draftOf(pageId);
+    const item = draft ? queueOf(draft.id) : null;
+    // Lo corregido en la cola (Revisar → Editar) también se ve en el editor.
+    const draftContent = draft
+      ? item?.status === 'open'
+        ? withTexts(contentOf(draft), item.proposed)
+        : contentOf(draft)
+      : null;
+    return {
+      page,
+      published: pub ? { revisionId: pub.id, number: pub.number, content: contentOf(pub) } : null,
+      draft:
+        draft && draftContent
+          ? {
+              revisionId: draft.id,
+              number: draft.number,
+              status: draft.status,
+              content: draftContent,
+              author: draft.author,
+              queueItemId: item?.id ?? null,
+              queueOpen: item?.status === 'open',
+              comments: item?.comments ?? [],
+            }
+          : null,
+      version: versionOf({
+        draftId: draft?.id ?? null,
+        status: draft?.status ?? null,
+        content: draftContent,
+        publishedId: pub?.id ?? null,
+      }),
+    };
+  }
+
+  function keywordOwners(keyword: string | undefined, pageId: string): KeywordOwner[] {
+    const k = normalizeKeyword(keyword);
+    if (!k) return [];
+    return holder.state.pages
+      .filter((p) => p.id !== pageId && p.published && normalizeKeyword(p.primaryKeyword) === k)
+      .map((p) => ({ pageId: p.id, title: p.title, path: p.path }));
+  }
+
+  /** Lo que cambia en la ficha de la página al publicar una revisión (título y principal visibles). */
+  const publishPage = (page: PageRecord, revisionId: string, content: RevisionContent) => ({
+    entity: { kind: 'page', id: page.id } as EntityRef,
+    after: {
+      publishedRevisionId: revisionId,
+      published: true,
+      hasApprovedText: true,
+      // "Ejemplo" se quita al aprobar: el texto ya lo ha aprobado una persona.
+      isExample: false,
+      title: contentTitle(content, page.title),
+      primaryKeyword: content.seo.keyword ?? '',
+    } as Snapshot,
+  });
+
+  /** Publicar una revisión: la anterior pasa a sustituida y la nueva a publicada, todo deshacible. */
+  function publishChanges(page: PageRecord, revisionId: string, content: RevisionContent) {
+    const old = publishedOf(page);
+    return [
+      {
+        entity: revisionRef(revisionId),
+        after: { content: stableStringify(content), approvedByPerson: true } as Snapshot,
+      },
+      publishPage(page, revisionId, content),
+      ...(old && old.id !== revisionId
+        ? [{ entity: revisionRef(old.id), after: { status: 'superseded' } as Snapshot }]
+        : []),
+      { entity: revisionRef(revisionId), after: { status: 'published' } as Snapshot },
+    ];
+  }
+
+  /** La revisión sigue a la cola: cambios pedidos o descartada (09b §5.1). */
+  const revisionStatus = (item: QueueItem, status: 'changes_requested' | 'discarded') =>
+    item.kind === 'page_revision' &&
+    item.revisionId &&
+    holder.state.revisions.some(
+      (r) => r.id === item.revisionId && IN_PROGRESS_STATUSES.includes(r.status),
+    )
+      ? [{ entity: revisionRef(item.revisionId), after: { status } as Snapshot }]
+      : [];
+
   const source: PanelSource & { reset(): void } = {
     reset() {
       setState(initial());
@@ -232,6 +364,26 @@ export function createExamplePanelSource(
       if (hasBlockingCheck(checkTexts(item.proposed))) {
         return { ok: false, error: 'blocked_by_checks' };
       }
+      // Revisión de una página del editor: se publica esa revisión con lo corregido en la cola.
+      const rev = item.revisionId
+        ? holder.state.revisions.find((r) => r.id === item.revisionId)
+        : undefined;
+      const revPage =
+        rev && item.target.kind === 'page'
+          ? holder.state.pages.find((p) => p.id === rev.pageId)
+          : undefined;
+      if (rev && revPage) {
+        const content = withTexts(contentOf(rev), item.proposed);
+        const owners = keywordOwners(content.seo.keyword, revPage.id);
+        if (owners.length) return { ok: false, error: 'keyword_taken', detail: owners[0]!.title };
+        if (hasBlockingCheck(revisionChecks(content))) {
+          return { ok: false, error: 'blocked_by_checks' };
+        }
+        return commit(actor, 'approve', subjectOf(item), [
+          close,
+          ...publishChanges(revPage, rev.id, content),
+        ]);
+      }
       // Revisión de texto: aprobar = publicar. En una ficha, "pasar a indexable" (09b §5.3).
       const target: { entity: EntityRef; after: Snapshot } =
         item.target.kind === 'product'
@@ -253,6 +405,7 @@ export function createExamplePanelSource(
       found.item.comments = withComment(found.item, actor, comment.trim());
       return commit(actor, 'request_changes', subjectOf(found.item), [
         { entity: queueRef(id), after: { status: 'changes_requested' } },
+        ...revisionStatus(found.item, 'changes_requested'),
       ]);
     },
 
@@ -263,6 +416,7 @@ export function createExamplePanelSource(
       found.item.comments = withComment(found.item, actor, comment.trim());
       return commit(actor, 'discard', subjectOf(found.item), [
         { entity: queueRef(id), after: { status: 'discarded' } },
+        ...revisionStatus(found.item, 'discarded'),
       ]);
     },
 
@@ -304,6 +458,121 @@ export function createExamplePanelSource(
         query,
       ),
     getPagesByIds: async (ids) => holder.state.pages.filter((p) => ids.includes(p.id)),
+
+    getPageEditor: async (pageId) => editorData(pageId),
+
+    async saveRevision(pageId, actor, input) {
+      const editor = editorData(pageId);
+      if (!editor) return { ok: false, error: 'not_found' };
+      const { page } = editor;
+      if (!isEditablePageKind(page.kind)) return { ok: false, error: 'not_editable' };
+      if (editor.version !== input.version) return { ok: false, error: 'version_conflict' };
+      const content = parseContent(input.content.seo, input.content.blocks);
+      const current = editor.draft?.content ?? editor.published?.content ?? emptyContent();
+      const changed = contentKey(content) !== contentKey(current);
+      if (!changed && (input.intent === 'draft' || !editor.draft)) {
+        return { ok: false, error: 'no_changes' };
+      }
+      if (input.intent === 'publish') {
+        const owners = keywordOwners(content.seo.keyword, pageId);
+        if (owners.length) return { ok: false, error: 'keyword_taken', detail: owners[0]!.title };
+        if (hasBlockingCheck(revisionChecks(content))) {
+          return { ok: false, error: 'blocked_by_checks' };
+        }
+      }
+      // Revisión en curso: la que hay o una nueva (como mucho una por página; 09b §5.1).
+      let draft = holder.state.revisions.find((r) => r.id === editor.draft?.revisionId);
+      if (!draft) {
+        draft = {
+          id: nextId('revision'),
+          pageId,
+          number:
+            Math.max(
+              0,
+              ...holder.state.revisions.filter((r) => r.pageId === pageId).map((r) => r.number),
+            ) + 1,
+          status: 'discarded',
+          content: stableStringify(emptyContent()),
+          approvedByPerson: false,
+          author: actor,
+          isExample: page.isExample,
+        };
+        holder.state.revisions.push(draft);
+      }
+      const subject = contentTitle(content, page.title);
+      const item = queueOf(draft.id);
+      const openItem = item?.status === 'open' ? item : null;
+      if (input.intent === 'publish') {
+        return commit(actor, 'publish', subject, [
+          ...publishChanges(page, draft.id, content),
+          ...(openItem ? [{ entity: queueRef(openItem.id), after: { status: 'approved' } }] : []),
+        ]);
+      }
+      const changes: { entity: EntityRef; after: Snapshot }[] = [
+        {
+          entity: revisionRef(draft.id),
+          after: {
+            content: stableStringify(content),
+            status: nextStatus(editor.draft?.status ?? null, input.intent),
+          },
+        },
+      ];
+      // La cola enseña lo mismo que el editor.
+      const texts = Object.fromEntries(
+        Object.entries(textsOf(content)).map(([k, v]) => [`proposed.${k}`, v]),
+      );
+      if (openItem) changes.push({ entity: queueRef(openItem.id), after: texts });
+      else if (input.intent === 'review') {
+        let target = item;
+        if (!target) {
+          target = {
+            id: nextId('cola'),
+            kind: 'page_revision',
+            reason: reviewReason(page.kind, !!editor.published),
+            status: 'discarded',
+            createdAt: iso(),
+            origin: actor,
+            target: { kind: 'page', pageId },
+            revisionNumber: draft.number,
+            revisionId: draft.id,
+            proposed: textsOf(content),
+            published: editor.published ? textsOf(editor.published.content) : null,
+            comments: [],
+            isExample: page.isExample,
+          };
+          holder.state.queue.push(target);
+        }
+        changes.push({ entity: queueRef(target.id), after: { status: 'open', ...texts } });
+      }
+      return commit(actor, input.intent === 'review' ? 'submit_review' : 'edit', subject, changes);
+    },
+
+    async discardDraft(pageId, actor, version) {
+      const editor = editorData(pageId);
+      if (!editor?.draft) return { ok: false, error: 'not_found' };
+      if (editor.version !== version) return { ok: false, error: 'version_conflict' };
+      const item = queueOf(editor.draft.revisionId);
+      return commit(actor, 'discard', contentTitle(editor.draft.content, editor.page.title), [
+        { entity: revisionRef(editor.draft.revisionId), after: { status: 'discarded' } },
+        ...(item?.status === 'open'
+          ? [{ entity: queueRef(item.id), after: { status: 'discarded' } }]
+          : []),
+      ]);
+    },
+
+    findKeywordOwners: async (keyword, excludePageId) => keywordOwners(keyword, excludePageId),
+
+    async searchProducts(term) {
+      const t = normalizeKeyword(term);
+      if (!t) return [];
+      return holder.state.products
+        .filter(
+          (p) =>
+            (p.status === 'published' || p.status === 'basic') &&
+            normalizeKeyword(`${p.fields.name} ${p.fields.brand}`).includes(t),
+        )
+        .slice(0, 20);
+    },
 
     listChanges: async (query) => paginate(holder.state.changes, query),
 

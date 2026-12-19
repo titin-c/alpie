@@ -47,7 +47,7 @@ export function productIndexability(product: {
 }
 
 /** Tipos de página con regla de indexación en 03 §7.3 que el panel calcula hoy. */
-export type IndexablePageKind = 'hub' | 'subcategory' | 'collection' | 'gift' | 'guide';
+export type IndexablePageKind = 'home' | 'hub' | 'subcategory' | 'collection' | 'gift' | 'guide';
 
 export const CATALOG_INDEX_MIN = 6;
 export const LISTING_INDEX_MIN = 5;
@@ -69,7 +69,8 @@ export function pageIndexability(page: {
 }): Indexability {
   if (!page.published) return { indexable: false, reason: 'not_published' };
   if (page.indexOverride === 'force_noindex') return { indexable: false, reason: 'forced_noindex' };
-  if (page.kind === 'guide') return { indexable: true };
+  // Guía y portada: siempre (03 §7.3; la portada no compite con ninguna otra página).
+  if (page.kind === 'guide' || page.kind === 'home') return { indexable: true };
   if (page.kind === 'hub' || page.kind === 'subcategory') {
     if (!page.hasApprovedText) return { indexable: false, reason: 'no_approved_text' };
     if (page.productCount >= CATALOG_INDEX_MIN) return { indexable: true };
