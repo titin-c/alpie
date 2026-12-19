@@ -1082,3 +1082,9 @@ Origen de todo: ronda 12 de docs/pipeline/11-dev.md.
 - [ ] Publicación pendiente en "Hoy" si la web no responde al aviso (09b §9.3; hoy solo se dice en pantalla).
 - [ ] Varias instancias de la web: el aviso vacía la instantánea solo en la que lo recibe (las demás, en un
       minuto como mucho). Si molesta, usar una etiqueta de caché compartida para la instantánea.
+
+## 23. Actualizaciones de Dependabot (usuario, 19-12-2026)
+
+- [ ] Tras la ronda 13, revisar las 9 PR de Dependabot (titin-c/alpie#1 a #9): aceptar las que pasen la CI
+      y arreglar o cerrar las que fallan (#9 @playwright/test y #5 next-intl daban un 503 en el listado de
+      las e2e). Origen: usuario, 19-12-2026 ("revisarlas tras la ronda").
