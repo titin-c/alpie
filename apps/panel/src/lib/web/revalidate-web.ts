@@ -8,7 +8,7 @@ export type RevalidateOutcome = 'done' | 'not_configured' | 'failed';
  * Un fallo no deshace la publicación: se avisa en pantalla.
  */
 export async function revalidateWeb(
-  env: NodeJS.ProcessEnv = process.env,
+  env: Record<string, string | undefined> = process.env,
   fetchImpl: typeof fetch = fetch,
 ): Promise<RevalidateOutcome> {
   const site = env.SITE_URL?.replace(/\/$/, '');

@@ -15,9 +15,28 @@ import { formatDateTime } from '@/lib/format/time';
 
 export const metadata: Metadata = { title: 'Registro' };
 
-const show = (s: Snapshot) =>
+// El contenido de una revisión se guarda entero (JSON): aquí se resume en H1, title y bloques.
+type ChangesT = Awaited<ReturnType<typeof getTranslations<'Changes'>>>;
+const showValue = (k: string, v: unknown, t: ChangesT) => {
+  if (v === null) return '—';
+  if (k === 'content' && typeof v === 'string') {
+    try {
+      const c = JSON.parse(v) as { seo?: Record<string, string>; blocks?: { type?: string }[] };
+      return t('content', {
+        h1: c.seo?.h1 ?? '',
+        title: c.seo?.title ?? '',
+        keyword: c.seo?.keyword ?? '',
+        blocks: c.blocks?.length ?? 0,
+      });
+    } catch {
+      return v;
+    }
+  }
+  return String(v);
+};
+const show = (s: Snapshot, t: ChangesT) =>
   Object.entries(s)
-    .map(([k, v]) => `${k}: ${v === null ? '—' : String(v)}`)
+    .map(([k, v]) => `${k}: ${showValue(k, v, t)}`)
     .join('\n');
 
 /** Registro (09b §4): cada cambio con quién, cuándo, antes y después, y Deshacer por cambio y por lote. */
@@ -86,11 +105,15 @@ export default async function ChangesPage({
                       <div key={i} className="contents">
                         <div>
                           <p className="m-0 font-semibold">{t('before')}</p>
-                          <pre className="m-0 font-sans whitespace-pre-wrap">{show(e.before)}</pre>
+                          <pre className="m-0 font-sans whitespace-pre-wrap">
+                            {show(e.before, t)}
+                          </pre>
                         </div>
                         <div>
                           <p className="m-0 font-semibold">{t('after')}</p>
-                          <pre className="m-0 font-sans whitespace-pre-wrap">{show(e.after)}</pre>
+                          <pre className="m-0 font-sans whitespace-pre-wrap">
+                            {show(e.after, t)}
+                          </pre>
                         </div>
                       </div>
                     ))}

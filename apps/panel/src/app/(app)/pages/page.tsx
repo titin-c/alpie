@@ -15,7 +15,7 @@ export const metadata: Metadata = { title: 'Páginas' };
 
 /**
  * Páginas (09b §4): inventario con publicada sí/no e indexable con motivo. Filtro "No indexable".
- * El editor de páginas por bloques no está en esta ronda (PENDIENTES §15).
+ * Cada página abre su editor por bloques (ronda 12).
  */
 export default async function PagesPage({
   searchParams,
@@ -68,10 +68,10 @@ export default async function PagesPage({
           rows={shown.map(({ page, index }) => ({
             key: page.id,
             header: (
-              <>
+              <Link href={`/pages/${page.id}`} className="link-underline">
                 <Example show={page.isExample} />
                 {page.title}
-              </>
+              </Link>
             ),
             cells: [
               t(`kinds.${page.kind}`),

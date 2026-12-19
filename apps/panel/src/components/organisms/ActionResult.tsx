@@ -11,7 +11,17 @@ export type ResultParams = {
   detalle?: string;
 };
 
-const DONE = ['approve', 'request_changes', 'discard', 'edit'] as const;
+const DONE = [
+  'approve',
+  'request_changes',
+  'discard',
+  'edit',
+  // Editor de páginas (ronda 12).
+  'save',
+  'submit_review',
+  'publish',
+  'discard_draft',
+] as const;
 const ERRORS = [
   'not_found',
   'not_open',
@@ -22,6 +32,13 @@ const ERRORS = [
   'undo_conflict',
   'already_undone',
   'not_undoable',
+  'version_conflict',
+  'not_editable',
+  'no_changes',
+  'keyword_taken',
+  // Desde el editor: no se envió ni publicó, pero lo escrito quedó como borrador.
+  'blocked_saved',
+  'keyword_taken_saved',
 ] as const;
 
 /**

@@ -4,6 +4,7 @@ import { Tag } from '@repo/ui/tag';
 import { TextArea, TextField } from '@repo/ui/text-field';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import Link from 'next/link';
 import { Example } from '@/components/atoms/Example';
 import { PageTitle } from '@/components/atoms/PageTitle';
 import { SectionTitle } from '@/components/atoms/SectionTitle';
@@ -113,6 +114,14 @@ export default async function ReviewItemPage({ params, searchParams }: Props) {
           </p>
         )}
       </section>
+
+      {item.kind === 'page_revision' && item.target.kind === 'page' && item.revisionId && (
+        <p className="m-0 text-sm">
+          <Link href={`/pages/${item.target.pageId}`} className="link-underline">
+            {t('openInEditor')}
+          </Link>
+        </p>
+      )}
 
       <Proposed item={item} t={t} />
 
