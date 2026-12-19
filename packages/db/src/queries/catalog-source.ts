@@ -92,3 +92,11 @@ export const MISSING_DATABASE =
 export function getCatalogSource(): CatalogSource {
   return getCatalogSourceName() === 'supabase' ? supabaseCatalogSource : exampleCatalogSource;
 }
+
+/**
+ * Olvida la foto del catálogo que guarda este proceso (un minuto): tras publicar en el panel, la
+ * siguiente lectura va a la base (api/revalidate de la web; ronda 12).
+ */
+export function clearCatalogSnapshot(): void {
+  supabaseCatalogSource.clear();
+}
