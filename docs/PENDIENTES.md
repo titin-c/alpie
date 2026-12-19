@@ -1088,9 +1088,15 @@ Origen de todo: ronda 12 de docs/pipeline/11-dev.md.
 
 ## 23. Actualizaciones de Dependabot (usuario, 19-12-2026)
 
-- [ ] Tras la ronda 13, revisar las 9 PR de Dependabot (titin-c/alpie#1 a #9): aceptar las que pasen la CI
-      y arreglar o cerrar las que fallan (#9 @playwright/test y #5 next-intl daban un 503 en el listado de
-      las e2e). Origen: usuario, 19-12-2026 ("revisarlas tras la ronda").
+- [x] Tras la ronda 13, revisar las 9 PR de Dependabot (titin-c/alpie#1 a #9). Hecho el 19-12-2026: entran
+      #1 a #4 (acciones de la CI), #6 y #7 (ESLint), #8 (@types/node 26) y #9 (@playwright/test 1.66). El
+      "HTTP 503" de los registros no era un fallo: es el mensaje esperado de una prueba unitaria del listado
+      ("si falla, aviso y Reintentar"). #9 cayó al bajar PostgREST (rama sin el reintento) y #5 por peso.
+- [ ] next-intl 4.17 (Dependabot #5, cerrada sin aceptar): añade 0,5 KB gzip al JS común y la página de
+      regalos (`/guias/regalos-de-futbol-ninos-11-y-12-anos/`) pasa de 174,7 a 175,3 KB, por encima del
+      presupuesto de 175 KB. Aceptarla cuando se recorte el JS de regalos (o se decida subir su
+      presupuesto). Dependabot volverá a proponerla con la próxima versión. Origen: revisión de Dependabot,
+      19-12-2026.
 
 ## 24. Prelanzamiento y ronda 13 (19-12-2026)
 

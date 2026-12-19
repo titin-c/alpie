@@ -113,6 +113,15 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
   el módulo del hook ni en la isla.
 - En la cabecera, el buscador debe seguir en el borde derecho en escritorio (e2e header): lo nuevo va a su
   izquierda, dentro del mismo grupo.
+- Dependabot (19-12-2026): sus ramas parten de un main antiguo; aplicar las subidas en local sobre main
+  actual y pasar la CI con una rama propia en PR (la CI corre en `pull_request` y en `push` a main). En los
+  registros de Vitest sale "Listado: no se pudieron cargar los resultados … HTTP 503": es una prueba que
+  provoca el fallo a propósito, no un error. El fallo real se busca con `##[error]` o `SUPERA EL LÍMITE`.
+- Playwright con otra versión que la del Chromium preinstalado (/opt/pw-browsers, revisión 1243 = 1.63):
+  en local se usa un config que no se sube (`launchOptions.executablePath: '/opt/pw-browsers/chromium'`).
+  Con 1.66 y ese Chromium 153, las e2e de la web fallan con `ERR_SSL_PROTOCOL_ERROR` (el 308 de `/icon` a
+  `/icon/` sale como https://localhost); en la CI, con su Chromium 160, pasan. Ese error en local con
+  navegador desemparejado no cuenta: la CI decide. El panel pasa igual en los dos.
 
 ## Gustos y decisiones del usuario en este proyecto
 
@@ -132,8 +141,8 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
   banner no tape nada; las pruebas del banner abren un contexto sin ella.
 - Capturas: con el banner a la vista, las de página completa lo muestran encima del contenido; poner
   la cookie `consent` en el contexto salvo en las capturas del banner.
-- Regalos va a 174,4 de 175 KB: el buscador de la cabecera se pinta en el servidor y solo
-  `SearchBoxEnhancer` va al cliente; los iconos de la cabecera móvil se pasan ya pintados.
+- Regalos va a 174,7 de 175 KB (19-12-2026; next-intl 4.17 la pasaría a 175,3, PENDIENTES §23): el
+  buscador de la cabecera se pinta en el servidor y solo `SearchBoxEnhancer` va al cliente; los iconos de la cabecera móvil se pasan ya pintados.
 - `VERCEL_ENV=production pnpm --filter @repo/web build` falla mientras queden huecos legales o
   "Relleno" (`scripts/check-legal.mjs`); en local, CI y vistas previas solo avisa.
 - Panel (13-12-2026): `lsof -ti :3001 | xargs kill` mata solo el `next-server` hijo; el `next dev` padre
