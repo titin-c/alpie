@@ -14,12 +14,12 @@
   },
   "dependencies": {
     "@repo/core": "workspace:*",
-    "@supabase/supabase-js": "^2.120.0"
+    "@supabase/supabase-js": "^2.120.0",
+    "postgres": "^3.4.11"
   },
   "devDependencies": {
     "@repo/config": "workspace:*",
     "@types/node": "^24.0.0",
-    "postgres": "^3.4.11",
     "tsx": "^4.23.16",
     "typescript": "~6.0.3"
   }

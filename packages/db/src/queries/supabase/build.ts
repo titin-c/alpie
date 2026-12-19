@@ -677,7 +677,9 @@ export function buildCatalogPage(view: CatalogView, page: PageRow): CatalogPageD
 
 export function buildHomePage(view: CatalogView): HomePageData {
   const page = view.pageAt('');
-  if (!page) throw new MissingContentError('Falta la portada publicada (página home).');
+  if (!page) throw new MissingContentError(
+      'Falta la portada publicada (página home). En una base nueva, lanza antes la carga inicial: pnpm db:seed-content (docs/guia-carga-inicial.md).',
+    );
   const blocks = view.blocks(page);
   const seo = view.seo(page);
   const require = <T>(value: T | null | undefined, what: string): T => {

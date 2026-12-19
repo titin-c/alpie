@@ -27,7 +27,8 @@
     "db:types": "supabase gen types typescript --local > packages/db/src/database.types.ts",
     "db:check": "node scripts/check-db.mjs",
     "check:legal": "node scripts/check-legal.mjs",
-    "load:products": "tsx packages/importer/src/cli/load-products.ts"
+    "load:products": "tsx packages/importer/src/cli/load-products.ts",
+    "db:seed-content": "tsx packages/db/src/seed/seed-content.ts"
   },
   "devDependencies": {
     "@repo/config": "workspace:*",

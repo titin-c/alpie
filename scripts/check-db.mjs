@@ -79,10 +79,16 @@ function checkAmazonGuard() {
   return true;
 }
 
-/** Base nueva con las migraciones y el seed (y, si se pide, los tests SQL). */
-function applyAll(withTests) {
+/**
+ * Base nueva con las migraciones y el seed (y, si se pide, los tests SQL). `withSeed: false`: solo las
+ * migraciones, como la base de Supabase el primer día (carga inicial del contenido).
+ */
+function applyAll(withTests, { withSeed = true } = {}) {
   psql(adminUrl, ['-c', `drop database if exists ${dbName}`, '-c', `create database ${dbName}`]);
-  for (const file of files.filter((f) => withTests || !f.startsWith('supabase/tests/'))) {
+  for (const file of files.filter(
+    (f) =>
+      (withTests || !f.startsWith('supabase/tests/')) && (withSeed || f !== 'supabase/seed.sql'),
+  )) {
     try {
       const out = execFileSync('psql', [checkUrl.href, '-v', 'ON_ERROR_STOP=1', '-q', '-f', file], {
         stdio: ['ignore', 'pipe', 'pipe'],
@@ -124,8 +130,8 @@ function checkProductSheet() {
  * Comprobaciones en TypeScript contra una base recién creada (cada una cambia datos a su manera):
  * la fuente Supabase de la web (con PostgREST, si está: POSTGREST_BIN) y la del panel.
  */
-function checkScript(label, script, extraEnv = {}) {
-  if (!applyAll(false)) return false;
+function checkScript(label, script, extraEnv = {}, applyOptions = {}) {
+  if (!applyAll(false, applyOptions)) return false;
   try {
     const out = execFileSync('packages/importer/node_modules/.bin/tsx', [script], {
       env: { ...process.env, CATALOG_DATABASE_URL: checkUrl.href, ...extraEnv },
@@ -152,6 +158,22 @@ function checkWebSource() {
   );
 }
 
+/** Carga inicial del contenido (`pnpm db:seed-content`) en una base sin seed, leída con PostgREST. */
+function checkContentSeed() {
+  if (!process.env.POSTGREST_BIN) {
+    console.log(
+      '--  carga inicial del contenido: sin PostgREST (POSTGREST_BIN), no se comprueba aquí',
+    );
+    return true;
+  }
+  return checkScript(
+    'carga inicial del contenido',
+    'packages/db/src/seed/content-seed.db-check.ts',
+    {},
+    { withSeed: false },
+  );
+}
+
 /** Fuente del panel (conexión directa); `server-only` necesita la condición react-server. */
 function checkPanelSource() {
   return checkScript(
@@ -170,6 +192,7 @@ try {
     checkAmazonGuard() &&
     checkProductSheet() &&
     checkWebSource() &&
+    checkContentSeed() &&
     checkPanelSource();
 } finally {
   psql(adminUrl, ['-c', `drop database if exists ${dbName}`]);

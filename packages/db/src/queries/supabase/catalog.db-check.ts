@@ -5,37 +5,13 @@
  * contraseñas: el secreto de los tokens se genera al momento y no se guarda en ningún sitio.
  */
 import assert from 'node:assert/strict';
-import { spawn, type ChildProcess } from 'node:child_process';
-import { createHmac, randomBytes } from 'node:crypto';
-import { createServer, request, type Server } from 'node:http';
-import { createClient } from '@supabase/supabase-js';
-import postgres from 'postgres';
 import { createSupabaseCatalogSource } from '../supabase-catalog-source';
+import { connect, startPostgrest } from './postgrest-harness';
 
 const out = (text: string) => process.stdout.write(`${text}\n`);
 const url = process.env.CATALOG_DATABASE_URL;
 const bin = process.env.POSTGREST_BIN;
 if (!url || !bin) throw new Error('Faltan CATALOG_DATABASE_URL o POSTGREST_BIN');
-const PGRST_PORT = 3291;
-const PROXY_PORT = 3292;
-
-function connect(dbUrl: string) {
-  const socket = new URL(dbUrl).searchParams.get('host');
-  if (socket?.startsWith('/')) {
-    const clean = new URL(dbUrl);
-    clean.searchParams.delete('host');
-    return postgres(clean.href, { host: socket, max: 1, onnotice: () => {} });
-  }
-  return postgres(dbUrl, { max: 1, onnotice: () => {} });
-}
-
-const b64 = (value: string | Buffer) => Buffer.from(value).toString('base64url');
-function jwt(secret: string, payload: Record<string, unknown>) {
-  const head = b64(JSON.stringify({ alg: 'HS256', typ: 'JWT' }));
-  const body = b64(JSON.stringify(payload));
-  const sig = createHmac('sha256', secret).update(`${head}.${body}`).digest('base64url');
-  return `${head}.${body}.${sig}`;
-}
 
 const id = (n: number) => `00000000-0000-4000-f000-${String(n).padStart(12, '0')}`;
 const HUB = '00000000-0000-4000-d000-000000000002';
@@ -162,60 +138,11 @@ update public.page_translations set published_revision_id = '${id(49)}' where id
 select public.refresh_product_price_summary();
 `;
 
-function startProxy(): Promise<Server> {
-  // supabase-js llama a {url}/rest/v1/…; PostgREST sirve en la raíz.
-  const server = createServer((req, res) => {
-    const path = (req.url ?? '/').replace(/^\/rest\/v1/, '') || '/';
-    const upstream = request(
-      { host: '127.0.0.1', port: PGRST_PORT, path, method: req.method, headers: req.headers },
-      (r) => {
-        res.writeHead(r.statusCode ?? 502, r.headers);
-        r.pipe(res);
-      },
-    );
-    upstream.on('error', () => res.writeHead(502).end());
-    req.pipe(upstream);
-  });
-  return new Promise((resolve) => server.listen(PROXY_PORT, '127.0.0.1', () => resolve(server)));
-}
-
-async function waitReady() {
-  for (let i = 0; i < 100; i++) {
-    try {
-      const r = await fetch(`http://127.0.0.1:${PGRST_PORT}/`);
-      if (r.status < 500) return;
-    } catch {
-      // aún arrancando
-    }
-    await new Promise((r) => setTimeout(r, 100));
-  }
-  throw new Error('PostgREST no arranca');
-}
-
 async function main() {
   const sql = connect(url!);
   await sql.unsafe(FIXTURE);
-  const secret = randomBytes(32).toString('hex');
-  const pgrst: ChildProcess = spawn(bin!, [], {
-    env: {
-      ...process.env,
-      PGRST_DB_URI: url!,
-      PGRST_DB_SCHEMAS: 'public',
-      PGRST_DB_ANON_ROLE: 'anon',
-      PGRST_JWT_SECRET: secret,
-      PGRST_SERVER_PORT: String(PGRST_PORT),
-      PGRST_SERVER_HOST: '127.0.0.1',
-      PGRST_LOG_LEVEL: 'error',
-    },
-    stdio: 'ignore',
-  });
-  const proxy = await startProxy();
+  const { client, stop } = await startPostgrest(url!, bin!, { pgrst: 3291, proxy: 3292 });
   try {
-    await waitReady();
-    const anonKey = jwt(secret, { role: 'anon', iss: 'prueba' });
-    const client = createClient(`http://127.0.0.1:${PROXY_PORT}`, anonKey, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    });
     const source = createSupabaseCatalogSource(() => client, 0);
 
     // Menú y pie: grupos con sus enlaces; nada que apunte a una página sin publicar.
@@ -341,8 +268,7 @@ async function main() {
 
     out('OK  fuente Supabase de la web (PostgREST y clave pública: menú, portada, listados, fichas, colecciones, precios, buscador)');
   } finally {
-    pgrst.kill();
-    proxy.close();
+    stop();
     await sql.end();
   }
 }
