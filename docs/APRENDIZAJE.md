@@ -155,4 +155,16 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
   con `test.use({ baseURL })`. El ayudante de axe está en `e2e/helpers/axe.ts`.
 - La hoja de productos no cuenta para el límite diario (`personPreparedState`); en `import_runs.stats`
   guarda `publishedBySheet`, no `autoPublished`.
+- Editor de páginas (ronda 12): un solo formulario sin JavaScript; los campos son `seo.{clave}` y
+  `b.{bloque}.{campo}` y cada botón envía `op` (`apps/panel/src/lib/editor/form.ts`). Tipos editables y
+  candados en `packages/core/src/content/templates.ts`. Las e2e del editor: `apps/panel/e2e/editor.spec.ts`.
+- Publicar una revisión pasa por el disparador `page_translations_check_published` (persona o aprobación de
+  persona y principal única). Una prueba SQL que publica páginas a mano debe desactivarlo (ver
+  supabase/tests/11_indexability.sql).
+- `revalidateTag` en Next 16 exige el segundo argumento; `{ expire: 0 }` = la próxima visita ya sale nueva.
+- e2e del panel con otro agente a la vez: `cd ~/alpie/apps/panel && pnpm --filter @repo/panel build &&
+  E2E_PORT=3401 E2E_PROD_PORT=3402 pnpm exec playwright test` (el de producción arranca su propio servidor:
+  no dejar otro en ese puerto). Presupuesto del panel: `node scripts/check-budgets.mjs http://localhost:3402 /login=350`
+  con `next start --port 3402`.
+- `pnpm exec eslint` del panel se lanza desde la raíz del repositorio (desde apps/panel no encuentra los tokens).
 

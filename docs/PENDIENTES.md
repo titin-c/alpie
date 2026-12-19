@@ -589,8 +589,8 @@ Aplazados y encargos nuevos del paso 5 (con su dueño):
       servidor de la web y la comprobación de la compilación. Origen: usuario, 12-12-2026 ("yo no me
       acordaré"), ronda 5 de 11-dev.md.
 - [ ] Panel (origen de todas: 11-dev, "Panel con datos de ejemplo", 13-12-2026):
-  - [ ] Editor de páginas por bloques (punto 4 del encargo), Selecciones, Palabras clave, Regalos e
-        Importaciones: aprobados en 09b, sin programar.
+  - [x] Editor de páginas por bloques (punto 4 del encargo): hecho en la ronda 12 (lo que falta, en §22).
+  - [ ] Selecciones, Palabras clave, Regalos e Importaciones: aprobados en 09b, sin programar.
   - [ ] Resto de tipos de la cola: cruces dudosos del importador, avisos de precio, ideas de regalo y
         propuestas del agente.
   - [ ] Bloqueos de edición simultánea, publicación programada y vista previa en la web.
@@ -1065,3 +1065,20 @@ Abierto:
 - [x] Respuestas del usuario (18-12-2026, recomendadas): suben hojas Administración y Edición; el panel
       habla con la base por la conexión directa de servidor (la de `pnpm load:products`); deshacer una carga
       entera, por ahora no. Origen: ronda 11A.
+
+## 22. Ronda 12 (18/19-12-2026): editor de páginas por bloques
+
+Origen de todo: ronda 12 de docs/pipeline/11-dev.md.
+- [ ] Vista previa con el diseño de la web (enlace temporal con `draftMode`, ARCHITECTURE decisión 23);
+      hoy, vista previa en el panel. Pregunta 1 de la ronda 12 (recomendada: B, con la base conectada).
+- [ ] Bloqueos de edición simultánea (`edit_locks`, aviso "X está editando"); hoy se rechaza el guardado
+      en conflicto. Pregunta 3 (recomendada: A, después del lanzamiento).
+- [ ] Editar en el editor los bloques que hoy solo se conservan: fotos, tablas de guía (con fuente),
+      enlaces a otras páginas, bloque destacado, ruleta, asistente; y el slug.
+- [ ] "Nueva página" desde Páginas (09b FP2) y publicación programada.
+- [ ] Recuentos y avisos al teclear (hoy al guardar; el editor no usa JavaScript en el navegador).
+- [ ] Configurar en Vercel `REVALIDATE_SECRET` (web y panel, el mismo, 16+ caracteres) y `SITE_URL` en el
+      panel; sin ellos la web enseña lo publicado al caducar su caché (una hora).
+- [ ] Publicación pendiente en "Hoy" si la web no responde al aviso (09b §9.3; hoy solo se dice en pantalla).
+- [ ] Varias instancias de la web: el aviso vacía la instantánea solo en la que lo recibe (las demás, en un
+      minuto como mucho). Si molesta, usar una etiqueta de caché compartida para la instantánea.

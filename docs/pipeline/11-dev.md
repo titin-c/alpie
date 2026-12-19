@@ -1142,3 +1142,102 @@ del panel no se pasaron (usan los puertos 3001/3202 del otro agente); solo cambi
 Todas las recomendadas. Ronda 11A: 1 A (suben hojas Administración y Edición), 2 A (conexión directa de
 servidor), 3 A (sin deshacer una carga entera por ahora). Ronda 11B: B (CSP activa tras 1-2 semanas de
 avisos reales en la vista previa con GA4 aceptado).
+
+## Ronda 12 (18/19-12-2026): editor de páginas por bloques
+
+Encargo: punto 4 de 09b ("Editor de página"; PENDIENTES §15), opción A del usuario. Commits de95738 (core,
+migración y pruebas SQL), 1b2ca0a (fuentes del panel), 35f0772 (revalidación de la web) y 311a547
+(pantallas del panel).
+
+### Qué hay
+
+- **Páginas → editor**: cada fila de Páginas abre `/pages/{id}`. Se editan portada, hubs, subcategorías,
+  listas (colecciones), regalos y guías (`packages/core/src/content/templates.ts`: qué bloques admite cada
+  tipo y cuáles llevan candado). Desde una revisión de texto de la cola hay "Abrir en el editor".
+- **Campos**: frase principal, H1, title, description (y título comercial en la portada); Respuesta corta
+  y "Qué mirar"; introducción; secciones de texto de las guías (añadir, ordenar, quitar); preguntas
+  frecuentes (añadir, ordenar, quitar); productos elegidos de las listas (buscar por nombre o marca,
+  añadir, ordenar, quitar); textos de "Temporada" y "Cómo elegimos" en la portada; "Se ve en la web" para
+  apagar un bloque. Los bloques que aún no se editan (fotos, tablas, enlaces, asistente) se conservan tal
+  cual y se dice así.
+- **Saneado**: solo texto plano en bloques estructurados (`packages/core/src/content/sanitize.ts`); la base
+  rechaza cualquier etiqueta HTML en `content_revisions` (restricción `content_revisions_no_html`).
+- **Comprobaciones** (09b §8.2, `checkRevision`): bloquean falta de H1, frase principal ya usada por otra
+  página publicada, precio en title/description, "más vendidos" sin fuente, bloque a medias y HTML; avisan
+  title largo (con " | marca", con el recuento), description fuera de 120-155, sin principal y principal
+  fuera del H1. Debajo del campo de la principal, aviso con enlace a la página que ya la tiene.
+- **Vista previa** (`/pages/{id}/preview`): cómo sale en Google, contenido en orden de lectura y diferencias
+  con lo publicado (palabras añadidas y quitadas).
+- **Guardar borrador / Enviar a revisión / Publicar**: borrador y revisión para los dos roles
+  (`edit_pages`); publicar pide `review` (hoy también los dos: quien aprueba publica, 09b FP2 paso 7).
+  Enviar a revisión crea o reabre el elemento de la cola. Con bloqueos no se envía ni publica: lo escrito
+  se guarda como borrador y se explica qué falta.
+- **Registro con Deshacer**: guardar, enviar, publicar y descartar quedan en el registro; Deshacer devuelve
+  la revisión, el puntero de lo publicado, la marca "Ejemplo" y la cola tal como estaban.
+- **Textos de la marca nunca sin persona**: el disparador `page_translations_check_published` impide
+  publicar una revisión de una página real si no la escribió o aprobó una persona, y una principal repetida
+  en el idioma (con bloqueo consultivo para dos publicaciones a la vez). Al publicar, la página deja de ser
+  "Ejemplo".
+- **La web lee lo publicado**: `POST /api/revalidate` en la web (secreto `REVALIDATE_SECRET`, comparado en
+  tiempo constante) vacía la instantánea de la fuente y regenera la caché; el panel la llama al publicar
+  (`SITE_URL` y `REVALIDATE_SECRET` en el panel). Sin configurar, la web lo enseña al caducar su caché (una
+  hora) y el panel lo dice.
+
+### Cómo se edita una guía (para el equipo)
+
+1. `cd ~/alpie && pnpm dev:panel` y abrir http://localhost:3001 (si el 3001 está ocupado:
+   `cd ~/alpie/apps/panel && pnpm exec next dev --port 3011` y abrir http://localhost:3011).
+2. Entrar, ir a **Páginas** y pulsar el nombre de la guía.
+3. Cambiar los textos o los bloques y pulsar **Guardar borrador** (la web sigue con lo publicado).
+4. **Vista previa antes de publicar** para revisar; después **Publicar** (o **Enviar a revisión** para que
+   lo apruebe otra persona). Si algo bloquea, sale arriba en rojo y el borrador queda guardado.
+5. Para volver atrás: **Registro → Deshacer** en "Publicó…".
+
+### Decisiones técnicas
+
+- Sin JavaScript en el navegador: un solo formulario; cada botón (añadir pregunta, subir un producto…)
+  lo envía entero con `op` y guarda el borrador, así nada de lo escrito se pierde. Consecuencia: los
+  recuentos y avisos se actualizan al guardar, no al teclear, y cada botón de bloque deja una línea en el
+  registro. Peso del panel sin cambios (/login 145,9 de 350 KB; el editor no añade componentes de cliente).
+- Huella de versión: si otra persona cambió la página entretanto, no se guarda (no se pisa su trabajo).
+- Productos elegidos con un id que no existe se descartan en el servidor antes de guardar.
+- Revalidación con `revalidateTag(tag, { expire: 0 })` en vez de `'max'` (ARCHITECTURE §4.5): tras publicar,
+  la siguiente visita ya es la nueva, no la anterior servida mientras se regenera.
+
+### Comprobaciones
+
+Unitarios del core, panel y web (35 archivos, 191 pruebas), `db:check` completo con 15_page_editor.sql y
+el recorrido del editor en la fuente Supabase del panel, tipos, lint (con check-tokens), formato, build del
+panel, e2e del panel en 3401/3402 (53 de dev, incluidas 5 del editor y axe en editor y vista previa en
+escritorio y móvil, y 4 de producción), presupuesto del panel. Capturas a 2x en el scratchpad
+(`ronda12-editor-*.png`).
+
+### Desviaciones
+
+- Frase principal repetida: el encargo dice "avisar" y 09b D-P9 "bloquea". Hecho: aviso en el editor y
+  bloqueo al enviar o publicar (pregunta 2).
+- Vista previa en el panel, no en la web con su diseño (pregunta 1).
+- Sin bloqueos de edición simultánea (`edit_locks`): se rechaza el guardado en conflicto (pregunta 3).
+- Con los datos de ejemplo la web no enseña lo editado en el panel (son memorias separadas); con la base,
+  sí. La instantánea solo se vacía en la instancia de la web que recibe el aviso; las demás se ponen al día
+  en un minuto como mucho.
+
+### Preguntas para el usuario
+
+1. **¿Vista previa con el diseño de la web?** Hoy la vista previa está en el panel: cómo sale en Google, el
+   texto en orden de lectura y lo que cambia respecto a lo publicado, pero no la página con su diseño.
+   - A) Quedarnos con la del panel.
+   - B) Añadir, cuando la base esté conectada, un enlace temporal que abre la página real de la web con el
+     borrador (lo previsto en ARCHITECTURE, decisión 23). **(Recomendada: es la única forma de ver fotos,
+     listado y composición antes de publicar; con datos de ejemplo no puede funcionar.)**
+   - C) Hacerla ya, aunque solo sirva con la base.
+2. **Frase principal repetida: ¿bloquear o solo avisar?** Regla "una URL = una palabra clave principal".
+   Hoy el editor avisa (con enlace a la página que ya la usa) y no deja enviar ni publicar.
+   - A) Mantener el bloqueo al publicar. **(Recomendada: la base lo impide igualmente y evita que dos
+     páginas compitan en Google.)**
+   - B) Solo avisar y dejar publicar.
+3. **Dos personas editando la misma página a la vez.** Hoy, si alguien guardó entre medias, el segundo
+   guardado no se hace y se pide volver a abrir la página (lo escrito en ese intento se pierde).
+   - A) Dejarlo así al lanzar (sois pocas personas) y hacer el aviso "X está editando" después.
+     **(Recomendada.)**
+   - B) Hacer ya el aviso y el bloqueo de edición (09b §9.3).
