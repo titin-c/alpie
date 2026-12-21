@@ -1112,7 +1112,21 @@ Origen: docs/pipeline/18-qa-prelanzamiento.md y ronda 13 de docs/pipeline/11-dev
       (en la base aún no hay productos y los legales no son páginas de la base); revisarlos en el editor.
 - [ ] Mi lista: "Ya no disponible" con alternativas (02-ux §7, E de la lista); hoy se avisa y se puede quitar.
 - [ ] Mi lista con cuenta y compartible (fase 2, 02-ux §5).
-- [ ] H1 propio del resultado del asistente (18-qa M3; pregunta de la ronda 13).
-- [ ] Fotos de las tres entradas de la portada (18-qa M4; pregunta de la ronda 13). Mientras tanto van sin
-      hueco de foto. Siguen con "Foto prevista" otros bloques (p. ej. "Por tipo de producto").
+- [x] H1 propio del resultado del asistente (18-qa M3): "Tus botas recomendadas" (usuario, 21-12-2026, A;
+      ronda 14).
+- [x] Entradas de la portada sin foto (18-qa M4): un icono Phosphor Light por acceso (usuario, 21-12-2026, B;
+      ronda 14). Siguen con "Foto prevista" otros bloques (p. ej. "Por tipo de producto").
+- [ ] Fotos de banco para las tres entradas de la portada, si algún día se quieren en lugar de los iconos.
 
+## 25. Ronda 14 (21-12-2026): accesos al asistente
+
+Origen: respuestas del usuario del 21-12-2026 (accesos al asistente, opción B) y ronda 14 de
+docs/pipeline/11-dev.md.
+- [ ] Aprobar o cambiar los textos "Ejemplo" del acceso al asistente: portada ("¿No sabes qué botas elegir?",
+      "Responde 4 preguntas y te decimos cuáles van bien.", "Encuentra tu bota") y "Para mí" (en segunda
+      persona). Al aprobarlos, `true` en apps/web/src/lib/content/approved-texts.ts (11-dev, ronda 14, P3).
+- [ ] Confirmar el sitio del bloque en la portada (tras "Por tipo de producto") y del enlace del menú (grupo
+      Guías de Botas) (11-dev, ronda 14, P1 y P2).
+- [ ] Base real ya cargada antes de esta ronda: la carga inicial no pisa lo que existe, así que los bloques
+      nuevos (`finder_cta` en portada, entradas y guía de primeras botas) y el enlace del menú se añadirían con
+      el editor o a mano. Hoy la base real aún no existe.

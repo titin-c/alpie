@@ -162,6 +162,10 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
   bloquea las ofertas reales de Amazon mientras sea `false`). Propuesto al coordinador para CLAUDE.md.
 - Next 16.5 responde 500 en texto plano, antes del proxy y de nuestras páginas, a rutas con codificación
   rota (`/producto/%E0%A4%A/`): no se puede probar en e2e; comprobar en Vercel.
+- 404 en `next dev` (ronda 14): `/no-existe/` responde 200 (con `noindex` y la 404 completa) solo en
+  `next dev`, que lo envía todo en streaming y manda el estado antes del `notFound()` de `NotFoundResponse`
+  (dentro de un `Suspense`). En `next build` + `next start` da 404 (e2e `not-found.spec.ts`). No es un fallo:
+  el estado se comprueba siempre contra la compilación, nunca con `next dev`.
 - 404 (ronda 11B): en Next 16.5, `notFound()` lanzado al pintar una página (o en `generateMetadata`) deja
   el HTML vacío (`__next_error__`). Una página que no encuentra su dato devuelve
   `<NotFoundResponse locale={locale} />` (components/templates/NotFoundTemplate.tsx) y su
@@ -195,4 +199,9 @@ que corresponda (.claude/agents/*.md). Formato: qué pasó → qué hacer siempr
   no dejar otro en ese puerto). Presupuesto del panel: `node scripts/check-budgets.mjs http://localhost:3402 /login=350`
   con `next start --port 3402`.
 - `pnpm exec eslint` del panel se lanza desde la raíz del repositorio (desde apps/panel no encuentra los tokens).
-
+- Acceso al asistente (ronda 14): organismo `FinderCta` (listados, entradas, guía de primeras botas, portada);
+  en la base, bloque `finder_cta` con `audience` opcional (`self`). Textos de interfaz sin aprobar: etiqueta
+  "Ejemplo" desde `apps/web/src/lib/content/approved-texts.ts`.
+- Playwright en local con el Chromium preinstalado: el config local (`launchOptions.executablePath`) va dentro
+  de apps/web (p. ej. `playwright.local.config.ts`, en `.git/info/exclude`); fuera de esa carpeta los módulos de
+  e2e/helpers no se resuelven.

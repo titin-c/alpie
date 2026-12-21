@@ -1330,3 +1330,86 @@ vuelto a pasar) y e2e panel 58.
    - B) Un icono por entrada (Phosphor Light).
    - C) Seguir sin foto (texto y flecha, como ahora) hasta que elijáis 3 fotos nuevas de banco (Unsplash o
      Pexels, sin marcas). **(Recomendada: no repite fotos, no inventa iconos para "Para mí" y no se ve roto.)**
+
+### Respuestas del usuario (21-12-2026)
+
+1. **A**: H1 "Tus botas recomendadas" (ronda 14).
+2. **B**: un icono Phosphor Light por acceso (ronda 14).
+
+## Ronda 14 (21-12-2026): accesos al asistente, iconos de los accesos y H1 del resultado
+
+Encargo: respuestas del usuario del 21-12-2026 (18-qa M3 A, M4 B; accesos al asistente B; 404 en `next dev`).
+
+### Estructura seguida
+
+La de ARCHITECTURE.md (sin cambios): organismo nuevo en `apps/web/src/components/organisms/`, textos en
+`apps/web/messages/es.json`, el bloque en el contrato de `packages/core/src/content/blocks.ts`.
+
+### Qué hay
+
+- **Acceso al asistente (opción B).** Organismo `FinderCta` (bloque negro a sangre del boceto 2: título de
+  sección, una línea y botón primario blanco), sacado del listado y reutilizado en:
+  - listados de botas (como antes, `listing-finder-cta:boot-finder`);
+  - "Para mi hijo o hija" (`/para-ninos-y-ninas/`): textos aprobados del listado, dirigidos a la familia
+    ("¿No sabes cuál elegir?", "Encuentra su bota");
+  - "Para mí" (`/para-mi/`): los mismos en segunda persona ("…cuáles te van bien", "Encuentra tu bota"), con
+    "Ejemplo" hasta que se aprueben;
+  - guía de primeras botas (`guide-finder-cta:boot-finder`), debajo del texto y del lateral;
+  - portada (`home-finder-cta:boot-finder`): "¿No sabes qué botas elegir?", "Responde 4 preguntas y te
+    decimos cuáles van bien.", "Encuentra tu bota", con "Ejemplo". Va tras "Por tipo de producto" y pegado
+    a "Ideas por edad" (dos oscuros seguidos, sin aire blanco);
+  - menú de Botas (megamenú, menú del móvil y la columna de subcategorías de los listados de botas, que sale
+    del mismo menú): "Encuentra tu bota", primer enlace del grupo Guías.
+  En la base es el bloque `finder_cta`, ahora con `audience` opcional (`self` = al jugador; sin él, a la
+  familia); la carga inicial lo pone en las dos entradas, la guía y la portada, y el enlace en el menú. Los
+  textos sin aprobar se marcan con `apps/web/src/lib/content/approved-texts.ts` (mismo patrón que el banner
+  de cookies: la compilación de producción falla mientras haya "Ejemplo"). El número de preguntas sale del
+  asistente (3 sin precios válidos). "Para regalar" no lo lleva (no se pidió).
+- **Iconos de los accesos (18-qa M4 B).** `EntryLink`: `Users` (Para mi hijo o hija), `Gift` (Para regalar),
+  `User` (Para mí), Phosphor Light 24 px, `aria-hidden`; a la izquierda en el móvil y arriba en escritorio
+  (donde iría la foto). Se eligen por la página de destino; otra página, sin icono.
+- **H1 del resultado (18-qa M3 A).** "Tus botas recomendadas" en el H1 y en el title (y al compartir);
+  noindex como antes. El asistente sigue con "¿Qué botas necesitas?".
+- **404 en `next dev`.** Comprobado: `/no-existe/` da 200 con `noindex` y la 404 completa solo en `next dev`
+  (allí todo se envía en streaming y el estado sale antes de que el `notFound()` dentro de `Suspense` llegue);
+  en producción, 404 (e2e `not-found.spec.ts`, y `next start` a mano). Sin arreglo razonable: sacar
+  `notFound()` del `Suspense` vuelve a dejar el HTML vacío (ronda 11B). Apuntado en APRENDIZAJE.
+
+### Decisiones técnicas
+
+- `CatalogPageData.finderCta` y `GuidePageData.finderCta` pasan de booleano a `'family' | 'self' | null`;
+  `HomePageData.finderCta` es booleano (la portada tiene su texto propio). Caché de datos a `r14`.
+- Los textos del bloque salen del espacio `Listing` (que viaja al navegador) a `FinderCta` (solo servidor).
+- Sin JavaScript nuevo: todo se pinta en el servidor (portada 163,7 de 175 KB).
+
+### Comprobaciones
+
+typecheck, lint, formato y unitarios (todo); compilación; `check:static` (16 + 1 ISR); presupuestos (todas
+en límite; portada 163,7 de 175; regalos sigue en 174,7); `db:check` completo; e2e de la web afectadas con
+axe (ronda14, home, header, listing, a11y, ronda6, not-found, routing, layout, my-list, compare y seo-ronda8:
+323 pasan, 9 se saltan, 0 fallan); capturas en el
+scratchpad (`ronda14-*.png`).
+
+### Desviaciones
+
+- Texto de "Para mí" en segunda persona y bloque de la portada: textos nuevos, marcados "Ejemplo".
+- Sitio del bloque en la portada y del enlace en el menú: no los fija ni 02-ux ni el boceto (pregunta 1 y 2).
+
+### Preguntas para el usuario
+
+1. **¿Dónde va el bloque del asistente en la portada?** Hoy, tras "Por tipo de producto" y pegado a "Ideas por
+   edad" (negro con negro).
+   - A) Ahí. **(Recomendada: no separa los accesos del bloque de temporada, que 02-ux pone justo debajo, y
+     queda junto a los tipos de producto, donde está Botas.)**
+   - B) Justo debajo de los tres accesos, antes de Regalos de Navidad.
+   - C) Antes de "Cómo comparamos las tiendas de fútbol online", pegado a esa foto.
+2. **Enlace del menú de Botas.** Hoy "Encuentra tu bota" es el primero del grupo "Guías".
+   - A) Así. **(Recomendada: no inventa un rótulo nuevo.)**
+   - B) Un grupo propio ("Ayuda para elegir").
+   - C) Junto a "Todas las botas de fútbol", sobre la foto.
+3. **Textos "Ejemplo".** Portada: "¿No sabes qué botas elegir?" / "Responde 4 preguntas y te decimos cuáles
+   van bien." / "Encuentra tu bota". "Para mí": "¿No sabes cuál elegir?" / "Responde 4 preguntas y te
+   decimos cuáles te van bien." / "Encuentra tu bota".
+   - A) Aprobarlos tal cual. **(Recomendada: son los del listado ya aprobados, cambiando solo a quién hablan.)**
+   - B) Cambiarlos (decidme el texto).
+   - C) En "Para mí", usar los mismos del listado ("Encuentra su bota").

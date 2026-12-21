@@ -273,3 +273,18 @@ Añadir (origen: 18-qa-prelanzamiento): A1 caché por fuente; A2 / pregunta 3; M
 interruptores de Amazon; M2 lista de tipos y categorías en Subir hoja; M4 fotos de las entradas de la
 portada; B1-B4; preguntas 1 y 2; revisar el editor de páginas y `api/revalidate` (commits posteriores a
 `ea3aa2d`).
+
+## Respuestas del usuario (21-12-2026), ronda 14
+
+- **M3, opción A.** El resultado del asistente (`/encuentra-tu-bota/resultado/`) lleva su propio H1, "Tus
+  botas recomendadas", y el mismo texto en el title ("Tus botas recomendadas | {marca}") y al compartir. Es
+  noindex, así que no compite con ninguna página. El asistente conserva "¿Qué botas necesitas?". Hecho.
+- **M4, opción B.** Los tres accesos de la portada llevan un icono Phosphor Light, decorativo
+  (`aria-hidden`): "Para mi hijo o hija" dos personas (`Users`), "Para regalar" un regalo (`Gift`), "Para mí"
+  una persona (`User`). Salen también donde se repiten los accesos (404, Mi lista vacía, comparador vacío).
+  Hecho.
+- **Accesos al asistente, opción B.** Además de los listados de botas: "Para mi hijo o hija" (texto a la
+  familia), "Para mí" (texto al jugador, "Ejemplo"), menú de Botas (grupo Guías), guía de primeras botas y
+  un bloque en la portada (texto "Ejemplo"). Hecho; detalle en 11-dev, ronda 14.
+- **/no-existe/ con 200 en `next dev`.** Solo pasa en `next dev`; en la compilación de producción da 404
+  (e2e). Sin arreglo razonable: apuntado en docs/APRENDIZAJE.md.
