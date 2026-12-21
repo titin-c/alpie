@@ -1387,7 +1387,9 @@ La de ARCHITECTURE.md (sin cambios): organismo nuevo en `apps/web/src/components
 typecheck, lint, formato y unitarios (todo); compilación; `check:static` (16 + 1 ISR); presupuestos (todas
 en límite; portada 163,7 de 175; regalos sigue en 174,7); `db:check` completo; e2e de la web afectadas con
 axe (ronda14, home, header, listing, a11y, ronda6, not-found, routing, layout, my-list, compare y seo-ronda8:
-323 pasan, 9 se saltan, 0 fallan); capturas en el
+ronda14 14 de 14; del resto, los únicos fallos en local son el `ERR_SSL_PROTOCOL_ERROR` conocido del Chromium
+desemparejado, que en la CI pasan). La primera subida llegó con la prueba de la portada rota (buscaba un `id`
+que el carrusel no pinta) y la CI falló; corregida en el commit siguiente. Capturas en el
 scratchpad (`ronda14-*.png`).
 
 ### Desviaciones
