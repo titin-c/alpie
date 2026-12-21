@@ -31,10 +31,11 @@ test.describe('accesos al asistente', () => {
     });
     const finder = page.getByRole('region', { name: '¿No sabes qué botas elegir?' });
     const finderBox = (await finder.boundingBox())!;
-    const ideasBox = (await page
-      .locator('#home-ideas')
-      .locator('xpath=ancestor::div[@data-dark-section]')
-      .boundingBox())!;
+    // El bloque siguiente es "Ideas por edad", también oscuro.
+    const next = finder.locator('xpath=following-sibling::*[1]');
+    await expect(next).toHaveAttribute('data-dark-section');
+    await expect(next.getByRole('heading', { name: /Ideas por edad/ })).toBeVisible();
+    const ideasBox = (await next.boundingBox())!;
     // Dos oscuros seguidos, sin aire blanco entre ellos (CLAUDE.md, composición).
     expect(Math.abs(ideasBox.y - (finderBox.y + finderBox.height))).toBeLessThanOrEqual(1);
     // La portada no compite con otra página: la principal sigue siendo solo suya en el H1.
