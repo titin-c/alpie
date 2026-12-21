@@ -114,9 +114,6 @@
     "emptyText": "Quita uno para ver más:",
     "emptyRemove": "Quitar «{label}»",
     "clearFilters": "Quitar filtros",
-    "finderTitle": "¿No sabes cuál elegir?",
-    "finderText": "Responde {total} preguntas y te decimos cuáles le van bien.",
-    "finderCta": "Encuentra su bota",
     "relatedTitle": "También te puede servir",
     "faqTitle": "Preguntas frecuentes sobre {topic}",
     "seeMore": "Ver más {plural}",
@@ -176,6 +173,17 @@
     "noOffersText": "No lo encontramos disponible en las tiendas que seguimos.",
     "opening": "Abriendo la tienda…",
     "storeProductSr": ": {store}, {product}"
+  },
+  "FinderCta": {
+    "familyTitle": "¿No sabes cuál elegir?",
+    "familyText": "Responde {total} preguntas y te decimos cuáles le van bien.",
+    "familyCta": "Encuentra su bota",
+    "selfTitle": "¿No sabes cuál elegir?",
+    "selfText": "Responde {total} preguntas y te decimos cuáles te van bien.",
+    "selfCta": "Encuentra tu bota",
+    "homeTitle": "¿No sabes qué botas elegir?",
+    "homeText": "Responde {total} preguntas y te decimos cuáles van bien.",
+    "homeCta": "Encuentra tu bota"
   },
   "Home": {
     "productTypesTitle": "Por tipo de producto",

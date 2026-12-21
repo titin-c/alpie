@@ -19,6 +19,7 @@ import type {
   Crumb,
   FaqItem,
   FilterGroup,
+  FinderAudience,
   Href,
   NavGroup,
   NavLink,
@@ -531,6 +532,8 @@ const bootGroups: NavGroup[] = [
   {
     label: 'Guías',
     links: [
+      // Ronda 14 (usuario, 21-12-2026, B): el asistente también desde el menú de Botas.
+      link('Encuentra tu bota', { kind: 'bootFinder' }),
       link('Mejores botas de fútbol', content('mejores-botas-de-futbol')),
       link('Botas de jugadores', content('botas-de-jugadores')),
       link('Tacos FG, AG, MG y TF', content('tacos-fg-ag-mg-tf')),
@@ -1105,7 +1108,8 @@ type CatalogSpec = {
   noun: ProductNoun;
   keys: string[];
   filters?: 'boots' | 'price';
-  finderCta?: boolean;
+  /** Bloque hacia el asistente y a quién habla (familia o jugador). */
+  finderCta?: FinderAudience;
   /** Borrador "Ejemplo" de Respuesta corta (CLAUDE.md: textos de marca, con aprobación humana). */
   shortAnswer: { text: string; whatToLookAt: string[] } | null;
   /** Preguntas de ejemplo; la respuesta la aprueba el equipo. */
@@ -1138,7 +1142,7 @@ function catalogPage(spec: CatalogSpec): CatalogPageData {
         : spec.filters === 'price'
           ? priceFilters(spec.keys, spec.noun)
           : [],
-    finderCta: spec.finderCta ?? false,
+    finderCta: spec.finderCta ?? null,
     shortAnswer: spec.shortAnswer,
     shortAnswerIsExample: true,
     dateModified: spec.dateModified ?? '2026-12-12',
@@ -1172,7 +1176,7 @@ const bootSpecs: CatalogSpec[] = [
     noun: BOOTS,
     keys: allBoots,
     filters: 'boots',
-    finderCta: true,
+    finderCta: 'family',
     shortAnswer: bootsShortAnswer,
     faq: [],
     faqItems: bootsFaq,
@@ -1192,7 +1196,7 @@ const bootSpecs: CatalogSpec[] = [
     noun: BOOTS,
     keys: kidsBoots,
     filters: 'boots',
-    finderCta: true,
+    finderCta: 'family',
     shortAnswer: bootsShortAnswer,
     faq: [],
     faqItems: bootsFaq,
@@ -1212,7 +1216,7 @@ const bootSpecs: CatalogSpec[] = [
     // Mujer = de mujer + unisex de adulto (02-ux §3.1); las de adulto de ejemplo son unisex.
     keys: withFilter(allBoots, 'audience', 'adult'),
     filters: 'boots',
-    finderCta: true,
+    finderCta: 'family',
     shortAnswer: {
       text: 'Las botas de fútbol de mujer se eligen como todas: primero por el campo y después por el ajuste. Muchas son unisex; la talla, en la ficha.',
       whatToLookAt: [
@@ -1240,7 +1244,7 @@ const bootSpecs: CatalogSpec[] = [
     noun: BOOTS,
     keys: withFilter(allBoots, 'surface', 'fg'),
     filters: 'boots',
-    finderCta: true,
+    finderCta: 'family',
     shortAnswer: {
       text: 'Las botas FG son para césped natural: hierba de verdad. Si juega en césped artificial, mejor unas AG.',
       whatToLookAt: ['Que el campo sea de hierba natural.', 'El cierre.', 'La talla, en la ficha.'],
@@ -1260,7 +1264,7 @@ const bootSpecs: CatalogSpec[] = [
     noun: BOOTS,
     keys: withFilter(allBoots, 'surface', 'ag'),
     filters: 'boots',
-    finderCta: true,
+    finderCta: 'family',
     shortAnswer: {
       text: 'Para césped artificial, botas AG: la suela está pensada para la hierba de plástico con bolitas de goma.',
       whatToLookAt: ['Que la suela sea AG.', 'El cierre.', 'La talla, en la ficha.'],
@@ -1283,7 +1287,7 @@ const bootSpecs: CatalogSpec[] = [
     noun: BOOTS,
     keys: withFilter(allBoots, 'surface', 'tf'),
     filters: 'boots',
-    finderCta: true,
+    finderCta: 'family',
     shortAnswer: {
       text: 'Las botas multitacos (TF) llevan muchos tacos pequeños: van bien en tierra y en campos duros.',
       whatToLookAt: ['El campo donde juega.', 'El cierre.', 'La talla, en la ficha.'],
@@ -1303,7 +1307,7 @@ const bootSpecs: CatalogSpec[] = [
     noun: BOOTS,
     keys: withFilter(allBoots, 'closure', 'laceless'),
     filters: 'boots',
-    finderCta: true,
+    finderCta: 'family',
     shortAnswer: {
       text: 'Las botas de fútbol sin cordones se ponen solas: van bien a quien aún no se ata los cordones.',
       whatToLookAt: [
@@ -1842,9 +1846,13 @@ const entry = (
   allLabel: string,
   keys: string[],
   noun: ProductNoun,
+  finderCta?: FinderAudience,
 ): CatalogSpec => ({
   path: [slug],
   kind: 'entry',
+  // Ronda 14 (usuario, 21-12-2026, B): acceso al asistente en "Para mi hijo o hija" (texto a la
+  // familia) y "Para mí" (al jugador); 02-ux §6.6: portada → accesos → entrada → asistente.
+  ...(finderCta ? { finderCta } : {}),
   title,
   description,
   h1,
@@ -1872,6 +1880,7 @@ const entrySpecs: CatalogSpec[] = [
     'Todo para niños y niñas',
     ['a', 'b', 'c', 'd', 'e', 'z2', 'gu', 'ew', 'g3', 'g4'],
     ITEMS,
+    'family',
   ),
   entry(
     'para-regalar',
@@ -1893,6 +1902,7 @@ const entrySpecs: CatalogSpec[] = [
     'Todo para ti',
     ['va', 'vb', 'z1', 'vc', 'gv', 'cx', 'g5'],
     ITEMS,
+    'self',
   ),
 ];
 
@@ -2406,8 +2416,11 @@ type GuideSpec = Omit<
   | 'shortAnswerIsExample'
   | 'faq'
   | 'faqIsExample'
+  | 'finderCta'
 > & {
   slug: string;
+  /** Bloque negro hacia el asistente (ronda 14: guía de primeras botas). */
+  finderCta?: FinderAudience;
   title: string;
   description: string;
   parent: Crumb;
@@ -2430,9 +2443,10 @@ const section = (
 });
 
 function guidePage(spec: GuideSpec): GuidePageData {
-  const { slug, title, description, parent, crumb: crumbLabel, faq, ...rest } = spec;
+  const { slug, title, description, parent, crumb: crumbLabel, faq, finderCta, ...rest } = spec;
   return {
     ...rest,
+    finderCta: finderCta ?? null,
     pageId: `example-page-${slug}`,
     kind: 'guide',
     href: content(slug),
@@ -2633,6 +2647,8 @@ const guideSpecs: GuideSpec[] = [
     },
     collections: null,
     products: { title: 'Botas para empezar', items: ['c', 'a', 'e'].map(summary) },
+    // Ronda 14 (usuario, 21-12-2026, B): acceso al asistente también desde esta guía (02-ux F5).
+    finderCta: 'family',
   },
   {
     slug: 'cuidar-botas-de-futbol',
@@ -2769,7 +2785,7 @@ const collectionSpecs = (): CatalogSpec[] => {
       noun: BOOTS,
       keys,
       filters: 'boots',
-      finderCta: true,
+      finderCta: 'family',
       shortAnswer: {
         text: `Botas de fútbol por menos de ${euros} € con precio comprobado. Elige primero por el campo donde juega.`,
         whatToLookAt: ['El campo donde juega.', 'El cierre.', 'La talla, en la ficha.'],
@@ -2791,7 +2807,7 @@ const collectionSpecs = (): CatalogSpec[] => {
       noun: BOOTS,
       keys: under('50').slice(0, 8),
       filters: 'boots',
-      finderCta: true,
+      finderCta: 'family',
       shortAnswer: {
         text: 'Unas botas de fútbol baratas valen si son del campo donde juega: una suela equivocada dura menos aunque cueste poco.',
         whatToLookAt: ['El campo donde juega.', 'El cierre.', 'La talla, en la ficha.'],
@@ -2814,7 +2830,7 @@ const collectionSpecs = (): CatalogSpec[] => {
       noun: BOOTS,
       keys: ['a', 'e', 'b', 'd', 'va', 'vb'],
       filters: 'boots',
-      finderCta: true,
+      finderCta: 'family',
       shortAnswer: {
         text: 'Las mejores botas de fútbol son las del campo donde juegas y con el cierre que te va. Las ordenamos por perfil.',
         whatToLookAt: ['El campo donde juegas.', 'El cierre.', 'La talla, en la ficha.'],
@@ -2896,6 +2912,7 @@ const howWeChoosePage: GuidePageData = {
   aside: null,
   collections: null,
   products: null,
+  finderCta: null,
 };
 // "Afiliación" y "Autenticidad de camisetas" (ronda 7, enlazadas desde el pie y los textos legales):
 // plantilla de texto largo. Borrador "Ejemplo" salvo las frases ya aprobadas (frase de afiliación del
@@ -2917,6 +2934,7 @@ const servicePage = (
   aside: null,
   collections: null,
   products: null,
+  finderCta: null,
   ...page,
 });
 
@@ -3266,6 +3284,8 @@ export const exampleCatalogSource: CatalogSource = {
       ideas,
       selection: ['a', 'bal', 'cono', 'gu', 'esp'].map(summary),
       budget,
+      // Ronda 14 (usuario, 21-12-2026, B): bloque hacia el asistente (textos en messages, Home).
+      finderCta: true,
       howWeChoose: {
         title: 'Cómo comparamos las tiendas de fútbol online',
         text: 'Recomendamos lo que encaja con cada jugador, no lo que más comisión deja. Y te enseñamos su precio en varias tiendas de fútbol online, con la fecha en que lo comprobamos.',

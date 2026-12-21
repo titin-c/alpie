@@ -22,6 +22,7 @@ import {
   isBlock,
   type Block,
   type BlockLinkItem,
+  type FinderAudience,
   type RevisionSeo,
 } from '@repo/core/content/blocks';
 import type { CatalogSource } from '../queries/catalog-source';
@@ -538,13 +539,16 @@ export function planContentSeed(
           },
         ]
       : [];
+  // Acceso al asistente: sin `audience` cuando habla a la familia (lo de siempre).
+  const finderBlock = (audience: FinderAudience | null): Block[] =>
+    audience ? [{ type: 'finder_cta', ...(audience === 'self' ? { audience } : {}) } as Block] : [];
   const listingBlocks = (c: CatalogPageData, where: string): Block[] => {
     const related = linkItems(c.related, where);
     return [
       ...shortAnswerBlock(c.shortAnswer),
       // Listado principal (con candado en el editor): vacío = el de la categoría o la colección.
       ...(c.kind === 'entry' ? [] : [{ type: 'product_list', role: 'main' } as Block]),
-      ...(c.finderCta ? [{ type: 'finder_cta' } as Block] : []),
+      ...finderBlock(c.finderCta),
       ...(related.length ? [{ type: 'link_list', role: 'related', items: related } as Block] : []),
       ...faqBlock(c.faq),
     ];
@@ -749,6 +753,7 @@ export function planContentSeed(
           items,
         });
     }
+    blocks.push(...finderBlock(g.finderCta));
     if (g.products?.items.length)
       note(`${where}: productos recomendados de ejemplo (no se llevan).`);
     blocks.push(...faqBlock(g.faq));
@@ -866,6 +871,7 @@ export function planContentSeed(
       ...homeLinks('product_types', h.productTypes),
       ...homeLinks('ideas', h.ideas),
       ...homeLinks('budget', h.budget),
+      ...(h.finderCta ? [{ type: 'finder_cta' } as Block] : []),
       {
         type: 'how_we_choose',
         title: h.howWeChoose.title,

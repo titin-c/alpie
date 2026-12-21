@@ -20,6 +20,7 @@ import { ShortAnswer } from '../molecules/ShortAnswer';
 import { Carousel } from '../organisms/carousel/Carousel';
 import { FaqSection } from '../organisms/FaqSection';
 import { FeatureBlock } from '../organisms/FeatureBlock';
+import { FinderCta } from '../organisms/FinderCta';
 import { GuideTable } from '../organisms/GuideTable';
 import { pageTopic } from '@/lib/seo/topic';
 
@@ -28,7 +29,8 @@ const sectionTitle = sectionTitleClassName;
 /**
  * Guía (boceto 6, 08-ui §2.6): migas, H1 de SEO, firma, Respuesta corta, "En esta guía", tabla (si
  * hay fuente) y secciones, preguntas frecuentes; a la derecha en escritorio (7/5), foto y botón al
- * catálogo; debajo, el bloque negro de colecciones y el carrusel de productos.
+ * catálogo; debajo, el bloque negro hacia el asistente (si lo tiene), el de colecciones y el carrusel
+ * de productos.
  * También pinta la página de servicio "Cómo elegimos" (`kind: 'static'`): sin columna ni carruseles.
  */
 export async function GuideTemplate({ data }: { data: GuidePageData }) {
@@ -156,6 +158,11 @@ export async function GuideTemplate({ data }: { data: GuidePageData }) {
           </aside>
         )}
       </div>
+
+      {/* Ronda 14: acceso al asistente (guía de primeras botas); pegado al bloque negro siguiente. */}
+      {data.finderCta && (
+        <FinderCta id="guide-finder" variant={data.finderCta} trackZone="guide-finder-cta" />
+      )}
 
       {data.collections && (
         <FeatureBlock background="dark">

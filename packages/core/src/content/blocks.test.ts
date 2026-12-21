@@ -7,6 +7,7 @@ describe('bloques de contenido (ronda 11A)', () => {
       true,
     );
     expect(isBlock({ type: 'finder_cta' })).toBe(true);
+    expect(isBlock({ type: 'finder_cta', audience: 'self' })).toBe(true);
     expect(isBlock({ type: 'product_list', enabled: true })).toBe(true);
     expect(
       isBlock({ type: 'link_list', role: 'related', items: [{ page_id: 'p1', title: 'X' }] }),
@@ -19,6 +20,7 @@ describe('bloques de contenido (ronda 11A)', () => {
     expect(isBlock({ type: 'link_list', role: 'otro', items: [] })).toBe(false);
     expect(isBlock({ type: 'faq', items: [{ question: '¿Sí?' }] })).toBe(false);
     expect(isBlock({ type: 'finder_cta', enabled: 'no' })).toBe(false);
+    expect(isBlock({ type: 'finder_cta', audience: 'nino' })).toBe(false);
     expect(isBlock(null)).toBe(false);
   });
   it('parseBlocks deja fuera los apagados y cuenta los que no valen', () => {

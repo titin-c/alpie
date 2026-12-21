@@ -43,6 +43,18 @@ describe('carga inicial del contenido (plan)', async () => {
     expect(plan.collections.find((c) => c.id === best.entityId)?.kind).toBe('curated');
   });
 
+  it('acceso al asistente (ronda 14): entradas, guía de primeras botas, portada y menú de Botas', () => {
+    const finder = (path: string) =>
+      plan.pages.find((p) => p.path === path)?.blocks.find((b) => b.type === 'finder_cta');
+    expect(finder('para-ninos-y-ninas')).toEqual({ type: 'finder_cta' });
+    expect(finder('para-mi')).toEqual({ type: 'finder_cta', audience: 'self' });
+    expect(finder('para-regalar')).toBeUndefined();
+    expect(finder('guias/primeras-botas-de-futbol')).toEqual({ type: 'finder_cta' });
+    expect(finder('')).toEqual({ type: 'finder_cta' });
+    const finderPage = plan.pages.find((p) => p.path === 'encuentra-tu-bota')!.id;
+    expect(plan.nav.some((n) => n.menu === 'main' && n.pageId === finderPage)).toBe(true);
+  });
+
   it('reutiliza lo que ya existe y no toca un menú que ya tiene filas', () => {
     const existing = emptyExisting();
     existing.pages.set('guias', { id: 'id-de-la-base', entityId: null });

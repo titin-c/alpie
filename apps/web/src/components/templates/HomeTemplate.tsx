@@ -14,11 +14,13 @@ import { Carousel } from '../organisms/carousel/Carousel';
 import { EntryLinks } from '../organisms/EntryLinks';
 import { FaqSection } from '../organisms/FaqSection';
 import { FeatureBlock } from '../organisms/FeatureBlock';
+import { FinderCta } from '../organisms/FinderCta';
 import { Hero } from '../organisms/Hero';
 
 /**
  * Portada (08-ui, boceto aprobado): héroe con foto y cabecera transparente; accesos; temporada
- * ("Regalos") sobre foto; "Por tipo de producto" sobre blanco; "Ideas por edad" en negro con avance
+ * ("Regalos") sobre foto; "Por tipo de producto" sobre blanco; acceso al asistente en negro (ronda 14),
+ * pegado a "Ideas por edad", también en negro, con avance
  * automático; "Nuestra selección"; "Por presupuesto"; "Cómo comparamos…" sobre foto; preguntas
  * frecuentes sobre blanco (03 §14.5-14.6).
  */
@@ -69,6 +71,10 @@ export async function HomeTemplate({ data }: { data: HomePageData }) {
           ))}
         />
       </div>
+
+      {/* Ronda 14 (usuario, 21-12-2026, B): acceso al asistente tras "Por tipo de producto"; va pegado
+          a "Ideas por edad" (dos oscuros seguidos, sin aire blanco). */}
+      {data.finderCta && <FinderCta id="home-finder" variant="home" trackZone="home-finder-cta" />}
 
       <FeatureBlock background="dark">
         <Carousel

@@ -11,8 +11,8 @@ import { getCatalogSourceName } from '@repo/db/catalog';
  * leer de la caché lo que guardó otra con los datos de ejemplo y publicarlo; ahora cada fuente tiene sus
  * entradas y, con la base vacía, la compilación falla ("Falta la portada publicada").
  */
-// Ronda 9: cobertura de precios. Ronda 13: fuente en la clave.
-const VERSION = 'r13';
+// Ronda 9: cobertura de precios. Ronda 13: fuente en la clave. Ronda 14: acceso al asistente (finderCta).
+const VERSION = 'r14';
 
 export function dataCacheVersion(env: NodeJS.ProcessEnv = process.env): string {
   let source: string;

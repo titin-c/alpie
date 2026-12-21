@@ -26,6 +26,8 @@ export type BlockLinkItem = {
 export type LinkListRole =
   'entry' | 'product_types' | 'ideas' | 'budget' | 'related' | 'others' | 'collections';
 
+export type FinderAudience = 'family' | 'self';
+
 export type ProductListRole = 'main' | 'selection' | 'featured' | 'alternatives' | 'recommended';
 
 export type Block = { enabled?: boolean } & (
@@ -57,7 +59,11 @@ export type Block = { enabled?: boolean } & (
       /** Productos elegidos a mano (en ese orden); sin ellos, el listado de la categoría o colección. */
       product_ids?: string[];
     }
-  | { type: 'finder_cta' }
+  /**
+   * Acceso al asistente "Encuentra tu bota" (bloque negro). `audience`: a quién habla el texto; sin él,
+   * a la familia ("Encuentra su bota"); `self`, al jugador ("Encuentra tu bota"; página "Para mí").
+   */
+  | { type: 'finder_cta'; audience?: FinderAudience }
   | { type: 'guide_section'; id: string; title: string; paragraphs: string[]; link?: BlockLink }
   | {
       type: 'guide_table';
@@ -149,7 +155,7 @@ const BLOCK_SHAPES: Record<BlockType, Record<string, Check>> = {
     title: optStr,
     product_ids: optStrList,
   },
-  finder_cta: {},
+  finder_cta: { audience: optional(oneOf('family', 'self')) },
   guide_section: {
     id: str,
     title: str,

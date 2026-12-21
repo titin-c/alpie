@@ -6,7 +6,8 @@
 // - párrafos "Relleno" (atributo data-legal-placeholder): el texto legal sin redactar de
 //   apps/web/src/lib/legal/documents.ts y messages (Legal.*), que sustituye la revisión legal;
 // - textos y datos marcados "Ejemplo" (atributo data-example; 17-qa-final M2): sin aprobar, nunca en
-//   producción (banner de cookies: apps/web/src/lib/legal/approved-texts.ts);
+//   producción (banner de cookies: apps/web/src/lib/legal/approved-texts.ts; textos de interfaz como el
+//   acceso al asistente de la portada: apps/web/src/lib/content/approved-texts.ts);
 // - fotos de banco sin la revisión de marcas (campo brandReview de apps/web/src/assets/photos/credits.json).
 // En la compilación de PRODUCCIÓN (VERCEL_ENV=production) falla; en la CI y en las vistas previas
 // solo avisa. Corre después de `next build` de la web (script "build" de apps/web/package.json).
@@ -95,7 +96,8 @@ const message =
   '\nRellena los datos del titular y la fecha en packages/brand/src/brand.ts, las duraciones en ' +
   'apps/web/src/lib/legal/cookie-list.ts y el texto aprobado en messages (Legal.*) y ' +
   'apps/web/src/lib/legal/documents.ts. Los textos "Ejemplo" se aprueban o se sustituyen por los ' +
-  'datos reales (banner de cookies: apps/web/src/lib/legal/approved-texts.ts).';
+  'datos reales (banner de cookies: apps/web/src/lib/legal/approved-texts.ts; otros textos de ' +
+  'interfaz: apps/web/src/lib/content/approved-texts.ts).';
 if (isProduction) {
   console.error(`${message}\nLa compilación de producción no puede publicarse así.`);
   process.exit(1);

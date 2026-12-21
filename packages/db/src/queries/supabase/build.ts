@@ -10,6 +10,7 @@ import {
   type Block,
   type BlockLink,
   type BlockLinkItem,
+  type FinderAudience,
   type RevisionSeo,
 } from '@repo/core/content/blocks';
 import { productTitle } from '@repo/core/content/title';
@@ -634,6 +635,12 @@ export function listingSummaries(view: CatalogView, page: PageRow): ProductSumma
   return view.summaries(view.listing(page));
 }
 
+/** Bloque hacia el asistente: a quién habla su texto (sin `audience`, a la familia). */
+function finderAudience(blocks: Block[]): FinderAudience | null {
+  const block = findBlock(blocks, 'finder_cta');
+  return block ? (block.audience ?? 'family') : null;
+}
+
 export function buildCatalogPage(view: CatalogView, page: PageRow): CatalogPageData | null {
   const isEntry = page.kind === 'static' && page.staticRole === 'entry';
   const kind =
@@ -662,7 +669,7 @@ export function buildCatalogPage(view: CatalogView, page: PageRow): CatalogPageD
     products: all.slice(0, LISTING_PAGE_SIZE),
     productCount: all.length,
     filters: filtersOf(view, typeId, all),
-    finderCta: !!findBlock(blocks, 'finder_cta'),
+    finderCta: finderAudience(blocks),
     shortAnswer: short ? { text: short.text, whatToLookAt: short.what_to_look_at ?? [] } : null,
     shortAnswerIsExample: page.isExample,
     dateModified: day(page.dateModified),
@@ -715,6 +722,7 @@ export function buildHomePage(view: CatalogView): HomePageData {
     ideas: view.collectionLinks(page, 'ideas'),
     selection: view.productBlockList(page, 'selection'),
     budget: view.collectionLinks(page, 'budget'),
+    finderCta: !!findBlock(blocks, 'finder_cta'),
     howWeChoose: {
       title: how.title,
       text: how.text,
@@ -975,6 +983,7 @@ function guideOf(view: CatalogView, page: PageRow, kind: 'guide' | 'static'): Gu
           items: view.summaries((recommended.product_ids ?? []).map((id) => ({ id }))),
         }
       : null,
+    finderCta: finderAudience(blocks),
   };
 }
 

@@ -6,6 +6,9 @@ import type { OfferAvailability, PriceStatus } from '@repo/core/types/offer';
 import type { PageKind } from '@repo/core/types/page';
 import type { ListingResult } from '@repo/core/product-query/listing-query';
 import type { SizeKind } from '@repo/core/types/product';
+import type { FinderAudience } from '@repo/core/content/blocks';
+
+export type { FinderAudience };
 
 export type Locale = 'es';
 
@@ -179,6 +182,8 @@ export type HomePageData = {
   ideas: CollectionLinkData[];
   selection: ProductSummary[];
   budget: CollectionLinkData[];
+  /** Bloque negro hacia el asistente "Encuentra tu bota" (ronda 14; textos de messages, Home). */
+  finderCta: boolean;
   howWeChoose: {
     title: string;
     text: string;
@@ -214,8 +219,11 @@ export type CatalogPageData = {
   /** Productos de la categoría sin filtros. Si pasa de `products.length`, el resto se pide a la dirección de resultados. */
   productCount: number;
   filters: FilterGroup[];
-  /** Muestra el bloque "¿No sabes cuál elegir?" hacia el asistente (solo botas). */
-  finderCta: boolean;
+  /**
+   * Bloque negro "¿No sabes cuál elegir?" hacia el asistente (botas y páginas de entrada); a quién habla
+   * su texto (familia: "Encuentra su bota"; jugador: "Encuentra tu bota"). null: sin bloque.
+   */
+  finderCta: FinderAudience | null;
   shortAnswer: ShortAnswerData | null;
   shortAnswerIsExample: boolean;
   dateModified: string;
@@ -387,6 +395,8 @@ export type GuidePageData = {
   collections: { title: string; items: CollectionLinkData[] } | null;
   /** Productos recomendados en carrusel ("Balones que recomendamos"). */
   products: { title: string; items: ProductSummary[] } | null;
+  /** Bloque negro hacia el asistente (guía de primeras botas; ronda 14). null: sin bloque. */
+  finderCta: FinderAudience | null;
 };
 
 /** Tramo de precio de regalos (02-ux F2: hasta 10, 10-20, 20-40, 40-70 y más de 70 €). */
