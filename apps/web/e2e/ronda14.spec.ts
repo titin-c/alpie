@@ -26,8 +26,8 @@ test.describe('accesos al asistente', () => {
       title: '¿No sabes qué botas elegir?',
       cta: 'Encuentra tu bota',
       track: 'home-finder-cta:boot-finder',
-      // Texto sin aprobar todavía: "Ejemplo".
-      example: true,
+      // Texto aprobado por el usuario (21-12-2026).
+      example: false,
     });
     const finder = page.getByRole('region', { name: '¿No sabes qué botas elegir?' });
     const finderBox = (await finder.boundingBox())!;
@@ -57,7 +57,7 @@ test.describe('accesos al asistente', () => {
       title: '¿No sabes cuál elegir?',
       cta: 'Encuentra tu bota',
       track: 'listing-finder-cta:boot-finder',
-      example: true,
+      example: false,
     });
     // "Para regalar" no lleva el asistente (no se pidió).
     await page.goto('/para-regalar/');
