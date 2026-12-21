@@ -7,7 +7,7 @@
  */
 export const approvedUiTexts = {
   /** Bloque de la portada hacia el asistente (FinderCta.home*; ronda 14). */
-  finderHome: false,
+  finderHome: true,
   /** Bloque de "Para mí" hacia el asistente, hablando al jugador (FinderCta.self*; ronda 14). */
-  finderSelf: false,
+  finderSelf: true,
 } as const;

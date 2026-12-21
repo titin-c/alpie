@@ -176,13 +176,13 @@
   },
   "FinderCta": {
     "familyTitle": "¿No sabes cuál elegir?",
-    "familyText": "Responde {total} preguntas y te decimos cuáles le van bien.",
+    "familyText": "Responde unas preguntas y te decimos cuáles le van bien.",
     "familyCta": "Encuentra su bota",
     "selfTitle": "¿No sabes cuál elegir?",
-    "selfText": "Responde {total} preguntas y te decimos cuáles te van bien.",
+    "selfText": "Responde unas preguntas y te decimos cuáles te van bien.",
     "selfCta": "Encuentra tu bota",
     "homeTitle": "¿No sabes qué botas elegir?",
-    "homeText": "Responde {total} preguntas y te decimos cuáles van bien.",
+    "homeText": "Responde unas preguntas y te decimos cuáles van bien.",
     "homeCta": "Encuentra tu bota"
   },
   "Home": {
