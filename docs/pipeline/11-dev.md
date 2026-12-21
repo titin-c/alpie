@@ -1415,3 +1415,10 @@ scratchpad (`ronda14-*.png`).
    - A) Aprobarlos tal cual. **(Recomendada: son los del listado ya aprobados, cambiando solo a quién hablan.)**
    - B) Cambiarlos (decidme el texto).
    - C) En "Para mí", usar los mismos del listado ("Encuentra su bota").
+
+### Respuestas del usuario a la ronda 14 (21-12-2026)
+
+Todas las recomendadas: 1 A (bloque del asistente en la portada donde está, tras "Por tipo de producto");
+2 A (enlace "Encuentra tu bota" como primero de "Guías" en el menú de Botas); 3 A (textos aprobados sin la
+cifra: "Responde unas preguntas…", porque sin precios el asistente hace 3 preguntas; también en el bloque de
+"Para mi hijo o hija"). Commit 1580eed.
