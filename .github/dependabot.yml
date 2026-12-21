@@ -1,5 +1,7 @@
 # Avisos de dependencias y acciones de la CI (13-security B-4). Las acciones se fijarán por commit
 # (SHA) cuando Dependabot las mantenga al día (PENDIENTES, paso 13).
+# Todo lo de la semana llega en una sola PR por ecosistema (usuario, 21-12-2026, opción A: menos correos).
+# Los avisos de seguridad siguen llegando aparte en cuanto salen.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -7,7 +9,15 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    groups:
+      dependencias:
+        patterns:
+          - '*'
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      acciones:
+        patterns:
+          - '*'
