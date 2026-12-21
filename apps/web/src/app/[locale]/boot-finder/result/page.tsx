@@ -26,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: 'BootFinder' });
   return {
+    // Mismo texto que el H1 (18-qa M3 A): noindex, sin palabra clave que compita (03 §7.5).
     title: { absolute: withBrand(t('resultPageTitle')) },
     robots: { index: false, follow: true },
   };
@@ -46,8 +47,14 @@ export default async function BootFinderResultPage({ params, searchParams }: Pro
   // Sin las 4 respuestas, al asistente (sigue donde lo dejó con lo guardado en el navegador).
   if (!isComplete(answers)) redirect(getPathname({ href: '/boot-finder', locale }));
   const data = await getBootFinder(locale);
+  const t = await getTranslations('BootFinder');
   return (
-    <BootFinderTemplate data={data} breadcrumbs={data.breadcrumbs} currentIsLast={false}>
+    <BootFinderTemplate
+      data={data}
+      breadcrumbs={data.breadcrumbs}
+      currentIsLast={false}
+      title={t('resultH1')}
+    >
       <BootFinderResult data={data} answers={answers} withBudget={withBudget} />
     </BootFinderTemplate>
   );

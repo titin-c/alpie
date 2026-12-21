@@ -17,10 +17,16 @@ export async function BootFinderTemplate({
   data,
   breadcrumbs,
   currentIsLast = true,
+  title,
   children,
   fallback,
 }: {
   data: BootFinderData;
+  /**
+   * H1 propio (resultado: "Tus botas recomendadas"; usuario, 21-12-2026, 18-qa M3 A): sin él, el del
+   * asistente. Así quien navega por títulos distingue la pregunta del resultado.
+   */
+  title?: string;
   breadcrumbs: Crumb[];
   /** En el resultado, la última miga (el asistente) ya no es la página actual. */
   currentIsLast?: boolean;
@@ -35,7 +41,9 @@ export async function BootFinderTemplate({
     <div className="mx-auto max-w-page px-4 pt-4 pb-12 lg:grid lg:grid-cols-12 lg:gap-8 lg:px-8 lg:pb-16">
       <div className="lg:col-span-7">
         <Breadcrumbs items={breadcrumbs} lastIsCurrent={currentIsLast} />
-        <h1 className="mt-4 mb-0 text-xs font-semibold uppercase tracking-overline">{data.h1}</h1>
+        <h1 className="mt-4 mb-0 text-xs font-semibold uppercase tracking-overline">
+          {title ?? data.h1}
+        </h1>
         <Suspense fallback={fallback}>{children}</Suspense>
       </div>
       <aside aria-label={t('asideTitle', { total })} className="hidden lg:col-span-5 lg:block">
